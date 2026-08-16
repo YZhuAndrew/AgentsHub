@@ -77,6 +77,7 @@
 - `high-risk` 更新批准必须绑定本次暂存 package 的 SHA-256 fingerprint，并在重试时重新暂存、扫描与比对；内容变化后旧批准失效。复核未产生内容变更时不得留下多余版本快照。
 - 用户可显式信任一个确切 Skill 来源，作用域必须是 `source_id` 或规范化的 repo/branch/directory，不得扩大为整个 Git/Gitea host。信任只允许扫描后的 fingerprint 自动重试，不跳过扫描；首次信任只能在人工批准成功后持久化，并且必须可在设置中撤销。持久化来源键、Git 诊断与 AI 安全扫描提示不得包含 URL userinfo、query 或 fragment；认证信息只允许进入 Git transport。
 - 设置页展示可信 Skill 来源时必须用确切授权键反查已安装 Skill，显示可识别的来源标签、脱敏位置和所有匹配 Skill 名称；授权与撤销仍使用原始确切键。无法反查的旧键只能显示有界摘要，不得把凭据、query 或 fragment 还原到界面。
+- Git clone 暂存必须使用双期限预算而非固定墙钟：无任何 git 输出 60 秒即中止，总时长 10 分钟封顶；持续有进度的慢速克隆不得因墙钟超时被杀。克隆失败（超时或非零退出）时，若 `github.com` 解析到 GitHub 官方 Git 网段之外的 IPv4，诊断必须附带 DNS 重定向提示与 Git 代理配置建议；提示查询有 3 秒上限且失败不得掩盖原始错误。渲染端展示 package 操作失败时必须附带主进程已脱敏的 `failure.summary` 详情，GitHub 批量导入结果必须列出每个失败 Skill 的原因，不得只显示计数。
 - 来源地址验证必须有超时边界。对于已经暂存并完成本地 package 扫描的更新，无法解析的自建来源只能产生可见的 provenance warning，不得令更新请求长期挂起；尚未物化本地 package 的内部/不可验证来源继续采用严格阻断策略。若用户已配置 PromptHub 代理，代理 DNS 使用 RFC 2544 `198.18/15` 合成地址表示公网上游，远程抓取器可以放行该合成地址并把原始域名交给代理；这不放行 loopback、RFC1918 或其他真实内网地址。
 - 如果 raw `content-url` 已写入但最终 DB 基线写入失败，必须通过更新前创建的版本快照回滚，避免本地文件内容与数据库来源基线长期不一致。
 - PromptHub 托管 repo 替换必须使用 staging/backup swap；复制、校验或 sidecar 写入失败时，应保留上一个可用 managed repo。

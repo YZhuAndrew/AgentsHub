@@ -3072,7 +3072,8 @@
       "packageApplyFailed": "AgentsHub could not replace the managed Skill files.",
       "databaseFinalizeFailed": "AgentsHub could not save the Skill operation.",
       "rollbackIncomplete": "AgentsHub could not fully restore the previous state. Restart before retrying.",
-      "operationInProgress": "This Skill operation is already in progress."
+      "operationInProgress": "This Skill operation is already in progress.",
+      "withDetail": "{{message}} ({{detail}})"
     },
     "updateAnyway": "Update Anyway",
     "installAnyway": "Install Anyway",
@@ -3228,6 +3229,7 @@
     "githubScanFound": "Found {{count}} import option(s)",
     "githubScanHint": "Select one or more skills from this repository before importing.",
     "githubImportSummary": "Imported {{imported}} / {{total}}, awaiting review {{reviewRequired}}, skipped {{skipped}}, failed {{failed}}.",
+    "githubImportFailureDetail": "Failures:",
     "githubImportReviewedInstalled": "Installed after review: {{name}}",
     "installFailed": "Failed to install from GitHub",
     "storeInstallFailed": "Install failed",

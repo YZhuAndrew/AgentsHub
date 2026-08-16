@@ -3062,7 +3062,8 @@
       "packageApplyFailed": "管理対象の Skill ファイルを置き換えられませんでした。",
       "databaseFinalizeFailed": "Skill 操作を保存できませんでした。",
       "rollbackIncomplete": "以前の状態を完全に復元できませんでした。再試行する前に AgentsHub を再起動してください。",
-      "operationInProgress": "この Skill の操作はすでに進行中です。"
+      "operationInProgress": "この Skill の操作はすでに進行中です。",
+      "withDetail": "{{message}}（{{detail}}）"
     },
     "updateAnyway": "更新を続行",
     "installAnyway": "インストールを続行",
@@ -3369,6 +3370,7 @@
     "githubScanFound": "Found {{count}} import option(s)",
     "githubScanHint": "Select one or more skills from this repository before importing.",
     "githubImportSummary": "{{imported}} / {{total}} 件をインポート、確認待ち {{reviewRequired}}、スキップ {{skipped}}、失敗 {{failed}}。",
+    "githubImportFailureDetail": "失敗の理由：",
     "githubImportReviewedInstalled": "確認後にインストールしました: {{name}}",
     "safetyLevelSafe": "Safe",
     "safetyLevelWarn": "Needs review",

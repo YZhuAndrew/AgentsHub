@@ -3062,7 +3062,8 @@
       "packageApplyFailed": "AgentsHub no pudo reemplazar los archivos de Skill administrados.",
       "databaseFinalizeFailed": "AgentsHub no pudo guardar la operación de Skill.",
       "rollbackIncomplete": "AgentsHub no pudo restaurar por completo el estado anterior. Reinicia AgentsHub antes de volver a intentarlo.",
-      "operationInProgress": "Esta operación de Skill ya está en curso."
+      "operationInProgress": "Esta operación de Skill ya está en curso.",
+      "withDetail": "{{message}} ({{detail}})"
     },
     "updateAnyway": "Actualizar de todos modos",
     "installAnyway": "Instalar de todos modos",
@@ -3369,6 +3370,7 @@
     "githubScanFound": "Found {{count}} import option(s)",
     "githubScanHint": "Select one or more skills from this repository before importing.",
     "githubImportSummary": "Importados {{imported}} / {{total}}, {{reviewRequired}} pendientes de revisión, {{skipped}} omitidos, {{failed}} fallidos.",
+    "githubImportFailureDetail": "Fallos:",
     "githubImportReviewedInstalled": "Instalado después de la revisión: {{name}}",
     "safetyLevelSafe": "Safe",
     "safetyLevelWarn": "Needs review",

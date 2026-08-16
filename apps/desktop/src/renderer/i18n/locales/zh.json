@@ -3072,7 +3072,8 @@
       "packageApplyFailed": "无法替换托管的 Skill 文件。",
       "databaseFinalizeFailed": "无法保存本次 Skill 操作。",
       "rollbackIncomplete": "未能完整恢复先前状态。请重启 AgentsHub 后再重试。",
-      "operationInProgress": "这个 Skill 的安装或更新正在进行中。"
+      "operationInProgress": "这个 Skill 的安装或更新正在进行中。",
+      "withDetail": "{{message}}（{{detail}}）"
     },
     "updateAnyway": "仍然更新",
     "installAnyway": "仍然安装",
@@ -3409,6 +3410,7 @@
     "githubScanFound": "找到 {{count}} 个可导入项",
     "githubScanHint": "请先从这个仓库中选择一个或多个 Skill 再导入。",
     "githubImportSummary": "已导入 {{imported}} / {{total}}，待复核 {{reviewRequired}}，跳过 {{skipped}}，失败 {{failed}}。",
+    "githubImportFailureDetail": "失败原因：",
     "githubImportReviewedInstalled": "复核后已安装：{{name}}",
     "addAnyway": "仍然添加",
     "confirmDeleteTitle": "确认删除",

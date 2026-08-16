@@ -354,3 +354,162 @@ describe("shouldAttachGithubAuth (issue #108)", () => {
     expect(shouldAttachGithubAuth("http://api.github.com")).toBe(false);
   });
 });
+
+/**
+ * Skill Git clone resilience: detect when github.com resolves outside
+ * GitHub's published Git service ranges (field case: 172.182.252.133 on a
+ * redirected network caused persistent 60s clone timeouts).
+ */
+describe("GitHub clone DNS anomaly hint", () => {
+  async function load() {
+    const mod =
+      await import("../../../src/main/services/skill-installer-remote");
+    return {
+      isOfficialGithubIpv4: mod.isOfficialGithubIpv4,
+      resolveGithubCloneDnsHint: mod.resolveGithubCloneDnsHint,
+      GITHUB_GIT_IPV4_RANGES: mod.GITHUB_GIT_IPV4_RANGES,
+    };
+  }
+
+  beforeEach(() => {
+    vi.mocked(dns.lookup).mockReset();
+  });
+
+  describe("isOfficialGithubIpv4", () => {
+    it.each([
+      // First and last usable address of every published range.
+      ["140.82.112.0", true],
+      ["140.82.127.255", true],
+      ["140.82.121.4", true],
+      ["143.55.192.0", true],
+      ["143.55.207.255", true],
+      ["185.199.108.0", true],
+      ["185.199.111.255", true],
+      ["192.30.252.0", true],
+      ["192.30.255.255", true],
+      ["20.201.28.144", true],
+      ["20.201.28.159", true],
+      ["4.160.170.0", true],
+      ["4.160.171.255", true],
+      // Outside every range: redirected, private, adjacent, garbage.
+      ["172.182.252.133", false],
+      ["140.82.111.255", false],
+      ["140.82.128.0", false],
+      ["143.55.191.255", false],
+      ["185.199.107.255", false],
+      ["185.199.112.0", false],
+      ["192.30.251.255", false],
+      ["192.31.0.0", false],
+      ["20.201.28.143", false],
+      ["20.201.28.160", false],
+      ["4.160.169.255", false],
+      ["4.160.172.0", false],
+      ["127.0.0.1", false],
+      ["not-an-ip", false],
+      ["abc.def.ghi.jkl", false],
+      ["999.999.999.999", false],
+      ["1.2.3", false],
+      ["", false],
+    ])("%s → %s", async (ip, expected) => {
+      const { isOfficialGithubIpv4 } = await load();
+      expect(isOfficialGithubIpv4(ip)).toBe(expected);
+    });
+
+    it("never classifies IPv6 as official (no false hints on IPv6 hosts)", async () => {
+      const { isOfficialGithubIpv4 } = await load();
+      expect(isOfficialGithubIpv4("2606:50c0:8000::153")).toBe(false);
+      expect(isOfficialGithubIpv4("::1")).toBe(false);
+    });
+  });
+
+  describe("resolveGithubCloneDnsHint", () => {
+    it("returns null for non-github hosts without touching DNS", async () => {
+      const { resolveGithubCloneDnsHint } = await load();
+      expect(
+        await resolveGithubCloneDnsHint("https://gitea.example.com/team/skills"),
+      ).toBeNull();
+      expect(dns.lookup).not.toHaveBeenCalled();
+    });
+
+    it("returns null for malformed URLs", async () => {
+      const { resolveGithubCloneDnsHint } = await load();
+      expect(await resolveGithubCloneDnsHint("not a url")).toBeNull();
+      expect(dns.lookup).not.toHaveBeenCalled();
+    });
+
+    it("returns null when github.com resolves to an official range", async () => {
+      vi.mocked(dns.lookup).mockResolvedValue([
+        { address: "140.82.121.4", family: 4 },
+      ] as Awaited<ReturnType<typeof dns.lookup>>);
+      const { resolveGithubCloneDnsHint } = await load();
+
+      expect(
+        await resolveGithubCloneDnsHint("https://github.com/owner/repo"),
+      ).toBeNull();
+    });
+
+    it("names the redirected address and suggests a git proxy", async () => {
+      vi.mocked(dns.lookup).mockResolvedValue([
+        { address: "172.182.252.133", family: 4 },
+      ] as Awaited<ReturnType<typeof dns.lookup>>);
+      const { resolveGithubCloneDnsHint } = await load();
+
+      const hint = await resolveGithubCloneDnsHint(
+        "https://github.com/owner/repo.git",
+      );
+      expect(hint).toContain("172.182.252.133");
+      expect(hint).toContain("github.com");
+      expect(hint!.toLowerCase()).toContain("proxy");
+    });
+
+    it("returns null for IPv6 answers (cannot judge parity)", async () => {
+      vi.mocked(dns.lookup).mockResolvedValue([
+        { address: "2606:50c0:8000::153", family: 6 },
+      ] as Awaited<ReturnType<typeof dns.lookup>>);
+      const { resolveGithubCloneDnsHint } = await load();
+
+      expect(
+        await resolveGithubCloneDnsHint("https://github.com/owner/repo"),
+      ).toBeNull();
+    });
+
+    it("returns null when DNS resolves no addresses", async () => {
+      vi.mocked(dns.lookup).mockResolvedValue(
+        [] as Awaited<ReturnType<typeof dns.lookup>>,
+      );
+      const { resolveGithubCloneDnsHint } = await load();
+
+      expect(
+        await resolveGithubCloneDnsHint("https://github.com/owner/repo"),
+      ).toBeNull();
+    });
+
+    it("returns null when DNS resolution fails", async () => {
+      vi.mocked(dns.lookup).mockRejectedValue(new Error("ENOTFOUND"));
+      const { resolveGithubCloneDnsHint } = await load();
+
+      expect(
+        await resolveGithubCloneDnsHint("https://github.com/owner/repo"),
+      ).toBeNull();
+    });
+
+    it("returns null when DNS stalls past the bounded window", async () => {
+      vi.useFakeTimers();
+      try {
+        vi.mocked(dns.lookup).mockReturnValue(
+          new Promise(() => {}) as never,
+        );
+        const { resolveGithubCloneDnsHint } = await load();
+
+        const pending = resolveGithubCloneDnsHint(
+          "https://github.com/owner/repo",
+        );
+        const assertion = expect(pending).resolves.toBeNull();
+        await vi.advanceTimersByTimeAsync(3_500);
+        await assertion;
+      } finally {
+        vi.useRealTimers();
+      }
+    });
+  });
+});

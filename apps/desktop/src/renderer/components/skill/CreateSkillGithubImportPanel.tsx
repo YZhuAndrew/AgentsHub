@@ -151,7 +151,7 @@ function GithubSkillResults({ controller }: CreateSkillGithubImportPanelProps) {
   return (
     <div className="flex min-h-0 flex-1 flex-col space-y-3 overflow-hidden rounded-xl border border-border bg-background/60 p-4">
       {controller.githubImportNotice ? (
-        <div className="rounded-lg border border-primary/20 bg-primary/10 px-3 py-2 text-xs text-primary">
+        <div className="rounded-lg border border-primary/20 bg-primary/10 px-3 py-2 text-xs text-primary whitespace-pre-line">
           {controller.githubImportNotice}
         </div>
       ) : null}

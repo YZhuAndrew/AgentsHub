@@ -213,6 +213,106 @@ function isProxyCompatibilityAddress(address: string): boolean {
   return decodedIPv4 !== null && isProxyCompatibilityAddress(decodedIPv4);
 }
 
+// ==================== GitHub clone DNS anomaly detection ====================
+
+/**
+ * IPv4 CIDRs that GitHub publishes for its Git service (api.github.com/meta,
+ * "git" block). Curated snapshot; drift only softens the clone-failure hint,
+ * it never blocks a clone.
+ */
+export const GITHUB_GIT_IPV4_RANGES: ReadonlyArray<string> = [
+  "140.82.112.0/20",
+  "143.55.192.0/20",
+  "185.199.108.0/22",
+  "192.30.252.0/22",
+  "20.201.28.144/28",
+  "4.160.170.0/23",
+];
+
+const GITHUB_GIT_IPV4_RANGE_INTS: ReadonlyArray<{
+  start: number;
+  size: number;
+}> = GITHUB_GIT_IPV4_RANGES.map((cidr) => {
+  const [network, prefixRaw] = cidr.split("/");
+  const prefix = Number.parseInt(prefixRaw, 10);
+  const octets = network.split(".").map((part) => Number.parseInt(part, 10));
+  const start =
+    ((octets[0] << 24) | (octets[1] << 16) | (octets[2] << 8) | octets[3]) >>>
+    0;
+  return { start, size: 2 ** (32 - prefix) };
+});
+
+function ipv4ToNumber(address: string): number | null {
+  const parts = address.split(".");
+  if (parts.length !== 4) return null;
+  let value = 0;
+  for (const part of parts) {
+    if (!/^\d{1,3}$/.test(part)) return null;
+    const octet = Number.parseInt(part, 10);
+    if (octet > 255) return null;
+    value = value * 256 + octet;
+  }
+  return value;
+}
+
+/** True only for IPv4 addresses inside GitHub's published Git ranges. */
+export function isOfficialGithubIpv4(address: string): boolean {
+  const value = ipv4ToNumber(address);
+  if (value === null) return false;
+  return GITHUB_GIT_IPV4_RANGE_INTS.some(
+    ({ start, size }) => value >= start && value < start + size,
+  );
+}
+
+const GITHUB_DNS_HINT_TIMEOUT_MS = 3_000;
+
+async function lookupFirstAddressWithTimeout(
+  hostname: string,
+): Promise<string | null> {
+  let timer: NodeJS.Timeout | undefined;
+  try {
+    const addresses = await Promise.race([
+      dns.lookup(hostname, { all: true, verbatim: true }),
+      new Promise<never>((_, reject) => {
+        timer = setTimeout(() => {
+          reject(new Error("DNS hint resolution timed out"));
+        }, GITHUB_DNS_HINT_TIMEOUT_MS);
+      }),
+    ]);
+    return addresses[0]?.address ?? null;
+  } finally {
+    if (timer !== undefined) clearTimeout(timer);
+  }
+}
+
+/**
+ * Best-effort diagnostic for GitHub clones failing on DNS-redirected
+ * networks (field case: github.com → 172.182.252.133 with persistent clone
+ * timeouts). Returns null unless github.com resolves to an IPv4 outside the
+ * published Git ranges. Never throws and never delays the caller past the
+ * bounded lookup window.
+ */
+export async function resolveGithubCloneDnsHint(
+  url: string,
+): Promise<string | null> {
+  let parsedUrl: URL;
+  try {
+    parsedUrl = new URL(url);
+  } catch {
+    return null;
+  }
+  if (parsedUrl.hostname.toLowerCase() !== "github.com") return null;
+
+  try {
+    const address = await lookupFirstAddressWithTimeout(parsedUrl.hostname);
+    if (!address || nodeNet.isIP(address) !== 4) return null;
+    if (isOfficialGithubIpv4(address)) return null;
+    return `github.com resolved to ${address}, which is outside GitHub's published address ranges; DNS redirection may be interfering with this clone. Configuring a Git proxy (git config --global http.https://github.com.proxy <proxy-url>) can route around it.`;
+  } catch {
+    return null;
+  }
+}
+
 // ==================== HTTP helpers ====================
 
 function toRequestPath(parsedUrl: URL): string {

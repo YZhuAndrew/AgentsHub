@@ -398,12 +398,12 @@ async function installGitHubSkills(
   return summary;
 }
 
-function formatGitHubImportSummary(
+export function formatGitHubImportSummary(
   { failed, importedCount, reviewRequired, skipped }: GitHubImportSummary,
   total: number,
   t: TFunction,
 ): string {
-  return t(
+  const counts = t(
     "skill.githubImportSummary",
     "Imported {{imported}} / {{total}}, awaiting review {{reviewRequired}}, skipped {{skipped}}, failed {{failed}}.",
   )
@@ -412,4 +412,9 @@ function formatGitHubImportSummary(
     .replace("{{reviewRequired}}", String(reviewRequired.length))
     .replace("{{skipped}}", String(skipped.length))
     .replace("{{failed}}", String(failed.length));
+  if (failed.length === 0) {
+    return counts;
+  }
+  const label = t("skill.githubImportFailureDetail", "Failures:");
+  return `${counts}\n${label}\n${failed.map((entry) => `- ${entry}`).join("\n")}`;
 }

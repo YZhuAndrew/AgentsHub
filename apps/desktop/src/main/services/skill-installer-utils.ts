@@ -10,6 +10,7 @@ import { initDatabase } from "../database";
 import { parseGitRepo } from "@prompthub/shared/utils/git-repo";
 import {
   isPrivateAddress,
+  resolveGithubCloneDnsHint,
   resolvePublicAddress,
 } from "./skill-installer-remote";
 import type { MCPServerConfig } from "@prompthub/shared/types/skill";
@@ -101,8 +102,89 @@ export function validateMCPConfig(config: unknown, name: string): void {
   validateMCPServerConfig(config, name);
 }
 
-const GIT_CLONE_TIMEOUT_MS = 60_000; // 60 seconds
+/**
+ * Clone abort budgets: a clone dies after 60s without any git output, or
+ * after 10 minutes overall — never on wall-clock time alone, so slow links
+ * transferring large skill packages (field case: 6.7MB repo at ~120KB/s)
+ * can still finish while genuinely stalled clones stop promptly.
+ */
+export const GIT_CLONE_INACTIVITY_TIMEOUT_MS = 60_000; // 60 seconds without output
+export const GIT_CLONE_OVERALL_TIMEOUT_MS = 600_000; // 10 minutes hard cap
 const GIT_REMOTE_TIMEOUT_MS = 30_000; // 30 seconds
+
+export interface CloneTimeoutGuard {
+  /** Record clone activity; resets the inactivity deadline. */
+  markActivity(): void;
+  /** Cancel both timers; no further callbacks fire. */
+  dispose(): void;
+}
+
+/**
+ * Minimal timer surface the guard depends on. Injectable so tests can
+ * reproduce the same-tick race where libuv has already dequeued both
+ * deadline callbacks before either can clear the other.
+ */
+export interface CloneTimeoutScheduler {
+  setTimeout(callback: () => void, ms: number): unknown;
+  clearTimeout(handle: unknown): void;
+}
+
+/**
+ * Two-deadline timeout guard for subprocess clones: `onInactivity` fires
+ * after `inactivityMs` without a `markActivity()` call (re-armed on every
+ * call), and `onOverall` fires after `overallMs` regardless of activity.
+ * Whichever fires first disarms the guard permanently.
+ */
+export function createCloneTimeoutGuard(options: {
+  inactivityMs: number;
+  overallMs: number;
+  onInactivity: () => void;
+  onOverall: () => void;
+  timers?: CloneTimeoutScheduler;
+}): CloneTimeoutGuard {
+  const scheduler: CloneTimeoutScheduler = options.timers ?? {
+    setTimeout: (callback, ms) => setTimeout(callback, ms),
+    clearTimeout: (handle) => clearTimeout(handle as NodeJS.Timeout),
+  };
+  let settled = false;
+  let inactivityTimer: unknown;
+
+  const clearInactivity = (): void => {
+    if (inactivityTimer !== undefined) {
+      scheduler.clearTimeout(inactivityTimer);
+      inactivityTimer = undefined;
+    }
+  };
+
+  const overallTimer = scheduler.setTimeout(() => {
+    if (settled) return;
+    settled = true;
+    clearInactivity();
+    options.onOverall();
+  }, options.overallMs);
+
+  const armInactivity = (): void => {
+    if (settled) return;
+    clearInactivity();
+    inactivityTimer = scheduler.setTimeout(() => {
+      if (settled) return;
+      settled = true;
+      scheduler.clearTimeout(overallTimer);
+      options.onInactivity();
+    }, options.inactivityMs);
+  };
+  armInactivity();
+
+  return {
+    markActivity: armInactivity,
+    dispose(): void {
+      if (settled) return;
+      settled = true;
+      scheduler.clearTimeout(overallTimer);
+      clearInactivity();
+    },
+  };
+}
 
 function normalizeRemoteGitUrl(url: string): string {
   const trimmed = url.trim();
@@ -211,20 +293,40 @@ export function gitClone(
         let stderr = "";
         let settled = false;
 
-        const timeout = setTimeout(() => {
-          if (!settled) {
-            settled = true;
-            proc.kill("SIGKILL");
-            reject(
-              new Error(
-                `Git clone timed out after ${GIT_CLONE_TIMEOUT_MS / 1000}s for URL: ${sanitizeSkillPackageSourceUrl(url)}`,
-              ),
+        // Reject with the diagnostic plus, for github.com clones, a
+        // best-effort DNS redirection hint. The hint lookup is bounded and
+        // never masks the original failure.
+        const failWith = (message: string): void => {
+          if (settled) return;
+          settled = true;
+          proc.kill("SIGKILL");
+          void resolveGithubCloneDnsHint(url)
+            .then((hint) => {
+              reject(
+                new Error(hint ? `${message} ; DNS hint: ${hint}` : message),
+              );
+            })
+            .catch(() => reject(new Error(message)));
+        };
+
+        const guard = createCloneTimeoutGuard({
+          inactivityMs: GIT_CLONE_INACTIVITY_TIMEOUT_MS,
+          overallMs: GIT_CLONE_OVERALL_TIMEOUT_MS,
+          onInactivity: () => {
+            failWith(
+              `Git clone timed out after ${GIT_CLONE_INACTIVITY_TIMEOUT_MS / 1000}s of no progress for URL: ${sanitizeSkillPackageSourceUrl(url)}`,
             );
-          }
-        }, GIT_CLONE_TIMEOUT_MS);
+          },
+          onOverall: () => {
+            failWith(
+              `Git clone exceeded the maximum duration of ${GIT_CLONE_OVERALL_TIMEOUT_MS / 1000}s for URL: ${sanitizeSkillPackageSourceUrl(url)}`,
+            );
+          },
+        });
 
         proc.stderr?.on("data", (data) => {
           const chunk = data.toString();
+          guard.markActivity();
           stderr += chunk;
           if (onProgress) {
             const percent = parseGitClonePercent(chunk);
@@ -241,7 +343,7 @@ export function gitClone(
         proc.on("close", (code) => {
           if (settled) return;
           settled = true;
-          clearTimeout(timeout);
+          guard.dispose();
           if (code === 0) {
             if (onProgress) {
               try {
@@ -252,18 +354,30 @@ export function gitClone(
             }
             resolve();
           } else {
-            reject(
-              new Error(
-                `Git clone failed with code ${code}: ${sanitizeSkillPackageDiagnostic(stderr)}`,
-              ),
-            );
+            void resolveGithubCloneDnsHint(url)
+              .then((hint) => {
+                reject(
+                  new Error(
+                    hint
+                      ? `Git clone failed with code ${code}: ${sanitizeSkillPackageDiagnostic(stderr)} ; DNS hint: ${hint}`
+                      : `Git clone failed with code ${code}: ${sanitizeSkillPackageDiagnostic(stderr)}`,
+                  ),
+                );
+              })
+              .catch(() => {
+                reject(
+                  new Error(
+                    `Git clone failed with code ${code}: ${sanitizeSkillPackageDiagnostic(stderr)}`,
+                  ),
+                );
+              });
           }
         });
 
         proc.on("error", (error) => {
           if (settled) return;
           settled = true;
-          clearTimeout(timeout);
+          guard.dispose();
           reject(
             new Error(
               `Git clone error: ${sanitizeSkillPackageDiagnostic(error)}`,

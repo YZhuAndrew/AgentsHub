@@ -290,23 +290,55 @@ describe("renderer Skill package operation adapter", () => {
     ).toEqual({ status: "review-required", review });
   });
 
-  it("formats stable lifecycle failures without exposing raw diagnostics", async () => {
+  it("formats stable lifecycle failures with the sanitized summary detail", async () => {
     const { formatSkillPackageOperationError, SkillPackageOperationError } =
       await loadService();
-    const t = vi.fn((key: string) => `localized:${key}`);
+    const t = vi.fn((key: string, options?: unknown) => {
+      if (options && typeof options === "object") {
+        const values = options as { message?: string; detail?: string };
+        return `localized:${key} [${values.message ?? ""} | ${values.detail ?? ""}]`;
+      }
+      return `localized:${key}`;
+    });
     const error = new SkillPackageOperationError({
       code: "ROLLBACK_INCOMPLETE",
       phase: "rollback",
-      summary: "disk path /private/secret",
+      summary: "Git clone timed out after 60s of no progress",
     });
 
+    // Skill Git clone resilience: the sanitized main-process summary is
+    // surfaced so timeouts and DNS hints reach the user (FR-3).
     expect(formatSkillPackageOperationError(error, t as never)).toBe(
-      "localized:skill.packageFailure.rollbackIncomplete",
+      "localized:skill.packageFailure.withDetail [localized:skill.packageFailure.rollbackIncomplete | Git clone timed out after 60s of no progress]",
     );
+    expect(t).toHaveBeenCalledWith("skill.packageFailure.withDetail", {
+      defaultValue: expect.stringContaining("{{message}}"),
+      message: "localized:skill.packageFailure.rollbackIncomplete",
+      detail: "Git clone timed out after 60s of no progress",
+    });
     expect(
       formatSkillPackageOperationError(new Error("network down"), t as never),
     ).toBe("network down");
     expect(formatSkillPackageOperationError(404, t as never)).toBe("404");
+  });
+
+  it("falls back to the plain failure copy when no summary exists", async () => {
+    const { formatSkillPackageOperationError, SkillPackageOperationError } =
+      await loadService();
+    const t = vi.fn((key: string) => `localized:${key}`);
+    const error = new SkillPackageOperationError({
+      code: "SOURCE_UNAVAILABLE",
+      phase: "staging",
+      summary: "",
+    });
+
+    expect(formatSkillPackageOperationError(error, t as never)).toBe(
+      "localized:skill.packageFailure.sourceUnavailable",
+    );
+    expect(t).not.toHaveBeenCalledWith(
+      "skill.packageFailure.withDetail",
+      expect.anything(),
+    );
     expect(
       new SkillPackageOperationError({
         code: "CONFLICT",

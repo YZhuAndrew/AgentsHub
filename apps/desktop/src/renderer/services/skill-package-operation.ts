@@ -72,7 +72,12 @@ const PACKAGE_FAILURE_COPY: Record<
   },
 };
 
-/** Map stable lifecycle failures to localized copy without leaking diagnostics. */
+/**
+ * Map stable lifecycle failures to localized copy. The main-process
+ * `failure.summary` is already sanitized (credential scrub + length cap), so
+ * it is surfaced as the detail half of the message — without it a clone
+ * timeout reads as an unexplained "source unavailable".
+ */
 export function formatSkillPackageOperationError(
   error: unknown,
   t: TFunction,
@@ -81,7 +86,16 @@ export function formatSkillPackageOperationError(
     return error instanceof Error ? error.message : String(error);
   }
   const copy = PACKAGE_FAILURE_COPY[error.failure.code];
-  return t(copy.key, copy.defaultValue);
+  const message = t(copy.key, copy.defaultValue);
+  const detail = error.failure.summary?.trim();
+  if (!detail) {
+    return message;
+  }
+  return t("skill.packageFailure.withDetail", {
+    defaultValue: "{{message}} ({{detail}})",
+    message,
+    detail,
+  });
 }
 
 /** Resolve every Store source into the complete package shape sent to main. */
