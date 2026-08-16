@@ -126,7 +126,13 @@ export function getLegacySkillsDir(): string {
 }
 
 export function getSkillsDir(): string {
-  return getRuntimeStorageContext().skillsPath;
+  // Under canonical-files authority, data/skills is the canonical Skill
+  // resource bundle tree. The legacy managed variant containers (and the
+  // package-lifecycle staging root) must stay out of it, so they resolve to
+  // a disposable cache projection instead — mirroring getRulesDir().
+  return getRuntimeStorageContext().localAuthority === "canonical-files"
+    ? path.join(getCacheDir(), "skill-containers")
+    : getRuntimeStorageContext().skillsPath;
 }
 
 export function getRulesDir(): string {

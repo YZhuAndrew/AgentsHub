@@ -58,6 +58,7 @@
   `preserve` 用于用户自己的 live 根（重建 internal 链接并把绝对目标改写为相对、
   重建相对 dangling、跳过 escaping 与绝对 dangling），`preserve-strict` 用于
   托管备份根（escaping 与绝对 dangling 直接拒绝）。
+- canonical-files 权威下，`data/skills` 只允许存放 canonical Skill resource bundle（uuid 键、含 manifest.json）。legacy 托管变体容器（`repo/` + `.prompthub/` sidecar）与 `.package-lifecycle` 暂存根必须解析到 `cache/skill-containers`（`getSkillsDir()` 权威分流，规则同 `getRulesDir()` 的 `cache/rules-workspace`）。任何把容器写入 `data/skills` 的路径都会污染 bundle 清单并使安装的 finalize 失败（2026-08-16 回归）。
 - canonical Skill 工作区水合采用 bundle-hash 变更检测（2026-08-15 起，
   `canonical-workspace-reconcile-performance`）：bundle 是唯一持久权威，
   `cache/skill-workspaces` 是可丢弃投影；工作区内 `.canonical-bundle-hash`
