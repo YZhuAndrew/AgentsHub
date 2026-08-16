@@ -891,7 +891,7 @@ describe("CreateSkillModal GitHub import", () => {
     await waitFor(() => {
       expect(
         view.getByText(
-          "仓库不存在，或仓库地址无效，请检查 GitHub 仓库地址后重试。",
+          "仓库不存在，或仓库地址无效，请检查 GitHub 仓库地址后重试。如果是私有仓库，请先在设置中配置具有读取权限的 GitHub 访问令牌。",
         ),
       ).toBeTruthy();
     });

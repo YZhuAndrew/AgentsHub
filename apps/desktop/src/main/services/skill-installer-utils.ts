@@ -6,7 +6,9 @@ import {
   sanitizeSkillPackageDiagnostic,
   sanitizeSkillPackageSourceUrl,
 } from "@prompthub/core/skills/package-operation";
+import fsPromises from "fs/promises";
 import { initDatabase } from "../database";
+import { readGithubTokenSetting } from "../settings/settings-readers";
 import { parseGitRepo } from "@prompthub/shared/utils/git-repo";
 import {
   isPrivateAddress,
@@ -233,6 +235,75 @@ async function validateRemoteGitTransportUrl(
   );
 }
 
+/**
+ * Credentials for cloning private GitHub repositories with the user's
+ * configured PAT. The token travels only in child-process environment
+ * variables read by the secret-free askpass script — never in argv, the
+ * clone URL, or .git/config.
+ */
+interface GithubCloneAuth {
+  argvPrefix: string[];
+  env: NodeJS.ProcessEnv;
+  cleanup: () => Promise<void>;
+}
+
+const ASKPASS_SCRIPT = `#!/bin/sh
+case "$1" in
+  Username*) printf '%s\n' "$CLONE_GIT_USERNAME" ;;
+  Password*) printf '%s\n' "$CLONE_GIT_TOKEN" ;;
+  *) exit 1 ;;
+esac
+`;
+
+function isGithubHttpsUrl(url: string): boolean {
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === "https:" && parsed.hostname === "github.com";
+  } catch {
+    return false;
+  }
+}
+
+async function createGithubCloneAuth(
+  url: string,
+): Promise<GithubCloneAuth | null> {
+  if (!isGithubHttpsUrl(url)) return null;
+  let token: string | null = null;
+  try {
+    const db = initDatabase();
+    if (db && typeof db.prepare === "function") {
+      token = readGithubTokenSetting(db);
+    }
+  } catch {
+    // Settings unavailable (early startup, tests): clone unauthenticated.
+    return null;
+  }
+  if (!token) return null;
+
+  const tempDir = await fsPromises.mkdtemp(
+    path.join(os.tmpdir(), "prompthub-git-auth-"),
+  );
+  const askpassPath = path.join(tempDir, "askpass.sh");
+  await fsPromises.writeFile(askpassPath, ASKPASS_SCRIPT, {
+    mode: 0o700,
+  });
+  await fsPromises.chmod(askpassPath, 0o700);
+  return {
+    argvPrefix: ["-c", "credential.helper="],
+    env: {
+      GIT_ASKPASS: askpassPath,
+      GIT_TERMINAL_PROMPT: "0",
+      CLONE_GIT_USERNAME: "x-access-token",
+      CLONE_GIT_TOKEN: token,
+    },
+    cleanup: async (): Promise<void> => {
+      await fsPromises.rm(tempDir, { recursive: true, force: true }).catch(
+        () => {},
+      );
+    },
+  };
+}
+
 /** Callback shape for live git clone object-transfer progress. */
 export type GitCloneProgressCallback = (detail: { percent: number }) => void;
 
@@ -275,20 +346,32 @@ export function gitClone(
 
   const normalizedUrl = normalizeRemoteGitUrl(url);
 
-  return validateRemoteGitTransportUrl(normalizedUrl, "clone").then(
-    () =>
-      new Promise((resolve, reject) => {
+  return validateRemoteGitTransportUrl(normalizedUrl, "clone")
+    .then(() => createGithubCloneAuth(normalizedUrl))
+    .then(
+      (auth) =>
+        new Promise((resolve, reject) => {
         // `--progress` forces git to emit object-transfer progress to stderr
         // even though stdout/stderr are pipes (non-TTY). Without it git stays
         // silent and we cannot report clone percentage.
-        const cloneArgs = ["clone", "--depth", "1", "--progress"];
+        const cloneArgs = [
+          ...(auth?.argvPrefix ?? []),
+          "clone",
+          "--depth",
+          "1",
+          "--progress",
+        ];
         if (branch?.trim()) {
           cloneArgs.push("--branch", branch.trim());
         }
         cloneArgs.push("--", normalizedUrl, destDir);
         const proc = childProcess.spawn("git", cloneArgs, {
           stdio: ["ignore", "pipe", "pipe"],
+          ...(auth ? { env: { ...process.env, ...auth.env } } : {}),
         });
+        const cleanupAuth = (): void => {
+          void auth?.cleanup();
+        };
 
         let stderr = "";
         let settled = false;
@@ -341,6 +424,7 @@ export function gitClone(
         });
 
         proc.on("close", (code) => {
+          cleanupAuth();
           if (settled) return;
           settled = true;
           guard.dispose();
@@ -375,6 +459,7 @@ export function gitClone(
         });
 
         proc.on("error", (error) => {
+          cleanupAuth();
           if (settled) return;
           settled = true;
           guard.dispose();
@@ -384,8 +469,8 @@ export function gitClone(
             ),
           );
         });
-      }),
-  );
+        }),
+    );
 }
 
 export function gitListRemoteBranches(url: string): Promise<string[]> {
@@ -398,14 +483,28 @@ export function gitListRemoteBranches(url: string): Promise<string[]> {
 
   const normalizedUrl = normalizeRemoteGitUrl(url);
 
-  return validateRemoteGitTransportUrl(normalizedUrl, "remote").then(
-    () =>
-      new Promise((resolve, reject) => {
+  return validateRemoteGitTransportUrl(normalizedUrl, "remote")
+    .then(() => createGithubCloneAuth(normalizedUrl))
+    .then(
+      (auth) =>
+        new Promise((resolve, reject) => {
         const proc = childProcess.spawn(
           "git",
-          ["ls-remote", "--heads", "--", normalizedUrl],
-          { stdio: ["ignore", "pipe", "pipe"] },
+          [
+            ...(auth?.argvPrefix ?? []),
+            "ls-remote",
+            "--heads",
+            "--",
+            normalizedUrl,
+          ],
+          {
+            stdio: ["ignore", "pipe", "pipe"],
+            ...(auth ? { env: { ...process.env, ...auth.env } } : {}),
+          },
         );
+        const cleanupAuth = (): void => {
+          void auth?.cleanup();
+        };
 
         let stdout = "";
         let stderr = "";
@@ -432,6 +531,7 @@ export function gitListRemoteBranches(url: string): Promise<string[]> {
         });
 
         proc.on("close", (code) => {
+          cleanupAuth();
           if (settled) return;
           settled = true;
           clearTimeout(timeout);
@@ -458,6 +558,7 @@ export function gitListRemoteBranches(url: string): Promise<string[]> {
         });
 
         proc.on("error", (error) => {
+          cleanupAuth();
           if (settled) return;
           settled = true;
           clearTimeout(timeout);
@@ -467,8 +568,8 @@ export function gitListRemoteBranches(url: string): Promise<string[]> {
             ),
           );
         });
-      }),
-  );
+        }),
+    );
 }
 
 export function gitGetCurrentBranch(repoDir: string): Promise<string | null> {
