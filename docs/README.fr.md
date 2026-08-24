@@ -9,7 +9,7 @@ Un espace de travail local-first pour les prompts, les skills et les assets de c
 
 [![GitHub Stars](https://img.shields.io/github/stars/YZhuAndrew/AgentsHub?style=for-the-badge&logo=github&color=yellow)](https://github.com/YZhuAndrew/AgentsHub/stargazers)
 [![Downloads](https://img.shields.io/github/downloads/YZhuAndrew/AgentsHub/total?style=for-the-badge&logo=github&color=blue)](https://github.com/YZhuAndrew/AgentsHub/releases)
-[![Version](https://img.shields.io/badge/release-v0.8.3_stable-22C55E?style=for-the-badge)](https://github.com/YZhuAndrew/AgentsHub/releases/latest)
+[![Version](https://img.shields.io/badge/release-v0.8.4_stable-22C55E?style=for-the-badge)](https://github.com/YZhuAndrew/AgentsHub/releases/latest)
 [![License](https://img.shields.io/badge/license-AGPL--3.0-blue?style=for-the-badge)](../LICENSE)
 
   <br/>
@@ -310,6 +310,11 @@ Options globales courantes :
 ## Journal des modifications
 
 Journal complet : **[CHANGELOG.md](../CHANGELOG.md)**
+
+### v0.8.4 (2026-08-24, stable)
+
+- Correction d'urgence des échecs silencieux d'enregistrement des prompts : les fichiers égarés que les flux de nettoyage écrivent dans le répertoire corbeille (`data/.trash/`) ne polluent plus la vérification d'inventaire canonique — auparavant, chaque mutation de prompt était annulée sans aucune erreur. Les créations qui échouent conservent désormais le contenu saisi et affichent la raison exacte via un toast
+- Import de compétences : gestion des dépôts GitHub privés (authentification PAT sécurisée) ; timeout de clone conscient de la progression révélant la véritable cause des échecs ; correction de l'échec systématique de l'installation des paquets Git sous autorité canonique
 
 ### v0.8.3 (2026-08-16, stable)
 

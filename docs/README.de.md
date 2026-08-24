@@ -9,7 +9,7 @@ Ein Local-First-Arbeitsbereich für Prompts, Skills und KI-Coding-Assets.
 
 [![GitHub Stars](https://img.shields.io/github/stars/YZhuAndrew/AgentsHub?style=for-the-badge&logo=github&color=yellow)](https://github.com/YZhuAndrew/AgentsHub/stargazers)
 [![Downloads](https://img.shields.io/github/downloads/YZhuAndrew/AgentsHub/total?style=for-the-badge&logo=github&color=blue)](https://github.com/YZhuAndrew/AgentsHub/releases)
-[![Version](https://img.shields.io/badge/release-v0.8.3_stable-22C55E?style=for-the-badge)](https://github.com/YZhuAndrew/AgentsHub/releases/latest)
+[![Version](https://img.shields.io/badge/release-v0.8.4_stable-22C55E?style=for-the-badge)](https://github.com/YZhuAndrew/AgentsHub/releases/latest)
 [![License](https://img.shields.io/badge/license-AGPL--3.0-blue?style=for-the-badge)](../LICENSE)
 
   <br/>
@@ -310,6 +310,11 @@ Häufige globale Flags:
 ## Änderungsprotokoll
 
 Vollständiges Changelog: **[CHANGELOG.md](../CHANGELOG.md)**
+
+### v0.8.4 (2026-08-24, Stable)
+
+- Notfallkorrektur für stumme Fehler beim Prompt-Speichern: Verwaiste Dateien, die die Aufräum-Prozesse der App in das Papierkorb-Verzeichnis (`data/.trash/`) schreiben, vergiften die kanonische Inventarprüfung nicht mehr — zuvor wurde jede Prompt-Änderung ohne Meldung zurückgerollt. Fehlgeschlagene Erstellungen behalten nun den eingegebenen Inhalt und zeigen den konkreten Grund per Toast
+- Skill-Importe: Verwaltung privater GitHub-Repositories (token-sichere PAT-Authentifizierung); fortschrittsbewusster Clone-Timeout mit echten Fehlerursachen; behebt das stets fehlschlagende Installieren von Git-Skill-Paketen unter kanonischer Autorität
 
 ### v0.8.3 (2026-08-16, Stable)
 

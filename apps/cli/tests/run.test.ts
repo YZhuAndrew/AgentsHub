@@ -5,6 +5,7 @@ import { PassThrough } from "stream";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
+  CLI_VERSION,
   closeDatabase,
   createCliSkillService,
   resetRuntimePaths,
@@ -48,7 +49,8 @@ describe("standalone cli wiring", () => {
     const result = await execCli(["--version"]);
 
     expect(result.exitCode).toBe(0);
-    expect(result.joinedStdout.trim()).toBe("0.8.3");
+    // Assert against the shipped constant so version bumps cannot desync.
+    expect(result.joinedStdout.trim()).toBe(CLI_VERSION);
     expect(result.stderr).toEqual([]);
   });
 

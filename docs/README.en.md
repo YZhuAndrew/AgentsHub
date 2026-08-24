@@ -9,7 +9,7 @@ A local-first workspace for prompts, skills, and AI coding assets.
 
 [![GitHub Stars](https://img.shields.io/github/stars/YZhuAndrew/AgentsHub?style=for-the-badge&logo=github&color=yellow)](https://github.com/YZhuAndrew/AgentsHub/stargazers)
 [![Downloads](https://img.shields.io/github/downloads/YZhuAndrew/AgentsHub/total?style=for-the-badge&logo=github&color=blue)](https://github.com/YZhuAndrew/AgentsHub/releases)
-[![Version](https://img.shields.io/badge/release-v0.8.3_stable-22C55E?style=for-the-badge)](https://github.com/YZhuAndrew/AgentsHub/releases/latest)
+[![Version](https://img.shields.io/badge/release-v0.8.4_stable-22C55E?style=for-the-badge)](https://github.com/YZhuAndrew/AgentsHub/releases/latest)
 [![License](https://img.shields.io/badge/license-AGPL--3.0-blue?style=for-the-badge)](../LICENSE)
 
   <br/>
@@ -327,6 +327,11 @@ Common global flags:
 ## Changelog
 
 Full changelog: **[CHANGELOG.md](../CHANGELOG.md)**
+
+### v0.8.4 (2026-08-24, stable)
+
+- Emergency fix for silent prompt save failures: stray files that the app's cleanup flows write into the trash directory (`data/.trash/`) no longer poison canonical inventory verification — previously every prompt mutation rolled back without any error. Failed creations now keep your entered content and show the concrete reason via a toast
+- Skill imports: manage skills from private GitHub repositories (token-safe PAT auth); progress-aware clone timeouts surface real failure reasons; fixes Git skill-package installs always failing under canonical authority
 
 ### v0.8.3 (2026-08-16, stable)
 

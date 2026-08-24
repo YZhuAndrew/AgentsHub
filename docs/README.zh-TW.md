@@ -9,7 +9,7 @@
 
 [![GitHub Stars](https://img.shields.io/github/stars/YZhuAndrew/AgentsHub?style=for-the-badge&logo=github&color=yellow)](https://github.com/YZhuAndrew/AgentsHub/stargazers)
 [![Downloads](https://img.shields.io/github/downloads/YZhuAndrew/AgentsHub/total?style=for-the-badge&logo=github&color=blue)](https://github.com/YZhuAndrew/AgentsHub/releases)
-[![Version](https://img.shields.io/badge/release-v0.8.3_stable-22C55E?style=for-the-badge)](https://github.com/YZhuAndrew/AgentsHub/releases/latest)
+[![Version](https://img.shields.io/badge/release-v0.8.4_stable-22C55E?style=for-the-badge)](https://github.com/YZhuAndrew/AgentsHub/releases/latest)
 [![License](https://img.shields.io/badge/license-AGPL--3.0-blue?style=for-the-badge)](../LICENSE)
 
   <br/>
@@ -310,6 +310,11 @@ Skill 匯入、版本快照與分發會統一套用內建忽略規則和根目�
 ## 更新日誌
 
 完整版本說明：**[CHANGELOG.md](../CHANGELOG.md)**
+
+### v0.8.4（2026-08-24，正式版）
+
+- 緊急修復新建/編輯 Prompt 靜默失敗：應用清理流程寫入回收目錄（`data/.trash/`）的遊離檔案不再毒化規範圖庫存校驗——此前會導致所有 Prompt 變更整體回滾且無任何提示；建立失敗現在會保留已填內容並以 toast 顯示具體原因
+- 技能匯入：支援私有 GitHub 儲存庫匯入與管理（PAT 安全認證）；clone 逾時改為進度感知並透出真實失敗原因；修復 canonical 權威模式下 Git 技能包匯入必然失敗的問題
 
 ### v0.8.3（2026-08-16，正式版）
 

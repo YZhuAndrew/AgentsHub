@@ -9,7 +9,7 @@
 
 [![GitHub Stars](https://img.shields.io/github/stars/YZhuAndrew/AgentsHub?style=for-the-badge&logo=github&color=yellow)](https://github.com/YZhuAndrew/AgentsHub/stargazers)
 [![Downloads](https://img.shields.io/github/downloads/YZhuAndrew/AgentsHub/total?style=for-the-badge&logo=github&color=blue)](https://github.com/YZhuAndrew/AgentsHub/releases)
-[![Version](https://img.shields.io/badge/release-v0.8.3_stable-22C55E?style=for-the-badge)](https://github.com/YZhuAndrew/AgentsHub/releases/latest)
+[![Version](https://img.shields.io/badge/release-v0.8.4_stable-22C55E?style=for-the-badge)](https://github.com/YZhuAndrew/AgentsHub/releases/latest)
 [![License](https://img.shields.io/badge/license-AGPL--3.0-blue?style=for-the-badge)](../LICENSE)
 
   <br/>
@@ -311,6 +311,11 @@ Skill のインポート、バージョンスナップショット、配布で�
 ## 変更履歴
 
 完全な変更履歴: **[CHANGELOG.md](../CHANGELOG.md)**
+
+### v0.8.4（2026-08-24、正式版）
+
+- Prompt の保存が黙って失敗する問題を緊急修正：アプリのクリーンアップがゴミ箱ディレクトリ（`data/.trash/`）に書き込む迷子ファイルが canonical インベントリ検証を汚染しなくなりました（以前は全ての Prompt 変更が通知なくロールバック）。作成失敗時には入力内容を保持し、トーストで具体的な理由を表示します
+- スキルインポート：プライベート GitHub リポジトリからのインポート/管理に対応（PAT セーフ認証）。clone タイムアウトは進捗感知になり実際の失敗理由を表示。canonical 権威モードで Git スキルパッケージのインストールが必ず失敗する問題を修正
 
 ### v0.8.3（2026-08-16、正式版）
 

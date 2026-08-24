@@ -9,7 +9,7 @@ Un espacio de trabajo local-first para prompts, skills y assets de codificación
 
 [![GitHub Stars](https://img.shields.io/github/stars/YZhuAndrew/AgentsHub?style=for-the-badge&logo=github&color=yellow)](https://github.com/YZhuAndrew/AgentsHub/stargazers)
 [![Downloads](https://img.shields.io/github/downloads/YZhuAndrew/AgentsHub/total?style=for-the-badge&logo=github&color=blue)](https://github.com/YZhuAndrew/AgentsHub/releases)
-[![Version](https://img.shields.io/badge/release-v0.8.3_stable-22C55E?style=for-the-badge)](https://github.com/YZhuAndrew/AgentsHub/releases/latest)
+[![Version](https://img.shields.io/badge/release-v0.8.4_stable-22C55E?style=for-the-badge)](https://github.com/YZhuAndrew/AgentsHub/releases/latest)
 [![License](https://img.shields.io/badge/license-AGPL--3.0-blue?style=for-the-badge)](../LICENSE)
 
   <br/>
@@ -310,6 +310,11 @@ Flags globales habituales:
 ## Registro de cambios
 
 Changelog completo: **[CHANGELOG.md](../CHANGELOG.md)**
+
+### v0.8.4 (2026-08-24, estable)
+
+- Corrección urgente de guardados silenciosos de prompts: los archivos perdidos que los flujos de limpieza escriben en el directorio de papelera (`data/.trash/`) ya no envenenan la verificación del inventario canónico — antes, cada mutación de prompt se revertía sin ningún error. Las creaciones fallidas ahora conservan el contenido introducido y muestran el motivo concreto mediante un toast
+- Importación de habilidades: gestión de repositorios privados de GitHub (autenticación segura con PAT); timeout de clone consciente del progreso que muestra la causa real del fallo; corrige la instalación de paquetes Git de habilidades que siempre fallaba bajo autoridad canónica
 
 ### v0.8.3 (2026-08-16, estable)
 

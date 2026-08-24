@@ -1,5 +1,31 @@
 ## [Unreleased]
 
+## [0.8.4] - 2026-08-24
+
+### 修复 / Fixes
+
+- ⛔ **紧急修复：新建/编辑 Prompt 静默失败（规范图库存校验被应用自管回收目录毒化）**：应用清理流程写入 `data/.trash/` 的任意游离文件（生图缓存清理、孤儿版本清扫的产物）会让 canonical 图的文件清单校验抛出「存在未申报文件」；由于所有 Prompt/文件夹变更与规范图发布包在同一个事务里，**新建、编辑、删除、移动、标签改名全部整体回滚且无任何提示**——表现为「点保存没反应，列表里也没有」。现在清单遍历把根级 `.trash` 目录整体排除（与 `.versions` 等自管目录同一约定）；非目录形态的 `.trash` 条目仍视为完整性错误严格拒绝
+  - **Emergency fix: silent prompt save failures (canonical inventory poisoned by the app-managed trash directory)**: any stray file that the app's cleanup flows wrote into `data/.trash/` (generation-cache evictions, orphan version sweeps) made the canonical graph file-inventory verification fail with an "undeclared file" error. Because every Prompt/folder mutation and graph publication share one transaction, creates, edits, deletes, moves, and tag renames were all rolled back silently — saving appeared to do nothing and nothing appeared in the list. The inventory walk now skips a root-level `.trash` directory wholesale (the same convention as other app-managed directories); a non-directory `.trash` entry is still strictly rejected as an integrity failure
+- 🛟 **Prompt 创建失败可见化**：创建失败时不再静默吞掉——弹窗保留全部已填内容并以 toast 显示具体原因（新增文案覆盖全部 7 种语言），保存期间按钮禁用防止重复提交，仅成功后才清空并关闭；主进程在数据库已提交之后的工作区同步失败只记录告警，不再把已保存的数据谎报为创建失败
+  - **Visible prompt creation failures**: failures are no longer swallowed — the dialog keeps all entered content and shows the concrete reason via a toast (new copy across all 7 locales), the save button is disabled while saving to prevent duplicates, and the form clears only on success; on the main-process side, a workspace-sync failure after the database commit is logged as a warning instead of reporting already-saved data as failed
+
+### 技能 / Skills
+
+- 🔒 **私有 GitHub 仓库技能导入与管理**：此前从私有仓库导入/更新技能会在 git 拉取阶段因无凭据而失败。现在配置了 GitHub PAT 后，`github.com` 的 git clone 与分支列举通过临时 askpass 脚本安全认证（令牌不出现在命令行参数、克隆 URL、`.git/config` 或诊断信息中）；设置页的令牌说明同步补充私有仓库所需权限（classic repo / fine-grained 只读 Contents），覆盖 7 种语言
+  - **Import and manage skills from private GitHub repositories**: skill imports and updates from private repositories previously failed at the git stage for lack of credentials. With a configured GitHub PAT, git clone and branch listing on `github.com` now authenticate via an ephemeral askpass script (the token never appears in argv, clone URLs, `.git/config`, or diagnostics); the settings-page token guidance documents the required scopes (classic repo / fine-grained read-only Contents) in all 7 locales
+- ⏱️ **Git 导入超时进度感知与真实报错**：clone 超时从固定 60 秒改为进度感知（大仓库不再被硬掐），失败时透出具体原因而非统一的「来源不可用」
+  - **Progress-aware Git import timeouts with real errors**: the clone timeout is now progress-aware instead of a fixed 60-second cap, and failures surface their actual cause instead of a generic "source unavailable" message
+- 🧱 **托管容器移出 canonical 技能清单树**：修复 canonical 权威模式下所有 Git 技能包导入必然失败的问题——旧式托管变体容器曾 rooted 在 `data/skills`（同时也是 canonical 技能包路径），污染清单后被整体回滚；现迁移至 `cache/skill-containers`
+  - **Managed containers routed out of the canonical skills bundle tree**: fixes Git-backed skill package imports always failing under canonical-files authority — the legacy managed variant container used to be rooted at `data/skills` (also the canonical bundle path), polluting the inventory and rolling every install back; it now lives under `cache/skill-containers`
+
+> **macOS 安全说明**
+>
+> AgentsHub 是社区维护的 fork 构建，未配置 Apple Developer 签名。首次启动时 macOS Gatekeeper 可能拦截；如提示"已损坏"或"无法验证开发者"，请运行：
+>
+> ```bash
+> sudo xattr -rd com.apple.quarantine /Applications/AgentsHub.app
+> ```
+
 ## [0.8.3] - 2026-08-16
 
 ### 修复 / Fixes
