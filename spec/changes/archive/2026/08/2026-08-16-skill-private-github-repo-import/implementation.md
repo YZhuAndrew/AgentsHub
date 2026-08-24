@@ -2,7 +2,7 @@
 
 ## Status
 
-Implemented and verified; pending local app rebuild/reinstall.
+Implemented and verified. Shipped in AgentsHub v0.8.4 (release run 32708492490, promoted to latest on 2026-08-24).
 
 ## What Shipped
 

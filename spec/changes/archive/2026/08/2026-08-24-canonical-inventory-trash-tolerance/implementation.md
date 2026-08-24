@@ -3,7 +3,8 @@
 ## Status
 
 - Phase: converge
-- Status: implemented & verified（harness 29/29 通过；提交与发版待用户确认）
+- Status: completed — published in AgentsHub v0.8.4 (release run 32708492490,
+  draft promoted to latest on 2026-08-24).
 
 ## Shipped
 

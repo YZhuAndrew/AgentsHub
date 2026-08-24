@@ -102,3 +102,5 @@ Implemented and verified.
 
 - Re-sync `GITHUB_GIT_IPV4_RANGES` if GitHub publishes new Git service
   ranges; drift only weakens the hint, never clone outcomes.
+
+> Shipped in AgentsHub v0.8.4 (release run 32708492490, promoted to latest on 2026-08-24).

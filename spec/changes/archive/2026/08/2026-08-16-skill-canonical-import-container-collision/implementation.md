@@ -79,3 +79,5 @@ timeout fix let staging succeed.
 - None blocking. Pre-authority container remnants in `data/skills` (if any
   device skipped cleanup) are inert name-keyed directories and do not
   collide with uuid-keyed bundle paths.
+
+> Shipped in AgentsHub v0.8.4 (release run 32708492490, promoted to latest on 2026-08-24).

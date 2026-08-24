@@ -7,8 +7,8 @@ file manually. Run the generator after adding, moving, or archiving a change.
 
 | State | Count |
 | --- | ---: |
-| Active | 58 |
-| Archived | 215 |
+| Active | 54 |
+| Archived | 219 |
 | Legacy | 1 |
 
 ## Active
@@ -20,7 +20,6 @@ file manually. Run the generator after adding, moving, or archiving a change.
 | `app-shell-left-rail` | in progress | `spec/changes/active/app-shell-left-rail/` |
 | `brand-agentshub-prompthub-replacement` | active | `spec/changes/active/brand-agentshub-prompthub-replacement/` |
 | `canonical-inventory-os-metadata-tolerance` | active | `spec/changes/active/canonical-inventory-os-metadata-tolerance/` |
-| `canonical-inventory-trash-tolerance` | active | `spec/changes/active/canonical-inventory-trash-tolerance/` |
 | `cloud-account-store-client` | active | `spec/changes/active/cloud-account-store-client/` |
 | `cloud-collaborative-prompt-sharing` | active | `spec/changes/active/cloud-collaborative-prompt-sharing/` |
 | `desktop-arch-trim-mac-arm64-win-x64` | active | `spec/changes/active/desktop-arch-trim-mac-arm64-win-x64/` |
@@ -61,9 +60,6 @@ file manually. Run the generator after adding, moving, or archiving a change.
 | `runtime-perf-optimizations` | active | `spec/changes/active/runtime-perf-optimizations/` |
 | `self-hosted-skill-sync-reliability` | active | `spec/changes/active/self-hosted-skill-sync-reliability/` |
 | `skill-batch-import-zip-and-multi-url` | active | `spec/changes/active/skill-batch-import-zip-and-multi-url/` |
-| `skill-canonical-import-container-collision` | implemented | `spec/changes/active/skill-canonical-import-container-collision/` |
-| `skill-git-clone-resilience` | implemented | `spec/changes/active/skill-git-clone-resilience/` |
-| `skill-private-github-repo-import` | implemented | `spec/changes/active/skill-private-github-repo-import/` |
 | `skill-uninstall-lifecycle` | active | `spec/changes/active/skill-uninstall-lifecycle/` |
 | `skills-issue-194-shared-global-target` | active | `spec/changes/active/skills-issue-194-shared-global-target/` |
 | `startup-db-integrity-consolidation` | active | `spec/changes/active/startup-db-integrity-consolidation/` |
@@ -293,6 +289,10 @@ file manually. Run the generator after adding, moving, or archiving a change.
 | `2026-08-15-release-0-8-2-prep` | archived | `spec/changes/archive/2026/08/2026-08-15-release-0-8-2-prep/` |
 | `2026-08-15-skill-detail-distribution-selection-stability` | archived | `spec/changes/archive/2026/08/2026-08-15-skill-detail-distribution-selection-stability/` |
 | `2026-08-15-storage-inventory-symlink-containment` | archived | `spec/changes/archive/2026/08/2026-08-15-storage-inventory-symlink-containment/` |
+| `2026-08-16-skill-canonical-import-container-collision` | archived | `spec/changes/archive/2026/08/2026-08-16-skill-canonical-import-container-collision/` |
+| `2026-08-16-skill-git-clone-resilience` | archived | `spec/changes/archive/2026/08/2026-08-16-skill-git-clone-resilience/` |
+| `2026-08-16-skill-private-github-repo-import` | archived | `spec/changes/archive/2026/08/2026-08-16-skill-private-github-repo-import/` |
+| `2026-08-24-canonical-inventory-trash-tolerance` | archived | `spec/changes/archive/2026/08/2026-08-24-canonical-inventory-trash-tolerance/` |
 
 ## Legacy
 
