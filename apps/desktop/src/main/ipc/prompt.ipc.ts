@@ -117,7 +117,19 @@ export function registerPromptIPC(
     IPC_CHANNELS.PROMPT_CREATE,
     async (_, data: CreatePromptDTO) => {
       const created = db.create(data);
-      syncPrompts([created.id]);
+      // The row is already committed; a workspace-file failure here must not
+      // report the whole create as failed (the renderer would drop a saved
+      // prompt and invite a duplicate on retry).
+      // 行已提交；此处工作区文件同步失败不得让整个创建报失败，否则渲染层会
+      // 丢弃已保存的 prompt 并在重试时产生重复。
+      try {
+        syncPrompts([created.id]);
+      } catch (error) {
+        console.error(
+          `[prompt:create] committed but workspace sync failed for ${created.id}:`,
+          error,
+        );
+      }
       return created;
     },
   );
