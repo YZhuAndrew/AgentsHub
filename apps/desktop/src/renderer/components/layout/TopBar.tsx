@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { clsx } from "clsx";
 import type { UpdateStatus } from "../UpdateDialog";
+import { useToast } from "../ui/Toast";
 import { usePromptStore } from "../../stores/prompt.store";
 import { useSkillBatchImportRequest } from "../../stores/skill-batch-import-request";
 import { useSettingsStore } from "../../stores/settings.store";
@@ -97,6 +98,7 @@ export function TopBar({
   onShowUpdateDialog,
 }: TopBarProps) {
   const { t } = useTranslation();
+  const { showToast } = useToast();
   // Prompt store
   const promptSearchQuery = usePromptStore((state) => state.searchQuery);
   const setPromptSearchQuery = usePromptStore((state) => state.setSearchQuery);
@@ -643,6 +645,9 @@ export function TopBar({
       return prompt;
     } catch (error) {
       console.error("Failed to create prompt:", error);
+      const message =
+        error instanceof Error ? error.message : String(error ?? "unknown");
+      showToast(t("prompt.createFailed", { message }), "error");
       return null;
     }
   };

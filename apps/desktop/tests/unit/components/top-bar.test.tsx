@@ -2,6 +2,7 @@ import { act, fireEvent, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { TopBar } from "../../../src/renderer/components/layout/TopBar";
+import { ToastProvider } from "../../../src/renderer/components/ui/Toast";
 import { usePromptStore } from "../../../src/renderer/stores/prompt.store";
 import { useSettingsStore } from "../../../src/renderer/stores/settings.store";
 import { useFolderStore } from "../../../src/renderer/stores/folder.store";
@@ -164,7 +165,7 @@ describe("TopBar", () => {
     async (mode, text) => {
       await act(async () => {
         await renderWithI18n(
-          <TopBar onOpenSettings={vi.fn()} updateAvailable={null} />,
+          <ToastProvider><TopBar onOpenSettings={vi.fn()} updateAvailable={null} /></ToastProvider>,
           { language: "en" },
         );
       });
@@ -182,7 +183,7 @@ describe("TopBar", () => {
   it("ignores an invalid Quick Add app-command mode", async () => {
     await act(async () => {
       await renderWithI18n(
-        <TopBar onOpenSettings={vi.fn()} updateAvailable={null} />,
+        <ToastProvider><TopBar onOpenSettings={vi.fn()} updateAvailable={null} /></ToastProvider>,
         { language: "en" },
       );
     });
@@ -201,7 +202,7 @@ describe("TopBar", () => {
   it("renders the create mode dropdown in a portal when the split button is opened", async () => {
     await act(async () => {
       await renderWithI18n(
-        <TopBar onOpenSettings={vi.fn()} updateAvailable={null} />,
+        <ToastProvider><TopBar onOpenSettings={vi.fn()} updateAvailable={null} /></ToastProvider>,
         { language: "zh" },
       );
     });
@@ -240,7 +241,7 @@ describe("TopBar", () => {
 
     await act(async () => {
       await renderWithI18n(
-        <TopBar onOpenSettings={vi.fn()} updateAvailable={null} />,
+        <ToastProvider><TopBar onOpenSettings={vi.fn()} updateAvailable={null} /></ToastProvider>,
         { language: "en" },
       );
     });
@@ -267,7 +268,7 @@ describe("TopBar", () => {
 
     await act(async () => {
       await renderWithI18n(
-        <TopBar onOpenSettings={vi.fn()} updateAvailable={null} />,
+        <ToastProvider><TopBar onOpenSettings={vi.fn()} updateAvailable={null} /></ToastProvider>,
         { language: "zh" },
       );
     });
@@ -310,7 +311,7 @@ describe("TopBar", () => {
 
     await act(async () => {
       await renderWithI18n(
-        <TopBar onOpenSettings={vi.fn()} updateAvailable={null} />,
+        <ToastProvider><TopBar onOpenSettings={vi.fn()} updateAvailable={null} /></ToastProvider>,
         { language: "en" },
       );
     });
@@ -335,7 +336,7 @@ describe("TopBar", () => {
   it("closes the create mode dropdown when clicking outside", async () => {
     await act(async () => {
       await renderWithI18n(
-        <TopBar onOpenSettings={vi.fn()} updateAvailable={null} />,
+        <ToastProvider><TopBar onOpenSettings={vi.fn()} updateAvailable={null} /></ToastProvider>,
         { language: "zh" },
       );
     });
@@ -362,7 +363,7 @@ describe("TopBar", () => {
 
     await act(async () => {
       await renderWithI18n(
-        <TopBar onOpenSettings={vi.fn()} updateAvailable={null} />,
+        <ToastProvider><TopBar onOpenSettings={vi.fn()} updateAvailable={null} /></ToastProvider>,
         { language: "en" },
       );
     });
@@ -383,7 +384,7 @@ describe("TopBar", () => {
 
     await act(async () => {
       await renderWithI18n(
-        <TopBar onOpenSettings={vi.fn()} updateAvailable={null} />,
+        <ToastProvider><TopBar onOpenSettings={vi.fn()} updateAvailable={null} /></ToastProvider>,
         { language: "en" },
       );
     });
@@ -417,7 +418,7 @@ describe("TopBar", () => {
 
     await act(async () => {
       await renderWithI18n(
-        <TopBar onOpenSettings={vi.fn()} updateAvailable={null} />,
+        <ToastProvider><TopBar onOpenSettings={vi.fn()} updateAvailable={null} /></ToastProvider>,
         { language: "en" },
       );
     });
@@ -450,14 +451,16 @@ describe("TopBar", () => {
             handleSubmit();
           }}
         >
-          <TopBar
-            onOpenSettings={vi.fn()}
-            updateAvailable={{
-              status: "available",
-              info: { version: "0.5.9" },
-            }}
-            onShowUpdateDialog={showUpdateDialog}
-          />
+          <ToastProvider>
+            <TopBar
+              onOpenSettings={vi.fn()}
+              updateAvailable={{
+                status: "available",
+                info: { version: "0.5.9" },
+              }}
+              onShowUpdateDialog={showUpdateDialog}
+            />
+          </ToastProvider>
         </form>,
         { language: "en" },
       );
@@ -500,15 +503,17 @@ describe("TopBar", () => {
   it("falls back to a generic update label when updater status has no version", async () => {
     await act(async () => {
       await renderWithI18n(
-        <TopBar
-          onOpenSettings={vi.fn()}
-          updateAvailable={
-            {
-              status: "available",
-            } as Parameters<typeof TopBar>[0]["updateAvailable"]
-          }
-          onShowUpdateDialog={vi.fn()}
-        />,
+        <ToastProvider>
+          <TopBar
+            onOpenSettings={vi.fn()}
+            updateAvailable={
+              {
+                status: "available",
+              } as Parameters<typeof TopBar>[0]["updateAvailable"]
+            }
+            onShowUpdateDialog={vi.fn()}
+          />
+        </ToastProvider>,
         { language: "en" },
       );
     });
@@ -570,7 +575,7 @@ describe("TopBar", () => {
     try {
       await act(async () => {
         await renderWithI18n(
-          <TopBar onOpenSettings={vi.fn()} updateAvailable={null} />,
+          <ToastProvider><TopBar onOpenSettings={vi.fn()} updateAvailable={null} /></ToastProvider>,
           { language: "en" },
         );
       });
@@ -632,7 +637,7 @@ describe("TopBar", () => {
 
     await act(async () => {
       await renderWithI18n(
-        <TopBar onOpenSettings={vi.fn()} updateAvailable={null} />,
+        <ToastProvider><TopBar onOpenSettings={vi.fn()} updateAvailable={null} /></ToastProvider>,
         { language: "en" },
       );
     });
@@ -674,7 +679,7 @@ describe("TopBar", () => {
 
     await act(async () => {
       await renderWithI18n(
-        <TopBar onOpenSettings={vi.fn()} updateAvailable={null} />,
+        <ToastProvider><TopBar onOpenSettings={vi.fn()} updateAvailable={null} /></ToastProvider>,
         { language: "en" },
       );
     });
@@ -701,7 +706,7 @@ describe("TopBar", () => {
 
     await act(async () => {
       await renderWithI18n(
-        <TopBar onOpenSettings={vi.fn()} updateAvailable={null} />,
+        <ToastProvider><TopBar onOpenSettings={vi.fn()} updateAvailable={null} /></ToastProvider>,
         { language: "en" },
       );
     });
@@ -734,7 +739,7 @@ describe("TopBar", () => {
 
     await act(async () => {
       await renderWithI18n(
-        <TopBar onOpenSettings={vi.fn()} updateAvailable={null} />,
+        <ToastProvider><TopBar onOpenSettings={vi.fn()} updateAvailable={null} /></ToastProvider>,
         { language: "en" },
       );
     });
@@ -781,7 +786,7 @@ describe("TopBar", () => {
 
     await act(async () => {
       await renderWithI18n(
-        <TopBar onOpenSettings={vi.fn()} updateAvailable={null} />,
+        <ToastProvider><TopBar onOpenSettings={vi.fn()} updateAvailable={null} /></ToastProvider>,
         { language: "en" },
       );
     });
@@ -822,7 +827,7 @@ describe("TopBar", () => {
 
     await act(async () => {
       await renderWithI18n(
-        <TopBar onOpenSettings={vi.fn()} updateAvailable={null} />,
+        <ToastProvider><TopBar onOpenSettings={vi.fn()} updateAvailable={null} /></ToastProvider>,
         { language: "en" },
       );
     });
@@ -869,7 +874,7 @@ describe("TopBar", () => {
 
     await act(async () => {
       await renderWithI18n(
-        <TopBar onOpenSettings={vi.fn()} updateAvailable={null} />,
+        <ToastProvider><TopBar onOpenSettings={vi.fn()} updateAvailable={null} /></ToastProvider>,
         { language: "en" },
       );
     });
@@ -920,7 +925,7 @@ describe("TopBar", () => {
 
     await act(async () => {
       await renderWithI18n(
-        <TopBar onOpenSettings={vi.fn()} updateAvailable={null} />,
+        <ToastProvider><TopBar onOpenSettings={vi.fn()} updateAvailable={null} /></ToastProvider>,
         { language: "en" },
       );
     });
@@ -954,7 +959,7 @@ describe("TopBar", () => {
 
     await act(async () => {
       await renderWithI18n(
-        <TopBar onOpenSettings={vi.fn()} updateAvailable={null} />,
+        <ToastProvider><TopBar onOpenSettings={vi.fn()} updateAvailable={null} /></ToastProvider>,
         { language: "en" },
       );
     });
@@ -1005,7 +1010,7 @@ describe("TopBar", () => {
 
     await act(async () => {
       await renderWithI18n(
-        <TopBar onOpenSettings={vi.fn()} updateAvailable={null} />,
+        <ToastProvider><TopBar onOpenSettings={vi.fn()} updateAvailable={null} /></ToastProvider>,
         { language: "en" },
       );
     });
@@ -1050,7 +1055,7 @@ describe("TopBar", () => {
 
     await act(async () => {
       await renderWithI18n(
-        <TopBar onOpenSettings={vi.fn()} updateAvailable={null} />,
+        <ToastProvider><TopBar onOpenSettings={vi.fn()} updateAvailable={null} /></ToastProvider>,
         { language: "en" },
       );
     });
@@ -1119,7 +1124,7 @@ describe("TopBar", () => {
 
     await act(async () => {
       await renderWithI18n(
-        <TopBar onOpenSettings={vi.fn()} updateAvailable={null} />,
+        <ToastProvider><TopBar onOpenSettings={vi.fn()} updateAvailable={null} /></ToastProvider>,
         { language: "en" },
       );
     });
@@ -1195,7 +1200,7 @@ describe("TopBar", () => {
 
     await act(async () => {
       await renderWithI18n(
-        <TopBar onOpenSettings={vi.fn()} updateAvailable={null} />,
+        <ToastProvider><TopBar onOpenSettings={vi.fn()} updateAvailable={null} /></ToastProvider>,
         { language: "en" },
       );
     });
@@ -1260,7 +1265,7 @@ describe("TopBar", () => {
 
     await act(async () => {
       await renderWithI18n(
-        <TopBar onOpenSettings={vi.fn()} updateAvailable={null} />,
+        <ToastProvider><TopBar onOpenSettings={vi.fn()} updateAvailable={null} /></ToastProvider>,
         { language: "en" },
       );
     });
@@ -1282,7 +1287,7 @@ describe("TopBar", () => {
 
     await act(async () => {
       await renderWithI18n(
-        <TopBar onOpenSettings={vi.fn()} updateAvailable={null} />,
+        <ToastProvider><TopBar onOpenSettings={vi.fn()} updateAvailable={null} /></ToastProvider>,
         { language: "en" },
       );
     });

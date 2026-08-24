@@ -162,6 +162,7 @@
     "viewMarkdown": "Markdown rendern",
     "newPrompt": "Neuer Prompt",
     "createPrompt": "Neuer Prompt",
+    "createFailed": "Prompt konnte nicht erstellt werden: {{message}}",
     "editPrompt": "Prompt bearbeiten",
     "titleLabel": "Titel",
     "titlePlaceholder": "Geben Sie Ihrem Prompt einen Namen",

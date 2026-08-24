@@ -162,6 +162,7 @@
     "viewMarkdown": "Markdown 渲染",
     "newPrompt": "新建 Prompt",
     "createPrompt": "新建 Prompt",
+    "createFailed": "建立 Prompt 失敗：{{message}}",
     "editPrompt": "編輯 Prompt",
     "titleLabel": "標題",
     "titlePlaceholder": "給你的 Prompt 起個名字",

@@ -162,6 +162,7 @@
     "viewMarkdown": "Renderizar Markdown",
     "newPrompt": "Nuevo Prompt",
     "createPrompt": "Nuevo Prompt",
+    "createFailed": "Error al crear el prompt: {{message}}",
     "editPrompt": "Editar Prompt",
     "titleLabel": "Título",
     "titlePlaceholder": "Dale un nombre a tu Prompt",

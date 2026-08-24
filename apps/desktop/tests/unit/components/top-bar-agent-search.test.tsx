@@ -2,6 +2,7 @@ import { act, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { TopBar } from "../../../src/renderer/components/layout/TopBar";
+import { ToastProvider } from "../../../src/renderer/components/ui/Toast";
 import { useFolderStore } from "../../../src/renderer/stores/folder.store";
 import { usePromptStore } from "../../../src/renderer/stores/prompt.store";
 import { useRulesStore } from "../../../src/renderer/stores/rules.store";
@@ -55,7 +56,9 @@ describe("TopBar Agent Skill search", () => {
   it("uses one global Agent Skill search box without showing library no-result state", async () => {
     await act(async () => {
       await renderWithI18n(
-        <TopBar onOpenSettings={vi.fn()} updateAvailable={null} />,
+        <ToastProvider>
+          <TopBar onOpenSettings={vi.fn()} updateAvailable={null} />
+        </ToastProvider>,
         { language: "zh" },
       );
     });

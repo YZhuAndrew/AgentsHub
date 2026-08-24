@@ -22,6 +22,7 @@ import { useSettingsStore } from "../../stores/settings.store";
 import { useTranslation } from "react-i18next";
 import { useToast } from "../ui/Toast";
 import { renderFolderIcon } from "../layout/folderIconHelper";
+import type { Prompt } from "@prompthub/shared/types";
 import {
   buildPromptPayload,
   mergePromptTagCatalog,
@@ -48,7 +49,7 @@ interface CreatePromptModalProps {
     folderId?: string;
     source?: string;
     notes?: string;
-  }) => void;
+  }) => Promise<Prompt | null> | Prompt | null;
   defaultFolderId?: string;
   defaultPromptType?: "text" | "image";
 }
@@ -88,6 +89,8 @@ export function CreatePromptModal({
   const [userTab, setUserTab] = useState<"edit" | "preview">("edit");
   const [systemTab, setSystemTab] = useState<"edit" | "preview">("edit");
   const [showUnsavedDialog, setShowUnsavedDialog] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
+  const isSubmittingRef = useRef(false);
   const sourceSuggestionsCloseTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const folders = useFolderStore((state) => state.folders);
@@ -293,19 +296,44 @@ export function CreatePromptModal({
     setVideos,
   ]);
 
-  const handleSubmit = useCallback(() => {
-    if (!title.trim() || !userPrompt.trim()) return;
+  const handleSubmit = useCallback(async () => {
+    if (!title.trim() || !userPrompt.trim() || isSubmittingRef.current) return;
 
-    onCreate(buildPromptPayload(formState) as Parameters<typeof onCreate>[0]);
+    isSubmittingRef.current = true;
+    setIsSaving(true);
+    try {
+      const created = await onCreate(
+        buildPromptPayload(formState) as Parameters<typeof onCreate>[0],
+      );
+      // 失败时调用方负责提示原因；此处保留表单内容，避免用户输入丢失。
+      if (!created) return;
 
-    // 保存来源到历史
-    if (source.trim()) {
-      addSourceHistory(source.trim());
+      // 保存来源到历史
+      if (source.trim()) {
+        addSourceHistory(source.trim());
+      }
+
+      resetForm();
+      onClose();
+    } catch (error) {
+      console.error("Failed to create prompt:", error);
+      const message =
+        error instanceof Error ? error.message : String(error ?? "unknown");
+      showToast(t("prompt.createFailed", { message }), "error");
+    } finally {
+      isSubmittingRef.current = false;
+      setIsSaving(false);
     }
-
-    resetForm();
-    onClose();
-  }, [addSourceHistory, formState, onClose, onCreate, resetForm, source]);
+  }, [
+    addSourceHistory,
+    formState,
+    onClose,
+    onCreate,
+    resetForm,
+    showToast,
+    source,
+    t,
+  ]);
 
   const handleDiscardChanges = useCallback(() => {
     resetForm();
@@ -576,7 +604,7 @@ export function CreatePromptModal({
               variant="primary"
               size="sm"
               onClick={handleSubmit}
-              disabled={!title.trim() || !userPrompt.trim()}
+              disabled={!title.trim() || !userPrompt.trim() || isSaving}
             >
               <SaveIcon className="w-4 h-4" aria-hidden="true" />
               {t("prompt.create")}

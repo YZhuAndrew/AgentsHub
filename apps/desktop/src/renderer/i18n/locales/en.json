@@ -163,6 +163,7 @@
     "viewMarkdown": "Render Markdown",
     "newPrompt": "New Prompt",
     "createPrompt": "New Prompt",
+    "createFailed": "Failed to create prompt: {{message}}",
     "editPrompt": "Edit Prompt",
     "titleLabel": "Title",
     "titlePlaceholder": "Name your Prompt",

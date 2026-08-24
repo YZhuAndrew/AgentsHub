@@ -1,6 +1,7 @@
 import type { FormEvent } from "react";
-import { fireEvent, screen } from "@testing-library/react";
+import { fireEvent, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
+import type { Prompt } from "@prompthub/shared/types";
 import { CreatePromptModal } from "../../../src/renderer/components/prompt/CreatePromptModal";
 import { ToastProvider } from "../../../src/renderer/components/ui/Toast";
 import { useFolderStore } from "../../../src/renderer/stores/folder.store";
@@ -8,6 +9,11 @@ import { usePromptStore } from "../../../src/renderer/stores/prompt.store";
 import { useSettingsStore } from "../../../src/renderer/stores/settings.store";
 import { renderWithI18n } from "../../helpers/i18n";
 import { installWindowMocks } from "../../helpers/window";
+
+interface RenderOptions {
+  onCreate?: (data: unknown) => Promise<Prompt | null> | Prompt | null;
+  onClose?: () => void;
+}
 
 function resetStores() {
   installWindowMocks();
@@ -28,12 +34,19 @@ function resetStores() {
   } as Partial<ReturnType<typeof useSettingsStore.getState>>);
 }
 
-async function renderCreatePromptModal() {
+async function renderCreatePromptModal(options: RenderOptions = {}) {
   resetStores();
 
   await renderWithI18n(
     <ToastProvider>
-      <CreatePromptModal isOpen onClose={vi.fn()} onCreate={vi.fn()} />
+      <CreatePromptModal
+        isOpen
+        onClose={options.onClose ?? vi.fn()}
+        onCreate={
+          options.onCreate ??
+          (vi.fn() as unknown as NonNullable<RenderOptions["onCreate"]>)
+        }
+      />
     </ToastProvider>,
     { language: "en" },
   );
@@ -100,5 +113,77 @@ describe("CreatePromptModal", () => {
     fireEvent.click(screen.getByRole("button", { name: "Image" }));
 
     expect(onSubmit).not.toHaveBeenCalled();
+  });
+
+  async function fillRequiredFields() {
+    fireEvent.change(screen.getByRole("textbox", { name: /Title/ }), {
+      target: { value: "Draft title" },
+    });
+    fireEvent.change(screen.getByRole("textbox", { name: /User Prompt/ }), {
+      target: { value: "Draft body" },
+    });
+  }
+
+  it("keeps the form content and stays open when creation fails", async () => {
+    const onClose = vi.fn();
+    const onCreate = vi.fn().mockResolvedValue(null);
+    await renderCreatePromptModal({ onCreate, onClose });
+
+    await fillRequiredFields();
+    const createButton = screen.getByRole("button", { name: "Create" });
+    fireEvent.click(createButton);
+
+    // Wait for the save round-trip to finish (button leaves its saving state).
+    await waitFor(() => expect(createButton).toBeEnabled());
+
+    expect(onCreate).toHaveBeenCalledTimes(1);
+    expect(onClose).not.toHaveBeenCalled();
+    expect(screen.getByRole("textbox", { name: /Title/ })).toHaveValue(
+      "Draft title",
+    );
+    expect(screen.getByRole("textbox", { name: /User Prompt/ })).toHaveValue(
+      "Draft body",
+    );
+  });
+
+  it("shows the failure reason as a toast when creation rejects", async () => {
+    const onClose = vi.fn();
+    const onCreate = vi
+      .fn()
+      .mockRejectedValue(new Error("canonical graph boom"));
+    await renderCreatePromptModal({ onCreate, onClose });
+
+    await fillRequiredFields();
+    fireEvent.click(screen.getByRole("button", { name: "Create" }));
+
+    expect(
+      await screen.findByText(/Failed to create prompt: canonical graph boom/),
+    ).toBeInTheDocument();
+    expect(onClose).not.toHaveBeenCalled();
+    expect(screen.getByRole("textbox", { name: /Title/ })).toHaveValue(
+      "Draft title",
+    );
+  });
+
+  it("clears the form and closes only after a successful creation", async () => {
+    const onClose = vi.fn();
+    const createdPrompt = {
+      id: "prompt-1",
+      title: "Draft title",
+    } as unknown as Prompt;
+    const onCreate = vi.fn().mockResolvedValue(createdPrompt);
+    await renderCreatePromptModal({ onCreate, onClose });
+
+    await fillRequiredFields();
+    const createButton = screen.getByRole("button", { name: "Create" });
+    fireEvent.click(createButton);
+
+    // Success closes the dialog and clears the form; wait on the close call
+    // because clearing required fields disables the button again.
+    await waitFor(() => expect(onClose).toHaveBeenCalledTimes(1));
+    expect(screen.getByRole("textbox", { name: /Title/ })).toHaveValue("");
+    expect(screen.getByRole("textbox", { name: /User Prompt/ })).toHaveValue(
+      "",
+    );
   });
 });

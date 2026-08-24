@@ -162,6 +162,7 @@
     "viewMarkdown": "Markdown レンダリング",
     "newPrompt": "新規 Prompt",
     "createPrompt": "新規 Prompt",
+    "createFailed": "プロンプトの作成に失敗しました：{{message}}",
     "editPrompt": "Prompt を編集",
     "titleLabel": "タイトル",
     "titlePlaceholder": "Prompt に名前を付けてください",
