@@ -257,6 +257,15 @@ function inventoryRoot(
         }
         continue;
       }
+      // The app-managed trash directory holds deleted artifacts (prompt
+      // workspace sweeps, generation cache evictions) that are not part of
+      // the declared graph; a stray file there must not brick every Prompt
+      // mutation. A non-directory .trash entry stays an integrity failure.
+      // 应用自管回收站存放的是已删除产物，不属于申报清单；其中的游离文件不得
+      // 阻断全部 Prompt 变更。非目录的 .trash 条目仍视为完整性错误。
+      if (relativePath === ".trash" && stat.isDirectory()) {
+        continue;
+      }
       if (relativePath === "agent-appearance") {
         if (!stat.isDirectory()) {
           throw new Error(

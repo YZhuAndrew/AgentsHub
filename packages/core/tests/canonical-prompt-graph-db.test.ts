@@ -97,6 +97,32 @@ describe("canonical Prompt graph database adapters", () => {
     );
   });
 
+  it("creates prompts while stray deleted files sit under data/.trash", () => {
+    // Reproduces the 0.8.3 field report where a trashed generation-cache file
+    // made every canonical publication throw "inventory count mismatch" and
+    // roll back Prompt mutations inside the same transaction.
+    const trashDir = path.join(
+      root,
+      "data",
+      ".trash",
+      "cache",
+      "prompt-workspace",
+      "untitled",
+      "gpt-image-2",
+    );
+    fs.mkdirSync(trashDir, { recursive: true });
+    fs.writeFileSync(path.join(trashDir, "untitled-a3949acb.md"), "trashed");
+
+    const created = prompts.create({
+      title: "After Trash",
+      userPrompt: "Body",
+    });
+    expect(created.title).toBe("After Trash");
+
+    const restored = readPromptCanonicalGraph(path.join(root, "data")).snapshot;
+    expect(restored.prompts.map((item) => item.id)).toContain(created.id);
+  });
+
   it("publishes direct restore rows only when the batch explicitly converges", () => {
     const folder = {
       id: "folder-direct",

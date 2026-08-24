@@ -81,12 +81,13 @@ function version(promptId: string): PromptVersion {
 }
 
 /**
- * Finder writes .DS_Store into any directory a user opens; the canonical
- * inventory must tolerate OS metadata files instead of failing every
- * startup. This reproduces the 0.8.2 local-test blank-window report:
- * "canonical graph file inventory count mismatch: .DS_Store".
+ * Non-content artifacts must not fail the canonical inventory: OS metadata
+ * (.DS_Store) appears in any directory a user opens, and the app-managed
+ * `.trash` directory holds deleted files that are not part of the declared
+ * graph. Both previously bricked every startup and Prompt mutation with
+ * "canonical graph file inventory count mismatch".
  */
-describe("canonical inventory tolerates OS metadata files", () => {
+describe("canonical inventory tolerates non-content artifacts", () => {
   afterEach(() => {
     closeDatabase();
     for (const root of roots.splice(0)) {
@@ -139,6 +140,41 @@ describe("canonical inventory tolerates OS metadata files", () => {
   it("still rejects undeclared ordinary files", () => {
     const target = publishCanonicalTree(createRoot());
     fs.writeFileSync(path.join(target, "notes.txt"), "not os metadata");
+
+    expect(() => readPromptCanonicalGraph(target)).toThrow(
+      /inventory count mismatch/u,
+    );
+  });
+
+  it("reads the graph when stray deleted files live under .trash", () => {
+    const target = publishCanonicalTree(createRoot());
+
+    fs.mkdirSync(
+      path.join(target, ".trash", "cache", "prompt-workspace", "untitled"),
+      { recursive: true },
+    );
+    fs.writeFileSync(
+      path.join(
+        target,
+        ".trash",
+        "cache",
+        "prompt-workspace",
+        "untitled",
+        "untitled-a3949acb.md",
+      ),
+      "trashed generation cache",
+    );
+    fs.writeFileSync(path.join(target, ".DS_Store"), "finder junk");
+
+    const restored = readPromptCanonicalGraph(target);
+    expect(restored.snapshot.prompts.map((item) => item.id)).toEqual([
+      "prompt-1",
+    ]);
+  });
+
+  it("still rejects a root-level .trash entry that is not a directory", () => {
+    const target = publishCanonicalTree(createRoot());
+    fs.writeFileSync(path.join(target, ".trash"), "tampered");
 
     expect(() => readPromptCanonicalGraph(target)).toThrow(
       /inventory count mismatch/u,
