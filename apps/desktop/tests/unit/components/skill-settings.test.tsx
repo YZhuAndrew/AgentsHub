@@ -165,7 +165,7 @@ describe("SkillSettings", () => {
     const harnessIndex = platformIds.indexOf("deepseek-harness");
 
     expect(harnessIndex).toBeGreaterThan(-1);
-    expect(platformIds[harnessIndex - 1]).toBe("codex");
+    expect(platformIds[harnessIndex - 1]).toBe("amp");
     expect(
       within(list).getAllByRole("img", { name: "deepseek-harness icon" }),
     ).toHaveLength(2);

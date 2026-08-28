@@ -154,22 +154,27 @@ describe("Git package install under canonical-files authority", () => {
       expect(bundleEntries).not.toContain(".prompthub");
       expect(bundleEntries).not.toContain("repo");
 
-      // The variant container materialized under the redirected root.
+      // No persistent variant container remains: under canonical authority
+      // the redirected container root may be created empty, but the staged
+      // repo is consumed by the bundle publication and never left behind.
       const containerRoot = path.join(root, "cache", "skill-containers");
-      const containers = fs.existsSync(containerRoot)
-        ? fs.readdirSync(containerRoot).filter((name) => !name.startsWith("."))
+      const containerLeftovers = fs.existsSync(containerRoot)
+        ? fs
+            .readdirSync(containerRoot)
+            .filter((name) => !name.startsWith("."))
         : [];
-      expect(containers.length).toBe(1);
-      expect(
-        fs.existsSync(
-          path.join(
-            containerRoot,
-            containers[0],
-            "repo",
-            "SKILL.md",
-          ),
-        ),
-      ).toBe(true);
+      expect(containerLeftovers).toEqual([]);
+
+      // The package-lifecycle staging root left no operation temp dirs.
+      const stagingDir = path.join(
+        root,
+        "operations",
+        "skill-package-lifecycle",
+      );
+      const stagingLeftovers = fs.existsSync(stagingDir)
+        ? fs.readdirSync(stagingDir).filter((name) => name.startsWith("op-"))
+        : [];
+      expect(stagingLeftovers).toEqual([]);
 
       // The installed row points at the hydrated workspace projection.
       const installed = db.getById(skillId);

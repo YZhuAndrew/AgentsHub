@@ -196,7 +196,7 @@ describe("upgrade-backup-startup", () => {
     expect(result.snapshot).toBeNull();
   });
 
-  it("does not create a snapshot when downgrading", async () => {
+  it("refuses a downgrade and leaves the marker unchanged", async () => {
     const userDataPath = path.join(tmpBase, "PromptHub");
     seedUserData(userDataPath);
     fs.mkdirSync(getUpgradeBackupRoot(userDataPath), { recursive: true });
@@ -206,15 +206,19 @@ describe("upgrade-backup-startup", () => {
       "utf8",
     );
 
-    const result = await runUpgradeBackupStartupTasks(userDataPath, "0.5.4");
-
-    expect(result.status).toBe("not-an-upgrade");
-    expect(result.snapshot).toBeNull();
+    await expect(
+      runUpgradeBackupStartupTasks(userDataPath, "0.5.4"),
+    ).rejects.toThrow("was last opened by newer PromptHub version 0.5.5");
 
     const marker = JSON.parse(
       fs.readFileSync(getLastRunVersionMarkerPath(userDataPath), "utf8"),
     ) as { version: string };
-    expect(marker.version).toBe("0.5.4");
+    expect(marker.version).toBe("0.5.5");
+    expect(
+      fs.existsSync(
+        path.join(getUpgradeBackupRoot(userDataPath), ".legacy-migrated"),
+      ),
+    ).toBe(false);
   });
   it("refuses an older writer before migration and leaves the marker unchanged", async () => {
     const userDataPath = path.join(tmpBase, "PromptHub");

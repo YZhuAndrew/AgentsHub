@@ -107,9 +107,9 @@ describe("skill-installer-utils", () => {
         if (key !== "customAgents") return undefined;
         return { value: agentsPayload };
       });
-      vi.mocked(initDatabase).mockReturnValue({
+      vi.mocked(getDatabase).mockReturnValue({
         prepare: vi.fn().mockReturnValue({ get: getMock }),
-      } as unknown as ReturnType<typeof initDatabase>);
+      } as unknown as ReturnType<typeof getDatabase>);
 
       const first = getCustomAgentPlatforms();
       const second = getCustomAgentPlatforms();
@@ -118,7 +118,7 @@ describe("skill-installer-utils", () => {
         expect.objectContaining({ id: "cached-agent" }),
       );
       expect(second).toEqual(first);
-      expect(initDatabase).toHaveBeenCalledTimes(1);
+      expect(getDatabase).toHaveBeenCalledTimes(1);
 
       agentsPayload = JSON.stringify([
         {
@@ -135,7 +135,7 @@ describe("skill-installer-utils", () => {
       invalidateCustomPathsCache();
       const refreshed = getCustomAgentPlatforms();
       expect(refreshed).toHaveLength(2);
-      expect(initDatabase).toHaveBeenCalledTimes(2);
+      expect(getDatabase).toHaveBeenCalledTimes(2);
     });
   });
 
