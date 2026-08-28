@@ -26,6 +26,8 @@ import {
   PromptDB,
   RuleDB,
   SkillDB,
+  cleanupOwnedTemporaryDatabase,
+  createOwnedTemporaryDatabasePath,
 } from "@prompthub/db";
 import type {
   GenerationBatchManifest,
@@ -64,6 +66,11 @@ export interface CanonicalStorageProjectorOptions {
   deviceId?: string;
   operationalSourceDatabasePath?: string;
   publishedCanonicalRootPath?: string;
+  resolvePromptMediaSource?: (
+    prompt: unknown,
+    kind: "image" | "video",
+    reference: string,
+  ) => string;
 }
 
 export interface CanonicalStorageProjectionResult {
@@ -396,7 +403,7 @@ function collectGenerations(): CanonicalGenerationShadowInput[] {
   });
 }
 
-function resolvePromptMediaSource(
+function resolveDefaultPromptMediaSource(
   _prompt: unknown,
   kind: "image" | "video",
   reference: string,
@@ -465,14 +472,18 @@ export async function projectCanonicalStorageShadow(
       `Canonical storage projection target already exists: ${targetPath}`,
     );
   }
-  const verificationDatabasePath = `${targetPath}.catalog-${crypto.randomUUID()}.db`;
+  const verificationDatabasePath = createOwnedTemporaryDatabasePath(
+    path.dirname(targetPath),
+    "canonical-catalog",
+  );
   try {
     const storage = await collectCanonicalStorageInput(options);
     const materialized = materializeCanonicalStorageShadow({
       targetPath,
       ...storage,
       deviceId: options.deviceId,
-      resolvePromptMediaSource,
+      resolvePromptMediaSource:
+        options.resolvePromptMediaSource ?? resolveDefaultPromptMediaSource,
     });
     const stagedDatabase = stageCanonicalStorageDatabase(
       targetPath,
@@ -491,7 +502,7 @@ export async function projectCanonicalStorageShadow(
     };
   } catch (error) {
     fs.rmSync(targetPath, { recursive: true, force: true });
-    fs.rmSync(verificationDatabasePath, { force: true });
+    cleanupOwnedTemporaryDatabase(verificationDatabasePath);
     throw error;
   }
 }

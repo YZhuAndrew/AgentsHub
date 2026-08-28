@@ -2,7 +2,10 @@
 
 ## Status
 
-Review pending. Agent registry management and read-only native configuration inspection are implemented, documented, and verified. The change remains active until maintainer review and intentional submission because the shared worktree also contains unrelated Agent-workbench edits.
+Completed and converged. Agent registry management and read-only native
+configuration inspection are implemented, documented, verified, committed, and
+no longer have change-owned worktree edits. The 2026-08-18 lifecycle review
+accepted the scoped verification limits as recorded follow-up harness debt.
 
 ## Source Of Truth
 

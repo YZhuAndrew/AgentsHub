@@ -1,5 +1,10 @@
 # Implementation
 
+## Status
+
+Completed and converged. The feature is present on the current main branch;
+GitHub issue/release state is tracked separately from this local change record.
+
 ## Changes
 
 - Ported the useful Prompt output-format contribution from `jazzson51569/PromptHub` commit `fa7b0e6b`.

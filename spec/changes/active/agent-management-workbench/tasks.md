@@ -12,12 +12,24 @@
 - [x] `T-AGENT-008` 确认外部会话正文保持平台所有、本地、按需读取且不进入同步；PromptHub 不编辑 transcript。删除优先调用平台原生命令，raw-file adapter 仅在另行通过回收站/回滚测试后提供删除。
 - [x] `T-AGENT-009` 确认本地代理、协议转换、故障转移、请求拦截和 OAuth 账户池属于高风险独立范围，当前变更不实现。
 - [x] `T-AGENT-010` 完成实现前 Analyze：阶段状态与范围决策已统一；全部 FR/NFR、DES、TEST、T 定义唯一且进入追踪表；无阻塞性待确认。
+- [x] `T-AGENT-226` 按 `FR-AGENT-136` / `DES-AGENT-155` 将本地 Plugin 来源保存到现有 device projection，并覆盖 canonical reread、restart、update、snapshot、删除和不安全来源失败回滚。
+- [x] `T-AGENT-225` 按 `FR-AGENT-135` / `DES-AGENT-154` 隔离 canonical Plugin bundle namespace 与 package materialization，返回 canonical paths，并覆盖本地导入、distribution、restart 与 delete。
+- [x] `T-AGENT-224` 按 `FR-AGENT-134` / `DES-AGENT-153` 将 canonical MCP secret-store 加密门禁收窄到非空 extracted secrets，并覆盖 unavailable encryption、完整 CRUD、canonical bundle、restart 与 delete。
+- [x] `T-AGENT-223` 按 `FR-AGENT-133` / `DES-AGENT-152` 在共享 usage service 入口阻止未检测 Agent 的凭据、进程、helper 与网络探测，并用真实 Electron 启动验证不会创建或显示缺失的 Antigravity/Gemini root。
+- [x] `T-AGENT-222` 按 `FR-AGENT-132` / `DES-AGENT-151` 移除 Provider display-name 唯一索引，增加版本化 legacy migration，并覆盖 fresh schema、旧库迁移、exact/case-only duplicate、rename、restart 与 canonical SQLite rebuild。
+- [x] `T-AGENT-221` 按 `FR-AGENT-131` / `DES-AGENT-150` 修正 Skill 详情与批量删除确认文案、7 locales 和真实 Electron 生命周期断言；保持现有 managed/external 删除边界，不新增 IPC 或路径推断。
 - [x] `T-AGENT-073` 将 31 平台深度能力声明固化为 machine-readable shared contract；路径能力只从 canonical registry 派生，renderer 不再维护 provider/session/usage 平台 allowlist。
 
 UI screen structure, interaction states, responsive behavior and component boundaries are specified in `ui-design.md`.
 
 ## Test-First Verification Contracts
 
+- [x] `TEST-AGENT-217` Plugin 本地来源持久化：先复现 canonical reread/restart 丢失本地来源；断言包内容只保存在 `data/plugins/<id>` canonical bundle，绝对来源路径仅进入 device projection，更新创建旧包快照并发布新包，legacy projection 可读，畸形/缺失/软链接来源不产生写入。
+- [x] `TEST-AGENT-216` Plugin canonical materialization：先复现本地导入把 `data/plugins/<normalized-id>` 误判成缺 manifest canonical bundle；单元测试断言只发布 raw stable ID bundle 且返回 canonical files；真实 Electron 覆盖 UI import Toast、package inventory、Codex copy distribution/removal、restart、UI delete 与最终 restart 无残留。
+- [x] `TEST-AGENT-215` MCP 非秘密生命周期：单元测试先复现空 secret 更新在 unavailable encryption 下错误失败，并保持非空 secret 失败分支；真实 Electron 完成 create/read/update、canonical resource/version、restart、delete 与再次 restart 后无残留。
+- [x] `TEST-AGENT-214` 未检测 Agent usage 副作用：单元测试断言缺失 root 时不调用 Antigravity local helper、keychain resolver 或网络；真实 Electron 启动等待 tray quota scan 后断言 Antigravity/Gemini 均不可见且 `.gemini` 不存在。
+- [x] `TEST-AGENT-213` Provider display label identity：DB 黑盒允许同平台 exact/case-only duplicate 与重名 rename；迁移测试从旧 unique index 原位升级并保留稳定 ID；canonical shadow rebuild 保留同名图；真实 Electron 创建同名 Provider 后重启仍按 ID 分离且不改原生配置。
+- [x] `TEST-AGENT-212` Skill 删除所有权：组件断言确认文案明确删除 PromptHub 记录、托管包和版本历史并保留外部链接源；main IPC 断言外部路径不进入 managed 删除；真实 Electron 用例断言托管包、canonical state、DB/版本在删除和重启后消失，且无关 Agent 文件不变。
 - [x] `TEST-AGENT-001` Agent registry 回归：enabled built-in、enabled custom、configured-but-not-detected 均可见；常用/安装/配置/置顶排序正确；disabled built-in/custom 隐藏；侧栏仅保留搜索；置顶操作垂直居中；不自动创建 Profile。
 - [x] `TEST-AGENT-002` capability 决策表：检测与 provider/session/CLI 支持互不混淆，unsupported 不伪装 failed/success。
 - [x] `TEST-AGENT-003` DB 黑盒/事务：Provider Profile CRUD、重复名称、归档、模型映射、级联和并发更新。
@@ -583,3 +595,33 @@ Registry、shell、allowlisted raw config、非敏感 model config 和只读 ses
 
 - [x] `TEST-AGENT-205` 先复现官方 Codex 供应商被错误隐藏检测入口并返回 unsupported；覆盖 `codex login status` 零模型请求、隔离 `codex exec` 参数、选中模型、临时文件清理、取消、超时、缺少 CLI、未登录、认证/网络/额度/模型错误分类、结果脱敏和零 `config.toml`/Profile 写入。
 - [x] `T-AGENT-214` 按 `FR-AGENT-123` / `DES-AGENT-141` 为官方 Codex 恢复连接和模型检测，通过共享无 shell native runner 执行有界官方 CLI 探针；不得读取或返回 token、伪造成功、持久化会话、绕过模型测试确认或改变其他 platform-native 供应商语义。
+
+## DeepSeek Harness Profile Plugin Follow-up
+
+- [x] `TEST-AGENT-206` 先复现 DeepSeek Harness 不在 Agent 清单、复用通用 DeepSeek Provider 图标、通用 Skills/MCP/Rules/Plugin 路径模型无法表达 Profile bundle、且没有安装/更新/卸载/详情入口的问题；覆盖正式标题、明暗主题官方图标、`DSH_HOME`、仅 CLI 检测、Profile/manifest 上限、软链接逃逸、畸形/超限 JSON、bundle 与 direct dependency 区分、脚本正文隔离、命令参数、风险确认、超时/输出限制/失败脱敏、per-profile 串行和专属两栏 UI。
+- [x] `T-AGENT-215` 按 `FR-AGENT-126` / `DES-AGENT-144` 注册 DeepSeek Harness 的 plugin-harness 平台模型，增加 main-only Profile/Plugin adapter、类型化 IPC/preload 和专属 Plugins 工作区；安装、更新、移除只调用官方 `dsh plugin`，不得伪造独立 Skill/MCP/Rules 能力、执行 shell、静默接受安装脚本、引入 marketplace、schema、sync 或后台 watcher。
+
+## Registry-Aware Agent Order Upgrade Follow-up
+
+- [x] `TEST-AGENT-207` 先复现旧版已保存完整 Agent 顺序时，新注册的 DeepSeek Harness 被排到清单末尾、首屏看起来像未接入的问题；覆盖纯顺序合并、Agent 管理行位置以及共享官方标题/图标投影。
+- [x] `T-AGENT-216` 按 `FR-AGENT-127` / `DES-AGENT-145` 让 Skill 与 Agent 管理共用当前注册表感知的偏好顺序合并；保留用户已有相对顺序，不重置设置、不新增持久化字段、不复制 DeepSeek 身份或图标映射。
+
+## File-Authoritative Agent Skill Inventory Follow-up
+
+- [x] `TEST-AGENT-208` 先复现直接打开 Agent Skills 时不触发扫描、持久化空结果在重启后继续伪装为真实空目录的问题；覆盖首次 loading、单次文件扫描、发现结果和旧缓存丢弃。
+- [x] `T-AGENT-217` 按 `FR-AGENT-128` / `DES-AGENT-146` 将 Agent Skill scan 收敛为 session-scoped derived cache；直接 Skills 页负责冷启动扫描，失败与成功空目录分离，不新增 DB、watcher、轮询或网络请求。
+
+## Truthful Cross-Domain Asset Summary Follow-up
+
+- [x] `TEST-AGENT-209` 先复现 Overview 冷缓存永远未知、Skills 未加载却显示 `0 managed · 0 external`、MCP/Plugin 首次失败同时显示成功空态、缺失 Rules 文件被计数的问题；覆盖四域摘要成功/空/首次失败/重试/缓存后刷新失败、摘要 I/O 白名单和最多两域并发。
+- [x] `T-AGENT-218` 按 `FR-AGENT-129` / `DES-AGENT-147` 为 Skills/MCP/Rules/Plugins 增加 owner-scoped 轻量摘要加载和统一生命周期；Overview 不得触发市场、健康检查、规则正文、全量库、跨域校验、网络、watcher、轮询、schema 或 IPC 变更。
+
+## Native Tray Quota Follow-up
+
+- [x] `TEST-AGENT-210` 先复现 macOS 主点击打开自绘额度 BrowserWindow、原生动作菜单缺少额度子菜单及 Grok verified adapter 被旧六项硬编码遗漏的问题；覆盖能力注册表派生的具名 loading 行、原生套餐/指标/重置文本、七语言状态、两路并发、single-flight、单 Provider 失败隔离、缓存失败保留、动态文案清理、强制刷新和销毁后迟到结果隔离。
+- [x] `T-AGENT-219` 按修订后的 `FR-AGENT-093` / `DES-AGENT-148` 删除额度 popover renderer、window/controller、专属 CSS/i18n/tests，并将所有平台接回 Electron 原生 tray menu；保留共享 usage service，不新增凭据、IPC、持久化、watcher、timer、端口或进程。
+
+## Native Config Editor Surface Hierarchy Follow-up
+
+- [x] `TEST-AGENT-211` 先锁定 Agent 配置页标题栏、共享文件编辑器右侧主画布和 CodeMirror host 使用 `card` 语义面；同时保留文件树的次级灰面，并禁止用 raw white 规避深色主题。
+- [x] `T-AGENT-220` 按 `FR-AGENT-130` / `DES-AGENT-149` 在共享文件编辑器边界恢复主次表面对比；不得新增 Codex 专属皮肤、嵌套卡片、状态、IPC、文件 I/O、网络请求或后台生命周期。

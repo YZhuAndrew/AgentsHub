@@ -1,5 +1,11 @@
 # Implementation
 
+## Status
+
+Completed and converged. Stable behavior and the local GitHub issue overlay are
+synchronized; remote issue closure remains governed by the release state and
+does not keep the local implementation change active.
+
 ## Shipped
 
 - Added optional `SkillPlatform.isConfigured` metadata for built-in Agent platforms with explicit user override settings.

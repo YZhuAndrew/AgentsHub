@@ -17,5 +17,7 @@
 
 ## Review Exit Condition
 
-- Maintainer review and an intentional commit remain. The change stays active while its worktree files are uncommitted.
+- Satisfied by commit `7d0b2043` (`feat(agent): complete management workbench`).
+  The earlier instruction to remain active while uncommitted was stale after
+  that commit and no longer blocks the dated archive.
 - Repository-wide file-size debt and concurrent Agent-workbench test failures are recorded in `implementation.md`; they do not change the scoped CLI acceptance result.

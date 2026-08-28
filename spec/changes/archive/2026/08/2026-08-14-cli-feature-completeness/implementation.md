@@ -2,8 +2,9 @@
 
 ## Status
 
-Review pending. Code, focused CLI verification, and the quick release harness
-are complete; final scoped review and user-approved submission remain.
+Completed and converged. Code, focused CLI verification, the quick release
+harness, scoped review, and submission are complete. The 2026-08-18 lifecycle
+audit found no remaining change-owned task or worktree edit.
 
 ## Shipped
 
@@ -74,3 +75,12 @@ helpers/cli-harness.ts         ~84     isolated runtime and output harness
 ## Follow-ups
 
 - Split `skill/service.ts` again before it reaches the 1000-line default target.
+
+## 2026-08-18 Size Follow-up
+
+Later CLI additions pushed `tests/run.test.ts` to 1,040 lines and
+`tests/skill.test.ts` to 1,028 lines, invalidating the archived snapshot's
+below-1,000 claim. Rules import/validation coverage and the shared Agent Skills
+target lifecycle were extracted into focused test files; the original feature
+remains complete and the size regression is corrected without reopening its
+product scope.

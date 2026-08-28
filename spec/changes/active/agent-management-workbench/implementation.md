@@ -6,6 +6,105 @@
 - Status: in-progress
 - Code changes: registry, core Managed Agent query, shared workspace shell, allowlisted native config, bounded read-only session adapters, Provider Profile persistence, Provider adapter registry, three-way reconciliation and asset aggregation foundations, complete Claude/Codex/Gemini/Kimi/Qwen/OpenCode/Grok Provider adapters, current Oh My Pi compatibility, and the Codex Appearance adapter implemented
 
+## Plugin local-source projection correction (2026-08-25)
+
+- `FR-AGENT-136 -> DES-AGENT-155 -> TEST-AGENT-217 -> T-AGENT-226`.
+- Completed. The canonical bundle remains the durable Plugin authority; only
+  the original bounded absolute local source locator is stored in the existing
+  device-owned projection. Legacy projections remain readable, and missing,
+  malformed, or symbolic-link source roots fail before publication.
+- Verification passed: 19 canonical tests with focused coverage, 51 related
+  Plugin tests, Core and Desktop typechecks, traceability, Prettier, production
+  build, and one real Electron lifecycle covering import, package durability,
+  distribution/removal, restart, source update, old-package snapshot, delete,
+  and final restart absence.
+- The real update exposed a separate snapshot-order defect; its root cause,
+  fix, and verification are recorded in `ISS-20260825-007` and committed
+  independently.
+
+## Plugin canonical materialization correction (2026-08-25)
+
+- `FR-AGENT-135 -> DES-AGENT-154 -> TEST-AGENT-216 -> T-AGENT-225`.
+- Canonical-mode Plugin imports, source updates, Git packages, and snapshot
+  restores now materialize outside `data/plugins`. Storage publishes the package
+  into its stable-ID canonical bundle, returns the reread canonical paths, and
+  removes the consumed materialization. Legacy metadata mode keeps its existing
+  layout.
+- Verification status is recorded in
+  `ISS-20260825-005-plugin-canonical-materialization-collision.md`.
+- Verification passed: 14 canonical Plugin tests, 51 related Plugin tests,
+  core and desktop typechecks, Prettier, traceability, production build, and one
+  real Electron import, distribution, removal, restart, delete, and
+  final-restart lifecycle. The same run exposed a separate local-source
+  projection gap recorded as
+  `ISS-20260825-006-plugin-local-source-projection-missing.md`.
+
+## Non-secret MCP encryption-gate correction (2026-08-25)
+
+- `FR-AGENT-134 -> DES-AGENT-153 -> TEST-AGENT-215 -> T-AGENT-224`.
+- Canonical MCP secret-store staging now requires device encryption only when
+  the transaction contains extracted secret values. Empty secret maps can use
+  the full canonical lifecycle in unsigned runtimes; non-empty secrets retain
+  the existing fail-closed boundary.
+- Verification status is recorded in
+  `ISS-20260825-004-mcp-non-secret-encryption-gate.md`.
+- Verification passed: 5 focused secret-store tests, 17 canonical MCP library
+  tests, desktop typecheck, Prettier, traceability, production build, and one
+  real Electron lifecycle covering create/read/update, two restarts, canonical
+  bundle durability, delete, and final absence.
+
+## Undetected Agent usage side-effect correction (2026-08-25)
+
+- `FR-AGENT-133 -> DES-AGENT-152 -> TEST-AGENT-214 -> T-AGENT-223`.
+- The shared main-process usage service now verifies the resolved Agent root
+  before any adapter work. An absent Agent cannot trigger credential reads,
+  process discovery, an Antigravity background helper, or network requests
+  through startup tray refresh.
+- Verification passed: 120 focused usage-service tests, desktop typecheck,
+  traceability, production build, and one real Electron startup/tray scan. Full
+  evidence is recorded in
+  `ISS-20260825-003-agent-usage-undetected-side-effect.md`.
+
+## Provider display-label identity correction (2026-08-25)
+
+- `FR-AGENT-132 -> DES-AGENT-151 -> TEST-AGENT-213 -> T-AGENT-222`.
+- Removed the active case-insensitive Provider name index and added the
+  `allow_duplicate_agent_provider_profile_names_v1` migration. Stable profile
+  IDs remain the identity across DB rows, canonical bundles, restart, and
+  projection rebuild. Canonical rebuild no longer archives same-name profiles
+  through a name-derived winner; no name-derived renderer or IPC behavior was
+  added.
+- Verification passed: 14 desktop DB/migration tests, 22 core canonical
+  projection tests, desktop and core typechecks, traceability, production build,
+  and 4 real Electron Provider workbench tests.
+
+## Skill delete ownership correction (2026-08-25)
+
+- `FR-AGENT-131 -> DES-AGENT-150 -> TEST-AGENT-212 -> T-AGENT-221`.
+- Kept the existing managed/external deletion boundary and corrected the detail,
+  batch, and seven-locale confirmation copy. Managed packages and version state
+  are deleted; linked external source folders are preserved.
+- Focused Vitest passed 23 tests, the desktop production build passed, and the
+  real Electron Skill lifecycle passed with two restarts plus durable DB and
+  filesystem assertions.
+
+## DeepSeek Harness Agent management order upgrade (2026-08-14)
+
+- Reproduced the missing-looking Agent row with an older persisted order that
+  predates `deepseek-harness`: the new registry item was appended after every
+  saved entry instead of being merged near Codex.
+- Added one registry-aware preference merge shared by Skill ordering and Agent
+  Management. DeepSeek Harness now enters older orders immediately after Codex
+  while all previously saved relative ordering remains intact.
+- Kept title and icon ownership in the shared platform registry and
+  `PlatformIcon`; the management row therefore uses `DeepSeek Harness` and the
+  official theme-aware fish mark rather than a renderer-local fallback.
+- Focused Agent ordering and Settings component tests passed 25/25; the official
+  PlatformIcon suite passed 18/18. Desktop typecheck, affected ESLint,
+  repository spec governance, `git diff --check`, and all 29 checks in
+  `pnpm verify:release:quick` passed. Full CI remains pending until the commits
+  are pushed.
+
 ## Shared polymorphic Provider & Model workbench (2026-08-01)
 
 - Replaced the `AgentsWorkspace` Pi-only branch with one `AgentProviderModelWorkbench` entry for every Agent. The entry selects the native catalog or unified Provider Profile adapter without creating separate product navigation or page ownership.
@@ -450,7 +549,7 @@
 - Provider Profile persistence foundation (2026-07-28, `FR-AGENT-003` to `FR-AGENT-006`, `DES-AGENT-004`, `TEST-AGENT-003`, `T-AGENT-074`; partial `T-AGENT-012`):
   - Added shared typed records and inputs for Provider Profiles, model mappings, and redacted activation snapshots. Contracts contain `secretRef` only and no secret-value field.
   - Added `agent_provider_profiles`, `agent_provider_model_mappings`, and `agent_provider_snapshots` to fresh schema and existing-user initialization. Migration `agent_provider_profiles_v1` is idempotent, participates in the pre-migration backup gate, and does not import or mutate native Agent configuration.
-  - Added platform/archive/update and snapshot-history indexes plus a case-insensitive unique active profile name per platform. Profile deletion cascades mappings and preserves audit snapshots with `provider_profile_id = NULL`.
+  - Added platform/archive/update and snapshot-history query indexes. Provider identity uses the stable profile ID, so exact-case and case-only duplicate display names can coexist. Profile deletion cascades mappings and preserves audit snapshots with `provider_profile_id = NULL`.
   - Added `AgentProviderProfileDB` CRUD, archive, monotonic optimistic timestamp checks, mapping upsert, bounded snapshot history, and transactional profile-with-mappings creation.
   - The failing regression initially reported six failures because the DB class/tables/migration did not exist. The completed focused suite passed 8 tests; the migration/locking/source-update regression passed 3 files / 19 tests. DB, shared, and desktop typechecks, affected lint, and the file-size gate passed.
   - Session source/index schema remains open under `T-AGENT-012`. Provider activation, secure secret resolution, renderer IPC, backup payload integration, and native config reconciliation are not claimed by this persistence batch.
@@ -3642,3 +3741,158 @@ clientWidth`, the table wrapper owned horizontal overflow, and the inspected
   connection check succeeds. One explicitly confirmed live model probe reached
   the official CLI and ended at the bounded 60-second timeout without exposing
   command output or leaving temporary state.
+
+### DeepSeek Harness Profile Plugins
+
+- `FR-AGENT-126` / `DES-AGENT-144` register DeepSeek Harness as a
+  `plugin-harness` Agent rooted at `DSH_HOME` or `~/.dsh`. Its desktop workspace
+  exposes only Overview and Plugins; Skills, MCP and Rules are not presented as
+  independent native domains.
+- The platform registry keeps the upstream title `DeepSeek Harness`, while the
+  shared Agent list/header icon resolver uses fixed light/dark variants of the
+  official upstream Harness favicon instead of the generic DeepSeek provider
+  logo.
+- The main-only adapter reads bounded profile manifests from
+  `profiles/<name>/package.json`, distinguishes ordered bundles from direct
+  package dependencies, resolves package metadata under the Harness root and
+  returns only sanitized metadata. Profile directories cannot be symlinks;
+  manifests and inventories have explicit size and count limits.
+- Install, update and removal use the official shell-free `dsh plugin --profile`
+  command path with per-profile serialization, a two-minute timeout, bounded
+  output and typed redacted errors. Installation requires an explicit package
+  lifecycle-script acknowledgement. No marketplace, database schema, sync
+  payload or background watcher is introduced.
+- Focused platform, capability, icon, tab, service, IPC, renderer and i18n suites
+  passed 53 tests. The canonical Agent edit-path regression passed 7 tests.
+  Desktop, core and shared TypeScript checks, desktop ESLint and spec
+  traceability passed. `pnpm verify:release:quick` passed all 29 checks across
+  desktop, CLI, core, database, shared, self-hosted Web, Cloudflare Worker and
+  mobile surfaces in 685.2 seconds. The current machine has no installed `dsh`
+  executable or Harness profile, so fixture-backed tests prove the adapter
+  contract but a live package installation remains unverified.
+
+### File-Authoritative Agent Skill Inventory
+
+- Completed `FR-AGENT-128` / `DES-AGENT-146` / `TEST-AGENT-208` /
+  `T-AGENT-217`. The direct Agent Skills workspace now starts the existing
+  bounded native-directory scan when the current session has no result instead
+  of rendering an uninitialized store as `0 skills`.
+- Agent Skill scan results are no longer persisted across application restarts.
+  Old persisted empty results are discarded during hydration, while
+  current-session results remain shared by Overview and Skill surfaces.
+- Initial scan, scan failure and a successful empty inventory now render as
+  distinct states. No database schema, watcher, polling loop or network request
+  was added.
+- Focused Agent workspace and Skill cache regressions passed 3 files / 47
+  tests. Desktop TypeScript, affected ESLint, Prettier, file-size governance and
+  `git diff --check` passed. `pnpm verify:release:quick` passed all 29 release
+  checks in 873.3 seconds.
+
+### Truthful Cross-Domain Agent Asset Summaries
+
+- Implemented `FR-AGENT-129` / `DES-AGENT-147` / `TEST-AGENT-209` /
+  `T-AGENT-218`. Agent Overview now hydrates supported Skills, MCP, Rules and
+  Plugins from owner-scoped local summary loaders with a two-domain concurrency
+  ceiling. The Overview does not load MCP/Plugin markets or full libraries, run
+  MCP health checks, read Rules bodies, call remote sources, or run cross-domain
+  validation.
+- The four summaries now distinguish idle, initial loading, ready, refreshing,
+  stale and initial failure. Counts appear only after a successful observation;
+  cached counts remain visible during refresh and after refresh failure. Skills,
+  MCP and Plugins share an accessible initial-failure body with Retry, while
+  Rules preserves its descriptor/read/create workflow and now exits initial
+  loading correctly on descriptor failure.
+- MCP target presets/status and Plugin target matrix have independently cached,
+  in-flight-deduplicated summary actions. Rules summary loading lists
+  descriptors without selecting a file, and the aggregate excludes declared
+  Rules paths whose native file does not exist. All state remains renderer
+  session data; no schema, IPC, persistence layout, network request, watcher,
+  timer or process was added.
+- Final focused verification passed 8 files and 69 tests, including successful
+  and empty summaries, initial failure and Retry, cached stale rows, non-Error
+  rejection normalization, in-flight deduplication, failed-owner queue
+  isolation, the summary I/O allowlist and the two-domain concurrency ceiling.
+  The full desktop Vitest suite also passed on the production batch; the final
+  affected suite passed after the test-only assertion follow-up. Desktop
+  TypeScript, affected ESLint and Prettier, file-size governance, change
+  traceability and scoped diff hygiene passed.
+- Targeted V8 coverage across the 11 included production modules was 65.22%
+  statements and 80.40% branches. The changed adapter reached 100% coverage,
+  and every new summary-lifecycle decision listed above is exercised. Remaining
+  uncovered legacy paths are pre-existing card detail/edit/action branches in
+  the large Skills, MCP and Plugins panels plus unrelated CRUD, import/export,
+  reorder and sync branches in the MCP, Plugins and Rules stores. No live
+  Electron GUI, end-to-end suite, production build or release harness was run
+  for this renderer/store-only delta.
+
+### Native Tray Quota Reversion
+
+- `FR-AGENT-093` is revised by `DES-AGENT-148` / `TEST-AGENT-210` /
+  `T-AGENT-219`. The product decision removes the rendered tray quota surface
+  and restores the operating-system-native menu while retaining the existing
+  process-wide usage service and bounded refresh semantics.
+- Deleted the renderer popover component and queue model, main-process popover
+  controller/window factory, `surface=agent-usage` bootstrap branch, transparent
+  popover CSS, seven renderer locale blocks and their three obsolete focused
+  suites. macOS, Windows and Linux now install one Electron native menu; no
+  secondary quota window, product-card row, icon, badge, ring, progress track or
+  expand control remains in the tray path.
+- Added a focused main-process projection that derives every `supported` usage
+  adapter from the shared capability registry while preserving the established
+  preferred order. This fixes the old six-item hardcode by including Grok Build
+  and automatically admits future verified adapters. It keeps two workers,
+  single-flight reloads, Agent-id validation, redacted failure normalization,
+  stale-success retention and destroy/recreate isolation. Native menu labels are
+  bounded, control-character-free and localized across seven languages.
+- Moved plan normalization, remaining-percent clamping and primary-metric
+  selection into a shared pure utility reused by renderer Overview and native
+  tray projection. The new shared utility and the tray projection/controller/
+  menu each reached 100% statement, branch, function and line coverage.
+- Focused Desktop verification passed 8 files / 111 tests; the three coverage
+  suites passed 50 tests, and the full shared package passed 48 tests. Desktop
+  and shared TypeScript, affected ESLint, Prettier, production build, file-size,
+  traceability, generated index and scoped diff hygiene passed.
+- The full Desktop Vitest run was attempted and remains red for an unrelated
+  existing SkillManager fixture gap: 607/608 files and 5,415/5,422 tests passed;
+  all seven failures are in `skill-ui.integration.test.tsx`, where
+  `remoteStoreEntries` is undefined before `Object.values` at
+  `SkillManager.tsx:406`. No live Electron GUI, Playwright E2E or release harness
+  was run. This active umbrella remains open for its other tasks.
+
+### Native Config Editor Surface Hierarchy
+
+- Completed `FR-AGENT-130` / `DES-AGENT-149` / `TEST-AGENT-211` /
+  `T-AGENT-220`. The Agent Config Files title bar now uses the semantic card
+  surface, while the shared file editor keeps its file tree secondary and makes
+  the right editor pane the primary card surface.
+- `SkillCodeEditor` now applies the same card token to both its host and the
+  CodeMirror root. The existing muted gutter, toolbar, active-line and status
+  treatments remain intact, so light mode gains a visible white canvas and dark
+  mode keeps the paired token contrast without a raw white override.
+- The correction is shared by every `SkillFileEditor` consumer and adds no
+  Agent-specific stylesheet, nested card, state, dependency, IPC, file I/O,
+  network request, timer, watcher, port or process.
+- Focused verification passed 3 files / 64 tests. Desktop TypeScript, affected
+  ESLint, file-size governance, change traceability, generated index check and
+  the production renderer/main/preload build passed. Prettier passed for every
+  affected file except `agents-workspace.test.tsx`: the current formatter also
+  rewrites a pre-existing unrelated `await act` block around line 581, so that
+  mechanical diff was intentionally not retained; the new config-surface
+  assertions themselves match the formatter output.
+- Replacement-candidate verification repaired the stale SkillManager fixture
+  and the complete Desktop suite passed 610 files / 5,434 tests. The isolated
+  `agent-config-files` Electron E2E passed, including redaction, edit/save and
+  encrypted-backup behavior. Its screenshot and the final `agent-workspace`
+  screenshot were inspected directly and show the gray secondary file tree
+  against the white primary editor canvas in light mode.
+- The wider Agent workspace E2E initially exposed only stale test interaction:
+  provider activation had moved from a detail `Activate` button to per-row
+  switches, and the test used a non-waiting radio count before the asynchronous
+  activation plan rendered. The test now uses the current switches, waits for
+  the dialog and each resolution group, asserts both choices, and checks every
+  selected provider value. Its minimal built-artifact rerun passed 1/1 without
+  changing production activation guards.
+- No public screenshot asset was replaced because `docs/imgs/` and
+  `website/public/imgs/` contain no Agent workspace, native quota menu or Agent
+  config-editor counterpart. The task-owned E2E screenshots remain verification
+  evidence rather than a mismatched replacement for an unrelated stable image.

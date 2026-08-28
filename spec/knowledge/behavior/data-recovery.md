@@ -15,6 +15,9 @@
 
 - 在高风险布局迁移或升级前，应具备保险快照、预备份或等价的可回滚手段。
 - 恢复或迁移失败后，不应把用户留在半恢复或半迁移状态。
+- Rule 恢复只发布 PromptHub 托管正文、元数据、历史和 SQLite 投影，不得隐式写入、
+  创建或跟随符号链接改写外部 target。导入后只派生同步状态，外部写入必须由显式保存、
+  部署或冲突解决触发；失败时恢复导入前的可读托管状态。
 - 完整恢复、portable restore、升级恢复和数据库恢复必须先在不可见 stage 中准备
   候选，校验容量、路径、contained symlink 边界、schema、hash、SQLite quick-check
   与领域数量，
@@ -122,8 +125,33 @@
 - canonical 数据根允许与独立所有者的运行时文件共存，但只能按精确名称和类型放行：
   Prompt 图读取可忽略由旧工作区管理的根 `.versions` 普通目录，以及由 Agent 外观
   功能管理的根 `agent-appearance` 普通目录；MCP bundle 枚举可忽略市场源注册表
-  `market-sources.json` 普通文件。类型替换、符号链接和其它未声明路径仍必须 fail
-  closed。
+  `market-sources.json` 和已被 canonical bundle 取代的 `library.json` 普通文件；Plugin
+  bundle 枚举可忽略已被取代的 `library.json`、`market-cache.json` 与 `versions.json`
+  普通文件。若 canonical bundle 为空但旧 library 仍有记录，所属服务必须先通过现有
+  journaled writer 完整迁移并验证，成功后才删除旧元数据；已有 canonical bundle 时
+  不得由旧文件覆盖或复活记录。MCP 凭据必须进入设备绑定的加密存储，不能写入 bundle
+  JSON。尚未配置自托管同步、renderer device ID 为 null 时，本地 MCP binding 与
+  Plugin projection 使用稳定的存储根身份，不得因此阻断兼容迁移。类型替换、符号
+  链接和其它未声明路径仍必须 fail closed。
+- 旧 MCP `library.json` 迁移到 canonical bundle 时，空 `env`/header 值表示未配置
+  占位状态，应保留在资源文件中；只有非空 literal 凭据进入设备加密 vault。设备
+  vault 不可读不得让 renderer 的 My MCP 清单变为空：已验证文件定义仍须以脱敏值
+  返回，但需要真实凭据的执行和写入继续 fail closed，文件结构错误不得降级忽略。
+- 已存在 canonical authority marker 时，启动必须验证完整文件图。文件图有效时，
+  SQLite 仅作为派生目录自动校验并在缺失、损坏或逻辑陈旧时原子重建。Prompt 图被
+  旧写入器破坏但当前 Markdown workspace 唯一、严格可解析且媒体来源确定时，启动应
+  自动 stage、验证并 journal 发布修复结果；重复 ID、解析错误、危险路径、缺失或
+  digest 冲突等歧义才进入 recovery-required。canonical 模式不得再执行 DB 到旧
+  Markdown workspace 的反向导出。
+- 文件自愈对 Prompt 与 Folder 父子图执行线性依赖排序，并拒绝缺失父项、环、
+  符号链接、特殊文件、未声明文件、超限文件和超限清单；SQLite 缺失或不可读
+  时仍可展示有效文件候选。替换 SQLite 前必须持有迁移/维护意图且没有活跃或
+  未知数据库客户端。
+- `rules/.versions` 与 `rules/projects` 只可作为普通空兼容目录与 canonical Rule
+  bundle 共存，非空、符号链接或类型替换必须 fail closed。派生 SQLite 对缺失对应
+  用户行的 Skill owner 投影为 null；同平台同名的活跃 Agent profile 按
+  `updatedAt`、id 稳定选择最新项，其余仅在派生目录中标记 archived。两种投影都
+  不得改写源 bundle。
 - WebDAV、S3、自部署快照恢复和手动整包导入在改变本地数据前必须创建安全快照。
   任一数据库、文件、媒体、Rule、Skill、MCP 或 Plugin 恢复步骤失败时，必须尝试
   恢复安全快照；空数据目录必须创建仅含清单的空基线，不能因本地无数据而跳过
@@ -134,6 +162,12 @@
   保存为一个有界 UUID safety point，再 stage canonical tree 和重建目录；只有 hash、
   graph、SQLite、fresh reopen 与运行期 context 刷新全部成功才提交。失败继续使用旧
   authority，不得留下 marker 指向半成品。
+- Windows 上 canonical SQLite 临时库必须使用与目标 basename 无关的固定有界 sibling
+  名称；自动启动与用户选择数据库恢复的 checkpoint target 必须共用固定有界 UUID
+  形式，checkpoint stage 也不得重复 target，避免路径逐层放大后超过 SQLite VFS 路径
+  预算。任务自有临时库清理必须覆盖 SQLite sidecars 和相邻 `.lock`。升级发布门禁必须
+  在同一隔离 profile 上完成首次 renderer migration handoff 和第二次 canonical
+  authority publication；只验证第一次 window ready 不足以证明升级后可重启。
 - 资源 schema 转换必须使用 durable publication journal。转换中断后启动时先完成或
   回滚 journal；未知较新 schema 不得被旧客户端降级写回，用户 revision 不随 schema
   转换递增。

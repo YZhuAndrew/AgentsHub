@@ -5,6 +5,7 @@ import type {
   McpLibraryFile,
   McpServerConfig,
 } from "@prompthub/shared/types/mcp";
+import { MCP_REDACTED_VALUE } from "@prompthub/shared/utils/mcp-config";
 
 import {
   publishCanonicalEntries,
@@ -22,11 +23,22 @@ import {
   type McpServerResourceVersionInput,
   type ReadMcpServerResourceResult,
 } from "./mcp-resource-schema";
-import { getConfigDir, getDataDir, getUserDataPath } from "./runtime-paths";
+import {
+  getConfigDir,
+  getDataDir,
+  getRuntimeStorageContext,
+  getUserDataPath,
+} from "./runtime-paths";
+import { localResourceDeviceIdFromRootIdentity } from "./storage-root-identity";
 
 const OPERATION_KEY = "mcp-library";
 const BINDING_FILE_NAME = "mcp-bindings.json";
 const MAX_RESOURCES = 10_000;
+const MAX_BINDING_BYTES = 1024 * 1024;
+const COEXISTING_ROOT_FILE_LABELS = new Map([
+  ["library.json", "legacy library"],
+  ["market-sources.json", "market source registry"],
+]);
 
 export interface CanonicalMcpSecretStore {
   filePath: string;
@@ -44,6 +56,10 @@ export interface CanonicalMcpLibraryOptions {
   deviceId?: string;
   secretStore?: CanonicalMcpSecretStore;
   injectPublicationFailure?: (targetPath: string) => void;
+}
+
+export interface CanonicalMcpLibraryReadOptions extends CanonicalMcpLibraryOptions {
+  secretReadMode?: "strict" | "redacted";
 }
 
 interface LoadedServer {
@@ -85,42 +101,45 @@ function assertId(value: string, label: string): void {
   }
 }
 
-function readDeviceId(
-  explicit: string | undefined,
-  required: boolean,
-): string | null {
-  const filePath = path.join(getConfigDir(), "devices", "renderer.json");
-  let persisted: string | null = null;
+function isCoexistingMcpRootFile(entry: fs.Dirent): boolean {
+  const label = COEXISTING_ROOT_FILE_LABELS.get(entry.name);
+  if (!label) return false;
+  if (entry.isSymbolicLink() || !entry.isFile()) {
+    throw new Error(`Canonical MCP ${label} path is unsafe`);
+  }
+  return true;
+}
+
+function localDeviceId(): string {
+  return localResourceDeviceIdFromRootIdentity(
+    getRuntimeStorageContext().rootIdentity,
+  );
+}
+
+function readEmbeddedBindingDeviceId(content: string): string {
+  let value: unknown;
   try {
-    const stats = fs.lstatSync(filePath);
-    if (!stats.isFile() || stats.isSymbolicLink() || stats.size > 1024 * 1024) {
-      throw new Error("Canonical MCP device configuration is unsafe");
-    }
-    const value: unknown = JSON.parse(fs.readFileSync(filePath, "utf8"));
-    if (
-      !value ||
-      typeof value !== "object" ||
-      Array.isArray(value) ||
-      typeof (value as Record<string, unknown>).selfHostedDeviceId !== "string"
-    ) {
-      throw new Error("Canonical MCP device configuration is invalid");
-    }
-    persisted = (value as Record<string, string>).selfHostedDeviceId;
-    assertId(persisted, "device id");
+    value = JSON.parse(content);
   } catch (error) {
-    if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+    throw new Error("Canonical MCP binding configuration is invalid", {
+      cause: error,
+    });
   }
-  if (explicit) {
-    assertId(explicit, "device id");
-    if (persisted && persisted !== explicit) {
-      throw new Error("Canonical MCP device identity mismatch");
-    }
-    return explicit;
+  if (!value || typeof value !== "object" || Array.isArray(value)) {
+    throw new Error("Canonical MCP binding configuration is invalid");
   }
-  if (!persisted && required) {
-    throw new Error("Canonical MCP device identity is unavailable");
+  const deviceId = (value as Record<string, unknown>).deviceId;
+  if (typeof deviceId !== "string") {
+    throw new Error("Canonical MCP binding device identity is invalid");
   }
-  return persisted;
+  assertId(deviceId, "device id");
+  return deviceId;
+}
+
+function resolveWriteDeviceId(explicit: string | undefined): string {
+  const deviceId = explicit ?? localDeviceId();
+  assertId(deviceId, "device id");
+  return deviceId;
 }
 
 function listBundlePaths(): string[] {
@@ -133,12 +152,7 @@ function listBundlePaths(): string[] {
   const entries = fs.readdirSync(root, { withFileTypes: true });
   const bundlePaths = entries.flatMap((entry) => {
     if (entry.name.startsWith(".")) return [];
-    if (entry.name === "market-sources.json") {
-      if (!entry.isFile() || entry.isSymbolicLink()) {
-        throw new Error("Canonical MCP market source registry path is unsafe");
-      }
-      return [];
-    }
+    if (isCoexistingMcpRootFile(entry)) return [];
     assertId(entry.name, "resource path");
     if (!entry.isDirectory() || entry.isSymbolicLink()) {
       throw new Error("Canonical MCP resource path is unsafe");
@@ -161,18 +175,30 @@ function hasSecretReferences(resource: ReadMcpServerResourceResult): boolean {
 
 function requireSecretReader(
   resource: ReadMcpServerResourceResult,
-  options: CanonicalMcpLibraryOptions,
+  options: CanonicalMcpLibraryReadOptions,
 ): (ref: string) => string | null {
   if (!hasSecretReferences(resource)) return () => null;
   if (!options.secretStore) {
+    if (options.secretReadMode === "redacted") {
+      return () => MCP_REDACTED_VALUE;
+    }
     throw new Error(
       "Canonical MCP credentials require the device-bound secret store",
     );
   }
+  if (options.secretReadMode === "redacted") {
+    return (ref) => {
+      try {
+        return options.secretStore!.read(ref) ?? MCP_REDACTED_VALUE;
+      } catch {
+        return MCP_REDACTED_VALUE;
+      }
+    };
+  }
   return (ref) => options.secretStore!.read(ref);
 }
 
-function loadServers(options: CanonicalMcpLibraryOptions): LoadedServer[] {
+function loadServers(options: CanonicalMcpLibraryReadOptions): LoadedServer[] {
   return listBundlePaths()
     .map((bundlePath): LoadedServer => {
       const resource = readMcpServerResourceBundle(bundlePath);
@@ -198,18 +224,24 @@ function readBindings(
   const filePath = bindingPath();
   if (!fs.existsSync(filePath)) return [];
   const stats = fs.lstatSync(filePath);
-  if (!stats.isFile() || stats.isSymbolicLink()) {
+  if (
+    !stats.isFile() ||
+    stats.isSymbolicLink() ||
+    stats.size > MAX_BINDING_BYTES
+  ) {
     throw new Error("Canonical MCP binding path is unsafe");
   }
-  const deviceId = readDeviceId(options.deviceId, true)!;
-  return parseMcpBindingConfigDocument(fs.readFileSync(filePath, "utf8"), {
+  const content = fs.readFileSync(filePath, "utf8");
+  const deviceId = options.deviceId ?? readEmbeddedBindingDeviceId(content);
+  assertId(deviceId, "device id");
+  return parseMcpBindingConfigDocument(content, {
     expectedDeviceId: deviceId,
     knownServerIds,
   }).bindings;
 }
 
 export function readCanonicalMcpLibrary(
-  options: CanonicalMcpLibraryOptions = {},
+  options: CanonicalMcpLibraryReadOptions = {},
 ): McpLibraryFile {
   recoverCanonicalEntryPublication(getUserDataPath(), OPERATION_KEY);
   const loaded = loadServers(options);
@@ -269,7 +301,12 @@ export function writeCanonicalMcpLibrary(
   options: CanonicalMcpLibraryOptions = {},
 ): void {
   recoverCanonicalEntryPublication(getUserDataPath(), OPERATION_KEY);
-  const loaded = loadServers(options);
+  const strictOptions: CanonicalMcpLibraryOptions = {
+    deviceId: options.deviceId,
+    secretStore: options.secretStore,
+    injectPublicationFailure: options.injectPublicationFailure,
+  };
+  const loaded = loadServers(strictOptions);
   const previous = new Map(loaded.map((entry) => [entry.hydrated.id, entry]));
   const next = new Map<string, McpServerConfig>();
   for (const server of library.servers) {
@@ -278,7 +315,7 @@ export function writeCanonicalMcpLibrary(
       throw new Error("Canonical MCP server id is duplicate");
     next.set(server.id, server);
   }
-  const deviceId = readDeviceId(options.deviceId, true)!;
+  const deviceId = resolveWriteDeviceId(options.deviceId);
   const mutations: CanonicalEntryMutation[] = [];
   const extractedSecrets: ExtractedMcpSecret[] = [];
   const retainedRefs = new Set<string>();
@@ -291,7 +328,7 @@ export function writeCanonicalMcpLibrary(
     }
     const currentVersion = (current?.resource.currentVersion ?? 0) + 1;
     const versions = [
-      ...(current ? hydrateVersions(current, options) : []),
+      ...(current ? hydrateVersions(current, strictOptions) : []),
       {
         version: currentVersion,
         server,
@@ -333,10 +370,10 @@ export function writeCanonicalMcpLibrary(
   });
   const requiresSecretStore =
     loaded.some(({ resource }) => hasSecretReferences(resource)) ||
-    [...next.values()].some(
-      (server) =>
-        Object.keys(server.env ?? {}).length > 0 ||
-        Object.keys(server.headers ?? {}).length > 0,
+    [...next.values()].some((server) =>
+      [server.env, server.headers].some((entries) =>
+        Object.values(entries ?? {}).some((value) => value.length > 0),
+      ),
     );
   if (options.secretStore) {
     const secretStore = options.secretStore;
@@ -360,7 +397,7 @@ export function writeCanonicalMcpLibrary(
     entries: mutations,
     injectFailure: options.injectPublicationFailure,
     verify() {
-      const restored = readCanonicalMcpLibrary(options);
+      const restored = readCanonicalMcpLibrary(strictOptions);
       if (
         stableJson(restored.servers) !==
           stableJson(

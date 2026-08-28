@@ -123,6 +123,17 @@ function assertId(value: unknown, label: string): asserts value is string {
   }
 }
 
+function assertBindingId(value: unknown): asserts value is string {
+  if (
+    typeof value !== "string" ||
+    !value ||
+    Buffer.byteLength(value, "utf8") > 4096 ||
+    /[\u0000-\u001f\u007f]/u.test(value)
+  ) {
+    throw new Error("MCP resource binding id is invalid");
+  }
+}
+
 function assertString(value: unknown, label: string): asserts value is string {
   if (typeof value !== "string")
     throw new Error(`MCP resource ${label} must be a string`);
@@ -269,7 +280,10 @@ function validateServer(
   const headers = validateStringMap(value.headers, "headers");
   const envRefs = validateStringMap(value.envRefs, "envRefs");
   const headerRefs = validateStringMap(value.headerRefs, "headerRefs");
-  if (!allowSecrets && (env !== undefined || headers !== undefined))
+  const containsLiteralCredential = [env, headers].some((entries) =>
+    Object.values(entries ?? {}).some((item) => item.length > 0),
+  );
+  if (!allowSecrets && containsLiteralCredential)
     throw new Error("MCP resource cannot contain literal credentials");
   if (value.transport === "stdio" && !String(value.command ?? "").trim())
     throw new Error("MCP resource stdio server requires command");
@@ -320,12 +334,21 @@ function extractSecrets(
   const references: McpResourceSecretReferences = { env: {}, headers: {} };
   const secrets: ExtractedMcpSecret[] = [];
   for (const field of ["env", "headers"] as const) {
+    const placeholders: Record<string, string> = {};
     for (const [key, value] of Object.entries(server[field] ?? {})) {
+      if (value.length === 0) {
+        placeholders[key] = value;
+        continue;
+      }
       const ref = secretRef(server.id, version, field, key);
       references[field][key] = ref;
       secrets.push({ ref, field, key, value, version });
     }
-    delete portable[field];
+    if (Object.keys(placeholders).length > 0) {
+      portable[field] = placeholders;
+    } else {
+      delete portable[field];
+    }
   }
   return { server: portable, references, secrets };
 }
@@ -669,7 +692,7 @@ export async function hydrateMcpServerResourceSecrets(
 ): Promise<McpServerConfig> {
   const hydrated = structuredClone(resource.server);
   for (const field of ["env", "headers"] as const) {
-    const values: Record<string, string> = {};
+    const values: Record<string, string> = { ...hydrated[field] };
     for (const [key, ref] of Object.entries(resource.secretReferences[field])) {
       const value = await readSecret(ref);
       if (value === null) throw new Error(`missing MCP secret: ${ref}`);
@@ -686,7 +709,7 @@ export function hydrateMcpServerResourceSecretsSync(
 ): McpServerConfig {
   const hydrated = structuredClone(resource.server);
   for (const field of ["env", "headers"] as const) {
-    const values: Record<string, string> = {};
+    const values: Record<string, string> = { ...hydrated[field] };
     for (const [key, ref] of Object.entries(resource.secretReferences[field])) {
       const value = readSecret(ref);
       if (value === null) throw new Error(`missing MCP secret: ${ref}`);
@@ -703,7 +726,7 @@ export function hydrateMcpServerVersionSecretsSync(
 ): McpServerConfig {
   const hydrated = structuredClone(version.server);
   for (const field of ["env", "headers"] as const) {
-    const values: Record<string, string> = {};
+    const values: Record<string, string> = { ...hydrated[field] };
     for (const [key, ref] of Object.entries(version.secretReferences[field])) {
       const value = readSecret(ref);
       if (value === null) throw new Error(`missing MCP secret: ${ref}`);
@@ -747,7 +770,9 @@ function validateBinding(
   knownServerIds: ReadonlySet<string>,
 ): McpTargetBinding {
   if (!isRecord(value)) throw new Error("MCP binding is invalid");
-  assertId(value.id, "binding id");
+  // Binding ids are opaque keys derived from target + scope + absolute path.
+  // Unlike resource ids, valid persisted values therefore contain separators.
+  assertBindingId(value.id);
   if (!Array.isArray(value.serverIds) || value.serverIds.length === 0)
     throw new Error("MCP binding serverIds are invalid");
   const serverIds = value.serverIds.map((serverId) => {

@@ -191,11 +191,38 @@ jobs:
             if [ "${{ matrix.platform }}" = "win" ]; then
               pnpm vite build && pnpm electron-builder --config electron-builder.config.cjs --win --${{ matrix.arch }} --publish never
             elif [ "${{ matrix.platform }}" = "mac" ]; then
-              MAC_SIGN_FLAG=""
-              if [ "$MAC_SIGNED" = "true" ]; then
-                MAC_SIGN_FLAG="PROMPTHUB_MAC_RELEASE_SIGN=true"
-              fi
-              pnpm vite build && env $MAC_SIGN_FLAG pnpm electron-builder --config electron-builder.config.cjs --mac --${{ matrix.arch }} --publish never
+              pnpm vite build
+
+              MAC_PACKAGE_RETRY_LIMIT=3
+              MAC_PACKAGE_RETRY_DELAY_SECONDS=60
+              package_attempt=1
+              while [ "$package_attempt" -le "$MAC_PACKAGE_RETRY_LIMIT" ]; do
+                package_log="${RUNNER_TEMP}/prompthub-mac-package-${{ matrix.arch }}-${package_attempt}.log"
+                set +e
+                PROMPTHUB_MAC_RELEASE_SIGN="$MAC_SIGNED" pnpm electron-builder --config electron-builder.config.cjs --mac --${{ matrix.arch }} --publish never 2>&1 | tee "$package_log"
+                package_status=${PIPESTATUS[0]}
+                set -e
+
+                if [ "$package_status" -eq 0 ]; then
+                  break
+                fi
+
+                retry_reason=""
+                if grep -Fq "The timestamp service is not available" "$package_log"; then
+                  retry_reason="Apple timestamp service unavailable"
+                elif grep -Fq "Could not find base64 encoded ticket" "$package_log" || grep -Fq "Failed to staple your application with code: 65" "$package_log"; then
+                  retry_reason="Apple notarization ticket not yet available"
+                fi
+
+                if [ "$package_attempt" -ge "$MAC_PACKAGE_RETRY_LIMIT" ] || [ -z "$retry_reason" ]; then
+                  exit "$package_status"
+                fi
+
+                echo "::warning::${retry_reason}; retrying macOS packaging in ${MAC_PACKAGE_RETRY_DELAY_SECONDS}s."
+                sleep "$MAC_PACKAGE_RETRY_DELAY_SECONDS"
+                find dist -maxdepth 1 -type d -name 'mac*' -exec rm -rf {} +
+                package_attempt=$((package_attempt + 1))
+              done
             fi
           else
             pnpm electron:build:${{ matrix.platform }}
@@ -210,6 +237,12 @@ jobs:
           APPLE_ID: ${{ matrix.platform == 'mac' && secrets.APPLE_ID || '' }}
           APPLE_APP_SPECIFIC_PASSWORD: ${{ matrix.platform == 'mac' && secrets.APPLE_APP_SPECIFIC_PASSWORD || '' }}
           APPLE_TEAM_ID: ${{ matrix.platform == 'mac' && secrets.APPLE_TEAM_ID || '' }}
+
+      - name: Run packaged Windows x64 two-launch upgrade startup smoke
+        if: matrix.platform == 'win' && matrix.arch == 'x64'
+        shell: pwsh
+        working-directory: apps/desktop
+        run: node --experimental-strip-types scripts/smoke-windows-packaged-startup.mts dist/win-unpacked/PromptHub.exe
 
       - name: Verify macOS app architecture
         if: matrix.platform == 'mac' && matrix.arch != ''

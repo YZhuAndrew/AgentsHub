@@ -7,8 +7,8 @@ file manually. Run the generator after adding, moving, or archiving a change.
 
 | State | Count |
 | --- | ---: |
-| Active | 54 |
-| Archived | 219 |
+| Active | 31 |
+| Archived | 253 |
 | Legacy | 1 |
 
 ## Active
@@ -17,57 +17,34 @@ file manually. Run the generator after adding, moving, or archiving a change.
 | --- | --- | --- |
 | `agent-management-workbench` | active | `spec/changes/active/agent-management-workbench/` |
 | `agent-provider-protocol-bridge` | active | `spec/changes/active/agent-provider-protocol-bridge/` |
-| `app-shell-left-rail` | in progress | `spec/changes/active/app-shell-left-rail/` |
 | `brand-agentshub-prompthub-replacement` | active | `spec/changes/active/brand-agentshub-prompthub-replacement/` |
 | `canonical-inventory-os-metadata-tolerance` | active | `spec/changes/active/canonical-inventory-os-metadata-tolerance/` |
 | `cloud-account-store-client` | active | `spec/changes/active/cloud-account-store-client/` |
-| `cloud-collaborative-prompt-sharing` | active | `spec/changes/active/cloud-collaborative-prompt-sharing/` |
 | `desktop-arch-trim-mac-arm64-win-x64` | active | `spec/changes/active/desktop-arch-trim-mac-arm64-win-x64/` |
-| `desktop-frontend-animation-system` | active | `spec/changes/active/desktop-frontend-animation-system/` |
-| `desktop-frontend-perf-tuneup` | active | `spec/changes/active/desktop-frontend-perf-tuneup/` |
-| `desktop-home-layout-controls` | active | `spec/changes/active/desktop-home-layout-controls/` |
 | `desktop-image-generation-workbench` | active | `spec/changes/active/desktop-image-generation-workbench/` |
 | `desktop-issue-192-copy-action-parity` | active | `spec/changes/active/desktop-issue-192-copy-action-parity/` |
-| `desktop-prompt-context-move` | active | `spec/changes/active/desktop-prompt-context-move/` |
 | `desktop-prompt-list-projection` | active | `spec/changes/active/desktop-prompt-list-projection/` |
-| `desktop-renderer-ui-test-coverage` | active | `spec/changes/active/desktop-renderer-ui-test-coverage/` |
-| `desktop-skill-ui-size-performance` | active | `spec/changes/active/desktop-skill-ui-size-performance/` |
-| `desktop-update-dialog-polish` | active | `spec/changes/active/desktop-update-dialog-polish/` |
-| `desktop-workspace-live-refresh` | active | `spec/changes/active/desktop-workspace-live-refresh/` |
-| `git-backup-transports` | active | `spec/changes/active/git-backup-transports/` |
+| `desktop-upgrade-snapshot-lock-recovery` | active | `spec/changes/active/desktop-upgrade-snapshot-lock-recovery/` |
 | `grok-build-platform-support` | active | `spec/changes/active/grok-build-platform-support/` |
-| `homepage-changelog-route-retirement` | active | `spec/changes/active/homepage-changelog-route-retirement/` |
+| `infistar-sponsor-promotion` | active | `spec/changes/active/infistar-sponsor-promotion/` |
 | `legacy-upgrade-recovery-audit` | active | `spec/changes/active/legacy-upgrade-recovery-audit/` |
-| `macos-developer-id-signing` | active | `spec/changes/active/macos-developer-id-signing/` |
-| `marketplace-expansion` | active | `spec/changes/active/marketplace-expansion/` |
 | `mcp-version-history-and-projection-safety` | active | `spec/changes/active/mcp-version-history-and-projection-safety/` |
-| `mobile-app-shell` | active | `spec/changes/active/mobile-app-shell/` |
 | `mobile-prompt-persistence-hardening` | release-pending | `spec/changes/active/mobile-prompt-persistence-hardening/` |
-| `mobile-webdav-distribution` | active | `spec/changes/active/mobile-webdav-distribution/` |
-| `official-cloud-backup-and-saas-platform` | implemented | `spec/changes/active/official-cloud-backup-and-saas-platform/` |
-| `platform-workbench-prototype` | in progress | `spec/changes/active/platform-workbench-prototype/` |
 | `plugin-issue-190-multi-native-manifests` | active | `spec/changes/active/plugin-issue-190-multi-native-manifests/` |
 | `plugin-management` | active | `spec/changes/active/plugin-management/` |
-| `project-skill-management` | in progress | `spec/changes/active/project-skill-management/` |
-| `prompt-workspace-completion` | active | `spec/changes/active/prompt-workspace-completion/` |
 | `r2-direct-downloads` | active | `spec/changes/active/r2-direct-downloads/` |
-| `readme-screenshots-v0-5-6` | active | `spec/changes/active/readme-screenshots-v0-5-6/` |
 | `release-0-8-3-prep` | active | `spec/changes/active/release-0-8-3-prep/` |
-| `republish-0-5-9-20260714` | active | `spec/changes/active/republish-0-5-9-20260714/` |
 | `risk-aware-verification-harness` | active | `spec/changes/active/risk-aware-verification-harness/` |
-| `rules-agent-source-matrix` | active | `spec/changes/active/rules-agent-source-matrix/` |
 | `rules-issue-193-missing-project-reconciliation` | active | `spec/changes/active/rules-issue-193-missing-project-reconciliation/` |
 | `runtime-perf-optimizations` | active | `spec/changes/active/runtime-perf-optimizations/` |
 | `self-hosted-skill-sync-reliability` | active | `spec/changes/active/self-hosted-skill-sync-reliability/` |
 | `skill-batch-import-zip-and-multi-url` | active | `spec/changes/active/skill-batch-import-zip-and-multi-url/` |
-| `skill-uninstall-lifecycle` | active | `spec/changes/active/skill-uninstall-lifecycle/` |
 | `skills-issue-194-shared-global-target` | active | `spec/changes/active/skills-issue-194-shared-global-target/` |
 | `startup-db-integrity-consolidation` | active | `spec/changes/active/startup-db-integrity-consolidation/` |
 | `sync-issue-191-safety-report-contract` | active | `spec/changes/active/sync-issue-191-safety-report-contract/` |
 | `update-channel-hardening` | active | `spec/changes/active/update-channel-hardening/` |
 | `web-agent-service-parity` | active | `spec/changes/active/web-agent-service-parity/` |
 | `web-sync-contract-completion` | active | `spec/changes/active/web-sync-contract-completion/` |
-| `windows-code-signing-and-reputation` | active | `spec/changes/active/windows-code-signing-and-reputation/` |
 | `workspace-sync-incremental` | active | `spec/changes/active/workspace-sync-incremental/` |
 
 ## Archived
@@ -292,6 +269,40 @@ file manually. Run the generator after adding, moving, or archiving a change.
 | `2026-08-16-skill-canonical-import-container-collision` | archived | `spec/changes/archive/2026/08/2026-08-16-skill-canonical-import-container-collision/` |
 | `2026-08-16-skill-git-clone-resilience` | archived | `spec/changes/archive/2026/08/2026-08-16-skill-git-clone-resilience/` |
 | `2026-08-16-skill-private-github-repo-import` | archived | `spec/changes/archive/2026/08/2026-08-16-skill-private-github-repo-import/` |
+| `2026-08-18-active-change-lifecycle-and-line-limit-convergence` | archived | `spec/changes/archive/2026/08/2026-08-18-active-change-lifecycle-and-line-limit-convergence/` |
+| `2026-08-18-app-shell-left-rail` | archived | `spec/changes/archive/2026/08/2026-08-18-app-shell-left-rail/` |
+| `2026-08-18-cloud-collaborative-prompt-sharing` | archived | `spec/changes/archive/2026/08/2026-08-18-cloud-collaborative-prompt-sharing/` |
+| `2026-08-18-desktop-frontend-animation-system` | archived | `spec/changes/archive/2026/08/2026-08-18-desktop-frontend-animation-system/` |
+| `2026-08-18-desktop-frontend-perf-tuneup` | archived | `spec/changes/archive/2026/08/2026-08-18-desktop-frontend-perf-tuneup/` |
+| `2026-08-18-desktop-home-layout-controls` | archived | `spec/changes/archive/2026/08/2026-08-18-desktop-home-layout-controls/` |
+| `2026-08-18-desktop-prompt-context-move` | archived | `spec/changes/archive/2026/08/2026-08-18-desktop-prompt-context-move/` |
+| `2026-08-18-desktop-renderer-ui-test-coverage` | archived | `spec/changes/archive/2026/08/2026-08-18-desktop-renderer-ui-test-coverage/` |
+| `2026-08-18-desktop-skill-ui-size-performance` | archived | `spec/changes/archive/2026/08/2026-08-18-desktop-skill-ui-size-performance/` |
+| `2026-08-18-desktop-update-dialog-polish` | archived | `spec/changes/archive/2026/08/2026-08-18-desktop-update-dialog-polish/` |
+| `2026-08-18-desktop-workspace-live-refresh` | archived | `spec/changes/archive/2026/08/2026-08-18-desktop-workspace-live-refresh/` |
+| `2026-08-18-git-backup-transports` | archived | `spec/changes/archive/2026/08/2026-08-18-git-backup-transports/` |
+| `2026-08-18-homepage-changelog-route-retirement` | archived | `spec/changes/archive/2026/08/2026-08-18-homepage-changelog-route-retirement/` |
+| `2026-08-18-local-resource-device-identity` | archived | `spec/changes/archive/2026/08/2026-08-18-local-resource-device-identity/` |
+| `2026-08-18-macos-developer-id-signing` | archived | `spec/changes/archive/2026/08/2026-08-18-macos-developer-id-signing/` |
+| `2026-08-18-macos-timestamp-retry` | archived | `spec/changes/archive/2026/08/2026-08-18-macos-timestamp-retry/` |
+| `2026-08-18-marketplace-expansion` | archived | `spec/changes/archive/2026/08/2026-08-18-marketplace-expansion/` |
+| `2026-08-18-mobile-app-shell` | archived | `spec/changes/archive/2026/08/2026-08-18-mobile-app-shell/` |
+| `2026-08-18-mobile-webdav-distribution` | archived | `spec/changes/archive/2026/08/2026-08-18-mobile-webdav-distribution/` |
+| `2026-08-18-official-cloud-backup-and-saas-platform` | archived | `spec/changes/archive/2026/08/2026-08-18-official-cloud-backup-and-saas-platform/` |
+| `2026-08-18-platform-workbench-prototype` | archived | `spec/changes/archive/2026/08/2026-08-18-platform-workbench-prototype/` |
+| `2026-08-18-project-skill-management` | archived | `spec/changes/archive/2026/08/2026-08-18-project-skill-management/` |
+| `2026-08-18-prompt-workspace-completion` | archived | `spec/changes/archive/2026/08/2026-08-18-prompt-workspace-completion/` |
+| `2026-08-18-react-type-workspace-boundary` | archived | `spec/changes/archive/2026/08/2026-08-18-react-type-workspace-boundary/` |
+| `2026-08-18-readme-screenshots-v0-5-6` | archived | `spec/changes/archive/2026/08/2026-08-18-readme-screenshots-v0-5-6/` |
+| `2026-08-18-rules-agent-source-matrix` | archived | `spec/changes/archive/2026/08/2026-08-18-rules-agent-source-matrix/` |
+| `2026-08-18-skill-uninstall-lifecycle` | archived | `spec/changes/archive/2026/08/2026-08-18-skill-uninstall-lifecycle/` |
+| `2026-08-18-windows-code-signing-and-reputation` | archived | `spec/changes/archive/2026/08/2026-08-18-windows-code-signing-and-reputation/` |
+| `2026-08-19-macos-notary-ticket-propagation-retry` | archived | `spec/changes/archive/2026/08/2026-08-19-macos-notary-ticket-propagation-retry/` |
+| `2026-08-19-republish-0-5-9-20260714` | archived | `spec/changes/archive/2026/08/2026-08-19-republish-0-5-9-20260714/` |
+| `2026-08-19-windows-packaged-upgrade-startup-gate` | archived | `spec/changes/archive/2026/08/2026-08-19-windows-packaged-upgrade-startup-gate/` |
+| `2026-08-20-database-resource-lifecycle-hardening` | archived | `spec/changes/archive/2026/08/2026-08-20-database-resource-lifecycle-hardening/` |
+| `2026-08-20-windows-canonical-authority-second-launch` | archived | `spec/changes/archive/2026/08/2026-08-20-windows-canonical-authority-second-launch/` |
+| `2026-08-21-skill-package-canonical-finalization` | archived | `spec/changes/archive/2026/08/2026-08-21-skill-package-canonical-finalization/` |
 | `2026-08-24-canonical-inventory-trash-tolerance` | archived | `spec/changes/archive/2026/08/2026-08-24-canonical-inventory-trash-tolerance/` |
 
 ## Legacy

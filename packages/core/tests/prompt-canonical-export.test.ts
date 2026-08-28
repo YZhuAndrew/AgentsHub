@@ -200,10 +200,7 @@ describe("prompt canonical export", () => {
 
     materializePromptCanonicalGraph(target, {
       prompts: [parentPrompt, childPrompt],
-      promptVersions: [
-        version(parentPrompt.id),
-        version(childPrompt.id),
-      ],
+      promptVersions: [version(parentPrompt.id), version(childPrompt.id)],
       folders: [parentFolder, childFolder],
       promptRelations: [],
       outputFormatItems: [],
@@ -383,6 +380,11 @@ describe("prompt canonical export", () => {
       "utf8",
     );
     fs.mkdirSync(path.join(target, "prompthub.db.lock"));
+    const migrationIntentPath = path.join(
+      target,
+      "prompthub.db.migration-intent.json",
+    );
+    fs.writeFileSync(migrationIntentPath, "{}\n", "utf8");
 
     expect(readPromptCanonicalGraph(target).snapshot.prompts).toHaveLength(1);
 
@@ -390,6 +392,13 @@ describe("prompt canonical export", () => {
     fs.writeFileSync(clientsPath, "not a directory", "utf8");
     expect(() => readPromptCanonicalGraph(target)).toThrow(
       /database coordination path is invalid/u,
+    );
+
+    fs.rmSync(clientsPath);
+    fs.rmSync(migrationIntentPath);
+    fs.mkdirSync(migrationIntentPath);
+    expect(() => readPromptCanonicalGraph(target)).toThrow(
+      /database migration intent path is invalid/u,
     );
   });
 
@@ -647,5 +656,33 @@ describe("prompt canonical export", () => {
       /destination already exists/,
     );
     expect(originalExists(racePath)).toBe(false);
+  });
+
+  it("uses a bounded sibling stage for long UUID-bearing catalog destinations", () => {
+    const root = createRoot();
+    const target = path.join(root, "canonical-data");
+    materializePromptCanonicalGraph(target, {
+      prompts: [prompt("prompt-1")],
+      promptVersions: [version("prompt-1")],
+      folders: [],
+      promptRelations: [],
+      outputFormatItems: [],
+    });
+    const destinationBasename = `catalog-${"a".repeat(96)}-123e4567-e89b-12d3-a456-426614174000.db`;
+    const databasePath = path.join(root, destinationBasename);
+    const originalRename = fs.renameSync.bind(fs);
+    let stagedPath: string | undefined;
+    vi.spyOn(fs, "renameSync").mockImplementation((source, destination) => {
+      stagedPath = String(source);
+      return originalRename(source, destination);
+    });
+
+    expect(
+      stagePromptCanonicalDatabase(target, databasePath).databasePath,
+    ).toBe(databasePath);
+    expect(stagedPath).toBeDefined();
+    expect(path.dirname(stagedPath!)).toBe(path.dirname(databasePath));
+    expect(path.basename(stagedPath!).length).toBeLessThanOrEqual(64);
+    expect(path.basename(stagedPath!)).not.toContain(destinationBasename);
   });
 });

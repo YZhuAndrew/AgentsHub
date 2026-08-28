@@ -1,5 +1,10 @@
 # Implementation
 
+## Status
+
+Completed and converged. The 2026-08-18 lifecycle audit found no remaining
+task, review gate, release gate, or change-owned worktree edit.
+
 ## Shipped
 
 - Added shell-aware command discovery in `apps/desktop/src/main/services/cli-installer.ts`.
@@ -23,10 +28,10 @@
 
 ## Synced Docs
 
-- `spec/changes/active/cli-install-manual-fallback/proposal.md`
-- `spec/changes/active/cli-install-manual-fallback/design.md`
-- `spec/changes/active/cli-install-manual-fallback/specs/desktop/spec.md`
-- `spec/changes/active/cli-install-manual-fallback/tasks.md`
+- `spec/changes/archive/2026/08/2026-08-18-cli-install-manual-fallback/proposal.md`
+- `spec/changes/archive/2026/08/2026-08-18-cli-install-manual-fallback/design.md`
+- `spec/changes/archive/2026/08/2026-08-18-cli-install-manual-fallback/specs/desktop/spec.md`
+- `spec/changes/archive/2026/08/2026-08-18-cli-install-manual-fallback/tasks.md`
 
 ## Follow-ups
 

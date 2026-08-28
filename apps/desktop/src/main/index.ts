@@ -1,10 +1,8 @@
 import {
   app,
   BrowserWindow,
-  shell,
   ipcMain,
   dialog,
-  Notification,
   Tray,
   Menu,
   nativeImage,
@@ -15,7 +13,6 @@ import {
 } from "electron";
 import {
   applyStorageRootChange,
-  createRendererPersistenceStore,
   getStorageDiagnostic,
   recoverJournaledStorageRestore,
   recoverPendingStorageRootChangeSync,
@@ -71,10 +68,6 @@ import {
   writeConfiguredDataPath,
 } from "./data-path";
 import {
-  registerDataPathChangeIpc,
-  scheduleAppRelaunch,
-} from "./data-path-change";
-import {
   configureRuntimePaths,
   getImagesDir,
   getGeneratedImagesDir,
@@ -103,6 +96,7 @@ import {
 } from "./services/data-layout-migration";
 import { listUpgradeBackups } from "./services/upgrade-backup";
 import { runUpgradeBackupStartupTasks } from "./services/upgrade-backup-startup";
+import * as packagedStartupSmokeProfile from "./testing/release-smoke-profile";
 import { performJournaledDatabaseRecovery } from "./services/journaled-database-recovery";
 import { registerPortableSnapshotIPC } from "./services/portable-snapshot-ipc";
 import {
@@ -111,16 +105,18 @@ import {
   verifyRestoredStorageRoot,
 } from "./services/storage-database-inspection";
 import {
+  buildCurrentCanonicalRecoveryCandidates,
+  compareRecoveryCandidates,
   buildDirectoryRecoveryCandidate,
   buildResidualLegacyRecoveryCandidate,
   buildStandaloneDbBackupCandidate,
   buildUpgradeBackupRecoveryCandidate,
+  findRecoveryCandidateByPath,
   listStandaloneDatabaseBackupFiles,
   previewRecoveryCandidate,
 } from "./services/recovery-candidates";
 import { getRecoveryCandidatePaths } from "./services/recovery-paths";
 import { logStartupEvent, scrubPath } from "./startup-log";
-import { openDirectoryPath } from "./shell-open-path";
 import { shouldOpenStartupDevTools } from "./devtools-policy";
 import { handleExternalWindowOpen } from "./external-links";
 import { resolveLocalMediaProtocolPath } from "./local-media-protocol";
@@ -131,11 +127,16 @@ import { handleLegacyDesktopCliInvocation } from "./legacy-cli-invocation";
 import { getTrayMenuLabels } from "./tray-menu";
 import type { AgentProviderRuntime } from "./services/agent-provider-runtime";
 import { handleAgentProviderTraySelection } from "./services/agent-provider-tray-handler";
-import { createDefaultAgentUsagePopoverWindowController } from "./agent-usage-popover-window";
+import { agentUsageService } from "./services/agent-usage-runtime";
 import { startAgentDeepLinkRouting } from "./agent-deep-link-router";
 import { ensureCanonicalStorageAuthorityOnStartup } from "./services/canonical-storage-startup";
 import { createMcpResourceSecretStore } from "./services/mcp-resource-secret-store";
-
+import { performSelectedCanonicalRecovery } from "./services/canonical-storage-recovery";
+import { registerDataPathChangeIPC } from "./services/data-path-change-ipc";
+import { registerWindowControlIPC } from "./ipc/window-control.ipc";
+import { registerNativeShellIPC } from "./ipc/native-shell.ipc";
+import { readRendererSettingsWithAIRecovery } from "./services/renderer-ai-config-recovery";
+import { reconcileManagedSkillSymlinksOnStartup } from "./services/skill-platform-symlink-startup";
 let mainWindow: BrowserWindow | null = null;
 let minimizeToTray = false;
 let showTrayIcon = false;
@@ -155,10 +156,10 @@ let isDebugMode = false;
 async function applyStoredNetworkProxySettings(
   db: Database.Database,
 ): Promise<void> {
-  const canonical = createRendererPersistenceStore({
-    rootPath: getUserDataPath(),
+  const canonical = await readRendererSettingsWithAIRecovery({
+    activeRoot: getUserDataPath(),
     encryption: safeStorage,
-  }).readHydratedStateSync();
+  });
   if (canonical.migrationComplete) {
     await applyNetworkProxySettings(canonical.settings.networkProxy);
     return;
@@ -240,9 +241,30 @@ protocol.registerSchemesAsPrivileged([
     },
   },
 ]);
-
 const isE2E = isE2EEnabled();
 const isLegacyCliInvocation = process.argv.includes("--cli");
+const packagedStartupSmoke =
+  packagedStartupSmokeProfile.resolvePackagedStartupSmokeSetup({
+    env: process.env,
+    isPackaged: app.isPackaged,
+    platform: process.platform,
+    onExit: () => setImmediate(() => app.quit()),
+    logMigration: (status) =>
+      logStartupEvent({
+        event: "startup:renderer_persistence_migration",
+        status,
+      }),
+  });
+if (packagedStartupSmoke.appDataPath) {
+  fs.mkdirSync(packagedStartupSmoke.appDataPath, { recursive: true });
+  const stats = fs.lstatSync(packagedStartupSmoke.appDataPath);
+  if (!stats.isDirectory() || stats.isSymbolicLink()) {
+    throw new Error(
+      "Packaged startup smoke AppData must be a regular directory",
+    );
+  }
+  app.setPath("appData", packagedStartupSmoke.appDataPath);
+}
 configureE2ETestProfile();
 if (!isE2E) {
   app.setName("AgentsHub"); // dev mode: show AgentsHub instead of Electron; userData pinned to PromptHub below
@@ -290,8 +312,6 @@ const dispatchFromTray = (command: AppCommand) =>
     sendCommand: (pendingCommand) =>
       sendToMainWindow(IPC_CHANNELS.APP_COMMAND, pendingCommand),
   });
-const agentUsagePopoverController =
-  createDefaultAgentUsagePopoverWindowController(isDev);
 const trayController = createTrayController({
   agentManagementEnabled: true,
   buildMenu: (template) => Menu.buildFromTemplate(template),
@@ -305,6 +325,8 @@ const trayController = createTrayController({
   isDev,
   loadAgentProviderGroups: () =>
     agentProviderRuntime?.trayService.listGroups() ?? Promise.resolve([]),
+  loadAgentUsage: (agentId, options) =>
+    agentUsageService.getUsage(agentId, options),
   onAgentProviderProfile: (agentId, profileId) => {
     const runtime = agentProviderRuntime;
     if (!runtime) return;
@@ -323,8 +345,6 @@ const trayController = createTrayController({
     });
   },
   onCommand: dispatchFromTray,
-  onOpenAgentUsage: () =>
-    void agentUsagePopoverController.show(trayController.getBounds()),
   onQuit: () => {
     isQuitting = true;
     app.quit();
@@ -338,6 +358,21 @@ const trayController = createTrayController({
   },
   platform: process.platform,
 });
+
+function registerDatabaseBoundIpc(database: Database.Database): void {
+  appDb = database;
+  registerAllIPC(
+    database,
+    (nextDb) => {
+      appDb = nextDb;
+    },
+    (runtime) => {
+      agentProviderRuntime = runtime;
+      void trayController.reloadAgentProviders();
+    },
+    packagedStartupSmoke.controller.onRendererPersistenceMigration,
+  );
+}
 
 const gotTheLock =
   isE2E || isLegacyCliInvocation ? true : app.requestSingleInstanceLock();
@@ -590,194 +625,45 @@ async function createWindow() {
   });
 }
 
-// Register window control IPC
-// 注册窗口控制 IPC
-ipcMain.on("window:minimize", () => {
-  mainWindow?.minimize();
-});
-
-ipcMain.on("window:maximize", () => {
-  if (mainWindow?.isMaximized()) {
-    mainWindow.unmaximize();
-  } else {
-    mainWindow?.maximize();
-  }
-});
-
-ipcMain.on("window:close", () => {
-  mainWindow?.close();
-});
-
-// Fullscreen control
-// 全屏控制
-ipcMain.on("window:enterFullscreen", () => {
-  mainWindow?.setFullScreen(true);
-});
-
-ipcMain.on("window:exitFullscreen", () => {
-  mainWindow?.setFullScreen(false);
-});
-
-ipcMain.handle("window:isFullscreen", () => {
-  return mainWindow?.isFullScreen() ?? false;
-});
-
-ipcMain.handle("window:isVisible", () => {
-  return mainWindow?.isVisible() ?? false;
-});
-
-ipcMain.on("window:toggleVisibility", () => {
-  if (mainWindow) {
-    toggleWindowForShowApp(mainWindow, emitWindowVisibility);
-  }
-});
-
-ipcMain.on("window:toggleFullscreen", () => {
-  if (mainWindow) {
-    mainWindow.setFullScreen(!mainWindow.isFullScreen());
-  }
-});
-
-// Configure auto launch on login
-ipcMain.on(
-  "app:setAutoLaunch",
-  (_event, enabled: boolean, minimizeOnLaunch?: boolean) => {
-    if (typeof enabled !== "boolean") {
-      console.error("app:setAutoLaunch requires enabled to be a boolean");
-      return;
-    }
-    const startHidden = enabled && minimizeOnLaunch === true;
-    // Pass `--hidden` as a launch arg so Windows (and any other platform where
-    // `openAsHidden` is not honored by the OS) can still detect that the app
-    // should start minimized (#115).
-    try {
-      app.setLoginItemSettings({
-        openAtLogin: enabled,
-        openAsHidden: startHidden,
-        args: startHidden ? ["--hidden"] : [],
-      });
-    } catch (error) {
-      // Never crash the main process from a settings toggle — this IPC is
-      // fire-and-forget from the renderer, so a structured error response
-      // is not available here. Log for support visibility.
-      console.error(
-        "app:setAutoLaunch failed to apply login item settings:",
-        error instanceof Error ? error.message : error,
-      );
-    }
-  },
-);
-
-ipcMain.handle(IPC_CHANNELS.APP_RELAUNCH, () => {
-  scheduleAppRelaunch();
-  return { success: true };
-});
-
-registerAppRuntimeIPC();
-
-// Configure minimize-to-tray behavior
-// 设置最小化到托盘
-ipcMain.on("app:setMinimizeToTray", (_event, enabled: boolean) => {
-  minimizeToTray = enabled;
-  if (enabled) {
-    createTray();
-  } else if (!showTrayIcon) {
-    destroyTray();
-  }
-});
-
-// Configure persistent status-bar icon (shown even while window is open)
-// 配置常驻状态栏图标（窗口打开时也显示）
-ipcMain.on("app:setShowTrayIcon", (_event, enabled: boolean) => {
-  showTrayIcon = enabled;
-  if (enabled) {
-    createTray();
-  } else if (!minimizeToTray) {
-    destroyTray();
-  }
-});
-
-// Set close action (Windows)
-// 设置关闭行为 (Windows)
-ipcMain.on(
-  "app:setCloseAction",
-  (_event, action: "ask" | "minimize" | "exit") => {
-    if (action !== "ask" && action !== "minimize" && action !== "exit") {
-      console.error(
-        "app:setCloseAction requires action to be 'ask', 'minimize', or 'exit'",
-      );
-      return;
-    }
+registerWindowControlIPC({
+  emitVisibility: emitWindowVisibility,
+  getWindow: () => mainWindow,
+  onCloseAction: (action) => {
     closeAction = action;
-    // Ensure tray exists when minimizing to tray
-    // 如果设置为最小化到托盘，确保托盘已创建
-    if (action === "minimize" && process.platform === "win32") {
-      createTray();
-    }
+    if (action === "minimize" && process.platform === "win32") createTray();
   },
-);
-
-// Set debug mode
-// 设置调试模式
-ipcMain.on("app:setDebugMode", (_event, enabled: boolean) => {
-  isDebugMode = enabled;
-});
-
-// Toggle DevTools
-// 切换开发者工具
-ipcMain.on("window:toggleDevTools", () => {
-  mainWindow?.webContents.toggleDevTools();
-});
-
-// Handle close dialog result
-// 处理关闭对话框结果
-ipcMain.on(
-  "window:closeDialogResult",
-  (_event, data: { action: "minimize" | "exit"; remember: boolean }) => {
-    if (!data || typeof data !== "object") {
-      console.error("window:closeDialogResult requires a non-null data object");
-      pendingCloseAction = false;
-      return;
-    }
-    if (data.action !== "minimize" && data.action !== "exit") {
-      console.error(
-        "window:closeDialogResult requires action to be 'minimize' or 'exit'",
-      );
-      pendingCloseAction = false;
-      return;
-    }
+  onCloseDialogCancel: () => {
     pendingCloseAction = false;
-
-    if (data.remember) {
-      closeAction = data.action;
-    }
-
-    if (data.action === "minimize") {
+  },
+  onCloseDialogResult: ({ action, remember }) => {
+    pendingCloseAction = false;
+    if (remember) closeAction = action;
+    if (action === "minimize") {
       mainWindow?.hide();
-      // Ensure tray exists
-      // 确保托盘已创建
       createTray();
     } else {
-      // Quit app
-      // 退出应用
       isQuitting = true;
       mainWindow?.close();
     }
   },
-);
-
-// User cancelled close dialog (do nothing; allow it to show again next time)
-// 用户关闭/取消了关闭对话框（不做任何动作，只允许下次再次弹出）
-ipcMain.on("window:closeDialogCancel", () => {
-  pendingCloseAction = false;
+  onDebugMode: (enabled) => {
+    isDebugMode = enabled;
+  },
+  onMinimizeToTray: (enabled) => {
+    minimizeToTray = enabled;
+    if (enabled) createTray();
+    else destroyTray();
+  },
+  scheduleRelaunch: () => scheduleAppRelaunch(),
 });
+
+registerAppRuntimeIPC();
 
 function createTray() {
   trayController.create();
 }
 
 function destroyTray() {
-  agentUsagePopoverController.destroy();
   trayController.destroy();
 }
 
@@ -866,19 +752,11 @@ ipcMain.handle("data:getStatus", () => {
   };
 });
 
-// Data recovery: check for recoverable databases at known locations
-// 数据恢复：在已知位置检查可恢复的数据库
 let cachedRecoveryResult: RecoveryCandidate[] | null = null;
 let transientRecoveryResult: RecoveryCandidate[] | null = null;
+let canonicalRecoveryRequired = false;
+let canonicalRecoveryReason: string | null = null;
 const RECOVERY_DISMISS_MARKER = ".recovery-dismissed";
-// Process-lifetime guard: we only allow performRecovery to trigger a relaunch
-// ONCE per app session. Historically a combination of auto-recovery in the
-// renderer + `app.relaunch() + app.quit()` here produced an instant restart
-// loop when the recovered data was still interpreted as empty on the next
-// boot (e.g. after an NSIS upgrade overwrote userData, or the copy silently
-// targeted a path that was cleared by bootstrapPromptWorkspace). Limiting to
-// one attempt per process ensures the worst case is a single pointless
-// restart, not an infinite loop.
 let recoveryAttemptedThisSession = false;
 
 ipcMain.handle(
@@ -904,23 +782,34 @@ ipcMain.handle(
 
     const currentPath = app.getPath("userData");
     const dismissMarkerPath = path.join(currentPath, RECOVERY_DISMISS_MARKER);
-    if (!ignoreDismissMarker && fs.existsSync(dismissMarkerPath)) {
+    if (
+      !canonicalRecoveryRequired &&
+      !ignoreDismissMarker &&
+      fs.existsSync(dismissMarkerPath)
+    ) {
       cachedRecoveryResult = [];
       transientRecoveryResult = null;
       return [];
     }
-
     const results: RecoveryCandidate[] = [];
+    if (canonicalRecoveryRequired) {
+      results.push(
+        ...buildCurrentCanonicalRecoveryCandidates(
+          currentPath,
+          getDatabasePath(),
+        ),
+      );
+    }
     const residualCandidate = buildResidualLegacyRecoveryCandidate(currentPath);
     if (residualCandidate) {
       results.push(residualCandidate);
     }
-
     const isDbEmpty = !!appDb && isDatabaseEmpty(appDb);
     // When the user explicitly requests a scan (ignoreDismissMarker: true) from
     // the Settings page, always scan all candidate paths regardless of DB state.
     // Without this, users whose DB has any data can never surface recovery candidates.
-    const shouldScanCandidates = isDbEmpty || ignoreDismissMarker;
+    const shouldScanCandidates =
+      canonicalRecoveryRequired || isDbEmpty || ignoreDismissMarker;
     const candidatePaths = getRecoveryCandidatePaths({
       currentPath,
       appDataPath: app.getPath("appData"),
@@ -993,17 +882,7 @@ ipcMain.handle(
           ) === index
         );
       })
-      .sort((a, b) => {
-        const timeA = a.lastModified ? new Date(a.lastModified).getTime() : 0;
-        const timeB = b.lastModified ? new Date(b.lastModified).getTime() : 0;
-        if (timeA !== timeB) {
-          return timeB - timeA;
-        }
-        if (a.promptCount !== b.promptCount) {
-          return b.promptCount - a.promptCount;
-        }
-        return b.folderCount + b.skillCount - (a.folderCount + a.skillCount);
-      });
+      .sort(compareRecoveryCandidates);
 
     logStartupEvent({
       event: "recovery:candidates_detected",
@@ -1065,10 +944,6 @@ ipcMain.handle("data:performRecovery", async (_event, sourcePath: string) => {
     return { success: false, error: "sourcePath is required" };
   }
 
-  // Session-level guard: refuse a second attempt in the same process. If the
-  // first attempt "succeeded" but the DB is still empty on next boot, the
-  // renderer would normally call us again; we must break the loop here rather
-  // than relaunch infinitely.
   if (recoveryAttemptedThisSession) {
     console.warn(
       "[Recovery] performRecovery called more than once in this session; refusing to relaunch again.",
@@ -1089,15 +964,33 @@ ipcMain.handle("data:performRecovery", async (_event, sourcePath: string) => {
     sourcePath: scrubPath(sourcePath),
     currentPath: scrubPath(app.getPath("userData")),
   });
-
   const currentPath = app.getPath("userData");
-
-  // Special case: sourcePath === currentPath means a partial data-layout
-  // migration left residual legacy entries in the current userData root.
-  // Re-run the migration in place rather than trying to copy the DB over itself.
-  //
-  // 特殊情况：sourcePath === currentPath 表示当前目录本身有迁移残留。
-  // 直接原地重跑迁移，而不是把 DB 复制到自身。
+  const selectedCandidate = findRecoveryCandidateByPath(
+    transientRecoveryResult ?? cachedRecoveryResult ?? [],
+    sourcePath,
+  );
+  if (
+    selectedCandidate?.sourceType === "current-file-workspace" ||
+    selectedCandidate?.sourceType === "current-canonical-db"
+  ) {
+    return performSelectedCanonicalRecovery(selectedCandidate.sourceType, {
+      activeRoot: currentPath,
+      sourceDatabasePath: getDatabasePath(),
+      sourcePath,
+      encryption: safeStorage,
+      scheduleRelaunch: scheduleAppRelaunch,
+      onSuccess: () => {
+        canonicalRecoveryRequired = false;
+        canonicalRecoveryReason = null;
+        cachedRecoveryResult = null;
+        transientRecoveryResult = null;
+      },
+      onFailure: () => {
+        recoveryAttemptedThisSession = false;
+        registerDatabaseBoundIpc(initDatabase());
+      },
+    });
+  }
   if (path.resolve(sourcePath) === path.resolve(currentPath)) {
     try {
       closeDatabase();
@@ -1120,6 +1013,7 @@ ipcMain.handle("data:performRecovery", async (_event, sourcePath: string) => {
       ) {
         recoveryAttemptedThisSession = false;
         cachedRecoveryResult = null;
+        registerDatabaseBoundIpc(initDatabase());
         return {
           success: false,
           error:
@@ -1149,6 +1043,8 @@ ipcMain.handle("data:performRecovery", async (_event, sourcePath: string) => {
       }, 500);
       return { success: true };
     } catch (retryErr) {
+      recoveryAttemptedThisSession = false;
+      registerDatabaseBoundIpc(initDatabase());
       const msg =
         retryErr instanceof Error ? retryErr.message : String(retryErr);
       logStartupEvent({
@@ -1159,7 +1055,6 @@ ipcMain.handle("data:performRecovery", async (_event, sourcePath: string) => {
     }
   }
 
-  // Close current database before overwriting
   closeDatabase();
 
   const result = await performJournaledDatabaseRecovery(
@@ -1168,15 +1063,8 @@ ipcMain.handle("data:performRecovery", async (_event, sourcePath: string) => {
   );
 
   if (result.success) {
-    // Clear cache so next check sees the recovered data
     cachedRecoveryResult = null;
     transientRecoveryResult = null;
-    // Write (not delete) the dismiss marker so the auto-recovery dialog does
-    // NOT reappear on the next boot after a successful recovery. The user
-    // already chose to restore; showing the dialog again would be confusing.
-    // They can still manually trigger a scan from Settings → Data if needed.
-    // 写入（而非删除）dismiss 标记，防止恢复成功重启后对话框再次弹出。
-    // 用户可以在「设置 → 数据」中手动触发扫描。
     try {
       fs.writeFileSync(
         path.join(currentPath, RECOVERY_DISMISS_MARKER),
@@ -1220,16 +1108,13 @@ ipcMain.handle("data:performRecovery", async (_event, sourcePath: string) => {
     };
   }
 
-  // If recovery failed, re-open the original database and allow another
-  // attempt (the user might select a different candidate).
   recoveryAttemptedThisSession = false;
   logStartupEvent({
     event: "recovery:failed",
     sourcePath: scrubPath(sourcePath),
     error: result.error,
   });
-  const db = initDatabase();
-  appDb = db;
+  registerDatabaseBoundIpc(initDatabase());
 
   return result;
 });
@@ -1251,66 +1136,37 @@ ipcMain.handle("data:dismissRecovery", () => {
 
 registerPortableSnapshotIPC(isE2E ? () => undefined : scheduleAppRelaunch);
 
-registerDataPathChangeIpc({
-  getDb: () => appDb,
-  setDb: (db) => {
-    appDb = db;
+function scheduleAppRelaunch(delayMs = 0): void {
+  const relaunch = () => {
+    app.relaunch();
+    app.quit();
+  };
+
+  if (delayMs > 0) {
+    setTimeout(relaunch, delayMs);
+    return;
+  }
+
+  relaunch();
+}
+
+/**
+ * Build the list of candidate paths where a previous database might reside.
+ * On Windows this includes %APPDATA%/PromptHub (the Electron default).
+ */
+registerDataPathChangeIPC({
+  closeDatabase: () => {
+    closeDatabase();
+    appDb = null;
   },
-  closeDatabase,
-  openDatabase: initDatabase,
+  getDatabase: () => appDb,
+  reopenDatabase: () => {
+    appDb = initDatabase();
+  },
+  scheduleRelaunch: scheduleAppRelaunch,
 });
 
-
-// Open a folder in the system file manager
-// 在文件管理器中打开文件夹
-ipcMain.handle("shell:openPath", async (_event, folderPath: string) => {
-  const homePath = app.getPath("home");
-  return openDirectoryPath(folderPath, {
-    appDataPath: app.getPath("appData"),
-    homePath,
-    localAppDataPath:
-      process.env.LOCALAPPDATA || path.join(homePath, "AppData", "Local"),
-    lstatSync: fs.lstatSync,
-    openPath: (targetPath) => shell.openPath(targetPath),
-    showItemInFolder: (targetPath) => shell.showItemInFolder(targetPath),
-    statSync: fs.statSync,
-  });
-});
-
-// Show system notification
-// 发送系统通知
-ipcMain.handle(
-  "notification:show",
-  async (_event, options: { title: string; body: string }) => {
-    if (!options || typeof options !== "object") {
-      throw new Error("notification:show requires a non-null options object");
-    }
-    if (typeof options.title !== "string" || typeof options.body !== "string") {
-      throw new Error(
-        "notification:show requires title and body to be strings",
-      );
-    }
-    if (Notification.isSupported()) {
-      // Resolve icon path
-      // 获取图标路径
-      let iconPath: string;
-      if (isDev) {
-        iconPath = path.join(__dirname, "../../resources/icon.png");
-      } else {
-        iconPath = path.join(process.resourcesPath, "icon.png");
-      }
-
-      const notification = new Notification({
-        title: options.title,
-        body: options.body,
-        icon: iconPath,
-      });
-      notification.show();
-      return true;
-    }
-    return false;
-  },
-);
+registerNativeShellIPC(isDev);
 
 // App startup
 // 应用启动
@@ -1472,12 +1328,10 @@ app.whenReady().then(async () => {
       throw error;
     }
 
+    canonicalRecoveryRequired = false;
+    canonicalRecoveryReason = null;
     try {
       const activeRoot = getUserDataPath();
-      const rendererPersistence = createRendererPersistenceStore({
-        rootPath: activeRoot,
-        encryption: safeStorage,
-      }).readHydratedStateSync();
       const authorityStartup = await ensureCanonicalStorageAuthorityOnStartup({
         activeRoot,
         sourceDatabasePath: getDatabasePath(),
@@ -1489,7 +1343,6 @@ app.whenReady().then(async () => {
             closeDatabase();
           }
         },
-        deviceId: rendererPersistence.selfHostedDeviceId ?? undefined,
         persistExtractedMcpSecrets: (secrets) =>
           createMcpResourceSecretStore({
             filePath: path.join(
@@ -1500,6 +1353,12 @@ app.whenReady().then(async () => {
             encryption: safeStorage,
           }).writeMany(secrets),
       });
+      canonicalRecoveryRequired =
+        authorityStartup.status === "recovery-required";
+      canonicalRecoveryReason =
+        authorityStartup.status === "recovery-required"
+          ? authorityStartup.reason
+          : null;
       logStartupEvent({
         event: "startup:canonical_storage_authority",
         ...authorityStartup,
@@ -1521,6 +1380,7 @@ app.whenReady().then(async () => {
     // 初始化数据库
     const db = initDatabase();
     applyE2ESeed(db);
+    await reconcileManagedSkillSymlinksOnStartup(db);
     try {
       await applyStoredNetworkProxySettings(db);
       logStartupEvent({
@@ -1552,13 +1412,9 @@ app.whenReady().then(async () => {
     } catch {
       // ignore
     }
-    // v0.5.3: Wrap bootstrapPromptWorkspace in try/catch to prevent startup crash
-    // if workspace directory operations fail (e.g., permission issues on Windows
-    // upgrades). A workspace bootstrap failure should not block the app — users
-    // can still access their data via the DB; workspace files can resync later.
-    // v0.5.3: 用 try/catch 包裹 bootstrapPromptWorkspace，避免工作区目录操作失败
-    // （如 Windows 升级后权限问题）阻塞整个启动流程。工作区引导失败不应阻塞应用，
-    // 用户仍可通过数据库访问数据，工作区文件可稍后重新同步。
+    // Legacy workspace bootstrap remains isolated from startup. Canonical mode
+    // is read-only here because file authority and SQLite reconciliation have
+    // already completed before the database was opened.
     try {
       await bootstrapRuleWorkspace();
     } catch (error) {
@@ -1573,38 +1429,48 @@ app.whenReady().then(async () => {
     }
 
     try {
-      const bootstrapResult = bootstrapPromptWorkspace(
-        new PromptDB(db),
-        new FolderDB(db),
-      );
-      // v0.5.3: Always log bootstrap outcome so users who see an empty UI
-      // after upgrade can share a diagnosable log. "empty" quadrant in
-      // particular indicates both DB and workspace were empty — the user
-      // likely needs to use DataRecoveryDialog manually.
-      // v0.5.3: 总是记录引导结果，以便升级后看到空界面的用户能提供可分析日志。
-      // 特别是 "empty" 象限意味着 DB 和工作区都空，用户可能需要手动使用
-      // DataRecoveryDialog 恢复数据。
-      logStartupEvent({
-        event:
-          bootstrapResult.quadrant === "empty"
-            ? "startup:bootstrap_workspace_empty"
-            : "startup:bootstrap_workspace_ok",
-        quadrant: bootstrapResult.quadrant,
-        imported: bootstrapResult.imported,
-        exported: bootstrapResult.exported,
-        promptCount: bootstrapResult.promptCount,
-        folderCount: bootstrapResult.folderCount,
-        versionCount: bootstrapResult.versionCount,
-        ...(bootstrapResult.restoreMarkerUsed
-          ? { restoreMarkerUsed: true }
-          : {}),
-      });
-      if (bootstrapResult.quadrant === "empty") {
+      if (canonicalRecoveryRequired) {
         console.warn(
-          "[startup] Both database and workspace are empty. " +
-            "If this is an upgrade, the user should use DataRecoveryDialog " +
-            "to restore data from a previous install location.",
+          "[startup] Canonical Prompt graph requires recovery; workspace synchronization was skipped.",
         );
+        logStartupEvent({
+          event: "startup:bootstrap_workspace_recovery_required",
+          reason: canonicalRecoveryReason ?? "invalid-canonical-storage",
+        });
+      } else {
+        const bootstrapResult = bootstrapPromptWorkspace(
+          new PromptDB(db),
+          new FolderDB(db),
+        );
+        // v0.5.3: Always log bootstrap outcome so users who see an empty UI
+        // after upgrade can share a diagnosable log. "empty" quadrant in
+        // particular indicates both DB and workspace were empty — the user
+        // likely needs to use DataRecoveryDialog manually.
+        // v0.5.3: 总是记录引导结果，以便升级后看到空界面的用户能提供可分析日志。
+        // 特别是 "empty" 象限意味着 DB 和工作区都空，用户可能需要手动使用
+        // DataRecoveryDialog 恢复数据。
+        logStartupEvent({
+          event:
+            bootstrapResult.quadrant === "empty"
+              ? "startup:bootstrap_workspace_empty"
+              : "startup:bootstrap_workspace_ok",
+          quadrant: bootstrapResult.quadrant,
+          imported: bootstrapResult.imported,
+          exported: bootstrapResult.exported,
+          promptCount: bootstrapResult.promptCount,
+          folderCount: bootstrapResult.folderCount,
+          versionCount: bootstrapResult.versionCount,
+          ...(bootstrapResult.restoreMarkerUsed
+            ? { restoreMarkerUsed: true }
+            : {}),
+        });
+        if (bootstrapResult.quadrant === "empty") {
+          console.warn(
+            "[startup] Both database and workspace are empty. " +
+              "If this is an upgrade, the user should use DataRecoveryDialog " +
+              "to restore data from a previous install location.",
+          );
+        }
       }
     } catch (error) {
       console.error(
@@ -1616,17 +1482,7 @@ app.whenReady().then(async () => {
         error: error instanceof Error ? error.message : String(error),
       });
     }
-    appDb = db; // Save to module-level variable for createWindow access
-    registerAllIPC(
-      db,
-      (nextDb) => {
-        appDb = nextDb;
-      },
-      (runtime) => {
-        agentProviderRuntime = runtime;
-        void trayController.reloadAgentProviders();
-      },
-    );
+    registerDatabaseBoundIpc(db);
 
     // Create application menu
     // 创建菜单
@@ -1647,6 +1503,11 @@ app.whenReady().then(async () => {
     registerShortcutsIPC();
 
     await createWindow();
+    logStartupEvent({ event: "startup:window_ready" });
+    packagedStartupSmoke.controller.onWindowReady();
+    if (packagedStartupSmoke.controller.enabled) {
+      return;
+    }
     agentDeepLinkRouter.connect(dispatchFromTray);
     agentDeepLinkRouter.acceptArgv(process.argv);
 
@@ -1683,7 +1544,6 @@ app.on("window-all-closed", () => {
 // 应用退出前清理
 app.on("before-quit", () => {
   isQuitting = true;
-  agentUsagePopoverController.destroy();
   // Flush the latest window geometry before the database is closed, so the
   // last position/size/maximized state is available on the next launch.
   // 在关闭数据库前落盘最新窗口几何，确保下次启动可恢复。

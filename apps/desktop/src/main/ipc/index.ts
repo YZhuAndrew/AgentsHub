@@ -11,6 +11,7 @@ import { registerSkillIPC } from "./skill.ipc";
 import { registerAIIPC } from "./ai.ipc";
 import { registerAgentIPC } from "./agent.ipc";
 import { registerAgentQwenDefinitionIPC } from "./agent-qwen-definition.ipc";
+import { registerAgentDeepSeekHarnessIPC } from "./agent-deepseek-harness.ipc";
 import { registerAgentSessionIndexIPC } from "./agent-session-index.ipc";
 import { registerAgentConversationIPC } from "./agent-conversation.ipc";
 import { createAgentSessionIndexOperations } from "../services/agent-session-index-operations";
@@ -54,6 +55,7 @@ import {
   coreAIConfigService,
   createRendererPersistenceStore,
   type CoreAIConfigFile,
+  type RendererPersistenceMigrationResult,
 } from "@prompthub/core";
 import { getUserDataPath } from "../runtime-paths";
 import { configureCanonicalGithubTokenReader } from "../settings/settings-readers";
@@ -62,6 +64,10 @@ const REBINDABLE_DB_CHANNELS = [
   IPC_CHANNELS.PROMPT_CREATE,
   IPC_CHANNELS.PROMPT_GET,
   IPC_CHANNELS.PROMPT_GET_ALL,
+  IPC_CHANNELS.PROMPT_GET_ALL_META,
+  IPC_CHANNELS.PROMPT_GET_ALL_TAGS,
+  IPC_CHANNELS.PROMPT_RENAME_TAG,
+  IPC_CHANNELS.PROMPT_DELETE_TAG,
   IPC_CHANNELS.PROMPT_UPDATE,
   IPC_CHANNELS.PROMPT_DELETE,
   IPC_CHANNELS.PROMPT_SEARCH,
@@ -75,6 +81,7 @@ const REBINDABLE_DB_CHANNELS = [
   IPC_CHANNELS.PROMPT_RELATION_LIST,
   IPC_CHANNELS.PROMPT_RELATION_UPDATE,
   IPC_CHANNELS.PROMPT_RELATION_DELETE,
+  IPC_CHANNELS.PROMPT_RESTORE_GRAPH,
   IPC_CHANNELS.PROMPT_OUTPUT_FORMAT_CREATE,
   IPC_CHANNELS.PROMPT_OUTPUT_FORMAT_INSERT_DIRECT,
   IPC_CHANNELS.PROMPT_OUTPUT_FORMAT_LIST,
@@ -173,6 +180,9 @@ const REBINDABLE_DB_CHANNELS = [
   IPC_CHANNELS.AGENT_CONFIG_FILE_WRITE,
   IPC_CHANNELS.AGENT_DEFINITIONS_LIST,
   IPC_CHANNELS.AGENT_DEFINITION_OPEN,
+  IPC_CHANNELS.AGENT_HARNESS_PROFILES_LIST,
+  IPC_CHANNELS.AGENT_HARNESS_PROFILE_READ,
+  IPC_CHANNELS.AGENT_HARNESS_PLUGIN_MUTATE,
   IPC_CHANNELS.AGENT_SESSIONS_LIST,
   IPC_CHANNELS.AGENT_SESSION_READ,
   IPC_CHANNELS.AGENT_SESSION_INDEX_GET_STATE,
@@ -195,6 +205,8 @@ const REBINDABLE_DB_CHANNELS = [
   IPC_CHANNELS.AGENT_PROVIDER_PROFILES_DELETE,
   IPC_CHANNELS.AGENT_PROVIDER_SOURCES_LIST,
   IPC_CHANNELS.AGENT_PROVIDER_SOURCE_IMPORT,
+  IPC_CHANNELS.AGENT_PI_PROVIDER_SOURCE_IMPORT,
+  IPC_CHANNELS.AGENT_PROVIDER_OFFICIAL_ENSURE,
   IPC_CHANNELS.AGENT_PROVIDER_MIGRATION_PREVIEW,
   IPC_CHANNELS.AGENT_PROVIDER_MIGRATION_APPLY,
   IPC_CHANNELS.AGENT_PROVIDER_IMPORT_CURRENT,
@@ -296,12 +308,81 @@ const REBINDABLE_DB_CHANNELS = [
   IPC_CHANNELS.GENERATION_SET_FAVORITE,
   IPC_CHANNELS.GENERATION_RETRY_FAILED,
   IPC_CHANNELS.GENERATION_COPY_TO_PROMPT_MEDIA,
+  // registerAllIPC re-registers these non-database groups as well, so their
+  // handlers must be removed during the same recovery rebind.
+  IPC_CHANNELS.DIALOG_SELECT_IMAGE,
+  IPC_CHANNELS.IMAGE_SAVE,
+  IPC_CHANNELS.IMAGE_OPEN,
+  IPC_CHANNELS.IMAGE_SAVE_BUFFER,
+  IPC_CHANNELS.IMAGE_DOWNLOAD,
+  IPC_CHANNELS.IMAGE_LIST,
+  IPC_CHANNELS.IMAGE_GET_SIZE,
+  IPC_CHANNELS.IMAGE_READ_BASE64,
+  IPC_CHANNELS.IMAGE_SAVE_BASE64,
+  IPC_CHANNELS.IMAGE_EXISTS,
+  IPC_CHANNELS.IMAGE_CLEAR,
+  IPC_CHANNELS.DIALOG_SELECT_VIDEO,
+  IPC_CHANNELS.VIDEO_SAVE,
+  IPC_CHANNELS.VIDEO_OPEN,
+  IPC_CHANNELS.VIDEO_LIST,
+  IPC_CHANNELS.VIDEO_GET_SIZE,
+  IPC_CHANNELS.VIDEO_READ_BASE64,
+  IPC_CHANNELS.VIDEO_SAVE_BASE64,
+  IPC_CHANNELS.VIDEO_EXISTS,
+  IPC_CHANNELS.VIDEO_GET_PATH,
+  IPC_CHANNELS.VIDEO_CLEAR,
+  IPC_CHANNELS.RULES_RESOLVE_CONFLICT,
+  IPC_CHANNELS.RULES_REMOVE_MISSING_PROJECTS,
+  IPC_CHANNELS.RULES_VERSION_DELETE,
+  IPC_CHANNELS.AI_HTTP_REQUEST,
+  IPC_CHANNELS.AI_HTTP_STREAM,
+  IPC_CHANNELS.AGENT_LAUNCH,
+  IPC_CHANNELS.AGENT_MODEL_CONFIG_GET,
+  IPC_CHANNELS.AGENT_MODEL_CONFIG_SET,
+  IPC_CHANNELS.AGENT_PI_PROVIDER_ADD,
+  IPC_CHANNELS.AGENT_PI_PROVIDER_IMPORT_CURRENT,
+  IPC_CHANNELS.AGENT_PI_PROVIDER_UPDATE,
+  IPC_CHANNELS.AGENT_PI_PROVIDER_REMOVE,
+  IPC_CHANNELS.AGENT_PI_MODEL_ADD,
+  IPC_CHANNELS.AGENT_PI_MODEL_UPDATE,
+  IPC_CHANNELS.AGENT_PI_MODEL_REMOVE,
+  IPC_CHANNELS.AGENT_PI_MODEL_TEST,
+  IPC_CHANNELS.AGENT_PI_CREDENTIAL_SET,
+  IPC_CHANNELS.AGENT_USAGE_GET,
+  IPC_CHANNELS.AGENT_MANAGEMENT_BACKUP_EXPORT,
+  IPC_CHANNELS.AGENT_MANAGEMENT_BACKUP_RESTORE,
+  IPC_CHANNELS.AGENT_APPEARANCE_UPDATE_PET,
+  IPC_CHANNELS.AGENT_APPEARANCE_PET_STORE_LIST,
+  IPC_CHANNELS.AGENT_APPEARANCE_PET_STORE_INSTALL,
+  IPC_CHANNELS.AGENT_APPEARANCE_PET_STORE_PREVIEW,
+  IPC_CHANNELS.MCP_MARKET_SOURCES_REPLACE,
+  IPC_CHANNELS.MCP_MARKET_CHECK_UPDATE,
+  IPC_CHANNELS.MCP_MARKET_APPLY_UPDATE,
+  IPC_CHANNELS.MCP_REMOVE_NAMES,
+  IPC_CHANNELS.MCP_TARGET_SYNC_CHECK,
+  IPC_CHANNELS.MCP_TARGET_SYNC_APPLY,
+  IPC_CHANNELS.PLUGIN_SOURCE_PREVIEW,
+  IPC_CHANNELS.PLUGIN_IMPORT_SOURCE,
+  IPC_CHANNELS.PLUGIN_SOURCE_UPDATE_STATUS,
+  IPC_CHANNELS.PLUGIN_SOURCE_UPDATE,
+  IPC_CHANNELS.PLUGIN_UPDATE_METADATA,
+  IPC_CHANNELS.PLUGIN_UNDISTRIBUTE,
+  IPC_CHANNELS.PLUGIN_IMPORT_CHILD_MCP,
+  IPC_CHANNELS.PLUGIN_PACKAGE_HEALTH_CHECK,
+  IPC_CHANNELS.PLUGIN_VERSION_GET_ALL,
+  IPC_CHANNELS.PLUGIN_VERSION_CREATE,
+  IPC_CHANNELS.PLUGIN_VERSION_ROLLBACK,
+  IPC_CHANNELS.PLUGIN_VERSION_DELETE,
+  IPC_CHANNELS.GENERATION_COMMIT_REMOTE_OUTPUT,
 ] as const;
 
+let registeredAllIpcChannels = new Set<string>(REBINDABLE_DB_CHANNELS);
+
 function resetAllRegisteredIpcHandlers(): void {
-  for (const channel of REBINDABLE_DB_CHANNELS) {
+  for (const channel of registeredAllIpcChannels) {
     ipcMain.removeHandler(channel);
   }
+  registeredAllIpcChannels = new Set();
 }
 
 function registerIpcGroup(label: string, register: () => void): void {
@@ -317,14 +398,15 @@ function registerIpcGroup(label: string, register: () => void): void {
  * Register all IPC handlers
  * 注册所有 IPC 处理器
  */
-export function registerAllIPC(
+function registerAllIpcGroups(
   db: Database.Database,
   setDbRef: (db: Database.Database) => void,
   onAgentProviderRuntime: (runtime: AgentProviderRuntime) => void = () =>
     undefined,
+  onRendererPersistenceMigration: (
+    result: RendererPersistenceMigrationResult,
+  ) => void = () => undefined,
 ): void {
-  resetAllRegisteredIpcHandlers();
-
   const promptDB = new PromptDB(db);
   const folderDB = new FolderDB(db);
   const skillDB = new SkillDB(db);
@@ -349,13 +431,19 @@ export function registerAllIPC(
   registerIpcGroup("settings", () =>
     registerSettingsIPC(db, {
       rendererPersistence,
+      onRendererPersistenceMigration,
     }),
   );
   registerIpcGroup("cloud", () => registerCloudIPC());
   registerIpcGroup("security", () => registerSecurityIPC(db));
   registerIpcGroup("backup", () =>
     registerBackupIPC(setDbRef, (nextDb) =>
-      registerAllIPC(nextDb, setDbRef, onAgentProviderRuntime),
+      registerAllIPC(
+        nextDb,
+        setDbRef,
+        onAgentProviderRuntime,
+        onRendererPersistenceMigration,
+      ),
     ),
   );
   registerIpcGroup("cli", () => registerCliIPC());
@@ -373,6 +461,7 @@ export function registerAllIPC(
     });
     onAgentProviderRuntime(runtime);
     registerAgentIPC();
+    registerAgentDeepSeekHarnessIPC();
     registerAgentQwenDefinitionIPC(db);
     registerAgentSessionIndexIPC({
       createService: (agentId) =>
@@ -524,4 +613,37 @@ export function registerAllIPC(
     registerAgentAppearanceIPC();
   });
   registerIpcGroup("generation", () => registerGenerationIPC(db));
+}
+
+export function registerAllIPC(
+  db: Database.Database,
+  setDbRef: (db: Database.Database) => void,
+  onAgentProviderRuntime: (runtime: AgentProviderRuntime) => void = () =>
+    undefined,
+  onRendererPersistenceMigration: (
+    result: RendererPersistenceMigrationResult,
+  ) => void = () => undefined,
+): void {
+  resetAllRegisteredIpcHandlers();
+  const captured = new Set<string>();
+  const originalHandle = ipcMain.handle;
+  ipcMain.handle = ((channel, listener) => {
+    originalHandle.call(ipcMain, channel, listener);
+    captured.add(channel);
+  }) as typeof ipcMain.handle;
+
+  try {
+    registerAllIpcGroups(
+      db,
+      setDbRef,
+      onAgentProviderRuntime,
+      onRendererPersistenceMigration,
+    );
+    registeredAllIpcChannels = captured;
+  } catch (error) {
+    for (const channel of captured) ipcMain.removeHandler(channel);
+    throw error;
+  } finally {
+    ipcMain.handle = originalHandle;
+  }
 }

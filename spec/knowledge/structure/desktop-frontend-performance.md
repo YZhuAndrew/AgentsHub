@@ -80,6 +80,46 @@ Renderer startup entry (`index-*.js`) 不应静态 import 与当前首屏无关�
 - 组件拆分应为 1,500 行门禁留出余量；不能以移动空行或压缩格式作为通过手段。新文件继续以 1,000 行以内为默认目标。
 - 每个新增渲染隔离边界至少有一个可失败的测试，证明稳定输入不会重复执行昂贵子树。
 
+### 8. 重量级工作区只挂载当前视图
+
+同一工作区存在 card、table、gallery、kanban、graph、generation 等互斥视图时，`viewMode` 必须同时控制可见性与挂载生命周期。禁止用 `opacity: 0` 或 `pointer-events: none` 长期隐藏非激活的 virtualizer、Markdown renderer、canvas、WebGL 或持续计算组件。
+
+- 非激活视图的 DOM、订阅、observer 与动画循环必须被卸载；独立的 dialog/overlay host 可以保留。
+- 图谱和其他模拟型组件必须设置有限的 warmup/cooldown 预算，不能以无限动画或长时间默认模拟换取布局效果。
+- 图谱的 tick 上限必须同时配合绝对时间上限，避免单帧成本升高时 tick 数看似有限但页面仍长时间不可交互；初始节点位置应可重复且避免大规模重叠。
+- Canvas/WebGL 的逐帧 pointer hit test 只能在指针位于交互区域时启用；用户操作侧栏、顶部栏或其他面板时，不得持续读取隐藏命中画布。
+- `ResizeObserver`、scroll 和 pointer 等高频回调在写入 React state 前必须去重没有变化的值。
+- 如果产品确实要求保留非激活视图状态，应把轻量状态提升到 store 或缓存，而不是保留整个隐藏渲染树。
+
+### 9. 概览页只允许有界摘要读取
+
+概览、仪表盘和导航计数应优先投影 renderer 已有快照。产品要求实时计数且冷缓存不存在时，只能调用领域 owner 提供的本地、只读、摘要级加载器；不得用全量工作区加载、外部服务检查或高扇出 I/O 补齐首屏计数。
+
+- 冷缓存先显示明确的加载占位，成功读取后才能显示数字；未请求、首次失败和真实空清单不得都显示为零。
+- 摘要加载最多同时运行两个领域。Skills 只读取本地 Skill 库并执行现有有界目录扫描；MCP 只读取 target presets/status；Rules 只列出文件描述符且不读取正文；Plugins 只读取 target matrix。
+- 概览不得加载 MCP/Plugin 市场与完整库、执行 MCP 健康检查、读取 Rules 正文、访问远程源、启动 watcher/轮询或运行跨域校验。
+- 用户进入具体领域页或点击刷新后，才由该领域 owner 加载完整工作区或强制刷新；单领域页面不得顺带加载其他领域。
+- 成功摘要由 owner 在 renderer session 中缓存；重复挂载加入既有 in-flight 请求或复用缓存。刷新失败保留旧数据并标记 stale，不得清空为零。
+- 已缓存条目可以线性投影，但不得在每个 store 依次更新时重复启动相同的跨域校验。
+
+### 10. 本地库不得拥有远程目录预取生命周期
+
+My Skills、已安装插件等本地资产页面可以读取持久化的远程目录缓存来显示更新提示，但挂载本地页面不得自动抓取所有远程商店。
+
+- 本地资产 owner 只加载本地数据库、文件快照和随应用打包的内置注册表。
+- 远程目录 owner 是对应商店页面；进入商店后只加载当前选择的来源，切换来源或明确刷新时再发起请求。
+- 自动同步 cadence 不得把普通模块切换变成远程全量刷新；远程源不可达时，启动与本地资产浏览仍必须可交互。
+- 远程更新提示优先使用持久化缓存；缓存为空时允许暂时没有更新提示，不能用高扇出网络请求补齐首屏状态。
+
+### 11. 普通查询不得重入数据库初始化
+
+Electron 主进程中的 `initDatabase()` 只属于启动、恢复重开和显式存储生命周期。已经启动后的设置、平台枚举和安装状态查询必须通过 `getDatabase()` 复用当前连接。
+
+- 普通读取不得隐式执行 schema/migration、canonical publication recovery 或 workspace reconciliation。
+- 数据库尚未初始化时，非关键 selector 保持既有容错降级；不得为了显示路径或平台列表自行初始化数据库。
+- Canonical Skill workspace reconciliation 只在真实初始化后执行一次，不能随着组件挂载、列表枚举或 IPC 查询重复执行。
+- 性能诊断需区分 renderer 卡顿与 Electron main-process 同步文件 I/O；主进程持续高 CPU 时应使用 CPU profile 确认真实调用链。
+
 ## Stable Scenarios
 
 ### Scenario: Adding a new long list

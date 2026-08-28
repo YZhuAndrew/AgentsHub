@@ -31,6 +31,10 @@ import {
   type AgentAssetInventory,
 } from "./use-agent-asset-domain";
 
+const OVERVIEW_ASSET_INVENTORY_OPTIONS = {
+  validate: false,
+} as const;
+
 function isEnabled(status: AgentCapabilityStatus): boolean {
   return status === "supported" || status === "partial";
 }
@@ -50,6 +54,7 @@ function NavCellShell({
   primaryClassName,
   secondary,
   secondaryClassName,
+  isBusy,
   onSelect,
 }: {
   icon: LucideIcon;
@@ -58,12 +63,14 @@ function NavCellShell({
   primaryClassName?: string;
   secondary?: string;
   secondaryClassName?: string;
+  isBusy?: boolean;
   onSelect: () => void;
 }) {
   return (
     <button
       type="button"
       onClick={onSelect}
+      aria-busy={isBusy || undefined}
       className="flex items-start gap-3 rounded-md border border-border/70 bg-muted/15 px-4 py-3.5 text-left transition-colors hover:border-primary/40 hover:bg-accent"
     >
       <Icon
@@ -150,28 +157,51 @@ function AssetNavCell({
   onSelect: () => void;
 }) {
   const { t } = useTranslation();
-  const { isLoading, items } = inventory;
+  const { items, loadState } = inventory;
   const managedCount =
     domain === "skills"
       ? items.filter((item) => item.state === "managed").length
       : 0;
-  const secondary =
-    inventory.status === "failed"
-      ? t("agents.assetLoadFailed", "Asset inventory could not be loaded.")
-      : domain === "skills"
-        ? t("agents.overviewNav.managedExternal", {
-            managed: managedCount,
-            external: items.length - managedCount,
-          })
-        : t(`agents.capabilityStatus.${assetDomainStatus(agent, domain)}`);
+  let secondary: string;
+  if (loadState === "failed" || inventory.status === "failed") {
+    secondary = t(
+      "agents.assetLoadFailed",
+      "Asset inventory could not be loaded.",
+    );
+  } else if (loadState === "idle" || loadState === "loading") {
+    secondary = t("agents.assetLoading", "Loading asset inventory…");
+  } else if (loadState === "refreshing") {
+    secondary = t("agents.assetRefreshing", "Refreshing asset inventory…");
+  } else if (loadState === "stale") {
+    secondary = t(
+      "agents.assetRefreshFailedCached",
+      "Refresh failed; showing cached data.",
+    );
+  } else if (domain === "skills") {
+    secondary = t("agents.overviewNav.managedExternal", {
+      managed: managedCount,
+      external: items.length - managedCount,
+    });
+  } else {
+    secondary = t(
+      `agents.capabilityStatus.${assetDomainStatus(agent, domain)}`,
+    );
+  }
+  const hasObservedInventory =
+    loadState === "ready" ||
+    loadState === "refreshing" ||
+    loadState === "stale";
   return (
     <NavCellShell
       icon={icon}
       label={label}
-      primary={
-        isLoading || inventory.status === "failed" ? "—" : String(items.length)
-      }
+      primary={hasObservedInventory ? String(items.length) : "—"}
       secondary={secondary}
+      isBusy={
+        loadState === "idle" ||
+        loadState === "loading" ||
+        loadState === "refreshing"
+      }
       onSelect={onSelect}
     />
   );
@@ -403,7 +433,28 @@ function OverviewNavGrid({
   onNavigate: AgentWorkspaceNavigate;
 }) {
   const { t } = useTranslation();
-  const inventories = useAgentAssetInventoryMap(agent);
+  const inventories = useAgentAssetInventoryMap(
+    agent,
+    OVERVIEW_ASSET_INVENTORY_OPTIONS,
+  );
+  if (agent.workspaceKind === "plugin-harness") {
+    return (
+      <section
+        aria-label={t("agents.overview", "Overview")}
+        className="rounded-md border border-border/80 bg-card p-4 shadow-sm"
+      >
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          <NavCellShell
+            icon={PlugIcon}
+            label={t("agents.plugins")}
+            primary={t("agents.deepseekHarness.pluginList")}
+            secondary={t("agents.deepseekHarness.selectPlugin")}
+            onSelect={() => onNavigate("plugins")}
+          />
+        </div>
+      </section>
+    );
+  }
   const assetMeta: Array<{
     domain: AgentAssetDomain;
     icon: LucideIcon;
@@ -568,22 +619,31 @@ function PathsPanel({ agent }: { agent: ManagedAgentSummary }) {
               label={t("agents.rootPath", "Root")}
               value={agent.paths.root}
             />
-            <PathRow
-              label={t("agents.skillsPath", "Skills")}
-              value={agent.paths.skills}
-            />
-            <PathRow
-              label={t("agents.mcpPath", "MCP")}
-              value={agent.paths.mcp}
-            />
-            <PathRow
-              label={t("agents.rulesPath", "Rules")}
-              value={agent.paths.rules}
-            />
-            <PathRow
-              label={t("agents.pluginsPath", "Plugins")}
-              value={agent.paths.plugins}
-            />
+            {agent.workspaceKind === "plugin-harness" ? (
+              <PathRow
+                label={t("agents.deepseekHarness.profilesPath", "Profiles")}
+                value={agent.paths.profiles}
+              />
+            ) : (
+              <>
+                <PathRow
+                  label={t("agents.skillsPath", "Skills")}
+                  value={agent.paths.skills}
+                />
+                <PathRow
+                  label={t("agents.mcpPath", "MCP")}
+                  value={agent.paths.mcp}
+                />
+                <PathRow
+                  label={t("agents.rulesPath", "Rules")}
+                  value={agent.paths.rules}
+                />
+                <PathRow
+                  label={t("agents.pluginsPath", "Plugins")}
+                  value={agent.paths.plugins}
+                />
+              </>
+            )}
           </dl>
         </details>
       </div>

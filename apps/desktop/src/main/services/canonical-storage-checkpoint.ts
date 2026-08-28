@@ -14,6 +14,8 @@ import {
   createConsistentDatabaseImage,
   DatabaseAdapter,
   inspectDatabaseClientLeases,
+  cleanupOwnedTemporaryDatabase,
+  createOwnedTemporaryDatabasePath,
 } from "@prompthub/db";
 
 import {
@@ -93,7 +95,7 @@ function writeJsonExclusive(filePath: string, value: unknown): void {
   }
 }
 
-function createConsistencyId(
+export function createCanonicalStorageConsistencyId(
   promptGraphHash: string,
   resourceCatalogHash: string,
 ): string {
@@ -163,13 +165,13 @@ export function verifyCanonicalStorageCheckpointContent(
   const canonicalPath = path.resolve(canonicalPathValue);
   const manifest = parseManifest(manifestValue);
   readCanonicalStorageShadow(canonicalPath);
-  const rebuiltPath = path.join(
+  const rebuiltPath = createOwnedTemporaryDatabasePath(
     path.dirname(canonicalPath),
-    `.catalog.verify-${process.pid}-${crypto.randomUUID()}.db`,
+    "catalog-verify",
   );
   try {
     const rebuilt = stageCanonicalStorageDatabase(canonicalPath, rebuiltPath);
-    const consistencyId = createConsistencyId(
+    const consistencyId = createCanonicalStorageConsistencyId(
       rebuilt.promptGraphHash,
       rebuilt.resourceCatalogHash,
     );
@@ -185,7 +187,7 @@ export function verifyCanonicalStorageCheckpointContent(
     }
     return manifest;
   } finally {
-    fs.rmSync(rebuiltPath, { force: true });
+    cleanupOwnedTemporaryDatabase(rebuiltPath);
   }
 }
 
@@ -238,7 +240,7 @@ function buildCheckpointManifest(
     kind: CHECKPOINT_KIND,
     version: CHECKPOINT_VERSION,
     createdAt: projection.materialized.manifest.createdAt,
-    consistencyId: createConsistencyId(
+    consistencyId: createCanonicalStorageConsistencyId(
       staged.promptGraphHash,
       staged.resourceCatalogHash,
     ),
@@ -297,7 +299,7 @@ export async function createCanonicalStorageCheckpoint(
   }
   const stagePath = path.join(
     parentPath,
-    `.${path.basename(targetPath)}.stage-${process.pid}-${crypto.randomUUID()}`,
+    `.checkpoint-stage-${crypto.randomUUID()}`,
   );
   fs.mkdirSync(stagePath, { mode: 0o700 });
   try {
@@ -388,9 +390,9 @@ export async function createCanonicalCheckpointFromClosedDatabase(
         operationId,
         operationKind: "canonical-checkpoint",
       });
-  const snapshotPath = path.join(
+  const snapshotPath = createOwnedTemporaryDatabasePath(
     path.dirname(path.resolve(options.targetPath)),
-    `.canonical-source-${process.pid}-${crypto.randomUUID()}.db`,
+    "canonical-source",
   );
   try {
     return await createFromDatabaseImage(
@@ -399,9 +401,7 @@ export async function createCanonicalCheckpointFromClosedDatabase(
       snapshotPath,
     );
   } finally {
-    for (const suffix of ["", "-journal", "-shm", "-wal"]) {
-      fs.rmSync(`${snapshotPath}${suffix}`, { force: true });
-    }
+    cleanupOwnedTemporaryDatabase(snapshotPath);
     maintenance?.release();
   }
 }

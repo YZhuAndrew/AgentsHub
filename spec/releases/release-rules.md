@@ -62,6 +62,21 @@
 - Release-impacting local changes use `pnpm verify:release:quick`; tagging or
   publishing a release candidate requires the full `pnpm verify:release` gate.
 
+### 10. Packaged Desktop Startup
+
+- A desktop release cannot be approved from source tests and packaging success
+  alone. The release workflow must launch the packaged application on each
+  natively executable release platform required by the current gate.
+- Windows x64 candidates must pass two isolated packaged starts against the
+  same profile that follows a supported stable-to-candidate upgrade path. The
+  first start must create the pre-upgrade safety snapshot, durably complete the
+  renderer persistence handoff, and exit normally; the second must publish or
+  reconcile canonical authority and load the window without a startup error.
+- A build job that cannot execute its target architecture must be reported as
+  packaging-only evidence and must not be described as startup validation.
+- A startup failure blocks release publication even when all installers and
+  update manifests were generated successfully.
+
 ## Stable Scenarios
 
 ### Scenario: Contributor prepares a release-impacting change
@@ -118,7 +133,29 @@ When a contributor looks for contribution instructions via the repository UI:
 
 When a tag release builds macOS DMG and ZIP artifacts:
 
-- the artifacts are published unsigned (no Apple Developer credentials are configured for the fork)
-- the generated release notes include the verbatim "macOS 安全说明" notice with the quarantine workaround
-- public install notes present the unsigned artifact plus the quarantine workaround as the normal install path
-- release verification confirms the unsigned notice is present rather than asserting Developer ID signature, stapling, or Gatekeeper assessment
+- when Apple Developer credentials are configured, the workflow gates packaging
+  on their presence and the packaged app passes signature, stapling, and
+  Gatekeeper assessment checks; the release includes matching ZIP metadata for
+  direct-install in-app updates
+- when the credentials are absent (the current fork state), the build proceeds
+  unsigned via `identity: null`; the generated release notes include the
+  verbatim "macOS 安全说明" notice with the quarantine workaround, public
+  install notes present the unsigned artifact plus the quarantine workaround as
+  the normal install path, and release verification confirms the unsigned notice
+  is present rather than asserting Developer ID signature, stapling, or
+  Gatekeeper assessment
+
+### Scenario: Maintainer builds Windows desktop artifacts
+
+When the workflow packages the Windows x64 desktop candidate:
+
+- it seeds an isolated profile representing an upgrade from the supported
+  stable release
+- it launches the unpacked packaged executable twice rather than the source
+  Electron entry, reusing the same isolated profile
+- the first launch requires the upgrade safety snapshot, renderer persistence
+  migration, and loaded renderer window before a normal exit
+- the second launch requires canonical authority publication or reconciliation
+  and a loaded renderer window
+- it fails the build before artifact upload when either launch exits early,
+  reports a startup error, or times out

@@ -41,6 +41,9 @@
 - Desktop 在通过 Electron 单实例 gate 后，可恢复升级前版本遗留的未登记普通
   lock；self-hosted Web 在每个 `DATA_ROOT` 只有一个服务进程的部署边界内也可
   显式启用该能力；CLI 与其它共享调用方不得默认启用该能力。
+- Desktop 版本升级的安全快照早于常规数据库初始化；它在打开 SQLite 生成一致性
+  镜像前必须复用同一 guarded recovery。可证明无主的普通 lock 可以恢复，live、
+  unknown 或 unsafe owner 必须保留现场并阻止版本标记前移。
 - 初始化中途失败必须清理本进程刚创建的租约，避免制造新的假所有者。
 - CLI 必须通过不打开 SQLite 的显式 `doctor database-lock` 命令报告 lock、live
   lease、stale lease 与未知项；普通业务命令不得因发现 ownerless lock 自动删除它。
@@ -83,6 +86,18 @@
   `quick_check`、必需表/索引、manifest history、schema version 和领域不变量。
 - Desktop 的 Skill 本机仓库发现属于 host reconciliation，不属于共享 schema
   migration。CLI 或 Web 先打开数据库不得把 Desktop 后续 reconciliation 标记为已完成。
+
+### 7. Task-Owned Databases And External Stores
+
+- PromptHub 自有临时 SQLite 必须使用 `packages/db` 的有界 label + full UUID
+  sibling 路径；不得把任意目标 basename、PID 和另一组 UUID 逐层重复到临时库路径。
+- 自动启动与用户选择数据库恢复所创建的 canonical checkpoint 祖先目录必须使用同一
+  固定有界 UUID 形式；恢复场景不得额外叠加操作名或 PID 消耗 SQLite 路径预算。
+- 当前操作可证明拥有的临时数据库在成功转交或失败清理时，必须处理数据库本体、
+  `-journal`、`-shm`、`-wal` 和 `node-sqlite3-wasm` 的相邻 `.lock` 目录；不得借此
+  删除 operational `.clients` 或绕过 live/unknown owner 规则。
+- 外部 Agent 会话数据库在 schema validation、成对数据库的后续 open 或能力探测
+  失败时，必须关闭已经打开的 handle；只有成功返回的 handle 才转交给调用方。
 
 ## Stable Scenarios
 

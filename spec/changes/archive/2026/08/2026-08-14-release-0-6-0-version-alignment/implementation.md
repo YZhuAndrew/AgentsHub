@@ -16,6 +16,18 @@
 - The `0.6.0` preparation record and unreleased changelog note are synchronized.
 - Public website badges, introduction copy, and download URLs remain on the
   published `0.5.9` stable release.
+- During the `v0.6.0-beta.1` replacement, the first Self-Hosted Web run was
+  cancelled before its Docker job because the existing any-`v*` metadata rule
+  would also publish the mutable GHCR `latest` alias. No beta image was pushed
+  by that cancelled run.
+- The GHCR metadata rule now emits `latest` only for a tag ref whose ref name
+  has no prerelease suffix. Beta images retain explicit semver, source-tag and
+  commit-SHA tags.
+- Stable recovery workflow run `32259627093` restored GHCR `latest` to the
+  published `0.5.9` image before the replacement beta was promoted.
+- Final Self-Hosted Web run `32265536642` published only the explicit
+  `0.6.0-beta.1`, `v0.6.0-beta.1`, and `sha-6c08b5e` tags for the beta
+  candidate; it did not publish `latest`.
 
 ## Verification
 
@@ -51,6 +63,26 @@
     lines each, above the preferred 1500-line limit. All shared, database, core,
     CLI, Desktop, Web, Worker, and Mobile typecheck/test/lint checks in the
     profile passed.
+- `TEST-REL-006` first failed against the any-`v*` raw `latest` rule, then
+  passed after the stable-ref guard was added. The cancelled Web run completed
+  Web verification and Docker Compose validation; its Docker metadata and
+  build-push steps never started.
+- The corrected candidate passed `pnpm verify:release` with 42/42 checks, zero
+  failed or blocked checks, and a maximum concurrency of two. Performance,
+  Desktop unit/integration/build/bundle/E2E, CLI/Web builds, Web smoke,
+  Cloudflare dry-run and Mobile gates all passed.
+- Stable recovery workflow run `32259627093` completed successfully. Read-only
+  registry inspection confirmed both `latest` and `0.5.9` resolve to manifest
+  digest
+  `sha256:110d9c320236a7bc41fc624b564db58b1f71c13a110ee02b198e0024abc3784e`,
+  version `0.5.9`, revision
+  `1e933ae29726361982c5ce7b49bc4f4c6da326ba`.
+- Final Self-Hosted Web run `32265536642` completed successfully at commit
+  `6c08b5e84d70ecb41b32030b00e2e04fae96319a`. The explicit
+  `0.6.0-beta.1` and `v0.6.0-beta.1` tags resolve to manifest digest
+  `sha256:5e83e5cdc63392cf2367e13587d8a1991fe7efe73b776f3383cb6ef6a6784526`,
+  version `0.6.0-beta.1`, and the same candidate revision. A post-publication
+  check reconfirmed that stable `latest` was unchanged.
 
 ## Analyze
 
@@ -81,5 +113,8 @@ this change has no visible product UI delta.
 
 ## Follow-ups
 
-- Tagging, signing, artifact publication, and remote verification are separate
-  publication tasks and are not performed by this version-alignment change.
+- Keep this change active until the stable `0.6.0` release is published and
+  stable-facing website metadata, downloads, and GHCR `latest` are explicitly
+  promoted together.
+- The `v0.6.0-beta.1` replacement publication is complete; it does not promote
+  any stable-facing surface from `0.5.9`.

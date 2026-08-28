@@ -9,8 +9,12 @@ import {
 } from "../../../src/main/database/schema";
 
 import {
+  buildCanonicalDatabaseRecoveryCandidate,
+  buildCurrentFileWorkspaceRecoveryCandidate,
   buildResidualLegacyRecoveryCandidate,
   buildStandaloneDbBackupCandidate,
+  compareRecoveryCandidates,
+  findRecoveryCandidateByPath,
   listStandaloneDatabaseBackupFiles,
   previewRecoveryCandidate,
 } from "../../../src/main/services/recovery-candidates";
@@ -247,6 +251,192 @@ describe("recovery-candidates", () => {
     expect(preview.previewAvailable).toBe(true);
     expect(preview.items.some((item) => item.kind === "prompt")).toBe(true);
     expect(preview.items[0]?.title).toContain("Prompt");
+  });
+
+  it("surfaces the current SQLite catalog only as an explicit canonical recovery candidate", async () => {
+    const userDataPath = fs.mkdtempSync(
+      path.join(os.tmpdir(), "prompthub-recovery-candidate-"),
+    );
+    tempDirs.push(userDataPath);
+    const databasePath = path.join(userDataPath, "prompthub.db");
+    createTestDatabase(databasePath, { prompts: 2, folders: 1, skills: 1 });
+    const database = new DatabaseAdapter(databasePath);
+    const now = Date.now();
+    database
+      .prepare(
+        `INSERT INTO rules (
+        id, scope, platform_id, platform_name, platform_icon,
+        platform_description, canonical_file_name, description,
+        managed_path, target_path, project_root_path, sync_status,
+        current_version, content_hash, created_at, updated_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      )
+      .run(
+        "rule-1",
+        "global",
+        "codex",
+        "Codex",
+        "bot",
+        "",
+        "AGENTS.md",
+        "Rule 1",
+        "/tmp/rules/rule-1.md",
+        "/tmp/AGENTS.md",
+        null,
+        "synced",
+        0,
+        "hash",
+        now,
+        now,
+      );
+    database.close();
+
+    const candidate = buildCanonicalDatabaseRecoveryCandidate(databasePath);
+
+    expect(candidate).toMatchObject({
+      sourcePath: databasePath,
+      sourceType: "current-canonical-db",
+      promptCount: 2,
+      folderCount: 1,
+      skillCount: 1,
+      dataSources: ["sqlite", "rules"],
+      contentCounts: { rules: 1 },
+      previewAvailable: true,
+    });
+    expect(findRecoveryCandidateByPath([candidate!], databasePath)).toBe(
+      candidate,
+    );
+    expect(
+      findRecoveryCandidateByPath([candidate!], `${databasePath}.missing`),
+    ).toBeUndefined();
+    await expect(previewRecoveryCandidate(candidate!)).resolves.toMatchObject({
+      previewAvailable: true,
+      truncated: false,
+    });
+  });
+
+  it("prefers the current Markdown workspace as an explicit file-authoritative candidate", async () => {
+    const userDataPath = fs.mkdtempSync(
+      path.join(os.tmpdir(), "prompthub-file-recovery-candidate-"),
+    );
+    tempDirs.push(userDataPath);
+    const promptsPath = path.join(userDataPath, "data", "prompts");
+    fs.mkdirSync(promptsPath, { recursive: true });
+    fs.writeFileSync(
+      path.join(promptsPath, "source.md"),
+      `---\nid: "prompt-file"\ntitle: "File Prompt"\n---\nFile content`,
+      "utf8",
+    );
+    const databasePath = path.join(userDataPath, "data", "prompthub.db");
+    createTestDatabase(databasePath, { prompts: 2, folders: 1, skills: 1 });
+
+    const candidate = buildCurrentFileWorkspaceRecoveryCandidate(
+      userDataPath,
+      databasePath,
+    );
+
+    expect(candidate).toMatchObject({
+      sourcePath: promptsPath,
+      sourceType: "current-file-workspace",
+      promptCount: 1,
+      folderCount: 1,
+      skillCount: 1,
+      dataSources: ["workspace", "sqlite"],
+      previewAvailable: true,
+    });
+    await expect(previewRecoveryCandidate(candidate!)).resolves.toMatchObject({
+      previewAvailable: true,
+      items: [
+        expect.objectContaining({ kind: "prompt", title: "File Prompt" }),
+      ],
+    });
+  });
+
+  it("offers the file-authoritative candidate when SQLite is missing or unreadable", () => {
+    const userDataPath = fs.mkdtempSync(
+      path.join(os.tmpdir(), "prompthub-file-only-recovery-candidate-"),
+    );
+    tempDirs.push(userDataPath);
+    const promptsPath = path.join(userDataPath, "data", "prompts");
+    fs.mkdirSync(promptsPath, { recursive: true });
+    fs.writeFileSync(
+      path.join(promptsPath, "source.md"),
+      `---\nid: "prompt-file"\ntitle: "File Prompt"\n---\nFile content`,
+      "utf8",
+    );
+    const databasePath = path.join(userDataPath, "data", "prompthub.db");
+
+    expect(
+      buildCurrentFileWorkspaceRecoveryCandidate(userDataPath, databasePath),
+    ).toMatchObject({
+      sourceType: "current-file-workspace",
+      promptCount: 1,
+      folderCount: 0,
+      skillCount: 0,
+      dbSizeBytes: 0,
+      dataSources: ["workspace"],
+    });
+
+    fs.writeFileSync(databasePath, Buffer.alloc(4096, 1));
+    expect(
+      buildCurrentFileWorkspaceRecoveryCandidate(userDataPath, databasePath),
+    ).toMatchObject({
+      sourceType: "current-file-workspace",
+      dataSources: ["workspace"],
+    });
+  });
+
+  it("sorts a file-authoritative candidate ahead of a newer SQLite candidate", () => {
+    const candidates = [
+      {
+        sourceType: "current-canonical-db" as const,
+        sourcePath: "/newer.db",
+        displayPath: "/newer.db",
+        promptCount: 10,
+        folderCount: 0,
+        skillCount: 0,
+        dataSources: ["sqlite" as const],
+        previewAvailable: true,
+        lastModified: "2026-08-18T12:00:00.000Z",
+      },
+      {
+        sourceType: "current-file-workspace" as const,
+        sourcePath: "/files",
+        displayPath: "/files",
+        promptCount: 1,
+        folderCount: 0,
+        skillCount: 0,
+        dataSources: ["workspace" as const],
+        previewAvailable: true,
+        lastModified: "2026-08-17T12:00:00.000Z",
+      },
+    ];
+
+    expect(candidates.sort(compareRecoveryCandidates)[0]?.sourceType).toBe(
+      "current-file-workspace",
+    );
+  });
+
+  it("rejects an invalid current SQLite catalog as a canonical recovery candidate", () => {
+    const userDataPath = fs.mkdtempSync(
+      path.join(os.tmpdir(), "prompthub-recovery-candidate-"),
+    );
+    tempDirs.push(userDataPath);
+    const databasePath = path.join(userDataPath, "prompthub.db");
+    fs.writeFileSync(databasePath, Buffer.alloc(4096, 1));
+
+    expect(buildCanonicalDatabaseRecoveryCandidate(databasePath)).toBeNull();
+  });
+
+  it("does not offer an empty SQLite catalog for canonical recovery", () => {
+    const userDataPath = fs.mkdtempSync(
+      path.join(os.tmpdir(), "prompthub-recovery-candidate-"),
+    );
+    tempDirs.push(userDataPath);
+    const databasePath = path.join(userDataPath, "prompthub.db");
+    createTestDatabase(databasePath);
+
+    expect(buildCanonicalDatabaseRecoveryCandidate(databasePath)).toBeNull();
   });
 
   it("previews prompt data from a unified data directory candidate", async () => {

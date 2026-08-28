@@ -38,10 +38,12 @@ import {
 } from "./cherry-studio-skill-platform";
 import {
   getPlatformSkillsDir,
+  getPlatformRootDir,
   getConfiguredBuiltinAgentPlatformIds,
   getCustomAgentPlatforms,
   validateMCPConfig,
 } from "./skill-installer-utils";
+import { createNativeCommandRunner } from "./native-command";
 
 interface SkillMdInstallOptions {
   legacySkillNames?: string[];
@@ -52,14 +54,16 @@ type SkillPlatformIdentity = Pick<
   "id" | "name" | "source_id" | "source_url" | "local_repo_path"
 >;
 
-interface PlatformActivationRecord {
+export interface PlatformActivationRecord {
   skillId: string;
   skillName: string;
 }
 
-type PlatformActivationMap = Record<string, PlatformActivationRecord>;
+export type PlatformActivationMap = Record<string, PlatformActivationRecord>;
 
-const PLATFORM_ACTIVATION_STATE_FILE = ".prompthub-platform-activations.json";
+export const PLATFORM_ACTIVATION_STATE_FILE =
+  ".prompthub-platform-activations.json";
+export const MAX_PLATFORM_ACTIVATION_RECORDS = 512;
 
 function getPlatformActivationStatePath(platform: SkillPlatform): string {
   return path.join(
@@ -78,13 +82,23 @@ async function readPlatformActivationState(
 
   try {
     const raw = await fs.readFile(statePath, "utf-8");
+    return parsePlatformActivationState(raw);
+  } catch {
+    return {};
+  }
+}
+
+export function parsePlatformActivationState(
+  raw: string,
+): PlatformActivationMap {
+  try {
     const parsed = JSON.parse(raw) as unknown;
     if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
       return {};
     }
-
+    const entries = Object.entries(parsed);
     return Object.fromEntries(
-      Object.entries(parsed).filter(
+      entries.filter(
         ([, value]) =>
           value &&
           typeof value === "object" &&
@@ -473,15 +487,37 @@ export function getSupportedPlatforms(): SkillPlatform[] {
 /**
  * Detect which AI tools are installed on the system.
  */
-export async function detectInstalledPlatforms(): Promise<string[]> {
+export interface DetectInstalledPlatformsOptions {
+  pathExists?: (candidate: string) => Promise<boolean>;
+  resolveExecutable?: (candidate: string) => Promise<string | null>;
+}
+
+export async function detectInstalledPlatforms(
+  options: DetectInstalledPlatformsOptions = {},
+): Promise<string[]> {
   const installed: string[] = [];
+  const pathExists = options.pathExists ?? fileExists;
+  const resolveExecutable =
+    options.resolveExecutable ?? createNativeCommandRunner().resolve;
 
   for (const platform of getSupportedPlatforms()) {
+    if (platform.assetModel === "plugin-harness") {
+      const rootExists = await pathExists(getPlatformRootDir(platform));
+      let cliExists = false;
+      for (const candidate of platform.cli?.executableCandidates || []) {
+        if (await resolveExecutable(candidate)) {
+          cliExists = true;
+          break;
+        }
+      }
+      if (rootExists || cliExists) installed.push(platform.id);
+      continue;
+    }
     const skillsDir = getPlatformSkillsDir(platform);
     // Check if the parent directory exists (e.g., ~/.claude means Claude Code is installed)
     const parentDir = path.dirname(skillsDir);
 
-    if (await fileExists(parentDir)) {
+    if (await pathExists(parentDir)) {
       installed.push(platform.id);
     }
   }

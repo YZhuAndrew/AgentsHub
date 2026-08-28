@@ -7,7 +7,7 @@ import {
   sanitizeSkillPackageSourceUrl,
 } from "@prompthub/core/skills/package-operation";
 import fsPromises from "fs/promises";
-import { initDatabase } from "../database";
+import { getDatabase, initDatabase } from "../database";
 import { readGithubTokenSetting } from "../settings/settings-readers";
 import { parseGitRepo } from "@prompthub/shared/utils/git-repo";
 import {
@@ -788,7 +788,7 @@ function readBuiltinAgentOverridesFromSettings(): Record<
   }
 
   try {
-    const db = initDatabase();
+    const db = getDatabase();
     if (!db || typeof db.prepare !== "function") {
       _builtinAgentOverridesCache = {};
       _builtinAgentOverridesCacheTs = now;
@@ -889,7 +889,7 @@ export function readCustomAgentsFromSettings(): CustomAgentConfig[] {
     return value;
   };
   try {
-    const db = initDatabase();
+    const db = getDatabase();
     if (!db || typeof db.prepare !== "function") {
       return cache([]);
     }
