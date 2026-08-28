@@ -84,6 +84,7 @@ import {
   getSupportedPlatforms,
   getSkillMdInstallStatusForSkill,
   getSkillMdInstallStatusDetailsForSkill,
+  prefetchPlatformActivationStates,
   installSkillMd,
   installSkillMdForSkill,
   installSkillMdSymlink,
@@ -708,3 +709,87 @@ describe("skill-installer-platform symlink install", () => {
     );
   });
 });
+
+describe("skill-installer-platform batch activation-state reuse", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    utilsMocks.getCustomAgentPlatforms.mockReturnValue([]);
+    utilsMocks.getConfiguredBuiltinAgentPlatformIds.mockReturnValue([]);
+    utilsMocks.getPlatformSkillsDir.mockReturnValue("/platform/skills");
+    fsMocks.lstat.mockRejectedValue(
+      Object.assign(new Error("missing"), { code: "ENOENT" }),
+    );
+    fsMocks.mkdir.mockResolvedValue(undefined);
+  });
+
+  const STATE_PATH = "/platform/skills/.prompthub-platform-activations.json";
+
+  function countStateReads(): number {
+    return fsMocks.readFile.mock.calls.filter(
+      (call: unknown[]) => call[0] === STATE_PATH,
+    ).length;
+  }
+
+  it("reads each platform activation state once per prefetch and reuses it for every skill", async () => {
+    internalMocks.fileExists.mockImplementation(async (target: string) => {
+      if (target === "/platform/skills/writer/SKILL.md") return true;
+      if (target === STATE_PATH) return true;
+      return false;
+    });
+    fsMocks.readFile.mockImplementation(async (target: string) => {
+      if (target === STATE_PATH) {
+        return JSON.stringify({
+          writer: { skillId: "skill-a", skillName: "writer" },
+        });
+      }
+      return "# Writer\n";
+    });
+
+    const states = await prefetchPlatformActivationStates();
+    const readsAfterPrefetch = countStateReads();
+    expect(readsAfterPrefetch).toBeGreaterThan(0);
+
+    // A whole batch of skills must not trigger a single additional read.
+    for (const id of ["skill-a", "skill-b", "skill-c"]) {
+      await getSkillMdInstallStatusForSkill(
+        { id, name: "writer", source_id: id },
+        ["writer"],
+        states,
+      );
+    }
+    expect(countStateReads()).toBe(readsAfterPrefetch);
+
+    // A direct call without the prefetched map still reads fresh state.
+    await getSkillMdInstallStatusForSkill(
+      { id: "skill-a", name: "writer", source_id: "skill-a" },
+      ["writer"],
+    );
+    expect(countStateReads()).toBeGreaterThan(readsAfterPrefetch);
+  });
+
+  it("returns identical status with and without the prefetched map", async () => {
+    internalMocks.fileExists.mockImplementation(async (target: string) => {
+      if (target === "/platform/skills/writer/SKILL.md") return true;
+      if (target === STATE_PATH) return true;
+      return false;
+    });
+    fsMocks.readFile.mockImplementation(async (target: string) => {
+      if (target === STATE_PATH) {
+        return JSON.stringify({
+          writer: { skillId: "skill-a", skillName: "writer" },
+        });
+      }
+      return "# Writer\n";
+    });
+
+    const skill = { id: "skill-a", name: "writer", source_id: "source-a" };
+    const withMap = await getSkillMdInstallStatusForSkill(
+      skill,
+      ["writer"],
+      await prefetchPlatformActivationStates(),
+    );
+    const withoutMap = await getSkillMdInstallStatusForSkill(skill, ["writer"]);
+    expect(withMap).toEqual(withoutMap);
+  });
+});
+

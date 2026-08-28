@@ -88,6 +88,23 @@ async function readPlatformActivationState(
   }
 }
 
+/**
+ * Read every supported platform's activation state once. Pass the returned
+ * map into the batch status helpers so N skills share one set of reads
+ * instead of re-reading the same files per skill.
+ * 每个平台激活状态只读一次；批量状态查询复用该结果，避免同一批文件被
+ * 每个技能重复读取。
+ */
+export async function prefetchPlatformActivationStates(): Promise<
+  Map<string, PlatformActivationMap>
+> {
+  const states = new Map<string, PlatformActivationMap>();
+  for (const platform of getSupportedPlatforms()) {
+    states.set(platform.id, await readPlatformActivationState(platform));
+  }
+  return states;
+}
+
 export function parsePlatformActivationState(
   raw: string,
 ): PlatformActivationMap {
@@ -149,8 +166,11 @@ async function clearPlatformActivation(
 async function isPlatformActivationCurrent(
   platform: SkillPlatform,
   skill: Pick<Skill, "id" | "name">,
+  prefetchedStates?: Map<string, PlatformActivationMap>,
 ): Promise<boolean> {
-  const state = await readPlatformActivationState(platform);
+  const state =
+    prefetchedStates?.get(platform.id) ??
+    (await readPlatformActivationState(platform));
   const current = state[skill.name];
   if (!current) {
     return false;
@@ -986,6 +1006,7 @@ export async function uninstallSkillMdForSkill(
 export async function getSkillMdInstallStatusForSkill(
   skill: SkillPlatformIdentity,
   legacySkillNames?: string[],
+  prefetchedActivationStates?: Map<string, PlatformActivationMap>,
 ): Promise<Record<string, boolean>> {
   const baseStatus = await getSkillMdInstallStatus(skill.name, {
     legacySkillNames,
@@ -995,7 +1016,11 @@ export async function getSkillMdInstallStatusForSkill(
   for (const platform of getSupportedPlatforms()) {
     if (
       baseStatus[platform.id] &&
-      (await isPlatformActivationCurrent(platform, skill))
+      (await isPlatformActivationCurrent(
+        platform,
+        skill,
+        prefetchedActivationStates,
+      ))
     ) {
       status[platform.id] = true;
       continue;
@@ -1019,6 +1044,7 @@ export async function getSkillMdInstallStatusForSkill(
 export async function getSkillMdInstallStatusDetailsForSkill(
   skill: SkillPlatformIdentity,
   legacySkillNames?: string[],
+  prefetchedActivationStates?: Map<string, PlatformActivationMap>,
 ): Promise<SkillPlatformInstallStatusMap> {
   const baseStatus = await getSkillMdInstallStatusDetails(skill.name, {
     legacySkillNames,
@@ -1029,7 +1055,11 @@ export async function getSkillMdInstallStatusDetailsForSkill(
     const installStatus = baseStatus[platform.id] ?? { installed: false };
     if (
       installStatus.installed &&
-      (await isPlatformActivationCurrent(platform, skill))
+      (await isPlatformActivationCurrent(
+        platform,
+        skill,
+        prefetchedActivationStates,
+      ))
     ) {
       status[platform.id] = installStatus;
       continue;

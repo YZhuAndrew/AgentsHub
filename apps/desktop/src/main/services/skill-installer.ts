@@ -296,6 +296,7 @@ import {
   detectInstalledPlatforms,
   getSkillMdInstallStatusForSkill,
   getSkillMdInstallStatusDetailsForSkill,
+  prefetchPlatformActivationStates,
   getPlatformStatus,
   getSkillMdInstallStatus,
   getSkillMdInstallStatusDetails,
@@ -400,6 +401,7 @@ export class SkillInstaller {
   static getSkillMdInstallStatusDetails = getSkillMdInstallStatusDetails;
   static getSkillMdInstallStatusDetailsForSkill =
     getSkillMdInstallStatusDetailsForSkill;
+  static prefetchPlatformActivationStates = prefetchPlatformActivationStates;
   static installSkillMdSymlink = installSkillMdSymlink;
   static installSkillMdSymlinkForSkill = installSkillMdSymlinkForSkill;
 

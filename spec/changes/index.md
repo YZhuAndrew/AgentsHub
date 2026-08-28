@@ -7,7 +7,7 @@ file manually. Run the generator after adding, moving, or archiving a change.
 
 | State | Count |
 | --- | ---: |
-| Active | 31 |
+| Active | 33 |
 | Archived | 253 |
 | Legacy | 1 |
 
@@ -32,6 +32,7 @@ file manually. Run the generator after adding, moving, or archiving a change.
 | `mobile-prompt-persistence-hardening` | release-pending | `spec/changes/active/mobile-prompt-persistence-hardening/` |
 | `plugin-issue-190-multi-native-manifests` | active | `spec/changes/active/plugin-issue-190-multi-native-manifests/` |
 | `plugin-management` | active | `spec/changes/active/plugin-management/` |
+| `prompt-post-commit-sync-resilience` | missing implementation | `spec/changes/active/prompt-post-commit-sync-resilience/` |
 | `r2-direct-downloads` | active | `spec/changes/active/r2-direct-downloads/` |
 | `release-0-8-3-prep` | active | `spec/changes/active/release-0-8-3-prep/` |
 | `risk-aware-verification-harness` | active | `spec/changes/active/risk-aware-verification-harness/` |
@@ -39,6 +40,7 @@ file manually. Run the generator after adding, moving, or archiving a change.
 | `runtime-perf-optimizations` | active | `spec/changes/active/runtime-perf-optimizations/` |
 | `self-hosted-skill-sync-reliability` | active | `spec/changes/active/self-hosted-skill-sync-reliability/` |
 | `skill-batch-import-zip-and-multi-url` | active | `spec/changes/active/skill-batch-import-zip-and-multi-url/` |
+| `skill-install-status-batch-reuse` | missing implementation | `spec/changes/active/skill-install-status-batch-reuse/` |
 | `skills-issue-194-shared-global-target` | active | `spec/changes/active/skills-issue-194-shared-global-target/` |
 | `startup-db-integrity-consolidation` | active | `spec/changes/active/startup-db-integrity-consolidation/` |
 | `sync-issue-191-safety-report-contract` | active | `spec/changes/active/sync-issue-191-safety-report-contract/` |

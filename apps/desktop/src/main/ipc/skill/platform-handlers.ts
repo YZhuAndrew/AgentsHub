@@ -224,6 +224,13 @@ export function registerSkillPlatformHandlers(context: SkillIPCContext): void {
         );
       }
       const results: Record<string, Record<string, boolean>> = {};
+      // The activation-state files are the same for every skill in this
+      // batch: read each platform once and reuse, instead of N skills × 38
+      // platforms identical file reads in the main process.
+      // 激活状态文件对整批技能是同一份：每个平台只读一次并复用，避免主进程
+      // 出现 N 技能 × 38 平台的重复文件读取。
+      const activationStates =
+        await SkillInstaller.prefetchPlatformActivationStates();
       await Promise.all(
         skillIds.map(async (skillId) => {
           if (typeof skillId !== "string" || skillId.trim().length === 0)
@@ -232,9 +239,11 @@ export function registerSkillPlatformHandlers(context: SkillIPCContext): void {
             const skill = db.getById(skillId);
             if (!skill) return;
             results[skillId] =
-              await SkillInstaller.getSkillMdInstallStatusForSkill(skill, [
-                skill.name,
-              ]);
+              await SkillInstaller.getSkillMdInstallStatusForSkill(
+                skill,
+                [skill.name],
+                activationStates,
+              );
           } catch {
             // skip failed checks
           }
