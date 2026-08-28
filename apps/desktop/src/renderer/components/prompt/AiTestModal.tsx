@@ -15,6 +15,18 @@ import rehypeSanitize from 'rehype-sanitize';
 import rehypeHighlight from 'rehype-highlight';
 import { resolveGeneratedImageUrl } from '../../utils/generated-image-url';
 import { downloadGeneratedImage } from '../../utils/download-generated-image';
+import {
+  getProviderDisplayName,
+  MAX_AI_TEST_IMAGE_BYTES,
+  MAX_AI_TEST_IMAGES,
+  SUPPORTED_AI_TEST_IMAGE_MIME_TYPES,
+  type AiTestImageAttachment,
+  type AiTestModalProps,
+} from './ai-test-modal-config';
+import {
+  AiImageGenerationSection,
+  AiTestAttachments,
+} from './AiTestModalSections';
 
 // Per-frame flushes make react-markdown's full re-parse cost quadratic in
 // response length; ~100ms keeps the stream live while bounding re-parse work.
