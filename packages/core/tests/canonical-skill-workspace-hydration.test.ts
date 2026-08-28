@@ -119,4 +119,35 @@ describe("canonical Skill workspace hydration change detection", () => {
       fs.existsSync(path.join(workspacePath, ".canonical-bundle-hash")),
     ).toBe(true);
   });
+
+  it("keeps OS metadata files out of the canonical skill bundle", () => {
+    const metadataSource = path.join(root, "metadata-skill-source");
+    fs.mkdirSync(metadataSource);
+    fs.writeFileSync(path.join(metadataSource, "SKILL.md"), "# Meta\n");
+    fs.writeFileSync(path.join(metadataSource, ".DS_Store"), "finder junk");
+    fs.mkdirSync(path.join(metadataSource, "scripts"));
+    fs.writeFileSync(
+      path.join(metadataSource, "scripts", "Thumbs.db"),
+      "explorer junk",
+    );
+
+    const created = skillDb.create({
+      name: "metadata-skill",
+      protocol_type: "skill",
+      content: "Meta",
+      is_favorite: false,
+      local_repo_path: metadataSource,
+    });
+
+    const metadataWorkspace = getCanonicalSkillWorkspacePath(created.id);
+    expect(
+      fs.readFileSync(path.join(metadataWorkspace, "SKILL.md"), "utf8"),
+    ).toBe("# Meta\n");
+    expect(fs.existsSync(path.join(metadataWorkspace, ".DS_Store"))).toBe(
+      false,
+    );
+    expect(
+      fs.existsSync(path.join(metadataWorkspace, "scripts", "Thumbs.db")),
+    ).toBe(false);
+  });
 });

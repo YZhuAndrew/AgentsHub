@@ -15,6 +15,7 @@ import {
   type SkillPackagePayloadSource,
 } from "./skill-resource-schema";
 import { getCacheDir, getDataDir, getUserDataPath } from "./runtime-paths";
+import { OS_METADATA_FILE_NAMES } from "./storage-inventory";
 
 const OPERATION_KEY = "skill-library";
 const MAX_PACKAGE_FILES = 4_000;
@@ -56,7 +57,8 @@ function collectPackageFiles(
     })) {
       if (
         (!current.relativePath && IGNORED_ROOTS.has(entry.name)) ||
-        entry.name === ".canonical-bundle-hash"
+        entry.name === ".canonical-bundle-hash" ||
+        OS_METADATA_FILE_NAMES.has(entry.name)
       )
         continue;
       const absolutePath = path.join(current.absolutePath, entry.name);

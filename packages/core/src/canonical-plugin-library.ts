@@ -34,6 +34,7 @@ import {
   getRuntimeStorageContext,
   getUserDataPath,
 } from "./runtime-paths";
+import { OS_METADATA_FILE_NAMES } from "./storage-inventory";
 import { localResourceDeviceIdFromRootIdentity } from "./storage-root-identity";
 
 const OPERATION_KEY = "plugin-library";
@@ -215,7 +216,11 @@ function collectPackageFiles(
     for (const entry of fs
       .readdirSync(current.absolutePath, { withFileTypes: true })
       .sort((left, right) => right.name.localeCompare(left.name))) {
-      if (!current.relativePath && IGNORED_ROOTS.has(entry.name)) continue;
+      if (
+        (!current.relativePath && IGNORED_ROOTS.has(entry.name)) ||
+        OS_METADATA_FILE_NAMES.has(entry.name)
+      )
+        continue;
       const absolutePath = path.join(current.absolutePath, entry.name);
       const relativePath = current.relativePath
         ? `${current.relativePath}/${entry.name}`

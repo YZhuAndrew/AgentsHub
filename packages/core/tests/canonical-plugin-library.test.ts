@@ -463,4 +463,21 @@ describe("canonical Plugin library", () => {
       /Canonical Plugin resource path is unsafe/u,
     );
   });
+
+  it("keeps OS metadata files out of the canonical Plugin bundle", () => {
+    fs.writeFileSync(path.join(packagePath, ".DS_Store"), "finder junk");
+    const service = new CorePluginLibraryService();
+    service.write(library([plugin(packagePath)]));
+    const bundlePath = path.join(root, "data", "plugins", "plugin-1");
+
+    const bundle = readPluginResourceBundle(bundlePath);
+    const payloadPaths = bundle.bundleManifest.payloadFiles.map(
+      (file) => file.path,
+    );
+    expect(payloadPaths).toContain("files/.codex-plugin/plugin.json");
+    expect(payloadPaths).not.toContain("files/.DS_Store");
+    expect(fs.existsSync(path.join(bundlePath, "files", ".DS_Store"))).toBe(
+      false,
+    );
+  });
 });

@@ -2,6 +2,8 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 
+import { OS_METADATA_FILE_NAMES } from "./storage-inventory";
+
 export const RESOURCE_BUNDLE_KIND = "prompthub-resource-bundle";
 export const RESOURCE_BUNDLE_MANIFEST_VERSION = 1;
 export const RESOURCE_BUNDLE_MANIFEST_FILE = "manifest.json";
@@ -737,6 +739,13 @@ function inspectInventoryEntry(
   queue: string[],
 ): void {
   const absolutePath = path.join(directoryPath, entry.name);
+  // OS metadata (Finder's .DS_Store, Explorer's Thumbs.db) is never part of
+  // a declared bundle. Ignore it entirely: it must not fail the undeclared
+  // check, and a manifest that declared one from an older build must not
+  // require it below.
+  // OS 元数据不属于任何申报清单，直接忽略：既不算未申报文件，也不再要求
+  // 旧构建声明过的同名 payload 存在。
+  if (OS_METADATA_FILE_NAMES.has(entry.name)) return;
   const relativePath = path
     .relative(bundlePath, absolutePath)
     .split(path.sep)
@@ -868,6 +877,8 @@ export function readResourceBundle(
   const found = inventoryBundle(bundlePath, manifest);
   let totalPayloadBytes = 0;
   for (const file of manifest.payloadFiles) {
+    const baseName = file.path.split("/").at(-1) ?? file.path;
+    if (OS_METADATA_FILE_NAMES.has(baseName)) continue;
     if (!found.has(file.path))
       throw new Error(`resource bundle missing payload: ${file.path}`);
     totalPayloadBytes += verifyPayloadFile(bundlePath, file);

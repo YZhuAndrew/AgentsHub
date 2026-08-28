@@ -841,3 +841,82 @@ describe("resource bundle", () => {
     expect(() => readResourceBundle(nonFile)).toThrow(/regular file/u);
   });
 });
+
+describe("resource bundle OS metadata tolerance", () => {
+  function materializeSimpleBundle(root: string): string {
+    const bundlePath = path.join(root, "data", "prompts", "prompt-1");
+    const promptSource = writeSource(root, "prompt.json", '{"title":"hi"}\n');
+    materializeResourceBundle({
+      bundlePath,
+      resourceType: "prompt",
+      resourceId: "prompt-1",
+      schemaVersion: 1,
+      revision: 1,
+      createdAt: "2026-08-11T00:00:00.000Z",
+      updatedAt: "2026-08-11T00:00:00.000Z",
+      payloads: [
+        { path: "prompt.json", sourcePath: promptSource, role: "current" },
+      ],
+    });
+    return bundlePath;
+  }
+
+  it("tolerates a declared OS-metadata payload that no longer exists", () => {
+    const root = createRoot();
+    const bundlePath = materializeSimpleBundle(root);
+    // Simulate an older build that declared a Finder artifact and a later
+    // cleanup that removed the file without rewriting the manifest.
+    rewriteBundleManifest(bundlePath, (manifest) => {
+      manifest.payloadFiles.push({
+        path: "files/.DS_Store",
+        size: 8,
+        sha256: "b".repeat(64),
+      });
+    });
+    fs.rmSync(path.join(bundlePath, "files", ".DS_Store"), { force: true });
+
+    const verified = readResourceBundle(bundlePath);
+    expect(verified.manifest.payloadFiles).toHaveLength(2);
+  });
+
+  it("tolerates a declared OS-metadata payload that is still present", () => {
+    const root = createRoot();
+    const bundlePath = materializeSimpleBundle(root);
+    rewriteBundleManifest(bundlePath, (manifest) => {
+      manifest.payloadFiles.push({
+        path: "files/Thumbs.db",
+        size: 4,
+        sha256: "c".repeat(64),
+      });
+    });
+    fs.mkdirSync(path.join(bundlePath, "files"), { recursive: true });
+    fs.writeFileSync(path.join(bundlePath, "files", "Thumbs.db"), "junk");
+
+    expect(() => readResourceBundle(bundlePath)).not.toThrow();
+  });
+
+  it("still rejects a missing non-metadata payload", () => {
+    const root = createRoot();
+    const bundlePath = materializeSimpleBundle(root);
+    rewriteBundleManifest(bundlePath, (manifest) => {
+      manifest.payloadFiles.push({
+        path: "files/data.json",
+        size: 2,
+        sha256: "d".repeat(64),
+      });
+    });
+
+    expect(() => readResourceBundle(bundlePath)).toThrow(
+      "resource bundle missing payload: files/data.json",
+    );
+  });
+
+  it("ignores undeclared OS-metadata files inside the bundle directory", () => {
+    const root = createRoot();
+    const bundlePath = materializeSimpleBundle(root);
+    fs.writeFileSync(path.join(bundlePath, ".DS_Store"), "finder junk");
+    fs.writeFileSync(path.join(bundlePath, "Thumbs.db"), "junk");
+
+    expect(() => readResourceBundle(bundlePath)).not.toThrow();
+  });
+});

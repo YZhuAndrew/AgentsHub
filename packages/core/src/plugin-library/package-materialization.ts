@@ -39,6 +39,7 @@ import {
   inspectLocalPluginNativeTargets,
 } from "./package-validation";
 import { normalizePluginSafetyReport } from "./normalization";
+import { OS_METADATA_FILE_NAMES } from "../storage-inventory";
 
 function getPluginMaterializationDir(): string {
   return getRuntimeStorageContext().localAuthority === "canonical-files"
@@ -130,7 +131,7 @@ function appendPluginSnapshotEntry(
     }
     return;
   }
-  if (!entry.isFile()) {
+  if (!entry.isFile() || OS_METADATA_FILE_NAMES.has(entry.name)) {
     return;
   }
   const stat = fs.statSync(entryPath);
@@ -306,6 +307,7 @@ export function computePluginPackageFingerprint(
         }
         continue;
       }
+      if (OS_METADATA_FILE_NAMES.has(entry.name)) continue;
       const relativePath = normalizeRelativePosixPath(
         path.relative(root, entryPath),
       );

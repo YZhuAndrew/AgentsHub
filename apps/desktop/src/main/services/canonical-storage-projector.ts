@@ -38,6 +38,7 @@ import type {
 } from "@prompthub/shared/types";
 
 import type DatabaseAdapter from "../database/sqlite";
+import { OS_METADATA_FILE_NAMES } from "@prompthub/core/storage-inventory";
 
 const MAX_PACKAGE_FILES = 20_000;
 const MAX_PACKAGE_BYTES = 10 * 1024 * 1024 * 1024;
@@ -159,7 +160,11 @@ function collectPackageFiles(rootPath: string): PackageFileEntry[] {
       .readdirSync(directory, { withFileTypes: true })
       .sort((left, right) => compareText(left.name, right.name));
     for (const entry of entries) {
-      if (IGNORED_PACKAGE_DIRECTORIES.has(entry.name)) continue;
+      if (
+        IGNORED_PACKAGE_DIRECTORIES.has(entry.name) ||
+        OS_METADATA_FILE_NAMES.has(entry.name)
+      )
+        continue;
       const sourcePath = path.join(directory, entry.name);
       const entryPath = prefix ? `${prefix}/${entry.name}` : entry.name;
       if (entry.isSymbolicLink()) {
