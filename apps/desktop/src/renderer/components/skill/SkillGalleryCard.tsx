@@ -42,7 +42,6 @@ function normalizeStringArray(value: unknown): string[] {
 }
 
 interface SkillGalleryCardProps {
-  animationDelayMs: number;
   distributedPlatforms?: Array<Pick<SkillPlatform, "id" | "name">>;
   hasStoreUpdate?: boolean;
   isSelected: boolean;
@@ -58,7 +57,6 @@ interface SkillGalleryCardProps {
 }
 
 function SkillGalleryCardComponent({
-  animationDelayMs,
   distributedPlatforms,
   hasStoreUpdate = false,
   isSelected,
@@ -137,12 +135,7 @@ function SkillGalleryCardComponent({
         event.stopPropagation();
         onDropTag?.(skill, tag);
       }}
-      style={{
-        animationDelay: `${animationDelayMs}ms`,
-        contentVisibility: "auto",
-        containIntrinsicSize: "220px",
-      }}
-      className={`group relative app-wallpaper-panel border rounded-2xl p-5 transition-all cursor-pointer animate-in fade-in slide-in-from-bottom-4 ${
+      className={`group relative app-wallpaper-panel border rounded-2xl p-5 transition-all cursor-pointer ${
         isSelectionMode
           ? isSelected
             ? "border-primary bg-primary/5 shadow-lg shadow-primary/10"

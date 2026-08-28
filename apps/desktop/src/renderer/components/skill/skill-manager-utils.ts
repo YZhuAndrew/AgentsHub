@@ -4,8 +4,8 @@ import type {
   SkillStoreView,
 } from "../../stores/skill.store";
 
-const SKILL_GALLERY_AUTO_MIN_WIDTH_PX = 280;
-const SKILL_GALLERY_MANUAL_MIN_WIDTH_PX = 240;
+export const SKILL_GALLERY_AUTO_MIN_WIDTH_PX = 280;
+export const SKILL_GALLERY_MANUAL_MIN_WIDTH_PX = 240;
 
 export const SKILL_GALLERY_COLUMNS: SkillGalleryColumnMode[] = [
   "auto",

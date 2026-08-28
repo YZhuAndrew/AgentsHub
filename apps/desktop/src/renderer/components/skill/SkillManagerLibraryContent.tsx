@@ -1,14 +1,22 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { useVirtualizer } from "@tanstack/react-virtual";
 import type { TFunction } from "i18next";
 import { ChevronLeftIcon, ChevronRightIcon, CuboidIcon } from "lucide-react";
 import type { Skill } from "@prompthub/shared/types";
 import type { SkillPlatform } from "@prompthub/shared/constants/platforms";
 import { SKILL_LIST_PAGE_SIZE_OPTIONS } from "../../stores/settings.store";
+import {
+  SKILL_GALLERY_AUTO_MIN_WIDTH_PX,
+  SKILL_GALLERY_MANUAL_MIN_WIDTH_PX,
+} from "./skill-manager-utils";
+import type { SkillGalleryColumnMode } from "../../stores/skill/skill-store-types";
 import { SkillGalleryCard } from "./SkillGalleryCard";
 import { Spinner } from "../ui/Spinner";
 
-const MAX_STAGGERED_CARDS = 10;
-const CARD_STAGGER_MS = 50;
+const GALLERY_GAP_PX = 16;
+const GALLERY_PADDING_PX = 24;
+const GALLERY_ROW_ESTIMATE_PX = 220;
+const GALLERY_OVERSCAN_ROWS = 3;
 const SkillListView = lazy(() =>
   import("./SkillListView").then((module) => ({
     default: module.SkillListView,
@@ -23,6 +31,7 @@ interface SkillManagerLibraryContentProps {
   >;
   emptyStateHint: string;
   emptyStateTitle: string;
+  galleryColumns: SkillGalleryColumnMode;
   filteredSkills: Skill[];
   isSelectionMode: boolean;
   onAddTag: (skill: Skill, tag: string) => void;
@@ -36,7 +45,6 @@ interface SkillManagerLibraryContentProps {
   onToggleSelection: (skillId: string) => void;
   pageSize: number;
   selectedSkillIds: Set<string>;
-  skillGalleryGridStyle: React.CSSProperties;
   skillsWithStoreUpdates: Set<string>;
   t: TFunction;
   totalPages: number;
@@ -95,12 +103,11 @@ type GalleryItemProps = Pick<
   | "onToggleSelection"
   | "selectedSkillIds"
   | "skillsWithStoreUpdates"
-> & { index: number; skill: Skill };
+> & { skill: Skill };
 
-function SkillGalleryItem({ index, skill, ...props }: GalleryItemProps) {
+function SkillGalleryItem({ skill, ...props }: GalleryItemProps) {
   return (
     <SkillGalleryCard
-      animationDelayMs={Math.min(index, MAX_STAGGERED_CARDS) * CARD_STAGGER_MS}
       distributedPlatforms={
         props.distributedPlatformsBySkillId.get(skill.id) ?? []
       }
@@ -127,6 +134,7 @@ type GalleryProps = Pick<
   | "emptyStateHint"
   | "emptyStateTitle"
   | "filteredSkills"
+  | "galleryColumns"
   | "isSelectionMode"
   | "onAddTag"
   | "onContextMenu"
@@ -136,7 +144,6 @@ type GalleryProps = Pick<
   | "onToggleFavorite"
   | "onToggleSelection"
   | "selectedSkillIds"
-  | "skillGalleryGridStyle"
   | "skillsWithStoreUpdates"
   | "visibleSkills"
 >;
@@ -160,29 +167,138 @@ function SkillLibraryEmptyState({
   );
 }
 
+function getGalleryColumnCount(
+  containerWidth: number,
+  columnsMode: SkillGalleryColumnMode,
+): number {
+  if (containerWidth <= 0) return 1;
+  const manualCount =
+    typeof columnsMode === "number" ? Math.max(1, columnsMode) : null;
+  const minColumnWidth =
+    manualCount === null
+      ? SKILL_GALLERY_AUTO_MIN_WIDTH_PX
+      : Math.max(
+          SKILL_GALLERY_MANUAL_MIN_WIDTH_PX,
+          (containerWidth - GALLERY_GAP_PX * (manualCount - 1)) / manualCount,
+        );
+  // Mirrors CSS repeat(auto-fill, ...) density so the virtualized grid keeps
+  // the same column count the un-virtualized grid produced.
+  // 与 CSS auto-fill 的列密度保持一致，虚拟化后每行列数不变。
+  return Math.max(
+    1,
+    Math.floor((containerWidth + GALLERY_GAP_PX) / (minColumnWidth + GALLERY_GAP_PX)),
+  );
+}
+
 function SkillLibraryGallery({
   emptyStateHint,
   emptyStateTitle,
   filteredSkills,
-  skillGalleryGridStyle,
+  galleryColumns,
   visibleSkills,
   ...itemProps
 }: GalleryProps) {
+  const scrollRef = useRef<HTMLDivElement | null>(null);
+  const [containerWidth, setContainerWidth] = useState(0);
+
+  useEffect(() => {
+    const node = scrollRef.current;
+    if (!node) return;
+    const update = () => {
+      setContainerWidth(Math.max(0, node.clientWidth - GALLERY_PADDING_PX * 2));
+    };
+    update();
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(update);
+    observer.observe(node);
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
+
+  const columns = useMemo(
+    () => getGalleryColumnCount(containerWidth, galleryColumns),
+    [containerWidth, galleryColumns],
+  );
+
+  const rowCount = Math.ceil(visibleSkills.length / columns);
+  const rowVirtualizer = useVirtualizer({
+    count: rowCount,
+    getScrollElement: () => scrollRef.current,
+    estimateSize: () => GALLERY_ROW_ESTIMATE_PX + GALLERY_GAP_PX,
+    overscan: GALLERY_OVERSCAN_ROWS,
+    getItemKey: (rowIndex) => {
+      const firstSkillId = visibleSkills[rowIndex * columns]?.id;
+      return firstSkillId
+        ? `${firstSkillId}__${columns}`
+        : `row-${rowIndex}-${columns}`;
+    },
+  });
+
+  const firstPageKey = `${visibleSkills[0]?.id ?? "empty"}:${visibleSkills.length}`;
+  useEffect(() => {
+    scrollRef.current?.scrollTo({ top: 0 });
+  }, [firstPageKey]);
+
   if (filteredSkills.length === 0) {
     return (
       <SkillLibraryEmptyState title={emptyStateTitle} hint={emptyStateHint} />
     );
   }
+
+  const virtualRows = rowVirtualizer.getVirtualItems();
+  const totalHeight = rowVirtualizer.getTotalSize();
+
   return (
-    <div className="grid gap-4" style={skillGalleryGridStyle}>
-      {visibleSkills.map((skill, index) => (
-        <SkillGalleryItem
-          key={skill.id}
-          {...itemProps}
-          index={index}
-          skill={skill}
-        />
-      ))}
+    <div
+      ref={scrollRef}
+      className="h-full overflow-y-auto scrollbar-hide"
+      data-testid="skill-gallery-scroll"
+    >
+      <div
+        style={{
+          height: `${totalHeight + GALLERY_PADDING_PX * 2}px`,
+          position: "relative",
+          boxSizing: "border-box",
+        }}
+      >
+        {virtualRows.map((virtualRow) => {
+          const rowStart = virtualRow.index * columns;
+          const rowSkills = visibleSkills.slice(rowStart, rowStart + columns);
+          return (
+            <div
+              key={virtualRow.key}
+              data-index={virtualRow.index}
+              ref={rowVirtualizer.measureElement}
+              style={{
+                position: "absolute",
+                top: 0,
+                left: GALLERY_PADDING_PX,
+                right: GALLERY_PADDING_PX,
+                transform: `translateY(${virtualRow.start + GALLERY_PADDING_PX}px)`,
+                paddingBottom: `${GALLERY_GAP_PX}px`,
+                boxSizing: "border-box",
+              }}
+            >
+              <div
+                className="grid"
+                style={{
+                  gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
+                  columnGap: `${GALLERY_GAP_PX}px`,
+                }}
+              >
+                {rowSkills.map((skill) => (
+                  <SkillGalleryItem
+                    key={skill.id}
+                    {...itemProps}
+                    skill={skill}
+                  />
+                ))}
+              </div>
+            </div>
+          );
+        })}
+      </div>
     </div>
   );
 }
@@ -289,17 +405,11 @@ export function SkillManagerLibraryContent(
 ) {
   return (
     <>
-      <div
-        className={
-          props.viewMode === "list"
-            ? "flex-1 overflow-hidden scrollbar-hide"
-            : "flex-1 overflow-y-auto scrollbar-hide"
-        }
-      >
+      <div className="flex-1 overflow-hidden scrollbar-hide">
         {props.viewMode === "list" ? (
           <SkillLibraryList {...props} />
         ) : (
-          <div className="p-6">
+          <div className="h-full">
             <SkillLibraryGallery {...props} />
           </div>
         )}

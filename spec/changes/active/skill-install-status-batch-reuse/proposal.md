@@ -31,6 +31,13 @@ as Skills page jank/lag.
   - `apps/desktop/src/main/ipc/skill/platform-handlers.ts`: the batch handler
     prefetches once and reuses.
   - Unit tests proving per-batch single-read behavior.
+  - (Extended after field testing) Renderer gallery: the Skills library
+    gallery view rendered every card of the current page at once (up to 100
+    complex cards) and replayed mount animations for re-entering cards, so
+    scrolling stayed janky even with the main-process fix. The gallery is now
+    row-virtualized following the mandated `@tanstack/react-virtual` pattern
+    (`spec/knowledge/structure/desktop-frontend-performance.md`), and the
+    card mount animation was removed.
 - Out of scope:
   - The per-skill `getSkillMdInstallStatus` existence scans (genuinely
     per-skill paths).

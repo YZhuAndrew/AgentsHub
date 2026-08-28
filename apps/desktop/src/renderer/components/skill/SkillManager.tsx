@@ -55,7 +55,6 @@ import {
   EMPTY_DELETE_DISTRIBUTION_SUMMARY,
   LOCAL_SKILL_SCAN_TIMEOUT_MS,
   SKILL_GALLERY_COLUMNS,
-  getSkillGalleryGridStyle,
   getVisiblePageNumbers,
   hasFileItems,
   mergeDeleteDistributionSummaries,
@@ -169,10 +168,6 @@ export function SkillManager() {
               }),
       })),
     [t],
-  );
-  const skillGalleryGridStyle = useMemo(
-    () => getSkillGalleryGridStyle(galleryColumns ?? "auto"),
-    [galleryColumns],
   );
   const availableSkillPlatforms = useMemo(
     () =>
@@ -1327,6 +1322,7 @@ export function SkillManager() {
           distributedPlatformsBySkillId={distributedPlatformsBySkillId}
           emptyStateHint={emptyStateHint}
           emptyStateTitle={emptyStateTitle}
+          galleryColumns={galleryColumns ?? "auto"}
           filteredSkills={filteredSkills}
           isSelectionMode={isSelectionMode}
           onAddTag={(skill, tag) => void handleAddTagToSkill(skill, tag)}
@@ -1343,7 +1339,6 @@ export function SkillManager() {
           onToggleSelection={toggleSkillSelection}
           pageSize={pageSize}
           selectedSkillIds={selectedSkillIds}
-          skillGalleryGridStyle={skillGalleryGridStyle}
           skillsWithStoreUpdates={skillsWithStoreUpdates}
           t={t}
           totalPages={totalPages}

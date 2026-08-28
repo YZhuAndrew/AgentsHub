@@ -33,7 +33,6 @@ describe("SkillGalleryCard", () => {
 
     await renderWithI18n(
       <SkillGalleryCard
-        animationDelayMs={0}
         isSelected={false}
         isSelectionMode={false}
         onDelete={vi.fn()}
@@ -73,8 +72,7 @@ describe("SkillGalleryCard", () => {
     await renderWithI18n(
       <form onSubmit={onSubmit}>
         <SkillGalleryCard
-          animationDelayMs={0}
-          isSelected={false}
+            isSelected={false}
           isSelectionMode={false}
           onDelete={onDelete}
           onOpen={vi.fn()}
@@ -120,7 +118,6 @@ describe("SkillGalleryCard", () => {
 
     await renderWithI18n(
       <SkillGalleryCard
-        animationDelayMs={0}
         distributedPlatforms={[
           { id: "codex", name: "Codex CLI" },
           { id: "claude", name: "Claude Code" },
@@ -164,8 +161,7 @@ describe("SkillGalleryCard", () => {
     await renderWithI18n(
       <form onSubmit={onSubmit}>
         <SkillGalleryCard
-          animationDelayMs={0}
-          isSelected
+            isSelected
           isSelectionMode
           onDelete={vi.fn()}
           onOpen={vi.fn()}

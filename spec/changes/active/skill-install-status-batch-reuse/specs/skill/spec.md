@@ -25,3 +25,17 @@ behave exactly as before (fresh reads).
 
 - **WHEN** the function is invoked without a state map
 - **THEN** activation state is read from the platform state files as before
+
+### Requirement: Skills gallery renders only visible rows
+
+The Skills library gallery view MUST virtualize its card grid (row
+virtualization with `@tanstack/react-virtual`), keeping mounted DOM bounded
+to visible plus overscan rows regardless of page size. Gallery cards MUST
+NOT replay mount animations when rows re-enter the viewport during scroll.
+
+#### Scenario: Large page rendered in the gallery
+
+- **WHEN** the current page contains more skills than fit the viewport
+- **THEN** only visible and overscan rows are mounted
+- **AND** scrolling mounts/unmounts rows without replaying card entry
+  animations

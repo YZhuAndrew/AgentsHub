@@ -23,3 +23,23 @@
   `cache/skill-containers` redirect path ephemeral; the canonical-install
   test now asserts the no-leftover invariant instead of a persistent
   container (merged-behavior alignment, separate test commit).
+
+## Extension: gallery virtualization (field follow-up)
+
+Field testing on the merged build still showed scroll jank in the gallery:
+the view mounted every card of the current page (user runs page size 100)
+and replayed `animate-in` entry animations whenever rows remounted.
+`SkillLibraryGallery` now row-virtualizes with `@tanstack/react-virtual`
+(the only sanctioned long-list pattern per the desktop frontend performance
+architecture): column count mirrors the previous CSS auto-fill density from
+container width via ResizeObserver, row heights use `measureElement`, the
+scroll container lives inside the gallery, and card mount animations were
+removed (replayed animations on scroll re-entry made jank worse, not
+better). The now-redundant `contentVisibility`/`containIntrinsicSize` inline
+style on cards was dropped.
+
+Verification: desktop typecheck + lint clean;
+`skill-gallery-card` / `skill-i18n-manager` / `skill-view-tags` /
+`skill-manager-utils` suites green; new
+`skill-gallery-virtualization.test.tsx` green; full desktop suite re-run
+pending in this change entry.
