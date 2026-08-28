@@ -39,3 +39,14 @@ NOT replay mount animations when rows re-enter the viewport during scroll.
 - **THEN** only visible and overscan rows are mounted
 - **AND** scrolling mounts/unmounts rows without replaying card entry
   animations
+
+### Requirement: Detail page scroll path must not re-render per frame
+
+The skill detail content scroll handler MUST NOT schedule React state
+updates while the scroll position stays on the same side of the back-to-top
+threshold; visibility flips exactly once per threshold crossing.
+
+#### Scenario: Continuous scrolling within one visibility state
+
+- **WHEN** the user scrolls continuously without crossing the threshold
+- **THEN** no component re-render is scheduled for those scroll events

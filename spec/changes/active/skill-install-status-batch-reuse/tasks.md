@@ -12,3 +12,5 @@
       style (superseded by virtualization)
 - [x] (extension) skill-gallery-virtualization.test.tsx: all cards render
       under the jsdom virtualizer mock; empty state renders no grid
+- [x] (extension 2) useBackToTopVisibility: ref-guarded threshold flips;
+      zero renders for same-state scroll events (use-back-to-top.test.tsx)

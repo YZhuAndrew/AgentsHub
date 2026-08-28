@@ -38,6 +38,11 @@ as Skills page jank/lag.
     row-virtualized following the mandated `@tanstack/react-virtual` pattern
     (`spec/knowledge/structure/desktop-frontend-performance.md`), and the
     card mount animation was removed.
+  - (Extended after field testing, second report) Skill detail page: the
+    content scroll handler called setState on every scroll event, re-running
+    the large SkillFullDetailPage render body per frame. Visibility updates
+    are now ref-guarded (zero setState while visibility is unchanged) via
+    `useBackToTopVisibility`.
 - Out of scope:
   - The per-skill `getSkillMdInstallStatus` existence scans (genuinely
     per-skill paths).

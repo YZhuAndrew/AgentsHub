@@ -56,6 +56,7 @@ import {
 import { SkillSafetyReportModal } from "./SkillSafetyReportModal";
 import { SkillDetailHeader } from "./SkillDetailHeader";
 import { SkillDetailTabs } from "./SkillDetailTabs";
+import { useBackToTopVisibility } from "./use-back-to-top";
 import { SkillDetailContent } from "./SkillDetailContent";
 import type { SkillFullDetailPageProps } from "./skill-detail-types";
 const LazyEditSkillModal = lazy(() =>
@@ -164,7 +165,7 @@ export function SkillFullDetailPage({
   const [isUninstallingPlatform, setIsUninstallingPlatform] = useState(false);
   const [isTranslating, setIsTranslating] = useState(false);
   const [showTranslation, setShowTranslation] = useState(false);
-  const [showBackToTop, setShowBackToTop] = useState(false);
+
   const [isVersionHistoryOpen, setIsVersionHistoryOpen] = useState(false);
   const [isScanningSafety, setIsScanningSafety] = useState(false);
   const [isSafetyModalOpen, setIsSafetyModalOpen] = useState(false);
@@ -193,6 +194,11 @@ export function SkillFullDetailPage({
   );
   const clearTranslation = useSkillStore((state) => state.clearTranslation);
   const contentScrollRef = useRef<HTMLDivElement>(null);
+  const {
+    showBackToTop,
+    handleContentScroll,
+    scrollToTop,
+  } = useBackToTopVisibility(contentScrollRef);
   const stalePromptFingerprintRef = useRef<string | null>(null);
   const translationInFlightRef = useRef(false);
   const safetyScanInFlightRef =
@@ -993,15 +999,6 @@ export function SkillFullDetailPage({
   const handleCancelUserNotes = () => {
     setDraftSkillUserNotes(skillUserNotes);
     setIsEditingUserNotes(false);
-  };
-
-  const handleContentScroll = () => {
-    const scrollTop = contentScrollRef.current?.scrollTop ?? 0;
-    setShowBackToTop(scrollTop > 480);
-  };
-
-  const scrollToTop = () => {
-    contentScrollRef.current?.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const requestLeaveFileEditing = (action: () => void) => {

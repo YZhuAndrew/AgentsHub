@@ -43,3 +43,18 @@ Verification: desktop typecheck + lint clean;
 `skill-manager-utils` suites green; new
 `skill-gallery-virtualization.test.tsx` green; full desktop suite re-run
 pending in this change entry.
+
+## Extension 2: detail page scroll handler (field follow-up)
+
+The Skills detail page (e.g. the archify skill) stayed janky while scrolling:
+`handleContentScroll` called `setShowBackToTop` on every scroll event. Even
+though React bails out for same-value setState, it may still re-run the
+component's render body — and SkillFullDetailPage is ~1500 lines. The logic
+now lives in `useBackToTopVisibility` (`use-back-to-top.ts`): a ref mirror
+compares the next visibility state and only calls setState on the single
+frame where the 480px threshold is crossed; scrolling is otherwise a pure
+read.
+
+Verification: `use-back-to-top.test.tsx` 3 passed (threshold flips, zero
+re-renders for same-state scroll events, smooth scroll call);
+skill-full-detail / skill-detail suites green; full desktop suite re-run.
