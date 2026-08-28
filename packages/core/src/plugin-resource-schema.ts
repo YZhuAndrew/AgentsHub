@@ -21,6 +21,7 @@ import {
   writeResourceBundle,
   type ResourceBundleWritePolicy,
 } from "./resource-bundle-publication";
+import { OS_METADATA_FILE_NAMES } from "./storage-inventory";
 
 export const PLUGIN_RESOURCE_KIND = "prompthub-plugin-resource";
 export const PLUGIN_VERSION_RESOURCE_KIND = "prompthub-plugin-version-resource";
@@ -626,7 +627,9 @@ export function readPluginResourceBundle(
   const currentVersion = positiveVersion(value.currentVersion);
   const versionPackageFiles = new Map<number, PluginVersionPackageFile[]>();
   for (const file of bundle.manifest.payloadFiles.filter(
-    (payload) => payload.role === "version-package",
+    (payload) =>
+      payload.role === "version-package" &&
+      !OS_METADATA_FILE_NAMES.has(payload.path.split("/").at(-1) ?? ""),
   )) {
     const match = /^versions\/(\d{6})\/files\/(.+)$/u.exec(file.path);
     if (!match)
@@ -694,7 +697,11 @@ export function readPluginResourceBundle(
     if (!versions.some((item) => item.version === version))
       throw new Error("Plugin resource package references an unknown version");
   const packageFiles = bundle.manifest.payloadFiles
-    .filter((file) => file.role === "package")
+    .filter(
+      (file) =>
+        file.role === "package" &&
+        !OS_METADATA_FILE_NAMES.has(file.path.split("/").at(-1) ?? ""),
+    )
     .map((file) => {
       if (!file.path.startsWith("files/"))
         throw new Error("Plugin resource package payload path is invalid");

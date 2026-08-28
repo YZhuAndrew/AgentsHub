@@ -14,6 +14,7 @@ import {
   writeResourceBundle,
   type ResourceBundleWritePolicy,
 } from "./resource-bundle-publication";
+import { OS_METADATA_FILE_NAMES } from "./storage-inventory";
 
 export const SKILL_RESOURCE_KIND = "prompthub-skill-resource";
 export const SKILL_VERSION_RESOURCE_KIND = "prompthub-skill-version-resource";
@@ -443,7 +444,11 @@ export function readSkillResourceBundle(
     });
   const validatedVersions = validateVersions(parsed.skill, versions);
   const packageFiles = bundle.manifest.payloadFiles
-    .filter((file) => file.role === "package")
+    .filter(
+      (file) =>
+        file.role === "package" &&
+        !OS_METADATA_FILE_NAMES.has(file.path.split("/").at(-1) ?? ""),
+    )
     .map((file) => {
       if (!file.path.startsWith("files/"))
         throw new Error("Skill resource package payload path is invalid");

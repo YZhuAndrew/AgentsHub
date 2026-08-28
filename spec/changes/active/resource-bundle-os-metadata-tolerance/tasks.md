@@ -9,3 +9,5 @@
 - [x] Plugin snapshot + fingerprint walkers exclude OS metadata
 - [x] Desktop canonical storage projector excludes OS metadata
 - [x] core suite 591 tests green; desktop typecheck/lint clean
+- [x] Layer 2: skill/plugin schema projections skip OS metadata in packageFiles
+- [x] Hydration regression test for poisoned manifest (592 tests green)

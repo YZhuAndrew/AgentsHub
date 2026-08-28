@@ -7,6 +7,11 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { CanonicalSkillDB } from "../src/canonical-skill-db";
 import {
+  RESOURCE_BUNDLE_MANIFEST_FILE,
+  calculateResourceBundleContentHash,
+  type ResourceBundleManifest,
+} from "../src/resource-bundle";
+import {
   getCanonicalSkillWorkspacePath,
   hydrateCanonicalSkillWorkspace,
 } from "../src/canonical-skill-library";
@@ -149,5 +154,36 @@ describe("canonical Skill workspace hydration change detection", () => {
     expect(
       fs.existsSync(path.join(metadataWorkspace, "scripts", "Thumbs.db")),
     ).toBe(false);
+  });
+
+  it("hydrates a poisoned manifest that still declares a removed OS-metadata payload", () => {
+    // Simulate data published by an older build that recorded Finder junk
+    // into the manifest before the file was swept away.
+    const bundlePath = path.join(root, "data", "skills", skillId);
+    const manifestPath = path.join(bundlePath, RESOURCE_BUNDLE_MANIFEST_FILE);
+    const manifest = JSON.parse(
+      fs.readFileSync(manifestPath, "utf8"),
+    ) as ResourceBundleManifest;
+    manifest.payloadFiles.push({
+      path: "files/.DS_Store",
+      role: "package",
+      size: 8,
+      sha256: "e".repeat(64),
+    });
+    manifest.contentHash = calculateResourceBundleContentHash(manifest);
+    fs.writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
+
+    // The workspace hash no longer matches, forcing a full re-materialization
+    // that used to ENOENT on the declared-but-removed payload.
+    fs.writeFileSync(
+      path.join(workspacePath, ".canonical-bundle-hash"),
+      "0".repeat(64),
+    );
+
+    const result = hydrateCanonicalSkillWorkspace(skillId);
+
+    expect(result).toBe(workspacePath);
+    expect(fs.existsSync(path.join(workspacePath, "SKILL.md"))).toBe(true);
+    expect(fs.existsSync(path.join(workspacePath, ".DS_Store"))).toBe(false);
   });
 });
