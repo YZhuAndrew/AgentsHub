@@ -90,4 +90,52 @@ describe("prompt IPC create resilience", () => {
     ).rejects.toThrow();
     expect(syncForPromptsMock).not.toHaveBeenCalled();
   });
+
+  it("returns the updated prompt when post-commit workspace sync throws", async () => {
+    const created = (await handlers.get(IPC_CHANNELS.PROMPT_CREATE)!(
+      {},
+      { title: "Before", userPrompt: "body" },
+    )) as { id: string };
+
+    syncForPromptsMock.mockImplementation(() => {
+      throw new Error("EACCES: workspace file not writable");
+    });
+
+    const updated = await handlers.get(IPC_CHANNELS.PROMPT_UPDATE)!(
+      {},
+      created.id,
+      { title: "After" },
+    );
+
+    expect((updated as { title: string }).title).toBe("After");
+    const persisted = (await handlers.get(IPC_CHANNELS.PROMPT_GET)!(
+      {},
+      created.id,
+    )) as { title: string };
+    expect(persisted.title).toBe("After");
+  });
+
+  it("returns success for tag rename when post-commit workspace sync throws", async () => {
+    const created = (await handlers.get(IPC_CHANNELS.PROMPT_CREATE)!(
+      {},
+      { title: "Tagged", userPrompt: "body", tags: ["old"] },
+    )) as { id: string };
+
+    syncForPromptsMock.mockImplementation(() => {
+      throw new Error("EACCES: workspace file not writable");
+    });
+
+    const result = await handlers.get(IPC_CHANNELS.PROMPT_RENAME_TAG)!(
+      {},
+      "old",
+      "new",
+    );
+
+    expect(result).toBe(true);
+    const persisted = (await handlers.get(IPC_CHANNELS.PROMPT_GET)!(
+      {},
+      created.id,
+    )) as { tags: string[] };
+    expect(persisted.tags).toEqual(["new"]);
+  });
 });

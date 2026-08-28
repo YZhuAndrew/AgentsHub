@@ -159,7 +159,20 @@ export function registerPromptIPC(
   ipcMain.handle(
     IPC_CHANNELS.PROMPT_RENAME_TAG,
     async (_, oldTag: string, newTag: string) => {
-      syncPrompts(db.renameTag(oldTag, newTag));
+      const affectedIds = db.renameTag(oldTag, newTag);
+      // Same post-commit rule as prompt:create: the rows are already
+      // committed, so a workspace-file failure must not report the rename
+      // (or the whole tag) as failed.
+      // 与 prompt:create 相同的提交后规则：行已提交，工作区文件失败不得让
+      // 改名被上报为失败。
+      try {
+        syncPrompts(affectedIds);
+      } catch (error) {
+        console.error(
+          `[prompt:renameTag] committed but workspace sync failed (${oldTag} -> ${newTag}):`,
+          error,
+        );
+      }
       return true;
     },
   );
@@ -175,7 +188,19 @@ export function registerPromptIPC(
     async (_, id: string, data: UpdatePromptDTO) => {
       const updated = db.update(id, data);
       if (updated) {
-        syncPrompts([id]);
+        // The row is already committed; a workspace-file failure here must
+        // not report the whole update as failed (the renderer would show a
+        // save error for data that was actually persisted).
+        // 行已提交；此处工作区文件同步失败不得让整个更新报失败，否则渲染层
+        // 会对实际已持久化的数据报「保存出错」。
+        try {
+          syncPrompts([id]);
+        } catch (error) {
+          console.error(
+            `[prompt:update] committed but workspace sync failed for ${id}:`,
+            error,
+          );
+        }
       }
       return updated;
     },
