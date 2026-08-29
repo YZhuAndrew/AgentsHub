@@ -63,6 +63,11 @@ const GENERATED_FILE_PREFIXES = [
 ];
 
 const GENERATED_FILE_NAMES = new Set([
+  // Canonical workspace bookkeeping written by bundle hydration; it changes
+  // on every republish and must never enter package fingerprints or package
+  // file listings.
+  // canonical 工作区的水合标记，随每次发布变化，绝不能进入包指纹与文件清单。
+  ".canonical-bundle-hash",
   ".coverage",
   ".eslintcache",
   "Thumbs.db",

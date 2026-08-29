@@ -262,7 +262,7 @@ function buildPackageManifestEntrySync(
     };
   }
   const contentHash =
-    "data" in entry && entry.data instanceof Uint8Array
+    "data" in entry && ArrayBuffer.isView(entry.data)
       ? sha256HexSync(entry.data)
       : "content" in entry && typeof entry.content === "string"
         ? sha256HexSync(normalizeSkillText(entry.content))

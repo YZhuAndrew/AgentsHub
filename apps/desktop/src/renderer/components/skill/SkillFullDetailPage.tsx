@@ -344,6 +344,14 @@ export function SkillFullDetailPage({
     setShowTranslation(hasSavedTranslation);
   }, [hasSavedTranslation, hasStaleTranslation, selectedSkill?.id]);
 
+  // Defense in depth against sync feedback loops: the repo-sync below can
+  // change the skill row (updated_at), which re-runs this effect. Auto-sync
+  // therefore runs at most once per skill per mounted detail view; later
+  // runs only resolve content from the current store row.
+  // 防御同步反馈循环：仓库同步可能更新技能行（updated_at）从而再次触发本
+  // effect。自动同步对每个技能只执行一次，后续只从当前 store 行解析内容。
+  const autoSyncedSkillIdsRef = useRef<Set<string>>(new Set());
+
   useEffect(() => {
     let cancelled = false;
 
@@ -381,7 +389,13 @@ export function SkillFullDetailPage({
       }
 
       try {
-        const syncedSkill = await syncSkillFromRepo(selectedSkill.id);
+        const shouldAutoSync = !autoSyncedSkillIdsRef.current.has(
+          selectedSkill.id,
+        );
+        autoSyncedSkillIdsRef.current.add(selectedSkill.id);
+        const syncedSkill = shouldAutoSync
+          ? await syncSkillFromRepo(selectedSkill.id)
+          : null;
         const repoSkillMd =
           syncedSkill?.instructions ||
           syncedSkill?.content ||
