@@ -45,3 +45,15 @@
 
 - FR-CLD-001 → wrapper + allowlist + call-site wiring → fallback tests.
 - FR-CLD-002 → tar extractor → extractor tests.
+
+## Addendum — token allowlist contract change (issue #108)
+
+`GITHUB_AUTH_HOSTS` previously excluded `codeload.github.com` (a test
+asserted it as untrusted). The fallback gives that host a legitimate role:
+private repos are only fetchable there with the user's PAT. codeload is
+GitHub-owned content infrastructure in the same trust class as the
+`GIT_ASKPASS` clone credential injection accepted 2026-08-16; the token
+still never reaches redirect targets off the allowlist. The issue #108 test
+was updated accordingly (codeload asserted trusted; all other non-allowlist
+hosts, including the `github.com` git endpoint and lookalike hosts, remain
+asserted untrusted).

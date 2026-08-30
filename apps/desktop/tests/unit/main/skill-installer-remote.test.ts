@@ -317,7 +317,7 @@ describe("shouldAttachGithubAuth (issue #108)", () => {
     return mod.shouldAttachGithubAuth;
   }
 
-  it.each(["api.github.com", "raw.githubusercontent.com"])(
+  it.each(["api.github.com", "raw.githubusercontent.com", "codeload.github.com"])(
     "attaches the token for trusted host %s",
     async (host) => {
       const shouldAttachGithubAuth = await load();
@@ -336,7 +336,10 @@ describe("shouldAttachGithubAuth (issue #108)", () => {
 
   it.each([
     "example.com",
-    "codeload.github.com",
+    // codeload.github.com moved to the trusted list when the clone fallback
+    // (skill-git-codeload-fallback) started fetching private-repo tarballs
+    // with the user's PAT; it is GitHub-owned content infrastructure and
+    // redirects away from the allowlist still drop the token.
     "github.com", // the git endpoint, NOT the API — no token here
     "evilgithub.com",
     "api.github.com.evil.com",
