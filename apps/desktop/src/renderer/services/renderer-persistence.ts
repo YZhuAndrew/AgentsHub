@@ -3,7 +3,7 @@ import type {
   RendererHydratedState,
   RendererPersistenceMigrationInput,
   RendererPersistenceMigrationResult,
-} from "@prompthub/core";
+} from "@agentshub/core";
 
 import { useMcpStore } from "../stores/mcp.store";
 import { usePluginStore } from "../stores/plugin.store";
@@ -76,9 +76,30 @@ function extractSettingsState(): Record<string, unknown> {
   );
 }
 
+// setTouched re-stamps settingsUpdatedAt on every settings action, including
+// no-op writes. Diffing the full state would therefore never bail out and
+// every keystroke/drag would serialize the whole settings state and send a
+// full replaceSettings IPC. The timestamp still rides along with the payload
+// whenever a real field changes.
+// setTouched 在每次 settings action（包括 no-op 写入）都会刷新
+// settingsUpdatedAt。若用全量状态做差异比较，守卫永远不会生效，每次键入/
+// 拖拽都会全量序列化并发送 replaceSettings IPC。真实字段变化时时间戳仍会
+// 随载荷一起发送。
+const VOLATILE_SETTINGS_DIFF_FIELDS = new Set(["settingsUpdatedAt"]);
+
+function extractSettingsDiffState(): Record<string, unknown> {
+  return Object.fromEntries(
+    Object.entries(useSettingsStore.getState()).filter(
+      ([key, value]) =>
+        typeof value !== "function" &&
+        !VOLATILE_SETTINGS_DIFF_FIELDS.has(key),
+    ),
+  );
+}
+
 function subscribeCanonicalSettings(): () => void {
   const api = window.api.settings.rendererPersistence;
-  let previous = JSON.stringify(extractSettingsState());
+  let previous = JSON.stringify(extractSettingsDiffState());
   let pending: Record<string, unknown> | null = null;
   let flushScheduled = false;
   const flush = () => {
@@ -91,11 +112,10 @@ function subscribeCanonicalSettings(): () => void {
     });
   };
   return useSettingsStore.subscribe(() => {
-    const next = extractSettingsState();
-    const serialized = JSON.stringify(next);
+    const serialized = JSON.stringify(extractSettingsDiffState());
     if (serialized === previous) return;
     previous = serialized;
-    pending = next;
+    pending = extractSettingsState();
     if (!flushScheduled) {
       flushScheduled = true;
       queueMicrotask(flush);

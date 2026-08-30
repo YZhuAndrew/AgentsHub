@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import type { SyncSettings } from '@prompthub/shared';
+import type { SyncSettings } from '@agentshub/shared';
 import {
   isHttpsWebDavEndpoint,
   isSafeWebDavRemotePath,

@@ -5,11 +5,11 @@ import { useTranslation } from "react-i18next";
 import {
   getPlatformById,
   getPlatformRootTemplate,
-} from "@prompthub/shared/constants/platforms";
+} from "@agentshub/shared/constants/platforms";
 import type {
   CustomAgentConfig,
   ManagedAgentSummary,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import {
   DEFAULT_CODEX_IDENTITY,
   normalizeAgentIdentityPreferences,

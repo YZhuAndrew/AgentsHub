@@ -45,28 +45,28 @@
 ## Verification
 
 - Passed: `pnpm --dir apps/desktop exec vitest run tests/unit/components/prompt-copy-utils.test.ts tests/unit/components/prompt-modal-utils.test.ts tests/unit/components/variable-input-modal.test.tsx tests/unit/hooks/use-prompt-media-manager.test.ts tests/unit/components/top-bar.test.tsx`
-- Passed: `pnpm --filter @prompthub/desktop test -- tests/unit/components/prompt-editor.test.tsx --run` (6 tests)
-- Passed: `pnpm --filter @prompthub/desktop test -- tests/unit/components/prompt-detail-modal.test.tsx --run` (4 tests)
-- Passed: `pnpm --filter @prompthub/desktop test -- tests/unit/components/prompt-detail-modal.test.tsx --run` (5 tests)
-- Passed: `pnpm --filter @prompthub/desktop test -- tests/unit/components/prompt-editor.test.tsx tests/unit/services/renderer-i18n-hardcode-regression.test.ts --run`
-- Passed: `pnpm --filter @prompthub/desktop test -- tests/unit/components/prompt-copy-utils.test.ts tests/unit/components/prompt-modal-utils.test.ts tests/unit/components/variable-input-modal.test.tsx tests/unit/components/ai-test-workbench.test.tsx tests/unit/components/prompt-version-history-modal.test.tsx tests/unit/components/image-prompt-reverse-modal.test.tsx --run` (55 tests)
-- Passed: `pnpm --filter @prompthub/desktop test -- tests/unit/components/variable-input-modal.test.tsx --run` (8 tests)
-- Passed: `pnpm --filter @prompthub/desktop test -- tests/unit/components/prompt-version-history-modal.test.tsx --run` (5 tests)
-- Passed: `pnpm --filter @prompthub/desktop test -- tests/unit/components/image-prompt-reverse-modal.test.tsx --run` (15 tests)
-- Passed: `pnpm --filter @prompthub/desktop test -- tests/unit/components/prompt-kanban-view.test.tsx tests/unit/components/prompt-detail-modal.test.tsx --run` (8 tests)
-- Passed: `pnpm --filter @prompthub/desktop test -- tests/unit/components/prompt-detail-modal.test.tsx --run` (6 tests)
-- Passed: `pnpm --filter @prompthub/desktop test -- tests/unit/components/prompt-table-view.test.tsx --run` (8 tests)
-- Passed: `pnpm --filter @prompthub/desktop test -- tests/unit/components/prompt-table-view.test.tsx --run` (9 tests)
-- Passed: `pnpm --filter @prompthub/desktop test -- tests/unit/components/column-config-menu.test.tsx --run` (6 tests)
-- Passed: `pnpm --filter @prompthub/desktop test -- tests/unit/components/prompt-list-view.test.tsx --run` (3 tests)
-- Passed: `pnpm --filter @prompthub/desktop test -- tests/unit/components/prompt-list-header.test.tsx --run` (6 tests)
-- Passed: `pnpm --filter @prompthub/desktop test -- tests/unit/components/prompt-gallery-view.test.tsx --run` (8 tests)
-- Passed: `pnpm --filter @prompthub/desktop test -- tests/unit/components/prompt-kanban-view.test.tsx --run` (4 tests)
-- Passed: `pnpm --filter @prompthub/desktop test -- tests/unit/components/prompt-quick-rewrite-trigger.test.tsx --run` (1 test)
-- Passed: `pnpm --filter @prompthub/desktop test -- tests/unit/components/image-prompt-reverse-modal.test.tsx --run` (18 tests)
-- Passed: `pnpm --filter @prompthub/desktop test -- tests/unit/components/prompt-detail-modal.test.tsx --run` (9 tests)
-- Passed: `pnpm --filter @prompthub/desktop typecheck`
-- Passed: `pnpm --filter @prompthub/desktop lint`
+- Passed: `pnpm --filter @agentshub/desktop test -- tests/unit/components/prompt-editor.test.tsx --run` (6 tests)
+- Passed: `pnpm --filter @agentshub/desktop test -- tests/unit/components/prompt-detail-modal.test.tsx --run` (4 tests)
+- Passed: `pnpm --filter @agentshub/desktop test -- tests/unit/components/prompt-detail-modal.test.tsx --run` (5 tests)
+- Passed: `pnpm --filter @agentshub/desktop test -- tests/unit/components/prompt-editor.test.tsx tests/unit/services/renderer-i18n-hardcode-regression.test.ts --run`
+- Passed: `pnpm --filter @agentshub/desktop test -- tests/unit/components/prompt-copy-utils.test.ts tests/unit/components/prompt-modal-utils.test.ts tests/unit/components/variable-input-modal.test.tsx tests/unit/components/ai-test-workbench.test.tsx tests/unit/components/prompt-version-history-modal.test.tsx tests/unit/components/image-prompt-reverse-modal.test.tsx --run` (55 tests)
+- Passed: `pnpm --filter @agentshub/desktop test -- tests/unit/components/variable-input-modal.test.tsx --run` (8 tests)
+- Passed: `pnpm --filter @agentshub/desktop test -- tests/unit/components/prompt-version-history-modal.test.tsx --run` (5 tests)
+- Passed: `pnpm --filter @agentshub/desktop test -- tests/unit/components/image-prompt-reverse-modal.test.tsx --run` (15 tests)
+- Passed: `pnpm --filter @agentshub/desktop test -- tests/unit/components/prompt-kanban-view.test.tsx tests/unit/components/prompt-detail-modal.test.tsx --run` (8 tests)
+- Passed: `pnpm --filter @agentshub/desktop test -- tests/unit/components/prompt-detail-modal.test.tsx --run` (6 tests)
+- Passed: `pnpm --filter @agentshub/desktop test -- tests/unit/components/prompt-table-view.test.tsx --run` (8 tests)
+- Passed: `pnpm --filter @agentshub/desktop test -- tests/unit/components/prompt-table-view.test.tsx --run` (9 tests)
+- Passed: `pnpm --filter @agentshub/desktop test -- tests/unit/components/column-config-menu.test.tsx --run` (6 tests)
+- Passed: `pnpm --filter @agentshub/desktop test -- tests/unit/components/prompt-list-view.test.tsx --run` (3 tests)
+- Passed: `pnpm --filter @agentshub/desktop test -- tests/unit/components/prompt-list-header.test.tsx --run` (6 tests)
+- Passed: `pnpm --filter @agentshub/desktop test -- tests/unit/components/prompt-gallery-view.test.tsx --run` (8 tests)
+- Passed: `pnpm --filter @agentshub/desktop test -- tests/unit/components/prompt-kanban-view.test.tsx --run` (4 tests)
+- Passed: `pnpm --filter @agentshub/desktop test -- tests/unit/components/prompt-quick-rewrite-trigger.test.tsx --run` (1 test)
+- Passed: `pnpm --filter @agentshub/desktop test -- tests/unit/components/image-prompt-reverse-modal.test.tsx --run` (18 tests)
+- Passed: `pnpm --filter @agentshub/desktop test -- tests/unit/components/prompt-detail-modal.test.tsx --run` (9 tests)
+- Passed: `pnpm --filter @agentshub/desktop typecheck`
+- Passed: `pnpm --filter @agentshub/desktop lint`
 - Passed: locale JSON parse check for all renderer locale files.
 - Note: an earlier full unit run was accidentally triggered and failed only on the newly added TopBar clear-button test due to an incorrect placeholder expectation; the test was corrected and the targeted suite passed.
 

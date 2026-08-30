@@ -3,7 +3,7 @@
 ## Scope And Evidence Policy
 
 This inventory records only capabilities supported by first-party documentation,
-first-party source code, or a verified local runtime. PromptHub does not enable an
+first-party source code, or a verified local runtime. AgentsHub does not enable an
 adapter from an inferred filename alone. A platform remains visible when a deep
 adapter is unavailable.
 
@@ -57,7 +57,7 @@ never upgrades a capability from partial to supported.
 | workbuddy     | P       | D        | P      | P   | D     | D       | P      | D        | D     | D      | D   | P      | P         | N          |
 
 Custom Agents use the same projection but may only derive declared path and
-launch capabilities. PromptHub must not assign them provider, session, usage,
+launch capabilities. AgentsHub must not assign them provider, session, usage,
 or appearance support by matching a directory name.
 
 ## Kilo Code Split-Root Boundary
@@ -71,7 +71,7 @@ Current first-party Kilo Code documentation defines separate ownership roots:
   `.kilo` form wins when both exist.
 - MCP configuration is the top-level `mcp` field in the selected JSONC config.
 
-PromptHub's current single-root platform projection still maps Kilo Rules to
+AgentsHub's current single-root platform projection still maps Kilo Rules to
 `~/.kilo/rules/global.md`. That path is not a current first-party global
 instruction contract and must not be treated as supported evidence. Correcting
 it requires an additive multi-root path contract with an explicit legacy
@@ -105,7 +105,7 @@ former login-gated placeholder:
   `~/.config/amp/plugins/*.ts` per user
 - maintenance: the public CLI documents `amp update`
 
-PromptHub implements only the owning MCP target and existing path-level
+AgentsHub implements only the owning MCP target and existing path-level
 Skills/Rules projection in this batch. Amp's service-owned model modes do not
 provide a user-managed Provider projection, so Provider is explicitly
 unsupported rather than planned. Hosted threads, costs, account state, OAuth,
@@ -125,14 +125,14 @@ Google AI Pro and Ultra requests on 2026-06-18. Enterprise licenses, Google
 Cloud and paid Gemini API keys remain supported, which explains the continuing
 Gemini CLI releases without making it a current consumer entry point.
 
-PromptHub keeps both platform ids without presenting them as equivalent current
+AgentsHub keeps both platform ids without presenting them as equivalent current
 products. `antigravity` is the current Google Agent and uses
 `~/.gemini/config` as the shared managed customization root for Skills, MCP,
 and Plugins, with global Rules at `~/.gemini/GEMINI.md`. `gemini` retains its
 provider and session adapters as an enterprise/legacy compatibility target. The CLI runtime root
 `~/.gemini/antigravity-cli` and desktop runtime root
 `~/.gemini/antigravity` remain product-owned state and require separate
-provider/session adapters before PromptHub exposes deep management.
+provider/session adapters before AgentsHub exposes deep management.
 
 First-party references:
 
@@ -149,7 +149,7 @@ First-party references:
 Cursor's current public and verified runtime contracts support only a bounded
 path-level projection in this batch:
 
-| Domain    | User scope           | Project scope                 | PromptHub policy                                                               |
+| Domain    | User scope           | Project scope                 | AgentsHub policy                                                               |
 | --------- | -------------------- | ----------------------------- | ------------------------------------------------------------------------------ |
 | Skills    | `~/.cursor/skills/`  | `.cursor/skills/`             | Manage through the existing Skills owner; do not infer commands or workflows   |
 | SubAgents | `~/.cursor/agents/`  | `.cursor/agents/`             | Derive from the canonical Agent root; project assets stay project-owned        |
@@ -158,11 +158,11 @@ path-level projection in this batch:
 | Plugins   | `~/.cursor/plugins/` | package/project-specific      | Marketplace cache and local packages are read-only discovery; distribution off |
 
 The public Plugin manifest proves package structure, not installation or
-activation. PromptHub therefore disables Cursor distribution until a bounded
+activation. AgentsHub therefore disables Cursor distribution until a bounded
 Marketplace or verified local-plugin workflow can preview, confirm, verify
 native loading, and roll back. Cursor documents local History and CLI
 `ls`/`--resume`; the current runtime exposes per-project
-`agent-transcripts/<session-id>/<session-id>.jsonl` files. PromptHub reads that
+`agent-transcripts/<session-id>/<session-id>.jsonl` files. AgentsHub reads that
 export as a bounded, read-only `partial` Sessions adapter, hides system/tool
 payloads, and never treats it as the private history index. Provider, Usage,
 and Maintenance remain planned. Private settings databases, authentication,
@@ -182,7 +182,7 @@ First-party references:
 ## Windsurf Public Transcript Boundary
 
 Windsurf / Devin Desktop documents an opt-in transcript hook that writes
-`~/.windsurf/transcripts/<trajectory_id>.jsonl`. PromptHub treats this export
+`~/.windsurf/transcripts/<trajectory_id>.jsonl`. AgentsHub treats this export
 as a sensitive, read-only compatibility surface rather than as the canonical
 Cascade session store.
 
@@ -206,7 +206,7 @@ First-party references:
 
 Qwen Code is a standalone open-source terminal Agent maintained in
 `QwenLM/qwen-code`. It is not Qoder and must not reuse the `qoder` platform id,
-root, or inferred Skill convention. PromptHub uses built-in id `qwen`, display
+root, or inferred Skill convention. AgentsHub uses built-in id `qwen`, display
 name `Qwen Code`, default user root `~/.qwen`, and honors `QWEN_HOME` before the
 default. `QWEN_RUNTIME_DIR` controls conversations, logs, and todos only.
 
@@ -219,14 +219,14 @@ Verified first-party asset contracts:
 | MCP        | `~/.qwen/settings.json` `mcpServers`                                        | `.qwen/settings.json` `mcpServers`                | Native `qwen mcp --scope user                                                                                               | project` or structured JSON merge; preserve unrelated settings |
 | Rules      | `~/.qwen/QWEN.md`                                                           | repository `QWEN.md`; local `.qwen/QWEN.local.md` | Explicit instruction scopes; auto-memory and team memory are not Rules                                                      |
 | Extensions | `~/.qwen/extensions/<name>/qwen-extension.json`                             | `.qwen/extensions/<name>/qwen-extension.json`     | Parent bundle owns included Skills, SubAgents, MCP, commands, and hooks                                                     |
-| Commands   | `~/.qwen/commands/*.md`                                                     | `.qwen/commands/*.md`                             | Discovery-only until PromptHub has a Commands owning domain                                                                 |
+| Commands   | `~/.qwen/commands/*.md`                                                     | `.qwen/commands/*.md`                             | Discovery-only until AgentsHub has a Commands owning domain                                                                 |
 | Sessions   | runtime root `projects/<sanitized-project>/chats/`                          | selected by native CLI project context            | Prefer bounded `qwen sessions list --json`; no recursive runtime scan                                                       |
 
 Security exclusions are mandatory. Qwen provider/API keys, `env` values, MCP
 headers/environment values, OAuth client secrets, `mcp-oauth-tokens.json`,
 `mcp-oauth-tokens-v2.json`, credentials, sessions, logs, todos, auto-memory, and
 `.qwen/team-memory/` never enter renderer payloads or ordinary backup/sync. The
-system and system-default settings layers are inspection context only; PromptHub
+system and system-default settings layers are inspection context only; AgentsHub
 does not edit administrator policy files in this delivery.
 
 First-party references:
@@ -244,15 +244,15 @@ First-party references:
 
 | Platform    | Native configuration                                                                                                                                               | Supported management direction                                                                                                                              | Credential boundary                                                                                                                          |
 | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| Claude Code | `~/.claude/settings.json`; model fields include `model`, `availableModels`, `modelOverrides`, and provider environment values                                      | Structured model/default-model editing; provider projection through a redacted plan; preserve unrelated settings                                            | OAuth remains platform-owned. API keys and tokens must not enter renderer payloads or ordinary PromptHub JSON                                |
-| Codex CLI   | `~/.codex/config.toml`; `model`, `model_provider`, `model_providers`, `profiles`, `model_reasoning_effort`                                                         | Structured TOML inspection, profile/model selection, and previewed activation with backup/verify/rollback                                                   | Preserve Codex auth/keyring ownership. PromptHub-owned secrets use encrypted secret references                                               |
+| Claude Code | `~/.claude/settings.json`; model fields include `model`, `availableModels`, `modelOverrides`, and provider environment values                                      | Structured model/default-model editing; provider projection through a redacted plan; preserve unrelated settings                                            | OAuth remains platform-owned. API keys and tokens must not enter renderer payloads or ordinary AgentsHub JSON                                |
+| Codex CLI   | `~/.codex/config.toml`; `model`, `model_provider`, `model_providers`, `profiles`, `model_reasoning_effort`                                                         | Structured TOML inspection, profile/model selection, and previewed activation with backup/verify/rollback                                                   | Preserve Codex auth/keyring ownership. AgentsHub-owned secrets use encrypted secret references                                               |
 | Kimi Code   | Current `KIMI_CODE_HOME` / `~/.kimi-code/config.toml`; `default_model`, `models`, and `providers`; legacy `KIMI_SHARE_DIR` / `~/.kimi` is fallback-only            | Full Profile inspect/import/preview/activate/verify/rollback for verified direct protocols; native validation when available                                | Literal `api_key` is projected only after confirmation and encrypted for rollback; OAuth, custom headers and credentials stay platform-owned |
 | Qwen Code   | `QWEN_HOME` / `~/.qwen/settings.json`; project `.qwen/settings.json`; current v4 `modelProviders`, `model.name`, and user `.env`                                   | Full user-scope Profile inspect/import/preview/activate/verify/rollback for verified direct protocols; preserve unrelated JSONC and dotenv entries          | Native OAuth/ADC/Coding Plan and non-Profile credential sources stay read-only; renderer receives no secret value                            |
 | Gemini CLI  | `~/.gemini/settings.json`; enterprise/paid-API compatibility only after the 2026-06-18 consumer cutoff; `model.name`, `modelConfigs`, `security.auth.selectedType` | Preserve structured inspection/editing for supported enterprise users; direct Free/Pro/Ultra users to Antigravity instead of claiming consumer availability | Google login, ADC, and service-account credentials stay platform-owned. API keys are sensitive secret references                             |
 | OpenCode    | `~/.config/opencode/opencode.json` or `opencode.jsonc`; `model`, `small_model`, and `provider`                                                                     | Structured model/provider editing; model catalog through `opencode models`; use native auth commands when credentials must change                           | `~/.local/share/opencode/auth.json` is an authentication artifact and is never exposed as a raw editable config file                         |
 | Copilot CLI | `COPILOT_HOME` / `~/.copilot/settings.json`; top-level `model`                                                                                                     | JSONC-preserving model-only inspect/update with backup, atomic replace, semantic reread, and rollback; direct endpoint/secret Profiles fail closed          | Native auth and `config.json` remain platform-owned; BYOK credentials and endpoints are process-environment-only                             |
 | OpenClaw    | `~/.openclaw/openclaw.json`; `agents.defaults.model`, fallbacks, allowlist, and `models.providers`                                                                 | Prefer `openclaw models status/list/set` and `openclaw config` commands over direct mutation; support aliases and fallbacks after the base adapter          | Native auth profiles and SecretRef markers remain platform-owned. Status may expose readiness but not literal secrets                        |
-| Cline       | Provider/model state is owned by Cline storage; current first-party source includes task-scoped settings and provider settings services                            | Keep Provider & Model partial until the current VS Code/CLI storage contract and migration path are fixture-tested                                          | VS Code secrets and Cline credential storage must not be copied into PromptHub                                                               |
+| Cline       | Provider/model state is owned by Cline storage; current first-party source includes task-scoped settings and provider settings services                            | Keep Provider & Model partial until the current VS Code/CLI storage contract and migration path are fixture-tested                                          | VS Code secrets and Cline credential storage must not be copied into AgentsHub                                                               |
 
 ### First-Party References
 
@@ -290,7 +290,7 @@ First-party references:
 
 ## Official Subscription Quota Matrix
 
-Quota support is enabled only when PromptHub has a bounded, provider-owned
+Quota support is enabled only when AgentsHub has a bounded, provider-owned
 source that corresponds to the platform's official subscription. API-key
 billing, custom gateways, locally estimated token counts, and proxy-observed
 traffic are separate evidence classes and must not be presented as official
@@ -301,7 +301,7 @@ subscription quota.
 | Claude Code                    | Anthropic OAuth usage endpoint                                                                                   | 5-hour, 7-day, and optional Opus windows; subscription type                      | Native Keychain/file OAuth credential remains in main; custom Anthropic/cloud gateways short-circuit                                                                 | Supported                         |
 | Codex / ChatGPT                | ChatGPT backend usage endpoint                                                                                   | Session and weekly windows; plan                                                 | `~/.codex/auth.json` remains in main; non-OpenAI providers short-circuit                                                                                             | Supported                         |
 | Kimi Code                      | Kimi coding usages endpoint                                                                                      | Weekly allowance, rolling 5-hour window, membership level                        | Native Kimi OAuth credential remains in main; shared monthly membership total is not exposed as a trustworthy numeric value by this endpoint                         | Supported and locally verified    |
-| Antigravity                    | Running desktop language-service `RetrieveUserQuotaSummary` plus `GetUserStatus`; Cloud Code credential fallback | Gemini and Claude/GPT grouped 5-hour and weekly baseline windows; Google AI plan | Trusted Antigravity process + loopback-only port + in-memory CSRF. macOS Keychain and legacy files are fallback-only. PromptHub does not refresh Google OAuth tokens | Supported and locally verified    |
+| Antigravity                    | Running desktop language-service `RetrieveUserQuotaSummary` plus `GetUserStatus`; Cloud Code credential fallback | Gemini and Claude/GPT grouped 5-hour and weekly baseline windows; Google AI plan | Trusted Antigravity process + loopback-only port + in-memory CSRF. macOS Keychain and legacy files are fallback-only. AgentsHub does not refresh Google OAuth tokens | Supported and locally verified    |
 | Gemini CLI                     | Cloud Code Assist quota endpoint                                                                                 | Per-model remaining quota/reset and tier                                         | Native Gemini OAuth credential remains in main; enterprise/paid compatibility after the consumer cutoff                                                              | Supported for compatible accounts |
 | GitHub Copilot                 | Copilot user entitlement endpoint                                                                                | Premium/chat request entitlement, remaining amount, reset, plan                  | Native GitHub/Copilot token remains in main                                                                                                                          | Supported                         |
 | Qwen Code                      | No verified stable provider-owned subscription quota contract                                                    | None                                                                             | Do not infer quota from local request counters or read credentials merely to probe undocumented endpoints                                                            | Planned/disabled                  |
@@ -314,7 +314,7 @@ weekly windows as baseline quota; legacy prompt-credit counters are not treated
 as a baseline total, while AI credits are a separate overage mechanism. The same
 account's Keychain access token was short-lived and stale
 while a refresh token remained present, proving that access-token expiry alone
-cannot be treated as logout. When Antigravity is not running, PromptHub now
+cannot be treated as logout. When Antigravity is not running, AgentsHub now
 returns `antigravity-not-running` rather than the generic expired-credential
 state.
 
@@ -324,7 +324,7 @@ use `remaining` plus `limit`, while older fixtures and the official client
 source use `used` plus `limit`; the adapter accepts both. Kimi documents a
 shared monthly membership quota across products, but the Kimi Code `/usages`
 `totalQuota` field is currently empty or disputed and the official client does
-not use it for plan usage. PromptHub therefore shows the provider-backed weekly
+not use it for plan usage. AgentsHub therefore shows the provider-backed weekly
 and 5-hour limits and does not fabricate the separate monthly total.
 
 Quota safety rules:
@@ -341,17 +341,17 @@ Quota safety rules:
 
 ## Session And History Storage
 
-| Platform          | Verified source                                                                                                                                                                                            | Native operations                                                                                     | PromptHub adapter policy                                                                                                                                                                                                                                                                                                                                      |
+| Platform          | Verified source                                                                                                                                                                                            | Native operations                                                                                     | AgentsHub adapter policy                                                                                                                                                                                                                                                                                                                                      |
 | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Claude Code       | `~/.claude/projects/<project>/<session-id>.jsonl` or the directory selected by `CLAUDE_CONFIG_DIR`                                                                                                         | Resume by session id; export through Claude interfaces                                                | Bounded metadata scan and on-demand read only. Treat JSONL entries as versioned internal data and tolerate unknown/malformed rows                                                                                                                                                                                                                             |
 | Codex CLI/Desktop | `~/.codex/session_index.jsonl`, `state_*.sqlite`, and rollout JSONL under `~/.codex/sessions/`                                                                                                             | Native resume/list behavior                                                                           | Index/SQLite first, lazy rollout reads, strict byte limits, and no full recursive parse. Missing/corrupt rollout state must remain a partial result                                                                                                                                                                                                           |
 | Gemini CLI        | `~/.gemini/tmp/<project_hash>/chats/` plus bounded sibling `.project_root`                                                                                                                                 | `--list-sessions`, `--resume`, `--delete-session`; configurable retention                             | Bounded project/chat scan with tolerant partial JSON parsing for read-only viewing and resume. The safe native project marker supplies exact project identity; `summary` supplies the native title; internal `info` is hidden and function responses are Tool messages. Native delete remains deferred until confirmation and rollback behavior are specified |
 | Kimi Code         | Current root `session_index.jsonl`; `sessions/<workDirKey>/<sessionId>/state.json`; transcript `agents/main/wire.jsonl`                                                                                    | Resume with `kimi --session <id>`                                                                     | Index-first bounded metadata reads, canonical-path containment, lazy transcript detail, malformed-row isolation, and no transcript mutation                                                                                                                                                                                                                   |
-| Qwen Code         | `QWEN_RUNTIME_DIR` or `QWEN_HOME` runtime root; per-project chats and runtime sidecars                                                                                                                     | `qwen sessions list --json` plus native resume/export surfaces                                        | Native CLI first with timeout/output cap, bounded metadata page, no recursive filesystem scan, and no transcript persistence in PromptHub                                                                                                                                                                                                                     |
+| Qwen Code         | `QWEN_RUNTIME_DIR` or `QWEN_HOME` runtime root; per-project chats and runtime sidecars                                                                                                                     | `qwen sessions list --json` plus native resume/export surfaces                                        | Native CLI first with timeout/output cap, bounded metadata page, no recursive filesystem scan, and no transcript persistence in AgentsHub                                                                                                                                                                                                                     |
 | OpenCode          | `~/.local/share/opencode/`; project storage contains session/message data                                                                                                                                  | `opencode session list --format json`, `session delete`, `export --sanitize`, resume with `--session` | Native CLI adapter. Use sanitized export for detail and never read `auth.json`                                                                                                                                                                                                                                                                                |
-| Copilot CLI       | `<COPILOT_HOME>/session-state/` plus platform-managed `session-store.db`                                                                                                                                   | `copilot --resume=<id>` and native session management                                                 | PromptHub uses a read-only SQLite adapter over `session-store.db` with bounded metadata/turn pagination, search and visible text reads; the platform-owned schema keeps Sessions `partial`, and native state is not modified, migrated, indexed, backed up or synchronized                                                                                    |
+| Copilot CLI       | `<COPILOT_HOME>/session-state/` plus platform-managed `session-store.db`                                                                                                                                   | `copilot --resume=<id>` and native session management                                                 | AgentsHub uses a read-only SQLite adapter over `session-store.db` with bounded metadata/turn pagination, search and visible text reads; the platform-owned schema keeps Sessions `partial`, and native state is not modified, migrated, indexed, backed up or synchronized                                                                                    |
 | OpenClaw          | `~/.openclaw/agents/<agentId>/sessions/sessions.json` and per-session JSONL; newer stores may be SQLite-backed                                                                                             | Bounded JSON session list, tail, cleanup, compact, and trajectory export                              | Native CLI/RPC adapter. Prefer dry-run for maintenance and platform-managed cleanup over raw file deletion                                                                                                                                                                                                                                                    |
-| Cline             | Current local sessions use `~/.cline/data/sessions/sessions.db` plus `<session-id>.json` snapshots; legacy tasks use `~/.cline/data/tasks/<taskId>/api_conversation_history.json` and `task_metadata.json` | Native `cline history` / `cline --id <session-id>` surfaces                                           | PromptHub reads snapshots and legacy task files read-only, uses the SQLite index only for bounded metadata enrichment, hides tool payloads, and keeps Sessions `partial` because Cline owns schema and retention                                                                                                                                              |
+| Cline             | Current local sessions use `~/.cline/data/sessions/sessions.db` plus `<session-id>.json` snapshots; legacy tasks use `~/.cline/data/tasks/<taskId>/api_conversation_history.json` and `task_metadata.json` | Native `cline history` / `cline --id <session-id>` surfaces                                           | AgentsHub reads snapshots and legacy task files read-only, uses the SQLite index only for bounded metadata enrichment, hides tool payloads, and keeps Sessions `partial` because Cline owns schema and retention                                                                                                                                              |
 
 ### Session Safety Decisions
 
@@ -359,7 +359,7 @@ Quota safety rules:
   telemetry, and search indexing.
 - The renderer receives only the page explicitly requested by the user, with
   per-entry and total response byte limits.
-- PromptHub never edits transcript content.
+- AgentsHub never edits transcript content.
 - Resume launches or copies a validated executable plus argument array. It does
   not build a shell command from transcript data.
 - Destructive actions use a native platform command when available. Raw-file
@@ -427,7 +427,7 @@ Quota safety rules:
 
 ## Maintenance CLI Evidence
 
-| Platform    | Official update surface                                   | Exact recovery evidence                                  | Current PromptHub policy                                                                           |
+| Platform    | Official update surface                                   | Exact recovery evidence                                  | Current AgentsHub policy                                                                           |
 | ----------- | --------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
 | OpenCode    | `opencode upgrade`                                        | `opencode upgrade v<version>`                            | Confirmed plan/review/apply/verify/rollback update; install remains disabled                       |
 | Claude Code | `claude update`                                           | No exact-version rollback contract in the reviewed docs  | Read-only diagnostic                                                                               |
@@ -446,7 +446,7 @@ Primary references:
   <https://qwenlm.github.io/qwen-code-docs/en/users/quickstart/> and
   <https://qwenlm.github.io/qwen-code-docs/en/users/support/troubleshooting/>
 
-The table records protocol evidence rather than copied implementation. PromptHub
+The table records protocol evidence rather than copied implementation. AgentsHub
 does not import another project's updater, package-manager state or UI.
 
 ## Verified Local Scale
@@ -465,7 +465,7 @@ only. No transcript body or credential file was read.
 
 ## Credential Audit Result
 
-PromptHub's existing `config/ai-models.json` stores provider and model API keys as
+AgentsHub's existing `config/ai-models.json` stores provider and model API keys as
 plain text and exposes them to renderer state. It cannot be reused as the Agent
 Provider Profile secret store.
 

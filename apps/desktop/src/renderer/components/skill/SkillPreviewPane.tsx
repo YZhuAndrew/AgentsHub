@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import { useMemo } from "react";
 import type { TFunction } from "i18next";
-import type { Skill } from "@prompthub/shared/types";
+import type { Skill } from "@agentshub/shared/types";
 import { normalizeStringArray } from "../../services/skill-normalize";
 import { buildMySkillSourceBadges } from "../../services/skill-source-badges";
 import { SkillRenderBoundary } from "./SkillRenderBoundary";

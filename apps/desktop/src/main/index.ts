@@ -16,15 +16,15 @@ import {
   getStorageDiagnostic,
   recoverJournaledStorageRestore,
   recoverPendingStorageRootChangeSync,
-} from "@prompthub/core";
-import { IPC_CHANNELS } from "@prompthub/shared/constants/ipc-channels";
+} from "@agentshub/core";
+import { IPC_CHANNELS } from "@agentshub/shared/constants/ipc-channels";
 import path from "path";
 import fs from "fs";
 import type {
   AppCommand,
   RecoveryCandidate,
   RecoveryScanOptions,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import Database from "./database/sqlite";
 import { initDatabase, closeDatabase } from "./database";
 import {

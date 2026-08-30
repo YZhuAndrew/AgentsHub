@@ -5,7 +5,7 @@ import type {
   ReactNode,
 } from "react";
 import type { TFunction } from "i18next";
-import type { Folder } from "@prompthub/shared/types";
+import type { Folder } from "@agentshub/shared/types";
 import {
   ChevronDownIcon,
   ChevronRightIcon,

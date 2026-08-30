@@ -3,7 +3,7 @@ import fs from "fs";
 import os from "os";
 import path from "path";
 import net from "net";
-import { issueSolvedPromptHubCaptcha } from "../../../src/renderer/services/self-hosted-auth";
+import { issueSolvedAgentsHubCaptcha } from "../../../src/renderer/services/self-hosted-auth";
 
 export interface SelfHostedTestServer {
   baseUrl: string;
@@ -73,7 +73,7 @@ async function bootstrapUser(
   username: string,
   password: string,
 ): Promise<void> {
-  const captcha = await issueSolvedPromptHubCaptcha(baseUrl);
+  const captcha = await issueSolvedAgentsHubCaptcha(baseUrl);
   const response = await fetch(`${baseUrl}/api/auth/register`, {
     method: "POST",
     headers: {
@@ -93,7 +93,7 @@ export async function loginSelfHosted(
   username: string,
   password: string,
 ): Promise<string> {
-  const captcha = await issueSolvedPromptHubCaptcha(baseUrl);
+  const captcha = await issueSolvedAgentsHubCaptcha(baseUrl);
   const response = await fetch(`${baseUrl}/api/auth/login`, {
     method: "POST",
     headers: {

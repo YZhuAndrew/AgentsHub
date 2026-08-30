@@ -8,7 +8,7 @@ import type {
   AgentHarnessPluginSummary,
   AgentHarnessProfileDetail,
   AgentHarnessProfileSummary,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import type { NativeCommandRunner } from "./native-command";
 
 const MAX_PROFILE_COUNT = 64;

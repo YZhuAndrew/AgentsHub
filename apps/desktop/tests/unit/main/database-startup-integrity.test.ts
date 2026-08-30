@@ -3,7 +3,7 @@ import fs from "fs";
 import os from "os";
 import path from "path";
 
-import { closeDatabase, getDatabase, initDatabase } from "@prompthub/db";
+import { closeDatabase, getDatabase, initDatabase } from "@agentshub/db";
 import DatabaseAdapter from "../../../src/main/database/sqlite";
 
 /**

@@ -4,7 +4,7 @@
 
 ### Requirement: Persistent output format sequences
 
-PromptHub SHALL allow a Prompt to own an ordered list of output format items. Each item SHALL point either to the source Prompt itself or to another Prompt.
+AgentsHub SHALL allow a Prompt to own an ordered list of output format items. Each item SHALL point either to the source Prompt itself or to another Prompt.
 
 #### Scenario: Create and list sequence items
 
@@ -23,7 +23,7 @@ When a Prompt has no output format items
 Then copy SHALL use the existing single-Prompt copy behavior.
 
 When a Prompt in the output sequence has variables
-Then PromptHub SHALL use the existing variable-fill modal before finalizing the clipboard text.
+Then AgentsHub SHALL use the existing variable-fill modal before finalizing the clipboard text.
 
 ### Requirement: Prompt deletion cleans sequence rows
 

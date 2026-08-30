@@ -15,7 +15,7 @@ Archived on 2026-07-06 after code, tests, and stable Skill docs were synced.
 - the hardening pass now normalizes local skill directories in renderer code and also makes the main-process by-path repo helpers tolerant of receiving a `.../SKILL.md` file path as their base input
 - the project/source detail `Import to My Skills` action already uses `handleImportProjectSkill() -> importScannedSkills()` correctly; a regression test now locks that interaction so future changes do not break it silently
 - local scanned imports now expose copy/link mode controls in the scan preview modal and the create-skill local scan flow
-- copy mode remains the default and calls `saveToRepo()` to materialize a PromptHub-managed package
+- copy mode remains the default and calls `saveToRepo()` to materialize a AgentsHub-managed package
 - link mode creates the My Skills DB row with `local_repo_path` pointing at the scanned external source directory, records the scanned directory fingerprint, and skips managed repo materialization
 - main-process repo path resolution now preserves existing external `local_repo_path` directories for read/write/sync flows instead of copying them into managed storage
 - missing external linked source directories resolve as unavailable instead of silently creating a managed package from stale DB content
@@ -28,5 +28,5 @@ Archived on 2026-07-06 after code, tests, and stable Skill docs were synced.
 - `pnpm exec vitest run tests/integration/components/skill-ui.integration.test.tsx tests/unit/main/skill-installer.test.ts tests/unit/stores/skill.store.test.ts tests/unit/components/skill-projects-view.test.tsx`
 - `pnpm lint`
 - `pnpm --dir apps/desktop exec vitest run tests/unit/stores/skill.store.test.ts tests/unit/main/skill-local-repo-shared.test.ts tests/unit/main/skill-local-repo-ipc.test.ts tests/unit/components/skill-i18n-smoke.test.tsx tests/unit/components/create-skill-modal.test.tsx`
-- `pnpm --filter @prompthub/desktop typecheck`
-- `pnpm --filter @prompthub/desktop lint`
+- `pnpm --filter @agentshub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop lint`

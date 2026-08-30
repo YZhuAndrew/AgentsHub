@@ -7,9 +7,9 @@ Add localized `commit-rules.md.tmpl` assets and explicitly render them from
 and `AGENTS.md` templates. Keep the rules as assets because they are copied into
 new projects and are not runtime skill instructions.
 
-## DES-COMMIT-002: PromptHub pre-commit gate
+## DES-COMMIT-002: AgentsHub pre-commit gate
 
-Add a concise mandatory lookup to the embedded skill's PromptHub profile and to
+Add a concise mandatory lookup to the embedded skill's AgentsHub profile and to
 the root `AGENTS.md`. Strengthen `spec/rules/submission-traceability-rules.md`
 so every non-trivial commit requires a body containing a summary, primary
 traceability reference, and actual verification state.
@@ -24,5 +24,5 @@ required body without changing Git tooling.
 
 - `TEST-COMMIT-001`: Initialize temporary Chinese and English projects and
   assert the commit rules are generated and linked.
-- `TEST-COMMIT-002`: Assert PromptHub and generated AGENTS/rule files contain
+- `TEST-COMMIT-002`: Assert AgentsHub and generated AGENTS/rule files contain
   the mandatory pre-commit and body requirements.

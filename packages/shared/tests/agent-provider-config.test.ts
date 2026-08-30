@@ -4,7 +4,7 @@ import { describe, it } from "node:test";
 import {
   assertAgentProviderPublicConfig,
   normalizeAgentProviderEndpoint,
-} from "@prompthub/shared/utils/agent-provider-config";
+} from "@agentshub/shared/utils/agent-provider-config";
 
 describe("Agent Provider Profile public configuration", () => {
   it("accepts bounded JSON values and null-prototype records", () => {

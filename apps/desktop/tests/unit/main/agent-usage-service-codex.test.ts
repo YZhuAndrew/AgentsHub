@@ -1,7 +1,7 @@
 import path from "node:path";
 import { describe, expect, it, vi } from "vitest";
 
-import type { AgentUsageQuota } from "@prompthub/shared/types";
+import type { AgentUsageQuota } from "@agentshub/shared/types";
 import type { NativeCommandRunner } from "../../../src/main/services/native-command";
 import { createAgentUsageService } from "../../../src/main/services/agent-usage-service";
 

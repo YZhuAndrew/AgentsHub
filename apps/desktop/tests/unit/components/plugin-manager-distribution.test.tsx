@@ -16,8 +16,8 @@ import type {
   PluginPackageHealthCheck,
   PluginTargetCompatibility,
   PluginVersion,
-} from "@prompthub/shared/types/plugin";
-import type { ScannedSkill } from "@prompthub/shared/types";
+} from "@agentshub/shared/types/plugin";
+import type { ScannedSkill } from "@agentshub/shared/types";
 
 import { PluginManager } from "../../../src/renderer/components/plugin/PluginManager";
 import { usePluginStore } from "../../../src/renderer/stores/plugin.store";

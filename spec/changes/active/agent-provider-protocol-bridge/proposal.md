@@ -5,7 +5,7 @@
 - Phase: clarify / plan
 - Status: active
 - Primary requirement: `FR-PROTOCOL-001`
-- Exit condition: PromptHub can route supported Agent provider traffic through
+- Exit condition: AgentsHub can route supported Agent provider traffic through
   OpenAI Chat, OpenAI Responses, Anthropic Messages, or Google Generative AI
   without presenting an unimplemented protocol as usable.
 

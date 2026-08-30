@@ -1,4 +1,4 @@
-import type { RegistrySkill, SkillStoreSource } from "@prompthub/shared/types";
+import type { RegistrySkill, SkillStoreSource } from "@agentshub/shared/types";
 import { createSkillRegistryActions } from "./skill-registry-actions";
 import type {
   SkillRegistrySlice,

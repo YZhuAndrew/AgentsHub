@@ -6,7 +6,7 @@ import type {
   AgentServiceManifestEntry,
   AgentServiceResult,
   ManagedAgentSummary,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 interface WebAgentServiceApi {
   getServiceManifest(agentId: string): Promise<AgentServiceManifestEntry[]>;

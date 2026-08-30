@@ -11,7 +11,7 @@ import { installWindowMocks } from "../../helpers/window";
 import type {
   RuleFileContent,
   RuleFileDescriptor,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 function descriptor(
   overrides: Partial<RuleFileDescriptor> = {},

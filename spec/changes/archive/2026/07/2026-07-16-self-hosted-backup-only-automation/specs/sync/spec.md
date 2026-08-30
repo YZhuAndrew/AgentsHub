@@ -26,7 +26,7 @@ durable and MUST never mutate the live Web database or workspace.
 
 ### `FR-SHB-004` Complete non-secret content boundary
 
-The snapshot MUST carry all currently portable PromptHub user content,
+The snapshot MUST carry all currently portable AgentsHub user content,
 including prompt graph data, Rules, Skill files and versions, MCP/Plugin assets,
 store sources, agent asset files, and media. Plaintext AI/API credentials MUST
 NOT be uploaded by this unencrypted backup channel.

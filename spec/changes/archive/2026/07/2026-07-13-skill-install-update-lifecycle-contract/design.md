@@ -257,12 +257,12 @@ The scanned-import boundary has two phases:
 1. Create a temporary Skill row containing the exact scanned source identity,
    source path, content hash, directory fingerprint, installed version/time,
    and an initialized source baseline.
-2. Persist the complete package into the PromptHub-managed repository and then
+2. Persist the complete package into the AgentsHub-managed repository and then
    replace `local_repo_path` with the managed path.
 
 The operation is completed only after both phases succeed. A missing copy path,
 failed package copy, or failed path update triggers deletion of the temporary
-row and its PromptHub-owned artifacts. A failed delete returns a chained error
+row and its AgentsHub-owned artifacts. A failed delete returns a chained error
 that preserves the original persistence failure and the compensation failure.
 No failure is downgraded to a warning or counted as a successful import.
 

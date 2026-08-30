@@ -155,7 +155,7 @@ describe("storage root operation", () => {
 
     const unknown = path.join(base, "unknown");
     fs.mkdirSync(unknown);
-    fs.writeFileSync(path.join(unknown, "notes.txt"), "not PromptHub");
+    fs.writeFileSync(path.join(unknown, "notes.txt"), "not AgentsHub");
     await expect(
       applyStorageRootChange({
         action: "migrate",
@@ -165,7 +165,7 @@ describe("storage root operation", () => {
         publishBootPointer: () => undefined,
         operationId: "unknown-source",
       }),
-    ).rejects.toThrow(/Source must be a verified PromptHub root/);
+    ).rejects.toThrow(/Source must be a verified AgentsHub root/);
     expect(fs.existsSync(getStorageMaintenanceIntentPath(unknown))).toBe(false);
   });
 
@@ -399,7 +399,7 @@ describe("storage root operation", () => {
         publishBootPointer: () => undefined,
         operationId: "switch-unknown",
       }),
-    ).rejects.toThrow("verified PromptHub root");
+    ).rejects.toThrow("verified AgentsHub root");
   });
 
   it("resolves a durable prepared journal on startup before services open", async () => {
@@ -594,7 +594,7 @@ describe("storage root operation", () => {
         publishBootPointer: () => undefined,
         operationId: "missing-overwrite",
       }),
-    ).rejects.toThrow(/Overwrite target must be a verified PromptHub root/);
+    ).rejects.toThrow(/Overwrite target must be a verified AgentsHub root/);
 
     const pending = createFixture();
     writeJournal(pending.control, {

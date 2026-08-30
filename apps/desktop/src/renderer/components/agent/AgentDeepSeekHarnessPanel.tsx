@@ -16,7 +16,7 @@ import type {
   AgentHarnessPluginMutationRequest,
   AgentHarnessPluginSummary,
   AgentHarnessProfileDetail,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { Button } from "../ui/Button";
 import { Checkbox } from "../ui/Checkbox";
 import { ConfirmDialog } from "../ui/ConfirmDialog";

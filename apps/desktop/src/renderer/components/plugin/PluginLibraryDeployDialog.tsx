@@ -13,7 +13,7 @@ import type {
   PluginDistributeMode,
   PluginLibraryEntry,
   PluginTargetCompatibility,
-} from "@prompthub/shared/types/plugin";
+} from "@agentshub/shared/types/plugin";
 import { Modal } from "../ui/Modal";
 import { useToast } from "../ui/Toast";
 import { getPluginInstallErrorMessage } from "./plugin-manager-utils";

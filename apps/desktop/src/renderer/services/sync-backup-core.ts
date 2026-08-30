@@ -1,4 +1,4 @@
-import type { PromptVersion } from "@prompthub/shared/types";
+import type { PromptVersion } from "@agentshub/shared/types";
 
 import { getAllFolders, getAllPrompts } from "./database";
 import { exportDatabase, restoreFromBackup } from "./database-backup";

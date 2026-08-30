@@ -19,13 +19,13 @@ The MCP target model MUST include `pi` and the following paths:
 | workspace | shared MCP        | `<project>/.mcp.json`    |
 | workspace | Pi native         | `<project>/.pi/mcp.json` |
 
-The JSON server key for these files MUST be `mcpServers`. PromptHub MUST identify itself as a compatible config writer, not as an embedded `pi-mcp-adapter` runtime. The adapter's documented precedence is low to high: `~/.config/mcp/mcp.json`, `~/.agents/mcp.json`, `~/.agents/mcp/mcp.json`, `<Pi agent dir>/mcp.json`, `.mcp.json`, then `.pi/mcp.json`; PromptHub MUST keep these layers selectable and MUST NOT silently merge or rewrite a lower-precedence source when applying one selected target.
+The JSON server key for these files MUST be `mcpServers`. AgentsHub MUST identify itself as a compatible config writer, not as an embedded `pi-mcp-adapter` runtime. The adapter's documented precedence is low to high: `~/.config/mcp/mcp.json`, `~/.agents/mcp.json`, `~/.agents/mcp/mcp.json`, `<Pi agent dir>/mcp.json`, `.mcp.json`, then `.pi/mcp.json`; AgentsHub MUST keep these layers selectable and MUST NOT silently merge or rewrite a lower-precedence source when applying one selected target.
 
 ### `FR-MCP-202`: Canonical environment references
 
 The library MUST support additive `envRefs` and `headerRefs` maps. Their values use canonical `${VAR}` or `${VAR:-default}` templates. Legacy values in `env` and `headers` that contain `${VAR}`, `${env:VAR}`, `$VAR`, or `$env:VAR` MUST be normalized to the canonical reference maps.
 
-When materializing a target, PromptHub MUST render references using the target capability table. Current documented mappings are:
+When materializing a target, AgentsHub MUST render references using the target capability table. Current documented mappings are:
 
 | Targets                                                            | Rendered form |
 | ------------------------------------------------------------------ | ------------- |

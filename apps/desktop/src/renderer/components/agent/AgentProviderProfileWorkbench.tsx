@@ -17,7 +17,7 @@ import type {
   AgentProviderModelTestResult,
   AgentProviderProfilePublic,
   ManagedAgentSummary,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { copyTextToClipboard } from "../../utils/clipboard";
 import { isWebRuntime } from "../../runtime";
 import { useAgentProviderStore } from "../../stores/agent-provider.store";

@@ -18,13 +18,13 @@ importers:
         specifier: ^0.8.30
         version: 0.8.53
     devDependencies:
-      '@prompthub/core':
+      '@agentshub/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@prompthub/db':
+      '@agentshub/db':
         specifier: workspace:*
         version: link:../../packages/db
-      '@prompthub/shared':
+      '@agentshub/shared':
         specifier: workspace:*
         version: link:../../packages/shared
       '@types/node':
@@ -136,6 +136,15 @@ importers:
         specifier: ^2.9.0
         version: 2.9.0
     devDependencies:
+      '@agentshub/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@agentshub/db':
+        specifier: workspace:*
+        version: link:../../packages/db
+      '@agentshub/shared':
+        specifier: workspace:*
+        version: link:../../packages/shared
       '@dnd-kit/core':
         specifier: ^6.3.1
         version: 6.3.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -148,15 +157,6 @@ importers:
       '@playwright/test':
         specifier: ^1.57.0
         version: 1.57.0
-      '@prompthub/core':
-        specifier: workspace:*
-        version: link:../../packages/core
-      '@prompthub/db':
-        specifier: workspace:*
-        version: link:../../packages/db
-      '@prompthub/shared':
-        specifier: workspace:*
-        version: link:../../packages/shared
       '@testing-library/jest-dom':
         specifier: ^6.9.1
         version: 6.9.1
@@ -313,7 +313,7 @@ importers:
 
   apps/mobile:
     dependencies:
-      '@prompthub/shared':
+      '@agentshub/shared':
         specifier: workspace:*
         version: link:../../packages/shared
       expo:
@@ -404,18 +404,18 @@ importers:
 
   apps/web:
     dependencies:
+      '@agentshub/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@agentshub/db':
+        specifier: workspace:*
+        version: link:../../packages/db
+      '@agentshub/shared':
+        specifier: workspace:*
+        version: link:../../packages/shared
       '@hono/node-server':
         specifier: ^1.13.8
         version: 1.19.13(hono@4.12.12)
-      '@prompthub/core':
-        specifier: workspace:*
-        version: link:../../packages/core
-      '@prompthub/db':
-        specifier: workspace:*
-        version: link:../../packages/db
-      '@prompthub/shared':
-        specifier: workspace:*
-        version: link:../../packages/shared
       bcryptjs:
         specifier: ^2.4.3
         version: 2.4.3
@@ -534,7 +534,7 @@ importers:
 
   apps/web-cloudflare:
     dependencies:
-      '@prompthub/shared':
+      '@agentshub/shared':
         specifier: workspace:*
         version: link:../../packages/shared
       bcryptjs:
@@ -571,10 +571,10 @@ importers:
 
   packages/core:
     dependencies:
-      '@prompthub/db':
+      '@agentshub/db':
         specifier: workspace:*
         version: link:../db
-      '@prompthub/shared':
+      '@agentshub/shared':
         specifier: workspace:*
         version: link:../shared
       jsonc-parser:
@@ -602,7 +602,7 @@ importers:
 
   packages/db:
     dependencies:
-      '@prompthub/shared':
+      '@agentshub/shared':
         specifier: workspace:*
         version: link:../shared
       node-sqlite3-wasm:
@@ -11119,9 +11119,7 @@ snapshots:
       metro-runtime: 0.84.4
     transitivePeerDependencies:
       - '@babel/core'
-      - bufferutil
       - supports-color
-      - utf-8-validate
 
   '@react-native/normalize-colors@0.74.89': {}
 

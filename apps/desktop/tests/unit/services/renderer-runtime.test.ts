@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
   getRuntimeCapabilities,
-  isPromptHubCloudEnabled,
+  isAgentsHubCloudEnabled,
 } from "../../../src/renderer/runtime";
 import { normalizeSkillStoreSourceIdForRuntime } from "../../../src/renderer/services/cloud-store";
 
@@ -16,7 +16,7 @@ describe("renderer runtime capabilities", () => {
   it("keeps AgentsHub Cloud disabled unless the build explicitly enables it", () => {
     vi.stubEnv("VITE_PROMPTHUB_CLOUD_ENABLED", "false");
 
-    expect(isPromptHubCloudEnabled()).toBe(false);
+    expect(isAgentsHubCloudEnabled()).toBe(false);
     expect(getRuntimeCapabilities().promptHubCloud).toBe(false);
     expect(normalizeSkillStoreSourceIdForRuntime("prompthub-cloud")).toBe(
       "official",
@@ -29,7 +29,7 @@ describe("renderer runtime capabilities", () => {
   it("enables AgentsHub Cloud only for an explicitly enabled desktop build", () => {
     vi.stubEnv("VITE_PROMPTHUB_CLOUD_ENABLED", "true");
 
-    expect(isPromptHubCloudEnabled()).toBe(true);
+    expect(isAgentsHubCloudEnabled()).toBe(true);
     expect(getRuntimeCapabilities().promptHubCloud).toBe(true);
     expect(normalizeSkillStoreSourceIdForRuntime("prompthub-cloud")).toBe(
       "prompthub-cloud",
@@ -44,7 +44,7 @@ describe("renderer runtime capabilities", () => {
       }
     ).__PROMPTHUB_WEB__ = true;
 
-    expect(isPromptHubCloudEnabled()).toBe(false);
+    expect(isAgentsHubCloudEnabled()).toBe(false);
     expect(getRuntimeCapabilities().promptHubCloud).toBe(false);
   });
 });

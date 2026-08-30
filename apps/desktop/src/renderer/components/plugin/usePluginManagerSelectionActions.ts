@@ -2,7 +2,7 @@ import type { MouseEvent } from "react";
 import type {
   PluginLibraryEntry,
   PluginMarketEntry,
-} from "@prompthub/shared/types/plugin";
+} from "@agentshub/shared/types/plugin";
 import type { PluginManagerBindings } from "./usePluginManagerBindings";
 import type { PluginManagerState } from "./usePluginManagerState";
 import { getPluginEntryId } from "./plugin-manager-utils";

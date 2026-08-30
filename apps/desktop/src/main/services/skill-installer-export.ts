@@ -4,7 +4,7 @@
  * Handles serialization to SKILL.md (frontmatter + body) and JSON formats,
  * as well as importing skills from JSON.
  */
-import { serializeSkillMd } from "@prompthub/core/skills/skill-frontmatter";
+import { serializeSkillMd } from "@agentshub/core/skills/skill-frontmatter";
 import { SkillDB } from "../database/skill";
 import { sanitizeImportedSkillDraft } from "./skill-import-sanitize";
 

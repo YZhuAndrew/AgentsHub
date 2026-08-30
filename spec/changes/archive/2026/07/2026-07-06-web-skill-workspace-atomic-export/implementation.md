@@ -22,13 +22,13 @@
 ## Verification
 
 - Failure first:
-  - `pnpm --filter @prompthub/web test -- --run src/services/skill-workspace.test.ts -t "preserves the existing workspace"` failed because the old direct rewrite deleted the previous `SKILL.md`.
-  - `pnpm --filter @prompthub/web test -- --run src/services/skill-workspace.test.ts -t "ignores interrupted export scratch"` failed because `.skills-staging-leftover` was imported as a real skill directory.
+  - `pnpm --filter @agentshub/web test -- --run src/services/skill-workspace.test.ts -t "preserves the existing workspace"` failed because the old direct rewrite deleted the previous `SKILL.md`.
+  - `pnpm --filter @agentshub/web test -- --run src/services/skill-workspace.test.ts -t "ignores interrupted export scratch"` failed because `.skills-staging-leftover` was imported as a real skill directory.
 - Passing:
-  - `pnpm --filter @prompthub/web test -- --run src/services/skill-workspace.test.ts -t "preserves the existing workspace"`
-  - `pnpm --filter @prompthub/web test -- --run src/services/skill-workspace.test.ts -t "ignores interrupted export scratch"`
-  - `pnpm --filter @prompthub/web test -- --run src/services/skill-workspace.test.ts`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/skills.test.ts`
-  - `pnpm --filter @prompthub/web typecheck`
-  - `pnpm --filter @prompthub/web lint`
+  - `pnpm --filter @agentshub/web test -- --run src/services/skill-workspace.test.ts -t "preserves the existing workspace"`
+  - `pnpm --filter @agentshub/web test -- --run src/services/skill-workspace.test.ts -t "ignores interrupted export scratch"`
+  - `pnpm --filter @agentshub/web test -- --run src/services/skill-workspace.test.ts`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/skills.test.ts`
+  - `pnpm --filter @agentshub/web typecheck`
+  - `pnpm --filter @agentshub/web lint`
   - `git diff --check -- apps/web/src/services/skill-workspace.ts apps/web/src/services/skill-workspace.test.ts spec/changes/archive/2026/07/2026-07-06-web-skill-workspace-atomic-export spec/knowledge/behavior/web.md`

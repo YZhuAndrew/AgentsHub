@@ -10,8 +10,8 @@
 ## Verification
 
 - `pnpm lint`
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/services/ai-transport.test.ts`
-- `pnpm --filter @prompthub/desktop build`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/services/ai-transport.test.ts`
+- `pnpm --filter @agentshub/desktop build`
 
 ## Synced Docs
 

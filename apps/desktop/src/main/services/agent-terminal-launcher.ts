@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 
-import type { AgentResumeCommand } from "@prompthub/shared/types";
+import type { AgentResumeCommand } from "@agentshub/shared/types";
 
 interface AgentTerminalLauncherOptions {
   platform: NodeJS.Platform;

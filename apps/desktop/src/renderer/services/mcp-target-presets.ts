@@ -1,5 +1,5 @@
-import type { McpTargetPreset } from "@prompthub/core";
-import type { SkillProject } from "@prompthub/shared/types";
+import type { McpTargetPreset } from "@agentshub/core";
+import type { SkillProject } from "@agentshub/shared/types";
 
 function joinProjectPath(rootPath: string, relativePath: string): string {
   const normalizedRoot = rootPath.trim().replace(/[\\/]+$/, "");

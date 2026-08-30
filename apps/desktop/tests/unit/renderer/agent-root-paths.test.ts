@@ -7,7 +7,7 @@ import {
   DEFAULT_SKILL_PLATFORM_ORDER,
   getPlatformById,
   SKILL_PLATFORMS,
-} from "@prompthub/shared/constants/platforms";
+} from "@agentshub/shared/constants/platforms";
 import {
   buildAgentRootAssetPreview,
   getEffectiveBuiltinAgentConfig,
@@ -24,9 +24,9 @@ describe("agent root paths", () => {
     );
 
     expect(source).toContain(
-      'from "@prompthub/core/agent-management/agent-root-config"',
+      'from "@agentshub/core/agent-management/agent-root-config"',
     );
-    expect(source).not.toContain('from "@prompthub/core/agent-management"');
+    expect(source).not.toContain('from "@agentshub/core/agent-management"');
   });
 
   it("keeps Hermes Agent Windows Native rooted under local app data", () => {

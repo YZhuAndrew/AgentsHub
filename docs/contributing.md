@@ -1,8 +1,8 @@
 # 贡献指南
 
-仓库根目录的 `CONTRIBUTING.md` 是 GitHub 自动发现的入口文件；本文件是 PromptHub 当前有效的 canonical 贡献指南。
+仓库根目录的 `CONTRIBUTING.md` 是 GitHub 自动发现的入口文件；本文件是 AgentsHub 当前有效的 canonical 贡献指南。
 
-感谢你对 PromptHub 的关注。我们欢迎代码、测试、文档、设计、部署说明和问题复现等各种形式的贡献。
+感谢你对 AgentsHub 的关注。我们欢迎代码、测试、文档、设计、部署说明和问题复现等各种形式的贡献。
 
 ## 先判断你要改哪里
 
@@ -27,8 +27,8 @@
 ### 桌面端
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/PromptHub.git
-cd PromptHub
+git clone https://github.com/YOUR_USERNAME/AgentsHub.git
+cd AgentsHub
 pnpm install
 pnpm electron:dev
 ```
@@ -67,7 +67,7 @@ pnpm --filter @prompthub/cli dev -- --help
 
 ## 文档与 SSD 工作流
 
-PromptHub 对非 trivial 改动采用 SSD（Specification / Design / Delivery）工作流：
+AgentsHub 对非 trivial 改动采用 SSD（Specification / Design / Delivery）工作流：
 
 - `docs/`：对外文档，面向用户、部署者、贡献者
 - `spec/`：内部 SSD、稳定领域文档、稳定逻辑、固定资产、活跃变更与归档

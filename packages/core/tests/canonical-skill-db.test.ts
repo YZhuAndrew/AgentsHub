@@ -2,7 +2,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
-import { DatabaseAdapter, SCHEMA } from "@prompthub/db";
+import { DatabaseAdapter, SCHEMA } from "@agentshub/db";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { CanonicalSkillDB } from "../src/canonical-skill-db";
@@ -79,6 +79,47 @@ describe("canonical Skill database adapter", () => {
     expect(skillDb.delete(created.id)).toBe(true);
     expect(fs.existsSync(bundlePath)).toBe(false);
     expect(fs.existsSync(workspacePath)).toBe(false);
+  });
+
+  it("skips republication when a mutation does not change persisted content", () => {
+    const created = skillDb.create({
+      name: "noop-skill",
+      protocol_type: "skill",
+      content: "Initial",
+      is_favorite: false,
+      local_repo_path: sourcePath,
+    });
+    const bundlePath = path.join(root, "data", "skills", created.id);
+    const baseline = readSkillResourceBundle(bundlePath).bundleManifest;
+    expect(baseline.revision).toBe(1);
+
+    // DB 层每次 update 都会刷新 updated_at；只有行级簿记变化时不得
+    // 重发布，否则任何 no-op 写入都会推高 revision 并重写工作区。
+    skillDb.update(created.id, {});
+    const afterNoop = readSkillResourceBundle(bundlePath).bundleManifest;
+    expect(afterNoop.revision).toBe(baseline.revision);
+    expect(afterNoop.contentHash).toBe(baseline.contentHash);
+
+    skillDb.update(created.id, { description: "changed" });
+    expect(readSkillResourceBundle(bundlePath).bundleManifest.revision).toBe(
+      baseline.revision + 1,
+    );
+
+    skillDb.update(created.id, { description: "changed" });
+    expect(readSkillResourceBundle(bundlePath).bundleManifest.revision).toBe(
+      baseline.revision + 1,
+    );
+
+    const workspacePath = getCanonicalSkillWorkspacePath(created.id);
+    fs.writeFileSync(path.join(workspacePath, "SKILL.md"), "# Changed\n");
+    skillDb.update(created.id, { directory_fingerprint: "a".repeat(64) });
+    const afterPackageChange = readSkillResourceBundle(bundlePath);
+    expect(afterPackageChange.bundleManifest.revision).toBe(
+      baseline.revision + 2,
+    );
+    expect(
+      fs.readFileSync(path.join(bundlePath, "files", "SKILL.md"), "utf8"),
+    ).toBe("# Changed\n");
   });
 
   it("rolls back a failed bundle replacement without touching the prior bundle", () => {

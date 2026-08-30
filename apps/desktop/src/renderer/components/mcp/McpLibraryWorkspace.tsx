@@ -16,12 +16,12 @@ import {
   XIcon,
 } from "lucide-react";
 import type { TFunction } from "i18next";
-import type { McpTargetPreset } from "@prompthub/core";
+import type { McpTargetPreset } from "@agentshub/core";
 import type {
   McpHealthCheckResult,
   McpServerConfig,
   McpTargetStatusEntry,
-} from "@prompthub/shared/types/mcp";
+} from "@agentshub/shared/types/mcp";
 import { Select, type SelectOption } from "../ui/Select";
 import { McpServerList, type McpServerViewMode } from "./McpServerList";
 import {

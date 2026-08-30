@@ -2,7 +2,7 @@
 
 ## Why
 
-PromptHub 当前的应用壳主要围绕 `Prompt` 与 `Skill` 两个一级模式展开，这在早期阶段足够简洁，但随着后续计划引入 `Agent`、`MCP`、`Runs`、`Resources`、`Rules` 等更多对象，现有双模式结构会在以下方面快速失衡：
+AgentsHub 当前的应用壳主要围绕 `Prompt` 与 `Skill` 两个一级模式展开，这在早期阶段足够简洁，但随着后续计划引入 `Agent`、`MCP`、`Runs`、`Resources`、`Rules` 等更多对象，现有双模式结构会在以下方面快速失衡：
 
 - 一级切换无法继续承载更多核心模块
 - 不同对象被迫共享同一层级语义，认知边界变模糊
@@ -13,7 +13,7 @@ PromptHub 当前的应用壳主要围绕 `Prompt` 与 `Skill` 两个一级模式
 
 ## Goals
 
-- 将 PromptHub 的顶层信息架构从“双模式切换”升级为“最左侧一级功能栏 + 第二列模块导航 + 主内容区”三段结构。
+- 将 AgentsHub 的顶层信息架构从“双模式切换”升级为“最左侧一级功能栏 + 第二列模块导航 + 主内容区”三段结构。
 - 为未来模块扩展预留稳定的一级入口位。
 - 支持后续对一级功能进行排序、显隐和个性化定制。
 - 保留现有 `Skill -> Projects` 等模块内结构，不把所有对象重新打平。
@@ -53,7 +53,7 @@ PromptHub 当前的应用壳主要围绕 `Prompt` 与 `Skill` 两个一级模式
 
 本轮真正落地的新功能模块只有一个：`Rules`。
 
-`Rules` 用于管理 PromptHub 工作流里常见的规则文件，分为“全局规则”和“项目规则”两个区域，例如：
+`Rules` 用于管理 AgentsHub 工作流里常见的规则文件，分为“全局规则”和“项目规则”两个区域，例如：
 
 - 当前项目或手动添加项目目录下的 `AGENTS.md`
 - 用户全局 `~/.claude/CLAUDE.md`
@@ -63,12 +63,12 @@ PromptHub 当前的应用壳主要围绕 `Prompt` 与 `Skill` 两个一级模式
 
 ## Follow-up Direction
 
-用户已经明确指出，设置页中的“额外扫描目录”只以 Skill 发现为中心，产品语义过窄，不符合 PromptHub 正在演进为 Agent 管理助手的方向。
+用户已经明确指出，设置页中的“额外扫描目录”只以 Skill 发现为中心，产品语义过窄，不符合 AgentsHub 正在演进为 Agent 管理助手的方向。
 
 后续应将这类能力从“额外 Skill 扫描目录”升级为“Agent 根目录管理”：
 
 - 用户首先管理的是某个 agent / tool 的根目录地址，而不是零散的 `skills/` 子目录。
-- PromptHub 再从该根目录派生并预览该平台的 `skills / rules / commands / agents / config` 等已知资产路径。
+- AgentsHub 再从该根目录派生并预览该平台的 `skills / rules / commands / agents / config` 等已知资产路径。
 - 当平台协议允许时，用户还应能把当前项目目录登记为一个 agent workspace，而不仅仅是附加几个扫描路径。
 
 这项能力在当前迭代先记录为产品需求，不在本轮直接实现。

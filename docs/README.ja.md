@@ -64,7 +64,7 @@ AgentsHub はあなたのプロンプト、SKILL.md、プロジェクトレベ�
 
 | 模型服务合作伙伴                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **PromptHub × infistar.cc 无限星河｜全模型 API · 高效管理与测试 AI 资产**<br><br>[![Infistar.cc 一站式全球大模型 API 服务平台](./imgs/sponsors/infistar-banner.png)](https://infistar.cc/register?aff=RX9CVLVQ&ref_source=link)<br><br>感谢 Infistar.ai 无限星河 赞助并为 PromptHub 提供模型服务支持！<br><br>⚡ 稳定支持多模型测试：提供企业级高并发通道与多节点冗余，价格低至官方渠道 1 折，满足 Prompt 测试、AI生成、翻译润色及多模型并行对比等场景。<br><br>🧠 一个 API Key 接入主流模型：全面支持 ChatGPT、Claude、Gemini、Kimi、GLM、DeepSeek 等模型，兼容 OpenAI 标准接口，可在 PromptHub 中快速完成Provider与模型配置。<br><br>🛠️ 赋能Prompt与Skill工作流：适用于Prompt优化、Skill生成、图片Prompt反推及不同模型效果对比，帮助用户更高效地管理和复用AI编程资产。<br><br>🎁 PromptHub用户专属福利：通过 [专属推广链接](https://infistar.cc/register?aff=RX9CVLVQ&ref_source=link) 注册并完成首次调用，即可领取 [5美元等值测试额度 / 首充专属优惠]！ |
+| **AgentsHub × infistar.cc 无限星河｜全模型 API · 高效管理与测试 AI 资产**<br><br>[![Infistar.cc 一站式全球大模型 API 服务平台](./imgs/sponsors/infistar-banner.png)](https://infistar.cc/register?aff=RX9CVLVQ&ref_source=link)<br><br>感谢 Infistar.ai 无限星河 赞助并为 AgentsHub 提供模型服务支持！<br><br>⚡ 稳定支持多模型测试：提供企业级高并发通道与多节点冗余，价格低至官方渠道 1 折，满足 Prompt 测试、AI生成、翻译润色及多模型并行对比等场景。<br><br>🧠 一个 API Key 接入主流模型：全面支持 ChatGPT、Claude、Gemini、Kimi、GLM、DeepSeek 等模型，兼容 OpenAI 标准接口，可在 AgentsHub 中快速完成Provider与模型配置。<br><br>🛠️ 赋能Prompt与Skill工作流：适用于Prompt优化、Skill生成、图片Prompt反推及不同模型效果对比，帮助用户更高效地管理和复用AI编程资产。<br><br>🎁 AgentsHub用户专属福利：通过 [专属推广链接](https://infistar.cc/register?aff=RX9CVLVQ&ref_source=link) 注册并完成首次调用，即可领取 [5美元等值测试额度 / 首充专属优惠]！ |
 
 ---
 
@@ -342,7 +342,7 @@ Skill のインポート、バージョンスナップショット、配布で�
 ### v0.8.0（2026-08-14、正式版）
 
 - MCP プロジェクト設定と Pi 互換ターゲット：My MCP がグローバル/プロジェクトのターゲット投影を統合。環境変数とヘッダーは直接値と参照の両方に対応し、参照ヘルス警告と平文のマスキング保護を提供（#200 / #201 / #202）
-- Agent ワークベンチ完成：Provider/モデルワークベンチを統一。PromptHub の Provider を Pi ネイティブの `models.json`/`auth.json` にワンクリックインポート。Pi モデルカタログの編集とクォータ対応テスト、クォータポップオーバー（Kimi 更新付き）とセッションページングの改善
+- Agent ワークベンチ完成：Provider/モデルワークベンチを統一。AgentsHub の Provider を Pi ネイティブの `models.json`/`auth.json` にワンクリックインポート。Pi モデルカタログの編集とクォータ対応テスト、クォータポップオーバー（Kimi 更新付き）とセッションページングの改善
 - 検証済みターゲットの拡張：Pi 互換 MCP 検出、プロジェクトスコープの Cursor/Qoder ルール、OpenClaw/Qoder/Grok/Antigravity/Reasonix の MCP 投影
 - 画像生成ワークベンチの刷新：単一作品レビュー、固定の設定/履歴パネル、明示的な参照画像選択
 - ファイルファーストなローカルデータ権威とプロンプトリストのオンデマンド読み込み（パフォーマンス）
@@ -537,7 +537,7 @@ pnpm build:web
 | `pnpm test:e2e`                                  | Playwright e2e                      |
 | `pnpm verify:web`                                | Web lint + typecheck + test + build |
 | `pnpm test:release`                              | デスクトップリリース前ゲート        |
-| `pnpm --filter @prompthub/desktop bundle:budget` | デスクトップバンドルサイズチェック  |
+| `pnpm --filter @agentshub/desktop bundle:budget` | デスクトップバンドルサイズチェック  |
 
 <div id="project-structure"></div>
 
@@ -630,7 +630,7 @@ AgentsHub がお役に立ちましたら、メンテナにコーヒーをおご�
 
 ## 謝辞
 
-AgentsHub は [PromptHub](https://github.com/legeling/PromptHub)（AGPL-3.0）から fork しています。原作者 [legeling](https://github.com/legeling) のオープンソースへの貢献に感謝します。本プロジェクトは、Agent 資産管理、CLI 診断、使用量監視などの機能を追加拡張したものです。
+AgentsHub は [AgentsHub](https://github.com/legeling/AgentsHub)（AGPL-3.0）から fork しています。原作者 [legeling](https://github.com/legeling) のオープンソースへの貢献に感謝します。本プロジェクトは、Agent 資産管理、CLI 診断、使用量監視などの機能を追加拡張したものです。
 
 ---
 

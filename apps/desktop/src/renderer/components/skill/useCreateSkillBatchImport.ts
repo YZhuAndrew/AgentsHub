@@ -1,10 +1,10 @@
 import { useCallback, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { parseSkillMd } from "@prompthub/core/skills/skill-frontmatter";
+import { parseSkillMd } from "@agentshub/core/skills/skill-frontmatter";
 import type {
   RegistrySkill,
   RegistrySkillInstallResult,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { slugifyBatchSkillName } from "./batch-import-utils";
 import type { SkillImportBatchProgress } from "./useSkillImportProgress";
 

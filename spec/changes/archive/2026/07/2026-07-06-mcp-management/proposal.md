@@ -2,16 +2,16 @@
 
 ## Problem
 
-PromptHub can distribute Skills, Rules, and prompts, but MCP server setup is still fragmented across Codex, Claude, Cursor, VS Code, Cline, and similar agent tools. Users need one place to manage reusable MCP server definitions and apply them to multiple agents without running a gateway or copying JSON/TOML by hand.
+AgentsHub can distribute Skills, Rules, and prompts, but MCP server setup is still fragmented across Codex, Claude, Cursor, VS Code, Cline, and similar agent tools. Users need one place to manage reusable MCP server definitions and apply them to multiple agents without running a gateway or copying JSON/TOML by hand.
 
 ## Scope
 
 - Add MCP as a first-class desktop module beside Prompts, Skills, and Rules.
-- Store MCP server definitions in a PromptHub-owned local configuration file.
-- Provide MCP Store channels backed by real catalog sources, with PromptHub Official Store reserved for PromptHub-owned marketplace content.
+- Store MCP server definitions in a AgentsHub-owned local configuration file.
+- Provide MCP Store channels backed by real catalog sources, with AgentsHub Official Store reserved for AgentsHub-owned marketplace content.
 - Generate target-specific config for Codex TOML, `mcpServers` JSON clients, and VS Code `servers` JSON clients.
 - Apply generated config to selected global/workspace targets with a backup before modification.
-- Import existing supported config files into the PromptHub MCP library.
+- Import existing supported config files into the AgentsHub MCP library.
 
 ## Non-Goals
 
@@ -27,6 +27,6 @@ PromptHub can distribute Skills, Rules, and prompts, but MCP server setup is sti
 
 ## Rollback
 
-- PromptHub MCP library data lives in `data/mcp/library.json`, with legacy reads from `config/mcp-library.json`.
+- AgentsHub MCP library data lives in `data/mcp/library.json`, with legacy reads from `config/mcp-library.json`.
 - Target apply operations create timestamped `.prompthub-mcp-backup-*` files before writing.
-- Users can delete MCP entries from PromptHub without touching already-applied target configs unless they explicitly remove from a target.
+- Users can delete MCP entries from AgentsHub without touching already-applied target configs unless they explicitly remove from a target.

@@ -14,11 +14,11 @@ import {
   closeDatabase,
   initDatabase,
   listDatabaseSafetyPoints,
-} from "@prompthub/db";
+} from "@agentshub/db";
 import {
   collectPromptCanonicalGraph,
   validatePromptCanonicalGraphSnapshot,
-} from "@prompthub/core/prompt-canonical-export";
+} from "@agentshub/core/prompt-canonical-export";
 import {
   createHistoricalDatabaseFixture,
   HISTORICAL_DATABASE_FIXTURES,

@@ -1,6 +1,6 @@
-# PromptHub Workflow Verification
+# AgentsHub Workflow Verification
 
-`spec/workflow/04-verification/README.md` 是 PromptHub 当前项目级 verification 主入口，对齐锁定的 `spec-init` 基线（`f83def1`）中的 workflow/verification 边界，回答“怎么证明做对了”。
+`spec/workflow/04-verification/README.md` 是 AgentsHub 当前项目级 verification 主入口，对齐锁定的 `spec-init` 基线（`f83def1`）中的 workflow/verification 边界，回答“怎么证明做对了”。
 
 ## 当前验证原则
 

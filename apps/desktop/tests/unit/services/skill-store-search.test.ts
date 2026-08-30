@@ -4,7 +4,7 @@ import {
   filterRegistrySkills,
   normalizeSearchTerm,
 } from "../../../src/renderer/services/skill-store-search";
-import type { RegistrySkill } from "@prompthub/shared/types";
+import type { RegistrySkill } from "@agentshub/shared/types";
 
 /**
  * Regression tests for issue #88 — users reported that skills they could

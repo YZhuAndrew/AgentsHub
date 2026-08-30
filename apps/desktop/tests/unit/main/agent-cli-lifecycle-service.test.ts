@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { SkillPlatform } from "@prompthub/shared/constants/platforms";
+import type { SkillPlatform } from "@agentshub/shared/constants/platforms";
 import { AgentCliLifecycleService } from "../../../src/main/services/agent-cli-lifecycle-service";
 
 const platform: SkillPlatform = {

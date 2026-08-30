@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { RendererHydratedState } from "@prompthub/core";
+import type { RendererHydratedState } from "@agentshub/core";
 import {
   collectLegacyRendererPersistence,
   migrateRendererPersistence,
@@ -153,5 +153,32 @@ describe("renderer persistence bridge", () => {
       canonical.marketplaceSources.skill,
     );
     expectNoDurableSkillSourcesInRendererStorage();
+  });
+
+  it("does not repersist settings when only volatile bookkeeping fields change", async () => {
+    const api = installApi("already-complete");
+    // 前面的测试可能已把 language 改成 de；先复位基线再建立订阅。
+    useSettingsStore.setState({ language: "en" });
+
+    await migrateRendererPersistence();
+
+    useSettingsStore.setState({ language: "de" });
+    await Promise.resolve();
+    expect(api.replaceSettings).toHaveBeenCalledTimes(1);
+
+    // setTouched 每次写入都会刷新 settingsUpdatedAt；仅时间戳变化不算
+    // 实质变更，不应触发全量序列化 + IPC。
+    useSettingsStore.setState({
+      settingsUpdatedAt: new Date().toISOString(),
+    });
+    await Promise.resolve();
+    expect(api.replaceSettings).toHaveBeenCalledTimes(1);
+
+    useSettingsStore.setState({ language: "fr" });
+    await Promise.resolve();
+    expect(api.replaceSettings).toHaveBeenCalledTimes(2);
+    expect(api.replaceSettings).toHaveBeenLastCalledWith(
+      expect.objectContaining({ language: "fr" }),
+    );
   });
 });

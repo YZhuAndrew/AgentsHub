@@ -17,8 +17,8 @@ import type {
   AgentProviderSnapshot,
   AgentProviderVerification,
   CreateAgentProviderSnapshotInput,
-} from "@prompthub/shared";
-import { assertAgentProviderPublicConfig } from "@prompthub/shared/utils/agent-provider-config";
+} from "@agentshub/shared";
+import { assertAgentProviderPublicConfig } from "@agentshub/shared/utils/agent-provider-config";
 
 import type { AgentProviderAdapter } from "./adapter-registry";
 import { AgentAdapterRegistry } from "./adapter-registry";

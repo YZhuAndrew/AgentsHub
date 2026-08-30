@@ -6,8 +6,8 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import { configureRuntimePaths, resetRuntimePaths } from "@prompthub/core";
-import { PromptDB } from "@prompthub/db";
+import { configureRuntimePaths, resetRuntimePaths } from "@agentshub/core";
+import { PromptDB } from "@agentshub/db";
 
 import DatabaseAdapter from "../../../src/main/database/sqlite";
 import {

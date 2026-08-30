@@ -10,4 +10,4 @@
 ## Verification
 
 - `pnpm --dir apps/desktop test:run tests/unit/components/variable-input-modal.test.tsx`
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop typecheck`

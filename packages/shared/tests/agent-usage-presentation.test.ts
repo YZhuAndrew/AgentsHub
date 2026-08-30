@@ -4,12 +4,12 @@ import { describe, it } from "node:test";
 import type {
   AgentUsageMetric,
   AgentUsageQuota,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import {
   formatAgentUsagePlan,
   getPrimaryUsageMetric,
   getUsageMetricRemainingPercent,
-} from "@prompthub/shared/utils/agent-usage-presentation";
+} from "@agentshub/shared/utils/agent-usage-presentation";
 
 function metric(id: string, remainingPercent: number): AgentUsageMetric {
   return {

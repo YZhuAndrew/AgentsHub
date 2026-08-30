@@ -1,4 +1,4 @@
-import type { PromptSummary } from "@prompthub/shared/types";
+import type { PromptSummary } from "@agentshub/shared/types";
 
 export type PromptDropPosition = "before" | "after" | "inside";
 

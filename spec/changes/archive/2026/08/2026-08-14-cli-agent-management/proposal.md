@@ -2,7 +2,7 @@
 
 ## Purpose
 
-让 standalone PromptHub CLI 具备与桌面 Agent 工作台共享的 Agent 身份、可见性、平台路径和能力清单管理入口，补齐当前 CLI 只有 `skill platforms`、没有一级 `agent` 资源的问题。
+让 standalone AgentsHub CLI 具备与桌面 Agent 工作台共享的 Agent 身份、可见性、平台路径和能力清单管理入口，补齐当前 CLI 只有 `skill platforms`、没有一级 `agent` 资源的问题。
 
 ## Current Boundary
 

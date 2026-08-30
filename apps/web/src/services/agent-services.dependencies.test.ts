@@ -2,8 +2,8 @@ import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { AgentSessionIndexDB } from "@prompthub/db";
-import type { AgentInventoryItem } from "@prompthub/shared/types";
+import type { AgentSessionIndexDB } from "@agentshub/db";
+import type { AgentInventoryItem } from "@agentshub/shared/types";
 import {
   inspectDeclaredConfigFiles,
   listDefinitions,

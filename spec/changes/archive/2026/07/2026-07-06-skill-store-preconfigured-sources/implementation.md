@@ -49,14 +49,14 @@
 - Marked ClawHub remote-store entries with the active browse sort and reload old
   entries that lack the marker, so persisted 24-item caches from earlier builds
   do not keep showing a false end-of-results state.
-- Hid PromptHub's generic category chips for skills.sh and ClawHub because those
+- Hid AgentsHub's generic category chips for skills.sh and ClawHub because those
   external stores do not currently provide reliable category facets. Hidden
   category state is ignored for these stores, so a category selected elsewhere
   cannot silently filter their results.
 - Added skills.sh source-specific filters backed by skills.sh's public browse
   pages: All, Trending, Hot, Official, Audits, and selected Topic pages.
   Switching a skills.sh filter now fetches that source page index rather than
-  applying PromptHub's inferred category taxonomy.
+  applying AgentsHub's inferred category taxonomy.
 - Changed skills.sh remote-store cache query markers to `filter:search`, so
   official/topic filters and search results do not reuse stale entries from a
   different skills.sh view.
@@ -116,51 +116,51 @@
 
 ## Verification
 
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/services/clawhub-store.test.ts`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-store-remote.test.tsx --testNamePattern "ClawHub|OpenAI Codex"`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/sidebar.test.tsx --testNamePattern "preconfigured community|nested store source"`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/sidebar.test.tsx`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/sidebar.test.tsx --testNamePattern "preconfigured community|nested store source"`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-store-remote.test.tsx --testNamePattern "shows the update action only after an update check finds a store update"`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/main/skill-installer-remote.test.ts`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-store-remote.test.tsx --testNamePattern "skills.sh preconfigured|ClawHub"`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/services/skills-sh-store.test.ts tests/unit/services/clawhub-store.test.ts`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-store-remote.test.tsx --testNamePattern "skills.sh lazily|ClawHub"`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/services/skills-sh-store.test.ts tests/unit/services/clawhub-store.test.ts tests/unit/services/skill-store-search.test.ts`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-store-remote.test.tsx`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/services/skills-sh-store.test.ts tests/unit/services/clawhub-store.test.ts tests/unit/services/skill-store-search.test.ts`
-- `pnpm --filter @prompthub/desktop typecheck`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/services/skills-sh-store.test.ts tests/unit/services/clawhub-store.test.ts tests/unit/components/skill-store-remote.test.tsx --testNamePattern "fake category|external stores without native|labels the store detail category|maps detail page content|maps ClawHub"`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/services/skills-sh-store.test.ts tests/unit/services/clawhub-store.test.ts tests/unit/services/skill-store-search.test.ts`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-store-remote.test.tsx`
-- `pnpm --filter @prompthub/desktop typecheck`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-store-remote.test.tsx --testNamePattern "debounces built-in"`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/sidebar.test.tsx --testNamePattern "preconfigured community"`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/services/clawhub-store.test.ts --testNamePattern "search endpoint"`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-store-remote.test.tsx --testNamePattern "ClawHub store search"`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/top-bar.test.tsx --testNamePattern "hides the top search"`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/top-bar.test.tsx`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-store-remote.test.tsx`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/services/clawhub-store.test.ts`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/services/skills-sh-store.test.ts tests/unit/services/clawhub-store.test.ts tests/unit/services/skill-store-search.test.ts`
-- `pnpm --filter @prompthub/desktop typecheck`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-store-remote.test.tsx --testNamePattern "skills.sh lazily|searches the skills.sh|ClawHub"`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-store-card.test.tsx`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-store-remote.test.tsx --testNamePattern "skills.sh lazily|searches the skills.sh|stale skills.sh|ClawHub"`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-store-remote.test.tsx`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/sidebar.test.tsx --testNamePattern "preconfigured community|nested store source|ClawHub|skills.sh"`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-store-remote.test.tsx --testNamePattern "skills.sh|ClawHub"`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-store-remote.test.tsx --testNamePattern "auto-loads"`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/stores/skill.store.test.ts --testNamePattern "skills.sh"`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/services/skills-sh-store.test.ts tests/unit/services/clawhub-store.test.ts tests/unit/services/skill-store-search.test.ts`
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/services/clawhub-store.test.ts`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-store-remote.test.tsx --testNamePattern "ClawHub|OpenAI Codex"`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/sidebar.test.tsx --testNamePattern "preconfigured community|nested store source"`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/sidebar.test.tsx`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/sidebar.test.tsx --testNamePattern "preconfigured community|nested store source"`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-store-remote.test.tsx --testNamePattern "shows the update action only after an update check finds a store update"`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/main/skill-installer-remote.test.ts`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-store-remote.test.tsx --testNamePattern "skills.sh preconfigured|ClawHub"`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/services/skills-sh-store.test.ts tests/unit/services/clawhub-store.test.ts`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-store-remote.test.tsx --testNamePattern "skills.sh lazily|ClawHub"`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/services/skills-sh-store.test.ts tests/unit/services/clawhub-store.test.ts tests/unit/services/skill-store-search.test.ts`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-store-remote.test.tsx`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/services/skills-sh-store.test.ts tests/unit/services/clawhub-store.test.ts tests/unit/services/skill-store-search.test.ts`
+- `pnpm --filter @agentshub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/services/skills-sh-store.test.ts tests/unit/services/clawhub-store.test.ts tests/unit/components/skill-store-remote.test.tsx --testNamePattern "fake category|external stores without native|labels the store detail category|maps detail page content|maps ClawHub"`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/services/skills-sh-store.test.ts tests/unit/services/clawhub-store.test.ts tests/unit/services/skill-store-search.test.ts`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-store-remote.test.tsx`
+- `pnpm --filter @agentshub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-store-remote.test.tsx --testNamePattern "debounces built-in"`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/sidebar.test.tsx --testNamePattern "preconfigured community"`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/services/clawhub-store.test.ts --testNamePattern "search endpoint"`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-store-remote.test.tsx --testNamePattern "ClawHub store search"`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/top-bar.test.tsx --testNamePattern "hides the top search"`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/top-bar.test.tsx`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-store-remote.test.tsx`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/services/clawhub-store.test.ts`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/services/skills-sh-store.test.ts tests/unit/services/clawhub-store.test.ts tests/unit/services/skill-store-search.test.ts`
+- `pnpm --filter @agentshub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-store-remote.test.tsx --testNamePattern "skills.sh lazily|searches the skills.sh|ClawHub"`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-store-card.test.tsx`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-store-remote.test.tsx --testNamePattern "skills.sh lazily|searches the skills.sh|stale skills.sh|ClawHub"`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-store-remote.test.tsx`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/sidebar.test.tsx --testNamePattern "preconfigured community|nested store source|ClawHub|skills.sh"`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-store-remote.test.tsx --testNamePattern "skills.sh|ClawHub"`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-store-remote.test.tsx --testNamePattern "auto-loads"`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/stores/skill.store.test.ts --testNamePattern "skills.sh"`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/services/skills-sh-store.test.ts tests/unit/services/clawhub-store.test.ts tests/unit/services/skill-store-search.test.ts`
+- `pnpm --filter @agentshub/desktop typecheck`
 - `node -e 'const fs=require("fs"); ["en","zh","zh-TW","ja","fr","de","es"].forEach((l)=>JSON.parse(fs.readFileSync(`apps/desktop/src/renderer/i18n/locales/${l}.json`,"utf8"))); console.log("ok")'`
 - `git diff --check`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-store-remote.test.tsx`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/top-bar.test.tsx --testNamePattern "store search|hidden category"`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/sidebar.test.tsx --testNamePattern "preconfigured community|ClawHub|skills.sh"`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/services/clawhub-store.test.ts tests/unit/services/skills-sh-store.test.ts tests/unit/services/skill-store-search.test.ts`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/services/skills-sh-store.test.ts tests/unit/services/clawhub-store.test.ts tests/unit/services/skill-store-search.test.ts`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-store-remote.test.tsx`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/top-bar.test.tsx --testNamePattern "store search|hidden category"`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/sidebar.test.tsx --testNamePattern "preconfigured community|ClawHub|skills.sh"`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/services/clawhub-store.test.ts tests/unit/services/skills-sh-store.test.ts tests/unit/services/skill-store-search.test.ts`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/services/skills-sh-store.test.ts tests/unit/services/clawhub-store.test.ts tests/unit/services/skill-store-search.test.ts`
 - Existing verification for the package materialization boundary:
   `skill.store.test.ts` covers ClawHub install choosing `saveRemoteZipToRepo`
   instead of single-file `SKILL.md`; `skill-installer-remote-git-package.test.ts`
@@ -168,6 +168,6 @@
   temporary directory cleanup; `skill-local-repo-ipc.test.ts` covers
   fingerprint persistence after remote ZIP materialization.
 - 2026-06-10 focused re-check passed:
-  `pnpm --filter @prompthub/desktop exec vitest run tests/unit/stores/skill.store.test.ts --testNamePattern "package|ClawHub"`;
-  `pnpm --filter @prompthub/desktop exec vitest run tests/unit/main/skill-installer-remote-git-package.test.ts --testNamePattern "remote zip"`;
-  `pnpm --filter @prompthub/desktop exec vitest run tests/unit/main/skill-local-repo-ipc.test.ts --testNamePattern "remote zip"`.
+  `pnpm --filter @agentshub/desktop exec vitest run tests/unit/stores/skill.store.test.ts --testNamePattern "package|ClawHub"`;
+  `pnpm --filter @agentshub/desktop exec vitest run tests/unit/main/skill-installer-remote-git-package.test.ts --testNamePattern "remote zip"`;
+  `pnpm --filter @agentshub/desktop exec vitest run tests/unit/main/skill-local-repo-ipc.test.ts --testNamePattern "remote zip"`.

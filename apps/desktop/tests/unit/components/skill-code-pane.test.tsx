@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import type { TFunction } from "i18next";
 import type { FormEvent } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import type { Skill } from "@prompthub/shared/types";
+import type { Skill } from "@agentshub/shared/types";
 
 import { SkillCodePane } from "../../../src/renderer/components/skill/SkillCodePane";
 import { renderWithI18n } from "../../helpers/i18n";

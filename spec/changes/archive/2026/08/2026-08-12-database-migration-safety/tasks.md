@@ -54,7 +54,7 @@
 
 - [x] `T-DATA-015` Define and fixture versioned canonical file bundles/manifests
       for every local durable domain. Close Prompt workspace gaps for relations,
-      output-format links, versions, media references, and PromptHub-owned Agent
+      output-format links, versions, media references, and AgentsHub-owned Agent
       metadata before changing authority.
   - Implemented slice: shared `prompthub-resource-bundle` manifest v1 parsing,
     deterministic content hashing, bounded streaming materialization, strict

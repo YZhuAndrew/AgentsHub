@@ -2,7 +2,7 @@ import type {
   PluginDistributeMode,
   PluginLibraryEntry,
   PluginTargetCompatibility,
-} from "@prompthub/shared/types/plugin";
+} from "@agentshub/shared/types/plugin";
 import { useTranslation } from "react-i18next";
 import { useToast } from "../ui/Toast";
 import type { PluginManagerBindings } from "./usePluginManagerBindings";

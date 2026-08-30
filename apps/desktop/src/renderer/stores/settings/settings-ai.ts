@@ -1,5 +1,5 @@
-import type { Settings } from "@prompthub/shared/types";
-import type { AIProtocol } from "@prompthub/shared/types";
+import type { Settings } from "@agentshub/shared/types";
+import type { AIProtocol } from "@agentshub/shared/types";
 import type {
   AIModelCapabilities,
   AIModelConfig,

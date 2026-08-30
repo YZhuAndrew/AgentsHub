@@ -13,7 +13,7 @@ export function verifyDataRootDatabase(databasePath: string): void {
   const stats = fs.lstatSync(databasePath);
   if (stats.isSymbolicLink() || !stats.isFile()) {
     throw new Error(
-      `PromptHub database is not a regular file: ${databasePath}`,
+      `AgentsHub database is not a regular file: ${databasePath}`,
     );
   }
   const database = new Database(databasePath, { readOnly: true });
@@ -22,7 +22,7 @@ export function verifyDataRootDatabase(databasePath: string): void {
       quick_check?: unknown;
     }>;
     if (rows.length !== 1 || rows[0]?.quick_check !== "ok") {
-      throw new Error(`PromptHub database quick_check failed: ${databasePath}`);
+      throw new Error(`AgentsHub database quick_check failed: ${databasePath}`);
     }
   } finally {
     database.close();

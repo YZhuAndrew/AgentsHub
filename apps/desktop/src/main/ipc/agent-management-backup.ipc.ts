@@ -1,6 +1,6 @@
 import { ipcMain } from "electron";
-import type { AgentManagementBackup } from "@prompthub/shared";
-import { IPC_CHANNELS } from "@prompthub/shared/constants/ipc-channels";
+import type { AgentManagementBackup } from "@agentshub/shared";
+import { IPC_CHANNELS } from "@agentshub/shared/constants/ipc-channels";
 
 import type { AgentManagementBackupService } from "../services/agent-management-backup-service";
 

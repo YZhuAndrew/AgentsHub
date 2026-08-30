@@ -42,7 +42,7 @@ import {
 import { scheduleAllSaveSync } from "../../services/webdav-save-sync";
 import { useSkillPlatform } from "./use-skill-platform";
 import { SkillVersionHistoryModal } from "./SkillVersionHistoryModal";
-import type { SkillSafetyReport } from "@prompthub/shared/types";
+import type { SkillSafetyReport } from "@agentshub/shared/types";
 import { type ProjectDeployedSkillTarget } from "../../services/project-skill-targets";
 import { getRuntimeCapabilities } from "../../runtime";
 import { copyTextToClipboard } from "../../utils/clipboard";

@@ -4,7 +4,7 @@
 
 ### `FR-TRAY-001`: optional persistent status-bar icon
 
-PromptHub MUST provide a persisted "show status-bar icon" setting (default off).
+AgentsHub MUST provide a persisted "show status-bar icon" setting (default off).
 When enabled, the tray/menu-bar icon MUST be created on app launch and remain
 present while the window is open. When disabled, the tray MUST behave as before
 (created only on minimize-to-tray). The tray MUST exist whenever the persistent

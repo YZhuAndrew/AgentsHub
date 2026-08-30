@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { Prompt, PromptRelation } from "@prompthub/shared/types";
+import type { Prompt, PromptRelation } from "@agentshub/shared/types";
 
 import {
   MENTION_RELATION_NOTE,

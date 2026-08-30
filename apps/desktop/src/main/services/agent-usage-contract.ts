@@ -2,7 +2,7 @@ import type {
   AgentQuotaScope,
   AgentQuotaValue,
   AgentUsageMetric,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 export const MAX_AGENT_USAGE_METRICS = 64;
 export const ACCOUNT_USAGE_SCOPE: AgentQuotaScope = { kind: "account" };

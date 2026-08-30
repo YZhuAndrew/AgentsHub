@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { buildMcpEnvImportResult } from "../src/mcp-env-import";
-import type { McpServerConfig } from "@prompthub/shared/types/mcp";
+import type { McpServerConfig } from "@agentshub/shared/types/mcp";
 
 const server: McpServerConfig = {
   id: "mcp_review",

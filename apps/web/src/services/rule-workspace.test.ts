@@ -2,8 +2,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { closeDatabase } from '@prompthub/db';
-import type { RuleBackupRecord } from '@prompthub/shared';
+import { closeDatabase } from '@agentshub/db';
+import type { RuleBackupRecord } from '@agentshub/shared';
 
 const ENV_KEYS = [
   'PORT',

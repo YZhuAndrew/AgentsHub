@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Make the self-hosted Web workspace reliable for browser-safe PromptHub work and
+Make the self-hosted Web workspace reliable for browser-safe AgentsHub work and
 stop presenting Desktop-only operations as available browser features.
 
 ## Scope

@@ -12,7 +12,7 @@
 - Desktop main 使用 Electron safeStorage 保存 Cloud credential；token 不进入 renderer、localStorage、UI 或日志。
 - 新增 Cloud IPC/preload/API client 与设置页账号登录、注销、网络不可用保留会话和安装历史摘要。
 - 桌面账号设置已接入资料修改、邮箱验证重发、密码修改、Session 查看/撤销、通知摘要、导出请求/主进程打开下载和注销申请/取消；Bearer 与签名下载 URL 不进入 renderer 状态。
-- PromptHub Cloud feed/detail/package 接入现有 Skill Store；Cloud package 详情以发布包内的 `SKILL.md` 为准，路径边界在 main 侧校验。
+- AgentsHub Cloud feed/detail/package 接入现有 Skill Store；Cloud package 详情以发布包内的 `SKILL.md` 为准，路径边界在 main 侧校验。
 - 安装前和更新前都先取得内容、运行安全扫描、展示文件/行差异并等待显式确认；更新支持 local-modified/conflict 的覆盖确认。
 - Cloud install/update intent 使用 Cloud `store-package-sha256-v1` release fingerprint；本地 Skill baseline 使用 `skill-package-sha256-v1`，避免跨算法比较。
 - Cloud 多文件写入失败会按已读文件快照回滚，安装失败清理新建 Skill；成功/失败尽力回传 Cloud install 状态。
@@ -25,18 +25,18 @@
 
 ## 本轮验证
 
-- `pnpm --filter @prompthub/desktop typecheck`
-- `pnpm --filter @prompthub/desktop lint`
+- `pnpm --filter @agentshub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop lint`
 - Desktop targeted Vitest：Cloud auth/storage/API/IPC、Cloud store mapping、安装指纹契约、安装/更新确认交互和 Cloud 多文件回滚，共 39 tests passed。
 - Desktop full Vitest：345 test files、2929 tests passed。
 - Desktop build、typecheck、lint passed；build 仅保留既有大 chunk warning。
 - Cloud full suite：backend 62 test files passed、4 skipped（345 passed、18 skipped）；Admin 与 Web production smoke 各 1 test passed。
-- `pnpm --filter @prompthub/desktop exec eslint`（本轮 touched modules）
+- `pnpm --filter @agentshub/desktop exec eslint`（本轮 touched modules）
 - Cloud backend targeted Vitest：auth 26、store review 12、store install 4、store analytics 4 tests passed。
 - Cloud backend/admin/web typecheck 与 web lint passed；Cloud backend lint passed。
 - 2026-07-14 Cloud 发布门禁回归：renderer runtime、设置导航、Skill Store 侧栏、旧来源恢复、禁用时零请求与启用后错误净化，共 64 tests passed。
-- 2026-07-14 `pnpm --filter @prompthub/desktop typecheck`、`pnpm --filter @prompthub/desktop lint`、`pnpm --filter @prompthub/desktop build` passed；build 仅保留既有 chunk size 和 fflate dynamic/static import warning。
-- 2026-07-14 `pnpm --filter @prompthub/web typecheck` passed after adding the Web-owned Vite environment declaration.
+- 2026-07-14 `pnpm --filter @agentshub/desktop typecheck`、`pnpm --filter @agentshub/desktop lint`、`pnpm --filter @agentshub/desktop build` passed；build 仅保留既有 chunk size 和 fflate dynamic/static import warning。
+- 2026-07-14 `pnpm --filter @agentshub/web typecheck` passed after adding the Web-owned Vite environment declaration.
 
 ## 残余风险
 

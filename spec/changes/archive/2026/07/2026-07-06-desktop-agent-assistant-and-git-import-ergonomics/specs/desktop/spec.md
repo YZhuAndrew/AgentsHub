@@ -4,7 +4,7 @@
 
 ### Requirement: Desktop should support an in-app Agent Assistant workflow
 
-桌面端应支持一个内置 `Agent Assistant` 入口，用自然语言帮助用户完成 PromptHub 内已有能力的组合操作。
+桌面端应支持一个内置 `Agent Assistant` 入口，用自然语言帮助用户完成 AgentsHub 内已有能力的组合操作。
 
 #### Scenario: Install and distribute a skill from one instruction
 
@@ -12,12 +12,12 @@
 - And 用户希望把该 Skill 分发到一个或多个 Agent 平台
 - When 用户通过桌面端 Agent Assistant 提交自然语言指令
 - Then 系统应能够把该意图规划成受限的 Skill 安装与分发动作
-- And 执行层应复用 PromptHub 已有能力，而不是依赖模拟点击 UI
+- And 执行层应复用 AgentsHub 已有能力，而不是依赖模拟点击 UI
 - And 高风险动作在真正覆盖/删除前必须经过用户确认
 
 #### Scenario: Agent Assistant should orchestrate existing capabilities
 
-- Given PromptHub 已具备 Skill、Rules、MCP、Prompt 等业务能力
+- Given AgentsHub 已具备 Skill、Rules、MCP、Prompt 等业务能力
 - When 设计桌面端 Agent Assistant
 - Then 该能力应优先建立在 typed action / IPC / service contract 之上
 - And 不得把 durable business rules 只放进气泡聊天组件内部

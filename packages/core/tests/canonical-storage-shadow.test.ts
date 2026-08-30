@@ -15,14 +15,14 @@ import {
   SCHEMA_INDEXES,
   SCHEMA_TABLES,
   SkillDB,
-} from "@prompthub/db";
+} from "@agentshub/db";
 import type {
   GenerationBatchManifest,
   Prompt,
   PromptVersion,
   Skill,
-} from "@prompthub/shared/types";
-import type { RuleFileContent } from "@prompthub/shared/types/rules";
+} from "@agentshub/shared/types";
+import type { RuleFileContent } from "@agentshub/shared/types/rules";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {

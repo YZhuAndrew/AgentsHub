@@ -27,26 +27,26 @@
 
 ## Verification
 
-- `pnpm --filter @prompthub/web exec vitest run src/client/i18n.test.ts src/client/main.test.tsx src/client/App.test.tsx src/client/pages/DesktopWorkspace.test.tsx --config vitest.config.ts`
+- `pnpm --filter @agentshub/web exec vitest run src/client/i18n.test.ts src/client/main.test.tsx src/client/App.test.tsx src/client/pages/DesktopWorkspace.test.tsx --config vitest.config.ts`
   - Result: 4 files passed, 13 tests passed.
-- `pnpm --filter @prompthub/web typecheck`
+- `pnpm --filter @agentshub/web typecheck`
   - Result: passed.
-- `pnpm --filter @prompthub/web lint`
+- `pnpm --filter @agentshub/web lint`
   - Result: passed.
-- `pnpm --filter @prompthub/web build`
+- `pnpm --filter @agentshub/web build`
   - Result: passed.
   - The previous Vite warnings about desktop locale JSON being both dynamic and static imports are gone.
   - Observed web client main entry changed from about `1,813.32 kB / gzip 543.16 kB` before this pass, to about `819.59 kB / gzip 235.86 kB` after dynamic locales, then to about `247.42 kB / gzip 78.94 kB` after lazy-loading `DesktopWorkspacePage`.
-- `pnpm --filter @prompthub/web test`
+- `pnpm --filter @agentshub/web test`
   - Before the Docker runtime dependency test hardening, result was 45 files
     passed and 317 tests passed; the only failing file was
     `tests/integration/docker-runtime-deps.integration.test.ts` because its
     internal fresh `pnpm install --prod --frozen-lockfile --ignore-scripts`
     needed npm registry DNS in the sandbox.
   - After the test hardening, result: 46 files passed, 319 tests passed.
-- `pnpm --filter @prompthub/web exec vitest run tests/integration/docker-runtime-deps.integration.test.ts --config vitest.config.ts` with network access
+- `pnpm --filter @agentshub/web exec vitest run tests/integration/docker-runtime-deps.integration.test.ts --config vitest.config.ts` with network access
   - Result: passed, confirming the full-suite failure is sandbox DNS, not a runtime dependency contract regression.
-- `pnpm --filter @prompthub/web exec vitest run tests/integration/docker-runtime-deps.integration.test.ts --config vitest.config.ts` in the local sandbox
+- `pnpm --filter @agentshub/web exec vitest run tests/integration/docker-runtime-deps.integration.test.ts --config vitest.config.ts` in the local sandbox
   - Result: passed in about 0.35s; the test printed an explicit warning and
     returned early because `registry.npmjs.org` was not resolvable.
 

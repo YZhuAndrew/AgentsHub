@@ -1,6 +1,6 @@
 # Monorepo 改造 — 计划与进展
 
-> 目标：将 PromptHub 从单体结构改造为 pnpm monorepo，为多产品线（desktop、web、web SaaS）做准备。
+> 目标：将 AgentsHub 从单体结构改造为 pnpm monorepo，为多产品线（desktop、web、web SaaS）做准备。
 
 ## 总体路线图
 
@@ -21,17 +21,17 @@ Phase 5: CI/CD 验证 + 发布          ❌ 待做
 
 ### 1.1 packages/shared 提取 ✅
 
-- [x] 创建 `packages/shared/package.json` (`@prompthub/shared`, MIT, v0.1.0)
+- [x] 创建 `packages/shared/package.json` (`@agentshub/shared`, MIT, v0.1.0)
 - [x] 创建 `packages/shared/tsconfig.json`
 - [x] `src/shared/types/` → `packages/shared/types/` (6 文件: prompt, folder, skill, settings, ai, index)
 - [x] `src/shared/constants/` → `packages/shared/constants/` (6 文件: ipc-channels, platforms, resources, skill-registry, skill-icons, index)
-- [x] 全项目 139 处 import 路径替换 (`@shared/` → `@prompthub/shared`)
+- [x] 全项目 139 处 import 路径替换 (`@shared/` → `@agentshub/shared`)
 
 ### 1.2 Desktop 搬迁到 apps/desktop/ ✅
 
 - [x] `git mv` 搬迁所有 desktop 文件：src/, tests/, resources/, bin/, scripts/, 配置文件
-- [x] 创建 `apps/desktop/package.json` (`@prompthub/desktop`)，包含全部依赖和 scripts
-- [x] 精简根 `package.json` 为纯 workspace 根（scripts 通过 `pnpm --filter @prompthub/desktop` 代理）
+- [x] 创建 `apps/desktop/package.json` (`@agentshub/desktop`)，包含全部依赖和 scripts
+- [x] 精简根 `package.json` 为纯 workspace 根（scripts 通过 `pnpm --filter @agentshub/desktop` 代理）
 
 ### 1.3 配置文件路径更新 ✅
 
@@ -64,7 +64,7 @@ Phase 5: CI/CD 验证 + 发布          ❌ 待做
 ## Phase 2: 提取 packages/db ✅
 
 **提交:** `19dc369` (2026-04-11)
-**目标:** 将数据库层从 `apps/desktop/src/main/database/` 提取为独立包 `@prompthub/db`，使 desktop 和 server 可复用同一套数据访问层。
+**目标:** 将数据库层从 `apps/desktop/src/main/database/` 提取为独立包 `@agentshub/db`，使 desktop 和 server 可复用同一套数据访问层。
 
 ### 搬迁文件
 
@@ -79,13 +79,13 @@ Phase 5: CI/CD 验证 + 发布          ❌ 待做
 
 ### 已完成步骤
 
-- [x] 创建 `packages/db/package.json` (`@prompthub/db`, MIT, v0.1.0)
+- [x] 创建 `packages/db/package.json` (`@agentshub/db`, MIT, v0.1.0)
 - [x] 创建 `packages/db/tsconfig.json`
 - [x] 搬迁 database 文件到 `packages/db/src/`
 - [x] `index.ts` 拆分：纯 DB init/migration 进包 (`init.ts`)，数据恢复逻辑留 desktop
 - [x] 通过 `InitDatabaseHooks.resolveSkillRepoPath` 回调注入文件系统扫描逻辑
 - [x] desktop 中创建代理 re-export 文件（保持 13 个消费者 + 8 个测试文件 import 不变）
-- [x] 更新 vite/vitest 配置添加 `@prompthub/db` alias
+- [x] 更新 vite/vitest 配置添加 `@agentshub/db` alias
 - [x] uuid 版本对齐到 `^13.0.0`
 - [x] 更新 `bin-entry.test.ts` 的 dependencies 断言
 - [x] 验证：lint 0 error, 66 test files, 801 tests all passed
@@ -93,7 +93,7 @@ Phase 5: CI/CD 验证 + 发布          ❌ 待做
 ### 设计决策
 
 - **用 WASM 而非 native binding**：项目用 `node-sqlite3-wasm`，不是 `better-sqlite3`，避免了跨平台 native 编译问题
-- **代理文件策略**：desktop 的 `database/` 目录保留薄代理文件 re-export from `@prompthub/db`，最小化消费者端改动
+- **代理文件策略**：desktop 的 `database/` 目录保留薄代理文件 re-export from `@agentshub/db`，最小化消费者端改动
 - **Hooks 解耦**：`initDatabase()` 接受 `InitDatabaseHooks` 参数，将 Electron 特定逻辑（路径解析、skill repo 扫描）通过回调注入
 - **保持 raw SQL**：此阶段不引入 ORM，Phase 3 server 可根据需要选择 Drizzle
 
@@ -114,9 +114,9 @@ Phase 5: CI/CD 验证 + 发布          ❌ 待做
 
 ### 步骤
 
-- [ ] 创建 `apps/web/package.json` (`@prompthub/web`)
+- [ ] 创建 `apps/web/package.json` (`@agentshub/web`)
 - [ ] 基础 Hono 项目脚手架
-- [ ] 接入 `@prompthub/db`（或 `@prompthub/shared` 的类型）
+- [ ] 接入 `@agentshub/db`（或 `@agentshub/shared` 的类型）
 - [ ] 实现 Prompt CRUD API
 - [ ] 实现 Skill CRUD API
 - [ ] 实现 Folder CRUD API
@@ -199,7 +199,7 @@ Phase 5: CI/CD 验证 + 发布          ❌ 待做
 
 ### 4. pnpm test 参数传递
 
-通过 `pnpm --filter` 代理时 `-- --run` 会被 pnpm 误解析。解决方案：在 desktop 的 package.json 中定义 `test:run` 脚本，根 package.json 中代理为 `pnpm --filter @prompthub/desktop test:run`。
+通过 `pnpm --filter` 代理时 `-- --run` 会被 pnpm 误解析。解决方案：在 desktop 的 package.json 中定义 `test:run` 脚本，根 package.json 中代理为 `pnpm --filter @agentshub/desktop test:run`。
 
 ### 5. electron-builder extraResources 路径
 
@@ -219,13 +219,13 @@ PromptHub/                           # workspace 根
 ├── .github/workflows/               # CI/CD（已更新）
 │
 ├── packages/
-│   ├── shared/                      # @prompthub/shared (MIT)
+│   ├── shared/                      # @agentshub/shared (MIT)
 │   │   ├── package.json
 │   │   ├── tsconfig.json
 │   │   ├── types/                   # 共享类型定义
 │   │   └── constants/               # 共享常量
 │   │
-│   └── db/                          # @prompthub/db (MIT)
+│   └── db/                          # @agentshub/db (MIT)
 │       ├── package.json             # deps: node-sqlite3-wasm, uuid
 │       ├── tsconfig.json
 │       └── src/
@@ -238,10 +238,10 @@ PromptHub/                           # workspace 根
 │           └── index.ts             # barrel export
 │
 └── apps/
-    └── desktop/                     # @prompthub/desktop (AGPL-3.0)
-        ├── package.json             # deps: @prompthub/db, @prompthub/shared
+    └── desktop/                     # @agentshub/desktop (AGPL-3.0)
+        ├── package.json             # deps: @agentshub/db, @agentshub/shared
         ├── src/
-        │   └── main/database/       # 薄代理文件 re-export from @prompthub/db
+        │   └── main/database/       # 薄代理文件 re-export from @agentshub/db
         ├── tests/                   # unit/, integration/, e2e/
         ├── resources/               # icons, installer
         ├── scripts/                 # 构建脚本

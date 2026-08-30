@@ -1,4 +1,4 @@
-import { parseGitRepo } from "@prompthub/shared/utils/git-repo";
+import { parseGitRepo } from "@agentshub/shared/utils/git-repo";
 
 export type RemoteSourceChannel =
   | "github"

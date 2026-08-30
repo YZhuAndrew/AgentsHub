@@ -25,7 +25,7 @@
 
 ## Why
 
-The current problem is broader than the historical database incidents. PromptHub
+The current problem is broader than the historical database incidents. AgentsHub
 has several individually useful persistence mechanisms, but they do not yet form
 one storage system:
 
@@ -72,7 +72,7 @@ have different ownership and lifecycle rules.
   explicitly classified operational state, and renderer storage is bounded
   cache or session state only.
 - Add versioned file bundles/manifests for local domain state that exists only in
-  SQLite today, including Prompt relations/output formats and PromptHub-owned
+  SQLite today, including Prompt relations/output formats and AgentsHub-owned
   Agent conversation metadata. A database rebuild must preserve domain
   invariants before authority can move.
 - Migrate current durable renderer state into main/Core-owned configuration or

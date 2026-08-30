@@ -6,7 +6,7 @@ Developers who are already inside a project directory should not need to open th
 
 ## Scope
 
-- Add a CLI command for installing an existing PromptHub Skill into a project directory.
+- Add a CLI command for installing an existing AgentsHub Skill into a project directory.
 - Default the project root to the current working directory.
 - Default the target Skill folder root to `<project>/.agents/skills`.
 - Allow interactive selection from My Skills when no identifier is passed.

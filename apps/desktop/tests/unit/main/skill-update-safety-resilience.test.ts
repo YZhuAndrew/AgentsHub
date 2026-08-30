@@ -5,7 +5,7 @@ import fs from "fs/promises";
 import os from "os";
 import path from "path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { SkillSafetyReport } from "@prompthub/shared/types";
+import type { SkillSafetyReport } from "@agentshub/shared/types";
 import {
   assertStagedRemoteSkillPackageSafe,
   SkillSafetyBlockedError,

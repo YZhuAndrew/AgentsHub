@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback, useMemo, useRef, useId } from 'react'
 import { useTranslation } from 'react-i18next';
 import { Textarea, Input, Button } from '../ui';
 import { SaveIcon, XIcon, HashIcon, PlayIcon, CopyIcon, ImageIcon, Loader2Icon } from 'lucide-react';
-import type { Prompt } from '@prompthub/shared/types';
+import type { Prompt } from '@agentshub/shared/types';
 import { useSettingsStore } from '../../stores/settings.store';
 import { useShallow } from 'zustand/react/shallow';
 import { useToast } from '../ui/Toast';

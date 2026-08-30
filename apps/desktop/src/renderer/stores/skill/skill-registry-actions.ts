@@ -8,7 +8,7 @@ import type {
   SkillPackageOperationRequest,
   Skill,
   SkillStoreSource,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import {
   computeSkillContentHash,
   findInstalledRegistrySkill,
@@ -36,7 +36,7 @@ import {
   resolveSkillSafetyScanMode,
   type SkillSafetySourceContext,
 } from "../../services/skill-safety-policy";
-import { computeSkillPackageFingerprintV1Sync } from "@prompthub/shared/utils/skill-source-update";
+import { computeSkillPackageFingerprintV1Sync } from "@agentshub/shared/utils/skill-source-update";
 import { createTextSkillPackageSnapshot } from "../../services/skill-package-snapshot";
 import {
   getErrorMessage,

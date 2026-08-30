@@ -11,7 +11,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import type {
   AgentUsageQuota,
   ManagedAgentSummary,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { AgentOverviewPanel } from "../../../src/renderer/components/agent/AgentOverviewPanel";
 import { useMcpStore } from "../../../src/renderer/stores/mcp.store";
 import { usePluginStore } from "../../../src/renderer/stores/plugin.store";

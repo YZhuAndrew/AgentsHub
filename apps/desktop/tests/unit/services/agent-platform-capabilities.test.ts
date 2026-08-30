@@ -4,11 +4,11 @@ import {
   AGENT_PLATFORM_CAPABILITY_KEYS,
   AGENT_PLATFORM_DEPTH_CAPABILITIES,
   getAgentPlatformCapabilityInventory,
-} from "@prompthub/shared/constants/agent-platform-capabilities";
+} from "@agentshub/shared/constants/agent-platform-capabilities";
 import {
   SKILL_PLATFORMS,
   type SkillPlatform,
-} from "@prompthub/shared/constants/platforms";
+} from "@agentshub/shared/constants/platforms";
 
 const expectedProviderAdapters = [
   "antigravity",

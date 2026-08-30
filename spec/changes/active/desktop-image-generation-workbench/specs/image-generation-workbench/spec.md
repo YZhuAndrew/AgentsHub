@@ -2,7 +2,7 @@
 
 ## Purpose
 
-本 delta spec 定义 PromptHub Desktop 生图工作台的产品需求。它描述用户需要获得的
+本 delta spec 定义 AgentsHub Desktop 生图工作台的产品需求。它描述用户需要获得的
 行为、状态和验收结果，不预先锁定数据库表名、IPC channel 或 React 组件结构。
 
 ## Actors
@@ -26,7 +26,7 @@
 
 ### `FR-IGW-001`: Prompts 模块内的独立工作台入口
 
-PromptHub Desktop 必须在 Prompts 模块二级导航提供可直接进入的生图工作台，入口与
+AgentsHub Desktop 必须在 Prompts 模块二级导航提供可直接进入的生图工作台，入口与
 “关系图谱”同级，不在 global left rail 增加独立模块。用户不得必须先选择一个 Prompt、
 打开详情，再进入 AI 测试抽屉才能开始生图。
 
@@ -137,7 +137,7 @@ Prompt 媒体选择器中挑选图片。已选参考图必须支持移除和拖�
 
 #### Scenario: 选择 Prompt 媒体
 
-Given PromptHub 中存在带图片的 Prompt
+Given AgentsHub 中存在带图片的 Prompt
 When 用户打开参考图区域并从 Prompt 媒体选择一张图片
 Then 该图片进入已选参考图列表并显示来源 Prompt
 And 只有用户明确选择的图片进入生成请求
@@ -146,7 +146,7 @@ And 只有用户明确选择的图片进入生成请求
 
 Given 当前模型支持参考图且尚未达到数量上限
 When 用户把受支持的本地图片拖入参考图区
-Then 主进程验证图片字节并把安全副本写入 PromptHub 媒体目录
+Then 主进程验证图片字节并把安全副本写入 AgentsHub 媒体目录
 And 草稿只保存受管文件名，不持有外部绝对路径
 
 #### Scenario: 调整参考图顺序
@@ -185,7 +185,7 @@ And 数量总和不会超过批次目标。
 #### Scenario: Navigate away
 
 Given 批次正在执行
-When 用户切换到其他 PromptHub 模块后再返回
+When 用户切换到其他 AgentsHub 模块后再返回
 Then 批次状态和已经完成的输出仍然存在
 And 页面卸载不会自动取消剩余任务。
 
@@ -321,7 +321,7 @@ And 不删除或改变原始输出。
 #### Scenario: Restart during a batch
 
 Given 批次在应用退出前已有 20 张成功且仍有剩余任务
-When 用户重新打开 PromptHub
+When 用户重新打开 AgentsHub
 Then 20 张成功输出仍可使用
 And 未确认完成的任务标记为 interrupted 或被可靠恢复
 And 用户可以选择重试剩余目标。
@@ -343,7 +343,7 @@ And 不得留下悬空数据库引用或误删仍被引用的文件。
 ### `FR-IGW-015`: 本地私有边界
 
 工作台生成记录和输出属于设备本地私有资产。首版不得把批次记录或生成原图加入
-WebDAV、S3、self-hosted 或 PromptHub 云端上传 payload。未来会员云空间只有在独立
+WebDAV、S3、self-hosted 或 AgentsHub 云端上传 payload。未来会员云空间只有在独立
 功能完成配额校验并由用户显式选择后才可以改变这一边界。
 
 #### Scenario: Local generation history
@@ -506,7 +506,7 @@ And 用户选择批次后结果区立即切换，右侧仍保持历史页签
 
 ### `AC-IGW-006`: Private by default
 
-用户完成批量生图后，输出只进入本地工作台，不自动发布到公共社区或 PromptHub
+用户完成批量生图后，输出只进入本地工作台，不自动发布到公共社区或 AgentsHub
 远端服务。
 
 ### `AC-IGW-007`: Consistent asset lifecycle

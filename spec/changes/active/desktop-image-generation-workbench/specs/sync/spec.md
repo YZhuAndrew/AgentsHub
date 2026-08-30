@@ -2,7 +2,7 @@
 
 ## Scope
 
-This delta defines the first-release exception to PromptHub's general `data/` sync
+This delta defines the first-release exception to AgentsHub's general `data/` sync
 boundary for the Desktop image-generation workbench. It does not change existing Prompt,
 Skill, Rule, MCP, Plugin, settings, or Prompt-referenced media sync behavior.
 
@@ -11,7 +11,7 @@ Skill, Rule, MCP, Plugin, settings, or Prompt-referenced media sync behavior.
 ### `FR-IGW-015`: Generated Assets Remain Device-Local
 
 Image-generation batches, attempts, output metadata, and original output files MUST NOT
-be included in WebDAV, S3, self-hosted, or PromptHub cloud upload payloads in the first
+be included in WebDAV, S3, self-hosted, or AgentsHub cloud upload payloads in the first
 release. Their presence under `data/` does not grant a sync provider permission to
 upload them.
 

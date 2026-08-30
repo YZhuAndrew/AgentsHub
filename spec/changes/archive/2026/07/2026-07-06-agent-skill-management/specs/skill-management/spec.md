@@ -4,12 +4,12 @@
 
 ### Agent-local Skill browsing
 
-PromptHub SHALL provide an Agent-dimension Skill management view that scans each detected Agent/platform Skill directory and lists both copied Skill folders and symlinked Skill folders.
+AgentsHub SHALL provide an Agent-dimension Skill management view that scans each detected Agent/platform Skill directory and lists both copied Skill folders and symlinked Skill folders.
 
 #### Scenario: Hydrate custom Agent roots safely
 
 - Given current-version renderer settings localStorage contains malformed or duplicate custom Agent records
-- When PromptHub hydrates settings
+- When AgentsHub hydrates settings
 - Then custom Agent entries SHALL be normalized before Agent Skill views consume them
 - And empty entries, duplicate roots, non-string config paths, and stale legacy root arrays SHALL NOT create invalid Agent scan targets.
 
@@ -25,7 +25,7 @@ PromptHub SHALL provide an Agent-dimension Skill management view that scans each
 
 #### Scenario: Long Agent inventories remain reachable
 
-- Given PromptHub detects more Agents than can fit vertically in the Agent list
+- Given AgentsHub detects more Agents than can fit vertically in the Agent list
 - When the Agent Skills view is open
 - Then the Agent list SHALL scroll within its pane
 - And the global app shell SHALL remain fixed.
@@ -40,24 +40,24 @@ PromptHub SHALL provide an Agent-dimension Skill management view that scans each
 
 - Given an Agent/platform has a known platform id
 - When the Agent list is rendered
-- Then PromptHub SHALL render the shared platform icon asset for that Agent instead of a text initial placeholder.
+- Then AgentsHub SHALL render the shared platform icon asset for that Agent instead of a text initial placeholder.
 
 #### Scenario: Tencent ecosystem built-in platforms
 
-- Given PromptHub lists built-in Agent platforms
+- Given AgentsHub lists built-in Agent platforms
 - When the user opens Agent Skills or Agent settings
-- Then PromptHub SHALL include Tencent WorkBuddy, CodeBuddy, and QClaw as built-in platforms.
+- Then AgentsHub SHALL include Tencent WorkBuddy, CodeBuddy, and QClaw as built-in platforms.
 - And CodeBuddy SHALL expose its documented memory, settings, MCP, skills, agents, and command asset defaults instead of only a `skills/` directory.
 - And QClaw SHALL be modeled as a separate OpenClaw-compatible platform without inventing an unconfirmed MCP config path.
 
 #### Scenario: Agent-local actions
 
 - Given a scanned Agent-local Skill is open in the detail surface
-- Then PromptHub SHALL allow opening the local folder, opening the matching My Skills item when one exists, and uninstalling the Agent-local copy or symlink from that Agent directory.
+- Then AgentsHub SHALL allow opening the local folder, opening the matching My Skills item when one exists, and uninstalling the Agent-local copy or symlink from that Agent directory.
 
 ### Chinese product terminology
 
-PromptHub SHALL use `Skill` as the product term in Simplified Chinese and Traditional Chinese UI strings, instead of translating it as `技能`.
+AgentsHub SHALL use `Skill` as the product term in Simplified Chinese and Traditional Chinese UI strings, instead of translating it as `技能`.
 
 ## Verification Requirements
 

@@ -4,12 +4,12 @@ import { useTranslation } from "react-i18next";
 
 import { Modal } from "../ui/Modal";
 import { Button } from "../ui/Button";
-import type { SkillStoreSource } from "@prompthub/shared/types";
+import type { SkillStoreSource } from "@agentshub/shared/types";
 import {
   isLikelyLocalSource,
   normalizeGitStoreSourceInput,
 } from "../../services/skill-store-source";
-import { isGitHubHost, parseGitRepo } from "@prompthub/shared/utils/git-repo";
+import { isGitHubHost, parseGitRepo } from "@agentshub/shared/utils/git-repo";
 
 type EditableSourceType = Extract<
   SkillStoreSource["type"],

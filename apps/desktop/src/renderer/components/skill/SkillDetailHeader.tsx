@@ -11,7 +11,7 @@ import {
   TrashIcon,
   GlobeIcon,
 } from "lucide-react";
-import type { Skill } from "@prompthub/shared/types";
+import type { Skill } from "@agentshub/shared/types";
 import { AgentSkillDetailActions } from "./AgentSkillDetailActions";
 import { SkillIcon } from "./SkillIcon";
 import { PlatformIcon } from "../ui/PlatformIcon";

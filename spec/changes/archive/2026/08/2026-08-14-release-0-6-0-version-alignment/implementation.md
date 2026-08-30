@@ -1,4 +1,4 @@
-# PromptHub 0.6.0 Version Alignment Implementation
+# AgentsHub 0.6.0 Version Alignment Implementation
 
 ## Status
 
@@ -45,7 +45,7 @@
   - Command: `pnpm --filter @prompthub/cli test -- tests/run.test.ts --run`
   - Result: 22 tests passed
 - Type safety:
-  - Commands: `pnpm --filter @prompthub/core typecheck`,
+  - Commands: `pnpm --filter @agentshub/core typecheck`,
     `pnpm --filter @prompthub/cli typecheck`
   - Result: passed
 - Website production build:

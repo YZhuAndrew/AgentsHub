@@ -172,7 +172,7 @@ function versionAnchorId(version: string) {
 }
 ---
 
-<Layout title={`${entry.data.title || formatTitle(entry.slug)} - PromptHub`}>
+<Layout title={`${entry.data.title || formatTitle(entry.slug)} - AgentsHub`}>
   <Navbar client:load lang={currentLang} dict={dict.nav} currentPath={Astro.url.pathname} />
   
   <div class="max-w-7xl mx-auto px-6 pt-24 flex gap-12 min-h-screen">
@@ -261,7 +261,7 @@ function versionAnchorId(version: string) {
                  <div class={`w-1.5 h-1.5 rounded-full ${Astro.params.slug?.endsWith('backers') ? 'bg-accent shadow-[0_0_8px_#00F0FF]' : 'bg-transparent'}`} />
                  {currentLang === 'en' ? 'Backers' : '支持者名单'}
                </a>
-               <a href="https://github.com/legeling/PromptHub" target="_blank" rel="noreferrer"
+               <a href="https://github.com/legeling/AgentsHub" target="_blank" rel="noreferrer"
                   class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm transition-colors text-zinc-500 hover:text-zinc-300 hover:bg-white/[0.02]">
                  <div class="w-1.5 h-1.5 rounded-full bg-transparent" />
                  GitHub
@@ -297,8 +297,8 @@ function versionAnchorId(version: string) {
             </h1>
             <p class="text-xl text-zinc-500 font-medium">
               {currentLang === 'en' 
-                ? 'Tracking every detail, improvement, and fix in the PromptHub ecosystem.' 
-                : '纵览 PromptHub 的成长足迹，记录每一次细微的突破与进化。'}
+                ? 'Tracking every detail, improvement, and fix in the AgentsHub ecosystem.' 
+                : '纵览 AgentsHub 的成长足迹，记录每一次细微的突破与进化。'}
             </p>
           </header>
 

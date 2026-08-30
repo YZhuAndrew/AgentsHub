@@ -1,5 +1,5 @@
 import { contextBridge, ipcRenderer, webUtils } from "electron";
-import { IPC_CHANNELS } from "@prompthub/shared/constants/ipc-channels";
+import { IPC_CHANNELS } from "@agentshub/shared/constants/ipc-channels";
 import { aiApi } from "./api/ai";
 import { agentApi } from "./api/agent";
 import { cliApi } from "./api/cli";
@@ -37,7 +37,7 @@ import type {
   RecoveryPreviewResult,
   RecoveryScanOptions,
   AppCommand,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 const listenerMap = new Map<
   (...args: any[]) => void,
@@ -66,7 +66,7 @@ interface DataPathChangePreview {
   targetPath?: string;
   currentPath?: string;
   exists?: boolean;
-  hasPromptHubData?: boolean;
+  hasAgentsHubData?: boolean;
   isCurrentPath?: boolean;
   markers?: Array<{
     name: string;

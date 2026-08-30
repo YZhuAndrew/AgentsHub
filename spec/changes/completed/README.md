@@ -2,7 +2,7 @@
 
 兼容入口，对齐锁定的 `spec-init` 基线（`f83def1`）中的 `changes.completed` 语义。
 
-PromptHub 当前已完成 change 的真实归档目录仍然是：
+AgentsHub 当前已完成 change 的真实归档目录仍然是：
 
 - `spec/changes/archive/`
 

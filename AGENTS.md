@@ -1,4 +1,4 @@
-# PromptHub — Project Context & Development Rules
+# AgentsHub — Project Context & Development Rules
 
 ## 0. Agent Operating Contract
 
@@ -155,7 +155,7 @@ Before any commit, split commit, history rewrite, or push operation:
 
 ## 1. Project Overview
 
-**PromptHub** is a local-first prompt and AI-skill management monorepo. It includes a cross-platform Electron desktop app, a standalone CLI, a self-hosted web app, and a Cloudflare Worker backend. It allows users to organize, version-control, sync, recover, and test prompts and reusable AI skill definitions.
+**AgentsHub** is a local-first prompt and AI-skill management monorepo. It includes a cross-platform Electron desktop app, a standalone CLI, a self-hosted web app, and a Cloudflare Worker backend. It allows users to organize, version-control, sync, recover, and test prompts and reusable AI skill definitions.
 
 - **Type:** Local-first monorepo with desktop, CLI, web, and worker distributions
 - **License:** AGPL-3.0
@@ -230,7 +230,7 @@ Shared logic must not import Electron renderer/main modules. App-specific UI and
 ## 4. Directory Structure
 
 ```text
-PromptHub/
+AgentsHub/
 ├── apps/
 │   ├── desktop/                    # Electron desktop application
 │   │   ├── src/main/               # Electron main process, IPC, updater, native services
@@ -306,14 +306,14 @@ Historical single-app paths such as `src/main`, `src/renderer`, and `src/shared`
 
 ### 6.1 Documentation Operating System (DOS)
 
-PromptHub uses a project-native Documentation Operating System (DOS). Internal SSD assets live under `spec/`, while repository-facing docs stay under `docs/`.
+AgentsHub uses a project-native Documentation Operating System (DOS). Internal SSD assets live under `spec/`, while repository-facing docs stay under `docs/`.
 
-PromptHub now uses `spec-init` directories for stable project docs and an OpenSpec-style change workflow for deltas:
+AgentsHub now uses `spec-init` directories for stable project docs and an OpenSpec-style change workflow for deltas:
 
 - `spec-init` provides the project-level document boundaries for workflow / knowledge / changes / records
-- PromptHub's change-management backbone remains `spec/changes/active/<change-key>/specs/<domain>/spec.md` plus `spec/changes/archive/`; stable truth now lives in `spec/workflow/*`, `spec/knowledge/*`, `spec/rules/`, `spec/releases/`, and related record folders
+- AgentsHub's change-management backbone remains `spec/changes/active/<change-key>/specs/<domain>/spec.md` plus `spec/changes/archive/`; stable truth now lives in `spec/workflow/*`, `spec/knowledge/*`, `spec/rules/`, `spec/releases/`, and related record folders
 
-The expected SSD loop keeps PromptHub's document layout while applying the
+The expected SSD loop keeps AgentsHub's document layout while applying the
 current `spec-init` phases:
 
 `specify -> clarify -> plan -> tasks -> analyze -> implement -> converge`
@@ -323,7 +323,7 @@ current `spec-init` phases:
   orphan traceability ID, or unresolved material decision.
 - `converge` is required before completion: actual behavior, verification,
   stable knowledge, issues/releases/ADRs, and change lifecycle state must agree.
-- A completed change cannot remain under `spec/changes/active/`; PromptHub maps
+- A completed change cannot remain under `spec/changes/active/`; AgentsHub maps
   upstream completed semantics to its authoritative dated archive layout.
 
 #### Document Roles
@@ -400,7 +400,7 @@ Use one or more domain spec files under `specs/` when the change spans multiple 
 - Do not treat `implementation.md` as optional for substantial changes; it is the executed record of what really landed.
 - Do not close a change folder without updating its verification status and follow-up notes.
 - Repository-facing documentation should live under `docs/` unless it must remain at the repository root for tooling or platform conventions, such as `README.md`, `CHANGELOG.md`, or `AGENTS.md`. Internal SSD, specs, and architecture records belong in `spec/`.
-- PromptHub's `spec-init` rule surface is adapted under `spec/rules/`: bug-fix, clarification, coding standards, issue management, document routing, testing, doc sync, change management, definition of done, agent boundary, TDD/design gate, code quality, and submission traceability. Use these project rules instead of copying generic `docs/rules/*` templates into the repository.
+- AgentsHub's `spec-init` rule surface is adapted under `spec/rules/`: bug-fix, clarification, coding standards, issue management, document routing, testing, doc sync, change management, definition of done, agent boundary, TDD/design gate, code quality, and submission traceability. Use these project rules instead of copying generic `docs/rules/*` templates into the repository.
 
 ### 6.2 Engineering Flow
 
@@ -632,7 +632,7 @@ A bad test:
 | **FTS sync**                               | When updating prompts, the FTS index must be kept in sync. Use triggers or explicit FTS update statements.                                          |
 | **Schema migrations**                      | All schema changes must go through `packages/db/src/init.ts`. Never modify `packages/db/src/schema.ts` without a corresponding migration and test.  |
 | **Adapter boundary**                       | Database code must use the `packages/db/src/adapter.ts` API. Do not bypass it with direct driver calls in app code.                                 |
-| **Shared package boundary**                | App code should consume DB classes through `@prompthub/db` / `@prompthub/core`; do not duplicate schema knowledge in renderer components.           |
+| **Shared package boundary**                | App code should consume DB classes through `@agentshub/db` / `@agentshub/core`; do not duplicate schema knowledge in renderer components.           |
 | **Null byte awareness**                    | SQLite string inputs can lose data around `\x00`. Input validation should strip or reject null bytes before database writes and test this behavior. |
 
 Additional database workflow:
@@ -669,7 +669,7 @@ Additional database workflow:
 
 | Rule                            | Description                                                                                                              |
 | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| **Package imports**             | Prefer workspace package imports (`@prompthub/core`, `@prompthub/db`, `@prompthub/shared`) for shared behavior.          |
+| **Package imports**             | Prefer workspace package imports (`@agentshub/core`, `@agentshub/db`, `@agentshub/shared`) for shared behavior.          |
 | **App boundary**                | `packages/*` must not import from `apps/*`. App packages may import from `packages/*`.                                   |
 | **No circular imports**         | Modules must not have circular dependencies. Main → Shared is OK. Renderer → Shared is OK. Main ↔ Renderer is NEVER OK.  |
 | **Shared types only in shared** | Types used by more than one app/package belong in `packages/shared/types`. App-local types stay near the app module.     |

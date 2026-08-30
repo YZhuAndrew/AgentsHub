@@ -7,7 +7,7 @@ import type {
   SkillFileSnapshot,
   SkillImportProgressDetail,
   SkillLocalFileEntry,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 export interface SkillIPCContext {
   db: SkillDB;

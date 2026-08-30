@@ -1,4 +1,4 @@
-import { FolderDB, PromptDB, PromptOutputFormatDB, PromptRelationDB } from '@prompthub/db';
+import { FolderDB, PromptDB, PromptOutputFormatDB, PromptRelationDB } from '@agentshub/db';
 import type {
   CreateOutputFormatItemDTO,
   CreatePromptDTO,
@@ -13,7 +13,7 @@ import type {
   UpdateOutputFormatItemDTO,
   UpdatePromptDTO,
   UpdatePromptRelationDTO,
-} from '@prompthub/shared';
+} from '@agentshub/shared';
 import { getServerDatabase } from '../database.js';
 import { ErrorCode } from '../utils/response.js';
 import { normalizeMediaFileName } from './media-filename.js';

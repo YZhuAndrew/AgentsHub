@@ -7,7 +7,7 @@ GitHub issue/release state is tracked separately from this local change record.
 
 ## Changes
 
-- Ported the useful Prompt output-format contribution from `jazzson51569/PromptHub` commit `fa7b0e6b`.
+- Ported the useful Prompt output-format contribution from `jazzson51569/AgentsHub` commit `fa7b0e6b`.
 - Added `prompt_output_format_items` with cascade cleanup.
 - Added `PromptOutputFormatDB` and desktop IPC/preload/store wiring.
 - Added a Prompt detail panel for configuring output sequences.
@@ -19,8 +19,8 @@ GitHub issue/release state is tracked separately from this local change record.
 ## Verification
 
 - `pnpm typecheck`
-- `pnpm --filter @prompthub/desktop test -- tests/unit/main/prompt-output-format-db.test.ts tests/unit/components/prompt-detail-metadata.test.tsx --run`
-- `pnpm --filter @prompthub/desktop test -- tests/unit/main/prompt-output-format-db.test.ts tests/unit/services/database-backup-format.test.ts tests/unit/services/database-backup.test.ts --run`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/main/prompt-output-format-db.test.ts tests/unit/components/prompt-detail-metadata.test.tsx --run`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/main/prompt-output-format-db.test.ts tests/unit/services/database-backup-format.test.ts tests/unit/services/database-backup.test.ts --run`
 - `git diff --check`
 
 ## Notes

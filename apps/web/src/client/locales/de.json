@@ -1,7 +1,7 @@
 {
   "auth": {
-    "loginTitle": "Bei PromptHub anmelden",
-    "loginDescription": "Melden Sie sich mit einem bestehenden Konto an, um auf Ihren selbst gehosteten PromptHub-Arbeitsbereich zuzugreifen.",
+    "loginTitle": "Bei AgentsHub anmelden",
+    "loginDescription": "Melden Sie sich mit einem bestehenden Konto an, um auf Ihren selbst gehosteten AgentsHub-Arbeitsbereich zuzugreifen.",
     "registerTitle": "Konto erstellen",
     "username": "Benutzername",
     "password": "Passwort",
@@ -17,7 +17,7 @@
     "loginError": "Benutzername oder Passwort ist falsch",
     "registerError": "Registrierung fehlgeschlagen",
     "setupBadge": "Ersteinrichtung",
-    "setupTitle": "Ihr selbst gehostetes PromptHub einrichten",
+    "setupTitle": "Ihr selbst gehostetes AgentsHub einrichten",
     "setupDescription": "Diese Bereitstellung wurde noch nicht initialisiert. Erstellen Sie das erste Administratorkonto, um den Web-Arbeitsbereich freizuschalten.",
     "setupHint": "Das erste Konto wird zum lokalen Administrator dieser Self-Hosted-Instanz. Ohne eine explizite Freigabe bleiben öffentliche Registrierungen nach der Initialisierung standardmäßig geschlossen.",
     "confirmPassword": "Passwort bestätigen",
@@ -93,7 +93,7 @@
     "noPrompts": "Keine Prompts gefunden."
   },
   "layout": {
-    "appName": "PromptHub Web",
+    "appName": "AgentsHub Web",
     "logout": "Abmelden",
     "home": "Prompts",
     "notFound": "Seite nicht gefunden"
@@ -153,7 +153,7 @@
     "themeSystem": "Systemstandard",
     "language": "Sprache",
     "autoSave": "Automatisch speichern",
-    "webDataPathPlaceholder": "PromptHub Web Self-Hosted Datenverzeichnis",
+    "webDataPathPlaceholder": "AgentsHub Web Self-Hosted Datenverzeichnis",
     "save": "Einstellungen speichern",
     "saved": "Einstellungen aktualisiert.",
     "languages": {
@@ -202,7 +202,7 @@
   },
   "importExport": {
     "title": "Import / Export",
-    "description": "PromptHub-Daten zwischen Umgebungen verschieben.",
+    "description": "AgentsHub-Daten zwischen Umgebungen verschieben.",
     "exportTitle": "Daten exportieren",
     "importTitle": "Daten importieren",
     "exportBtn": "Backup exportieren",

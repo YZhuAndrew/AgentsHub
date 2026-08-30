@@ -28,13 +28,13 @@
 
 ## Verification
 
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop typecheck`
   - Result: passed.
-- `pnpm --filter @prompthub/web typecheck`
+- `pnpm --filter @agentshub/web typecheck`
   - Result: passed.
-- `pnpm --filter @prompthub/web lint`
+- `pnpm --filter @agentshub/web lint`
   - Result: passed.
-- `pnpm --filter @prompthub/web build`
+- `pnpm --filter @agentshub/web build`
   - Result: passed.
   - `DesktopWorkspace` changed from about `571.44 kB / gzip 156 kB` before this
     pass to `523.16 kB / gzip 142.77 kB`.
@@ -43,13 +43,13 @@
   - No mixed static/dynamic import warnings remain; the only remaining warning
     is Vite's default `>500 kB` chunk-size warning for the authenticated
     workspace.
-- `pnpm --filter @prompthub/web exec vitest run src/client/App.test.tsx src/client/pages/DesktopWorkspace.test.tsx --config vitest.config.ts`
+- `pnpm --filter @agentshub/web exec vitest run src/client/App.test.tsx src/client/pages/DesktopWorkspace.test.tsx --config vitest.config.ts`
   - Result: 2 files passed, 6 tests passed.
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/components/close-dialog.test.tsx tests/unit/components/data-recovery-dialog.test.tsx`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/components/close-dialog.test.tsx tests/unit/components/data-recovery-dialog.test.tsx`
   - Result: 2 files passed, 14 tests passed.
 - `git diff --check -- apps/desktop/src/renderer/App.tsx spec/changes/archive/2026/07/2026-07-06-web-desktop-workspace-chunk-split`
   - Result: passed.
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop typecheck`
   - Result: passed after the final i18n/a11y sweep.
 - `git diff --check -- apps/desktop/src/renderer/App.tsx apps/desktop/src/renderer/components/layout/MainContent.tsx apps/desktop/src/renderer/i18n/locales/en.json apps/desktop/src/renderer/i18n/locales/zh.json apps/desktop/src/renderer/i18n/locales/zh-TW.json apps/desktop/src/renderer/i18n/locales/ja.json apps/desktop/src/renderer/i18n/locales/fr.json apps/desktop/src/renderer/i18n/locales/de.json apps/desktop/src/renderer/i18n/locales/es.json spec/changes/archive/2026/07/2026-07-06-web-desktop-workspace-chunk-split spec/knowledge/behavior/web.md`
   - Result: passed.
@@ -60,7 +60,7 @@
   `AISettings.tsx`
   - Result: no remaining `App background`, `Generated AI`, `Generated`,
     visible `Loading...`, or stale `prompt.generatedImageAlt` matches.
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/components/ai-settings-legacy.test.tsx tests/integration/components/main-content-inline-edit.integration.test.tsx`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/components/ai-settings-legacy.test.tsx tests/integration/components/main-content-inline-edit.integration.test.tsx`
   - Result: 2 files passed, 21 tests passed.
 
 ## Synced Docs

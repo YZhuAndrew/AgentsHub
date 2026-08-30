@@ -52,7 +52,7 @@ export const Hero = ({ dict }: HeroProps) => {
               <Download className="w-5 h-5" />
               {dict.download}
             </Button>
-            <Button variant="outline" size="lg" href="https://github.com/legeling/PromptHub">
+            <Button variant="outline" size="lg" href="https://github.com/legeling/AgentsHub">
               {dict.github}
               <ChevronRight className="w-4 h-4" />
             </Button>

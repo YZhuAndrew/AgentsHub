@@ -5,7 +5,7 @@
 `POST /api/ai/stream` proxies streaming provider responses to the browser. It
 already removed `content-length` and `connection`, but still passed through
 other hop-by-hop headers and `set-cookie`. A malicious or misconfigured upstream
-could set cookies on the PromptHub origin through the streaming response.
+could set cookies on the AgentsHub origin through the streaming response.
 
 ## Scope
 

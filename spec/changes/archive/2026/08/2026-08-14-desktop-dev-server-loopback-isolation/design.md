@@ -31,7 +31,7 @@ memory, database I/O, and network fan-out are unchanged.
   and an already explicit IPv4 URL with 100% statement, branch, function, and
   line coverage.
 - Manual runtime verification proves the existing foreign IPv4 listener remains
-  alive while PromptHub moves to another IPv4 port and renders its normal UI.
+  alive while AgentsHub moves to another IPv4 port and renders its normal UI.
 
 ## `DES-DESKTOP-DEV-002`: Ordered Electron child restart
 

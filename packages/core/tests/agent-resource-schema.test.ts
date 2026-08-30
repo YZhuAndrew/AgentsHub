@@ -5,7 +5,7 @@ import path from "node:path";
 import type {
   AgentProviderModelMapping,
   AgentProviderProfile,
-} from "@prompthub/shared/types/agent";
+} from "@agentshub/shared/types/agent";
 import { afterEach, describe, expect, it } from "vitest";
 
 import {

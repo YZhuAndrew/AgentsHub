@@ -1,4 +1,4 @@
-# PromptHub 0.6.0 Version Alignment Tasks
+# AgentsHub 0.6.0 Version Alignment Tasks
 
 - [x] `T-REL-000` Define and analyze the `FR -> DES -> TEST -> T` release
       boundary before implementation.

@@ -149,7 +149,7 @@ const results = [
 ];
 
 console.log(
-  `PromptHub large dataset baseline (prompts=${promptCount}, skills=${skillCount}, iterations=${iterations})`,
+  `AgentsHub large dataset baseline (prompts=${promptCount}, skills=${skillCount}, iterations=${iterations})`,
 );
 console.table(results);
 

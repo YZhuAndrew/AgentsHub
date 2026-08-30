@@ -1,13 +1,13 @@
 import fs from "fs";
 
-import { isMcpTargetKind } from "@prompthub/shared/types/mcp";
+import { isMcpTargetKind } from "@agentshub/shared/types/mcp";
 import type {
   McpLibraryFile,
   McpServerDraft,
   McpTargetBinding,
   McpTargetEntryDigest,
-} from "@prompthub/shared/types/mcp";
-import { normalizeMcpServerDraft } from "@prompthub/shared/utils/mcp-config";
+} from "@agentshub/shared/types/mcp";
+import { normalizeMcpServerDraft } from "@agentshub/shared/utils/mcp-config";
 
 import {
   readCanonicalMcpLibrary,

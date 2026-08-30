@@ -5,9 +5,9 @@ import type {
   SkillSafetyScanMode,
   SkillSafetyReport,
   UpdateSkillParams,
-} from "@prompthub/shared/types";
-import { shouldIgnoreSkillDirectoryEntry } from "@prompthub/shared/utils/skill-identity";
-import { computeSkillPackageFingerprintV1Sync } from "@prompthub/shared/utils/skill-source-update";
+} from "@agentshub/shared/types";
+import { shouldIgnoreSkillDirectoryEntry } from "@agentshub/shared/utils/skill-identity";
+import { computeSkillPackageFingerprintV1Sync } from "@agentshub/shared/utils/skill-source-update";
 import {
   getRegistrySkillDirectory,
   isLocalRegistrySkill,
@@ -601,7 +601,11 @@ function buildRegistrySkillUpdateParams(
     version: registrySkill.version,
     author: registrySkill.author,
     source_url: registrySkill.source_url,
-    source_id: registrySkill.source_id,
+    // Ephemeral identities are matching-only; persisting a repo-level hash
+    // would poison the unique column for sibling skills of the same repo.
+    source_id: registrySkill.source_id_ephemeral
+      ? undefined
+      : registrySkill.source_id,
     source_label: installedSkill.source_label || registrySkill.source_label,
     source_branch: registrySkill.source_branch,
     source_directory: registrySkill.source_directory,

@@ -2,14 +2,14 @@
 
 ## Why
 
-PromptHub currently reuses its full-color rounded-square application icon in
+AgentsHub currently reuses its full-color rounded-square application icon in
 the macOS menu bar. Scaling that artwork to status-item size preserves the blue
 background and small interior layers, so the result reads as a faint square
 rather than a native menu bar symbol.
 
 ## Scope
 
-- Add a dedicated monochrome PromptHub menu bar symbol with 1x and Retina 2x
+- Add a dedicated monochrome AgentsHub menu bar symbol with 1x and Retina 2x
   representations.
 - Load the asset as a macOS template image so the operating system controls its
   light, dark, selected, and accessibility appearances.
@@ -20,7 +20,7 @@ rather than a native menu bar symbol.
 
 - Replacing the Dock, DMG, installer, or in-app product icon.
 - Adding a runtime icon theme selector.
-- Using an SF Symbol as PromptHub's product mark.
+- Using an SF Symbol as AgentsHub's product mark.
 
 ## Risks And Rollback
 

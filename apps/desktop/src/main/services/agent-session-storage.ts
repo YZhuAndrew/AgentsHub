@@ -4,7 +4,7 @@ import path from "node:path";
 import type {
   AgentSessionListResult,
   AgentSessionMetadata,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { isPathInside } from "./agent-session-adapter-utils";
 
 export const MAX_SESSION_LIST_LIMIT = 200;

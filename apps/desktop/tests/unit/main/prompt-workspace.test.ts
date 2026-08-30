@@ -1,7 +1,7 @@
 import fs from "fs";
 import os from "os";
 import path from "path";
-import { writeCanonicalStorageAuthority } from "@prompthub/core";
+import { writeCanonicalStorageAuthority } from "@agentshub/core";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { FolderDB } from "../../../src/main/database/folder";

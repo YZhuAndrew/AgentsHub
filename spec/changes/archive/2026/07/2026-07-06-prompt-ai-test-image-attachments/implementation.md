@@ -20,10 +20,10 @@ Implemented.
 
 ## Verification
 
-- Passed: `pnpm --filter @prompthub/desktop test -- --run tests/unit/components/ai-test-workbench.test.tsx tests/unit/components/variable-input-modal.test.tsx tests/unit/services/ai-transport.test.ts`
-- Passed: `pnpm --filter @prompthub/desktop lint`
-- Passed: `pnpm --filter @prompthub/desktop typecheck`
-- Full suite attempted with `pnpm --filter @prompthub/desktop test -- --run`; the new AI transport tests passed, but the run failed on an existing `skill-i18n-smoke` zh-TW skill-key alignment failure and then reported a Vitest worker OOM.
+- Passed: `pnpm --filter @agentshub/desktop test -- --run tests/unit/components/ai-test-workbench.test.tsx tests/unit/components/variable-input-modal.test.tsx tests/unit/services/ai-transport.test.ts`
+- Passed: `pnpm --filter @agentshub/desktop lint`
+- Passed: `pnpm --filter @agentshub/desktop typecheck`
+- Full suite attempted with `pnpm --filter @agentshub/desktop test -- --run`; the new AI transport tests passed, but the run failed on an existing `skill-i18n-smoke` zh-TW skill-key alignment failure and then reported a Vitest worker OOM.
 
 ## Follow-ups
 

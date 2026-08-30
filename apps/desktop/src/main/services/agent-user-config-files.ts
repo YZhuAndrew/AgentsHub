@@ -1,7 +1,7 @@
 import {
   createAgentUserConfigFileService as createSharedAgentUserConfigFileService,
   type AgentUserConfigFileService,
-} from "@prompthub/core";
+} from "@agentshub/core";
 
 import { createEncryptedConfigBackup } from "./agent-encrypted-config-backup";
 import type { AgentSecretStoreEncryption } from "./agent-secret-store";
@@ -10,7 +10,7 @@ export type {
   AgentConfigBackupInput,
   AgentConfigContext,
   AgentUserConfigFileService,
-} from "@prompthub/core";
+} from "@agentshub/core";
 
 /** Desktop adapter that stores encrypted rollback backups with safeStorage. */
 export function createAgentUserConfigFileService(options: {

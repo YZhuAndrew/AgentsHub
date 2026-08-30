@@ -1,4 +1,4 @@
-# PromptHub Change Management Rules
+# AgentsHub Change Management Rules
 
 ## 基本原则
 

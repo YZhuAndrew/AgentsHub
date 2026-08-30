@@ -2,7 +2,7 @@ import { useState } from "react";
 import type { TFunction } from "i18next";
 import { TrashIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import type { SkillStoreSource } from "@prompthub/shared/types";
+import type { SkillStoreSource } from "@agentshub/shared/types";
 import { useSettingsStore } from "../../stores/settings.store";
 import { useSkillStore } from "../../stores/skill.store";
 import { getSafetyScanAIConfig } from "../skill/detail-utils";

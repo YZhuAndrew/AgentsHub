@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
 import { SortableTreeItem } from "../../../src/renderer/components/layout/tree/SortableTreeItem";
-import type { Folder } from "@prompthub/shared/types";
+import type { Folder } from "@agentshub/shared/types";
 import { renderWithI18n } from "../../helpers/i18n";
 
 vi.mock("@dnd-kit/sortable", () => ({

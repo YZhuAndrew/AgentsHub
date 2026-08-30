@@ -12,7 +12,7 @@ import {
   getMcpLibraryFilePath,
   getMcpTargetPresets,
   resetRuntimePaths,
-} from "@prompthub/core";
+} from "@agentshub/core";
 
 describe("CoreMcpLibraryService", () => {
   let userDataPath: string;
@@ -146,7 +146,7 @@ describe("CoreMcpLibraryService", () => {
     expect(sources).toEqual([
       expect.objectContaining({
         id: "prompthub-official",
-        url: "https://github.com/legeling/AgentsHub",
+        url: "https://github.com/YZhuAndrew/AgentsHub",
         trustLevel: "official",
       }),
       expect.objectContaining({
@@ -210,7 +210,7 @@ describe("CoreMcpLibraryService", () => {
       source: {
         id: "prompthub-official",
         label: "Official Store",
-        url: "https://github.com/legeling/AgentsHub",
+        url: "https://github.com/YZhuAndrew/AgentsHub",
         trustLevel: "official" as const,
       },
     };

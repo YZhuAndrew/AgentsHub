@@ -9,7 +9,7 @@ import type {
   AgentUsageQueryOptions,
   AgentUsageQuota,
   AppCommand,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 import { loadMacTrayTemplateIcon, resolveMacTrayIconPaths } from "./tray-icon";
 import { buildTrayMenuTemplate, getTrayMenuLabels } from "./tray-menu";

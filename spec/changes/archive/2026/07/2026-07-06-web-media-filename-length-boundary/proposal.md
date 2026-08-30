@@ -8,7 +8,7 @@ fall through to filesystem reads and produce storage-adapter-specific behavior,
 such as a 404 for a path segment that should never be treated as a valid media
 file name.
 
-PromptHub should reject oversized media file names at the Web API boundary with
+AgentsHub should reject oversized media file names at the Web API boundary with
 the same deterministic bad-request model used for traversal and null-byte
 attempts.
 
@@ -27,7 +27,7 @@ attempts.
 ## Risks
 
 - Extremely long existing media files on disk become unreachable through the web
-  media API. PromptHub-generated names are UUID-based and remain well below the
+  media API. AgentsHub-generated names are UUID-based and remain well below the
   limit.
 - The limit must be byte-based rather than character-based so CJK, emoji, and
   other multibyte names are bounded consistently with filesystem segment limits.

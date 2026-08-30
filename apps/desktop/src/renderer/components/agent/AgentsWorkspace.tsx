@@ -13,7 +13,7 @@ import type {
   AgentServiceDomain,
   ManagedAgentSummary,
   SkillProject,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { useAgentStore } from "../../stores/agent.store";
 import { isWebRuntime } from "../../runtime";
 import { useSettingsStore } from "../../stores/settings.store";

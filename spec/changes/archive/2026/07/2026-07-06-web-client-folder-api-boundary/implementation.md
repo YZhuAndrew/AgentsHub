@@ -10,11 +10,11 @@
 ## Verification
 
 - Failure-first check before implementation:
-  - `pnpm --filter @prompthub/web typecheck`
+  - `pnpm --filter @agentshub/web typecheck`
   - Failed because the client wrapper type rejected `parentId`.
 - Passing checks after implementation:
-  - `pnpm --filter @prompthub/web typecheck`
-  - `pnpm --filter @prompthub/web test -- --run src/client/api/endpoints.test.ts -t "folder, skill"`
+  - `pnpm --filter @agentshub/web typecheck`
+  - `pnpm --filter @agentshub/web test -- --run src/client/api/endpoints.test.ts -t "folder, skill"`
 
 ## Follow-ups
 

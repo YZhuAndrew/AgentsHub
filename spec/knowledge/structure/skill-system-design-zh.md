@@ -1,6 +1,6 @@
-# PromptHub Agent Skill 体系设计方案
+# AgentsHub Agent Skill 体系设计方案
 
-本文档详细设计了 PromptHub 的 "Agent Skill" (智能体技能) 体系。该设计参考了 Claude Code/Desktop 的技能架构以及 Model Context Protocol (MCP) 标准，旨在让 PromptHub 成为强大的 Agent 技能管理与运行平台。
+本文档详细设计了 AgentsHub 的 "Agent Skill" (智能体技能) 体系。该设计参考了 Claude Code/Desktop 的技能架构以及 Model Context Protocol (MCP) 标准，旨在让 AgentsHub 成为强大的 Agent 技能管理与运行平台。
 
 ## 📋 目录
 
@@ -17,7 +17,7 @@
 
 ### 什么是 "Skill" (技能)?
 
-在 PromptHub 中，**Skill** 是一个可移植的、自包含的能力包，它赋予 AI Agent 特定的专业能力。它填补了静态 _System Prompts_ 和动态 _MCP Tools_ 之间的空白。
+在 AgentsHub 中，**Skill** 是一个可移植的、自包含的能力包，它赋予 AI Agent 特定的专业能力。它填补了静态 _System Prompts_ 和动态 _MCP Tools_ 之间的空白。
 
 Skill 的边界是一个目录级 package。`SKILL.md` 是 package 内的必需入口文件，不是 Skill 的完整边界。导入、安装、同步、导出和分发流程必须保留目录树，除非文件命中明确的忽略规则。
 
@@ -39,7 +39,7 @@ Skill 的边界是一个目录级 package。`SKILL.md` 是 package 内的必需�
 
 ### 2.1 数据模型 (`Skill` Entity)
 
-PromptHub 内部将新增 `skills` 表来存储技能定义：
+AgentsHub 内部将新增 `skills` 表来存储技能定义：
 
 ```json
 {
@@ -47,7 +47,7 @@ PromptHub 内部将新增 `skills` 表来存储技能定义：
   "name": "Data Analyst (数据分析师)",
   "description": "能够读取本地 CSV/Excel 文件，使用 Python 进行分析并绘制图表。",
   "version": "1.0.0",
-  "author": "PromptHub Community",
+  "author": "AgentsHub Community",
   "instructions": "你是一个资深数据分析师。当用户提供数据时，你应该先检查数据结构... [System Prompt 内容]",
   "mcp_config": {
     "servers": {
@@ -89,7 +89,7 @@ simple-skill/
 
 #### 3.1.1 文件放置位置
 
-每个技能需要创建一个独立的文件夹,并在其中放置 `SKILL.md` 文件。PromptHub 会在以下位置搜索技能：
+每个技能需要创建一个独立的文件夹,并在其中放置 `SKILL.md` 文件。AgentsHub 会在以下位置搜索技能：
 
 **项目级配置:**
 - `.prompthub/skills/<skill-name>/SKILL.md`
@@ -101,7 +101,7 @@ simple-skill/
 
 #### 3.1.2 发现机制
 
-对于项目本地路径,PromptHub 会从当前工作目录向上遍历,直到到达 git 工作树根目录。它会加载沿途所有匹配的 `skills/*/SKILL.md` 文件。
+对于项目本地路径,AgentsHub 会从当前工作目录向上遍历,直到到达 git 工作树根目录。它会加载沿途所有匹配的 `skills/*/SKILL.md` 文件。
 
 全局定义也会从用户配置目录加载。
 
@@ -248,7 +248,7 @@ tools:
 
 **从 URL 安装：**
 1. 复制 GitHub 仓库 URL
-2. 在 PromptHub 中选择 "安装技能"
+2. 在 AgentsHub 中选择 "安装技能"
 3. 粘贴 URL，确认安装
 4. 系统自动验证和安装
 
@@ -395,7 +395,7 @@ prompthub skill cleanup
 
 **技能依赖：**
 - 声明所需的 MCP 服务器
-- 指定最低 PromptHub 版本
+- 指定最低 AgentsHub 版本
 - 自动安装和配置依赖
 
 **冲突检测：**

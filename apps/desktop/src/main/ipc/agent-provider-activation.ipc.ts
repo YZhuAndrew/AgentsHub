@@ -1,5 +1,5 @@
 import { ipcMain } from "electron";
-import { IPC_CHANNELS } from "@prompthub/shared/constants/ipc-channels";
+import { IPC_CHANNELS } from "@agentshub/shared/constants/ipc-channels";
 import type {
   AgentProviderActivateRequest,
   AgentProviderActivationExecutionResult,
@@ -12,7 +12,7 @@ import type {
   AgentProviderModelTestRequest,
   AgentProviderModelTestResult,
   AgentProviderPreviewRequest,
-} from "@prompthub/shared";
+} from "@agentshub/shared";
 
 interface AgentProviderActivationOperations {
   testCurrentConnection(input: {

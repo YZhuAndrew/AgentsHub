@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { VersionHistoryModal } from "../../../src/renderer/components/prompt/VersionHistoryModal";
-import type { Prompt, PromptVersion } from "@prompthub/shared/types";
+import type { Prompt, PromptVersion } from "@agentshub/shared/types";
 import { renderWithI18n } from "../../helpers/i18n";
 
 const getPromptVersionsMock = vi.fn();

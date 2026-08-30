@@ -1,8 +1,8 @@
 import type {
   SkillPlatform,
   SkillPlatformOsKey,
-} from "@prompthub/shared/constants/platforms";
-import { getAgentPlatformCapabilityInventory } from "@prompthub/shared/constants/agent-platform-capabilities";
+} from "@agentshub/shared/constants/platforms";
+import { getAgentPlatformCapabilityInventory } from "@agentshub/shared/constants/agent-platform-capabilities";
 import type {
   AgentIdentityChoice,
   AgentIdentityPreference,
@@ -11,7 +11,7 @@ import type {
   ManagedAgentCapability,
   ManagedAgentFilter,
   ManagedAgentSummary,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 const COMMON_AGENT_ORDER = [
   "claude",

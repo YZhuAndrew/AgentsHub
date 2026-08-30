@@ -6,7 +6,7 @@ import type {
   PluginLibraryEntry,
   PluginTargetCompatibility,
   PluginTargetInstalledPlugin,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { AgentPluginDetailPage } from "../../../src/renderer/components/plugin/AgentPluginDetailPage";
 import { AgentSkillDetailPage } from "../../../src/renderer/components/skill/AgentSkillDetailPage";
 import {

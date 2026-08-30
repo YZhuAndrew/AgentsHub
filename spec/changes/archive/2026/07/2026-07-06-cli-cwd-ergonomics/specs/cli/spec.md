@@ -4,7 +4,7 @@
 
 ### Requirement: CWD-Aware Project Rules
 
-PromptHub CLI MUST allow a developer to register the current working directory
+AgentsHub CLI MUST allow a developer to register the current working directory
 as a project rules workspace without requiring a GUI flow or a full absolute
 path.
 
@@ -17,7 +17,7 @@ path.
 
 ### Requirement: Fuzzy CLI Resource Selection
 
-PromptHub CLI SHOULD accept a human-readable id, name, title, or query for
+AgentsHub CLI SHOULD accept a human-readable id, name, title, or query for
 high-frequency read/use/apply commands when the match is unambiguous.
 
 #### Scenario: Copy prompt by title query
@@ -42,7 +42,7 @@ high-frequency read/use/apply commands when the match is unambiguous.
 
 ### Requirement: Interactive AI Route Selection
 
-PromptHub CLI MUST allow route assignment without requiring the user to copy a
+AgentsHub CLI MUST allow route assignment without requiring the user to copy a
 generated model id when a compatible model can be selected by query or by
 interactive choice.
 

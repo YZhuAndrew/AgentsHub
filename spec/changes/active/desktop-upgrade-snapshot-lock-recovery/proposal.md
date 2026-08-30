@@ -15,7 +15,7 @@ The Desktop startup gate creates an upgrade safety snapshot before normal
 database initialization. Normal initialization already performs guarded orphan
 lock recovery after the Electron single-instance gate, but the earlier snapshot
 opens SQLite first and therefore fails with `database is locked` when a previous
-PromptHub process left a dead lease and ordinary lock directory behind.
+AgentsHub process left a dead lease and ordinary lock directory behind.
 
 ## Scope
 
@@ -26,7 +26,7 @@ PromptHub process left a dead lease and ordinary lock directory behind.
   - cover the real SQLite snapshot path with regression tests.
 - Out of scope:
   - deleting locks without lease inspection;
-  - allowing two PromptHub processes to share one writer database;
+  - allowing two AgentsHub processes to share one writer database;
   - changing snapshot format, retention, or database schema.
 
 ## Risks

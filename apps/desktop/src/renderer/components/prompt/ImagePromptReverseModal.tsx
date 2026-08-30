@@ -20,7 +20,7 @@ import { Checkbox } from "../ui/Checkbox";
 import { Select } from "../ui/Select";
 import { UnsavedChangesDialog } from "../ui/UnsavedChangesDialog";
 import { useToast } from "../ui/Toast";
-import type { Variable } from "@prompthub/shared/types";
+import type { Variable } from "@agentshub/shared/types";
 import {
   buildImagePromptReverseInstruction,
   IMAGE_PROMPT_REVERSE_SYSTEM_PROMPT,

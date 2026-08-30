@@ -1,27 +1,27 @@
-import { parseSkillMd } from "@prompthub/core/skills/skill-frontmatter";
-import type { RegistrySkill } from "@prompthub/shared/types";
-import { buildSkillSourceId } from "@prompthub/shared/utils/skill-identity";
+import { parseSkillMd } from "@agentshub/core/skills/skill-frontmatter";
+import type { RegistrySkill } from "@agentshub/shared/types";
+import { buildSkillSourceId } from "@agentshub/shared/utils/skill-identity";
 
 export const SKILLS_SH_BASE_URL = "https://skills.sh";
 
 export const SKILLS_SH_FILTERS = [
-  { key: "all", label: "All", path: "/" },
-  { key: "trending", label: "Trending", path: "/trending" },
-  { key: "hot", label: "Hot", path: "/hot" },
-  { key: "official", label: "Official", path: "/official" },
-  { key: "audits", label: "Audits", path: "/audits" },
-  { key: "topic:react", label: "React", path: "/topic/react" },
-  { key: "topic:nextjs", label: "Next.js", path: "/topic/nextjs" },
-  { key: "topic:design", label: "Design & UI", path: "/topic/design" },
-  { key: "topic:mobile", label: "Mobile", path: "/topic/mobile" },
+  { key: "all", labelKey: "skill.skillsShFilter.all", path: "/" },
+  { key: "trending", labelKey: "skill.skillsShFilter.trending", path: "/trending" },
+  { key: "hot", labelKey: "skill.skillsShFilter.hot", path: "/hot" },
+  { key: "official", labelKey: "skill.skillsShFilter.official", path: "/official" },
+  { key: "audits", labelKey: "skill.skillsShFilter.audits", path: "/audits" },
+  { key: "topic:react", labelKey: "skill.skillsShFilter.react", path: "/topic/react" },
+  { key: "topic:nextjs", labelKey: "skill.skillsShFilter.nextjs", path: "/topic/nextjs" },
+  { key: "topic:design", labelKey: "skill.skillsShFilter.design", path: "/topic/design" },
+  { key: "topic:mobile", labelKey: "skill.skillsShFilter.mobile", path: "/topic/mobile" },
   {
     key: "topic:agent-workflows",
-    label: "Agent Workflows",
+    labelKey: "skill.skillsShFilter.agentWorkflows",
     path: "/topic/agent-workflows",
   },
-  { key: "topic:databases", label: "Databases", path: "/topic/databases" },
-  { key: "topic:testing", label: "Testing", path: "/topic/testing" },
-  { key: "topic:marketing", label: "Marketing", path: "/topic/marketing" },
+  { key: "topic:databases", labelKey: "skill.skillsShFilter.databases", path: "/topic/databases" },
+  { key: "topic:testing", labelKey: "skill.skillsShFilter.testing", path: "/topic/testing" },
+  { key: "topic:marketing", labelKey: "skill.skillsShFilter.marketing", path: "/topic/marketing" },
 ] as const;
 
 export type SkillsShFilterKey = (typeof SKILLS_SH_FILTERS)[number]["key"];
@@ -343,6 +343,23 @@ export function filterSkillsShLeaderboardEntries(
   });
 }
 
+function extractMetaDescription(html: string): string | undefined {
+  // Upstream dropped the "Summary" section heading; the description now
+  // lives in head metadata only.
+  const patterns = [
+    /<meta\s+name="description"\s+content="([^"]*)"/i,
+    /<meta\s+property="og:description"\s+content="([^"]*)"/i,
+  ];
+  for (const pattern of patterns) {
+    const match = html.match(pattern);
+    const value = match?.[1];
+    if (value?.trim()) {
+      return normalizeWhitespace(decodeHtmlEntities(value));
+    }
+  }
+  return undefined;
+}
+
 export function parseSkillsShDetail(
   html: string | null | undefined,
   entry: SkillsShLeaderboardEntry,
@@ -373,7 +390,8 @@ export function parseSkillsShDetail(
     ),
   );
 
-  if (!summary && !skillMd) {
+  const metaDescription = extractMetaDescription(normalizeHtmlInput(html));
+  if (!summary && !skillMd && !metaDescription) {
     return null;
   }
 
@@ -398,6 +416,7 @@ export function parseSkillsShDetail(
     frontmatter.name?.trim() || humanizeSkillName(entry.skillName);
   const description =
     summary ||
+    metaDescription ||
     frontmatter.description?.trim() ||
     `${displayName} community skill`;
   const compatibility =

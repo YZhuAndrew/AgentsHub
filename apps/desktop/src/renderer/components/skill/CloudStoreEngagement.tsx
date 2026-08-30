@@ -5,7 +5,7 @@ import type {
   CloudStoreListingDetails,
   CloudStoreMetrics,
   CloudStoreReportReason,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { useToast } from "../ui/Toast";
 
 interface CloudStoreEngagementProps {

@@ -5,7 +5,7 @@
 | Scope          | Command                                           | Use                                      |
 | -------------- | ------------------------------------------------- | ---------------------------------------- |
 | Focused        | `pnpm --filter <package> exec vitest run <files>` | first feedback for the changed invariant |
-| Desktop unit   | `pnpm --filter @prompthub/desktop test:unit`      | renderer/main/service regression         |
+| Desktop unit   | `pnpm --filter @agentshub/desktop test:unit`      | renderer/main/service regression         |
 | Desktop E2E    | `pnpm test:e2e`                                   | critical Electron workflows              |
 | Root quick     | `pnpm verify:release:quick`                       | local multi-package diagnosis            |
 | Root changed   | `pnpm verify:changed`                             | affected-surface local/PR diagnosis      |

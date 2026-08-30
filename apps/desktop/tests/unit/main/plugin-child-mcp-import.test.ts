@@ -12,7 +12,7 @@ import {
   emptyPluginInventory,
   getPluginLibraryFilePath,
   resetRuntimePaths,
-} from "@prompthub/core";
+} from "@agentshub/core";
 import { importChildMcpServersForPlugin } from "../../../src/main/ipc/plugin.ipc";
 
 vi.mock("electron", () => ({

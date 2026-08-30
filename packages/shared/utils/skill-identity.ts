@@ -196,10 +196,12 @@ function isTextDirectoryFingerprintEntry(
 }
 
 function getEntryContentHash(entry: DirectoryFingerprintEntry): string {
-  if (
-    isBinaryDirectoryFingerprintEntry(entry) &&
-    entry.data instanceof Uint8Array
-  ) {
+  // ArrayBuffer.isView instead of instanceof Uint8Array: entries can cross
+  // realms (Electron isolation), where instanceof silently fails and every
+  // binary entry would hash as empty content.
+  // 用 ArrayBuffer.isView 而非 instanceof Uint8Array：条目可能跨 realm
+  // 传递，instanceof 会静默失败，把所有二进制条目当成空内容哈希。
+  if (isBinaryDirectoryFingerprintEntry(entry) && ArrayBuffer.isView(entry.data)) {
     return computeStableBinaryHash(entry.data);
   }
   if (!isTextDirectoryFingerprintEntry(entry)) {

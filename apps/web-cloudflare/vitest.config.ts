@@ -10,7 +10,7 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      "@prompthub/shared": path.resolve(__dirname, "../../packages/shared"),
+      "@agentshub/shared": path.resolve(__dirname, "../../packages/shared"),
     },
   },
 });

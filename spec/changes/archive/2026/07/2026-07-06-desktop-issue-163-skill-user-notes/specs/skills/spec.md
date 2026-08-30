@@ -4,7 +4,7 @@
 
 ### Requirement: Skill User Notes
 
-PromptHub MUST allow users to store a personal note on an installed managed
+AgentsHub MUST allow users to store a personal note on an installed managed
 skill without modifying the skill definition or source-provided description.
 
 #### Scenario: User adds a note to an installed skill
@@ -26,7 +26,7 @@ skill without modifying the skill definition or source-provided description.
 
 - **Given** an installed skill
 - **When** the user saves a personal note
-- **Then** PromptHub writes `.prompthub/user.json` with
+- **Then** AgentsHub writes `.prompthub/user.json` with
   `skipVersionSnapshot`
 - **And** no `skill_versions` snapshot is created for the note-only change.
 

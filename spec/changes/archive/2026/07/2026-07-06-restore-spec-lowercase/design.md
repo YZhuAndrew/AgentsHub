@@ -23,7 +23,7 @@
 - changes archive: `spec/changes/archive/`
 - iterative workflow: 通过 active change + templates 落地
 
-同时保留 PromptHub 自己需要的两层：
+同时保留 AgentsHub 自己需要的两层：
 
 - `spec/issues/active/`：持续质量与问题追踪
 - `spec/changes/legacy/`：无法直接作为当前真相源、但必须保留的历史内部文档

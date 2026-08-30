@@ -11,13 +11,13 @@
 import {
   assertAgentProviderPublicConfig,
   normalizeAgentProviderEndpoint,
-} from "@prompthub/shared/utils/agent-provider-config";
+} from "@agentshub/shared/utils/agent-provider-config";
 
 import type {
   AgentProviderPreset,
   AgentProviderPresetModelMapping,
   AgentProviderPresetProtocol,
-} from "@prompthub/shared/types/provider-preset";
+} from "@agentshub/shared/types/provider-preset";
 
 const MAX_MODEL_MAPPINGS = 16;
 const MAX_ENDPOINT_CANDIDATES = 8;

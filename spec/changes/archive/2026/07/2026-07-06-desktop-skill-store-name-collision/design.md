@@ -27,7 +27,7 @@
 
 ## Newly Confirmed Problem Chains
 
-### 1. Delete Flow Currently Removes DB Record Only, Not PromptHub Managed Repo
+### 1. Delete Flow Currently Removes DB Record Only, Not AgentsHub Managed Repo
 
 当前删除调用链是：
 
@@ -42,16 +42,16 @@
 
 这意味着：
 
-- PromptHub UI 中“删除 skill”当前语义其实是“从库里移除记录，并尝试平台卸载”。
-- PromptHub managed repo 容器会保留在 `skills/<instance-key>/repo/` 下。
+- AgentsHub UI 中“删除 skill”当前语义其实是“从库里移除记录，并尝试平台卸载”。
+- AgentsHub managed repo 容器会保留在 `skills/<instance-key>/repo/` 下。
 - 用户看到 repo 目录里仍残留 `SKILL.md`、sidecar 或 repo 内容，是当前实现结果，而不是偶发脏数据。
 
-这与当前用户心智存在明显偏差。对于“进入 My Skills 的 variant 容器”，用户通常会把它理解为 PromptHub 自己托管的数据；删除 skill 时如果容器保留，就会被理解为删除不完整。
+这与当前用户心智存在明显偏差。对于“进入 My Skills 的 variant 容器”，用户通常会把它理解为 AgentsHub 自己托管的数据；删除 skill 时如果容器保留，就会被理解为删除不完整。
 
 基于本轮新增决策，删除语义明确为：
 
-- 删除 `My Skills` 中的 skill 时，PromptHub `data` 目录里该实例对应的 managed 容器必须被彻底清理。
-- 但只能清理 PromptHub 自己托管的容器，不能误删用户原始外部目录。
+- 删除 `My Skills` 中的 skill 时，AgentsHub `data` 目录里该实例对应的 managed 容器必须被彻底清理。
+- 但只能清理 AgentsHub 自己托管的容器，不能误删用户原始外部目录。
 
 ### 1.1 Managed Container Naming Must Stay Human-Readable
 
@@ -228,7 +228,7 @@ UI 已安装判断已经收敛为按 `source_id` 匹配，这是正确方向；�
 - `<variant-key>` = 可读来源标签 + 稳定短哈希，例如 `icelemon-dev--9bd1a77e`
 - `source.json` 记录 source 元信息、来源 URL、branch、directory、`source_id`、`directory_fingerprint`
 - `active-platforms.json` 记录每个平台当前激活的是哪个变体
-- `current.json` 记录 PromptHub UI 默认选择的变体
+- `current.json` 记录 AgentsHub UI 默认选择的变体
 
 ### 4.2 为什么不推荐“按来源作为顶层目录”
 
@@ -287,7 +287,7 @@ skills/
 
 关键点：
 
-- 不是“只有 PromptHub 自己托管的 skill 才用这个结构”
+- 不是“只有 AgentsHub 自己托管的 skill 才用这个结构”
 - 而是“只要一个 skill 进入 My Skills，就有一个统一 variant 容器”
 - `copy / symlink` 只决定这个容器里的 `repo/` 是真实复制目录，还是指向外部源目录的符号链接
 
@@ -314,7 +314,7 @@ skills/
 
 推荐规则：
 
-- PromptHub 内部：允许同名变体并存
+- AgentsHub 内部：允许同名变体并存
 - 外部平台：同一个逻辑 skill 名，一次只激活一个变体
 
 因此平台目录保持平台兼容优先：
@@ -328,7 +328,7 @@ skills/
 1. 检测当前平台该逻辑名是否已有激活版本
 2. 若已有，则提示“切换平台当前激活版本”
 3. 用户确认后，替换平台目录内容或软链接目标
-4. 更新 PromptHub 内部 `active-platforms.json`
+4. 更新 AgentsHub 内部 `active-platforms.json`
 
 不建议把平台目录默认写成：
 
@@ -346,8 +346,8 @@ skills/
 
 | Source family | Concrete entry | Current code path | Identity / lifecycle notes |
 | --- | --- | --- | --- |
-| PromptHub-authored | 手工创建 skill | `CreateSkillModal -> createSkill` | 通常没有外部 `source_id`；进入 PromptHub managed container，语义接近 `local-authored` |
-| PromptHub-authored | AI 生成后创建 skill | `CreateSkillModal -> createSkill` | 与手工创建相同，AI 只是内容生成器，不应成为来源身份 |
+| AgentsHub-authored | 手工创建 skill | `CreateSkillModal -> createSkill` | 通常没有外部 `source_id`；进入 AgentsHub managed container，语义接近 `local-authored` |
+| AgentsHub-authored | AI 生成后创建 skill | `CreateSkillModal -> createSkill` | 与手工创建相同，AI 只是内容生成器，不应成为来源身份 |
 | Built-in registry | packaged `BUILTIN_SKILL_REGISTRY` | `loadRegistry -> ensureRegistrySkillSourceId` | fallback `sourceType=builtin-registry`，不是用户添加商店 |
 | Built-in remote store | Anthropic Claude Code skills | `BUILTIN_REMOTE_STORES["claude-code"] -> git-repo loader` | 网络 git source，按 repo/branch/directory/skillPath 建 identity |
 | Built-in remote store | OpenAI Codex skills | `BUILTIN_REMOTE_STORES["openai-codex"] -> git-repo loader` | 固定 `branch=main`、`directory=skills/.curated` |
@@ -360,11 +360,11 @@ skills/
 | Local scan | default platform scan | `scanLocalPreview()` with no paths | 扫描默认平台目录；可导入 My Skills；来源是外部本地目录，不等同 managed repo |
 | Project scan | registered project roots / deploy targets | `scanProjectSkills -> scanLocalPreview(project paths)` | project skill 既可能被导入 My Skills，也可能只是被管理；这是 source 和 sink 的交界 |
 | File import | Skill JSON import | `importFromJson` | 可携带并恢复 `source_id/source_url/source_branch/source_directory/canonical_skill_path` |
-| Restore | PromptHub backup / export restore | `database-backup.importDatabase` | 不是新业务来源；必须保留原 source identity、版本和 file tree |
+| Restore | AgentsHub backup / export restore | `database-backup.importDatabase` | 不是新业务来源；必须保留原 source identity、版本和 file tree |
 
 ### Internal Mutation Sources
 
-进入 My Skills 后，skill 会变成 PromptHub 托管实例；后续变化不应被误判成新的外部 source。
+进入 My Skills 后，skill 会变成 AgentsHub 托管实例；后续变化不应被误判成新的外部 source。
 
 | Mutation family | Current code path | Notes |
 | --- | --- | --- |
@@ -383,7 +383,7 @@ skills/
 | Project deploy copy | `copyRepoByPathToDirectory(..., mode=copy)` | 复制 `repo/` 内容到 project target；不带 `.prompthub/` |
 | Project deploy symlink | `copyRepoByPathToDirectory(..., mode=symlink)` | 链接到 `repo/` 内容目录；外部目录名保持 logical skill name |
 | Platform install | platform handlers / platform panel | 平台侧按 logical name 激活；不应把内部 variant container 名泄漏成平台 skill 名 |
-| Export | Skill JSON / SKILL.md / backup export | 对外文件应携带必要 source metadata，但不暴露 PromptHub internal container 作为业务来源 |
+| Export | Skill JSON / SKILL.md / backup export | 对外文件应携带必要 source metadata，但不暴露 AgentsHub internal container 作为业务来源 |
 
 ## Lifecycle Combination Matrix
 
@@ -391,7 +391,7 @@ skills/
 
 ### Identity Axes
 
-- `sourceFamily`: PromptHub-authored / built-in registry / built-in remote store / custom store / direct import / local scan / project scan / file import / restore / internal mutation / output projection
+- `sourceFamily`: AgentsHub-authored / built-in registry / built-in remote store / custom store / direct import / local scan / project scan / file import / restore / internal mutation / output projection
 - `sourceType`: `builtin-registry` / `git-repo` / `skills-sh` / `marketplace-json` / `local-dir` / `local-path git-repo` / `local-authored` / `managed-import`
 - `sourceUrl`: 来源 URL 或本地目录路径
 - `branch`: 同仓库不同分支
@@ -399,7 +399,7 @@ skills/
 - `skillPath`: 同目录下不同 canonical skill path
 - `display name`: 用户看到的 `name`
 - `directory_fingerprint`: 整目录内容身份
-- `materialization`: PromptHub managed `repo/` / external local directory / project copy / project symlink / platform projection / backup payload
+- `materialization`: AgentsHub managed `repo/` / external local directory / project copy / project symlink / platform projection / backup payload
 
 ### Operation Axes
 
@@ -426,12 +426,12 @@ skills/
 | Same name + same `SKILL.md` + different directory content | Covered | `directory_fingerprint` 基于整目录，不再只看 `SKILL.md` |
 | Self-hosted Git refresh with different temp clone roots | Covered | 已有回归测试，`source_id` 不再依赖临时目录 |
 | Refresh after install keeps `Imported` | Covered | Store/UI 已按 `source_id` 稳定判断 |
-| Delete managed skill cleans PromptHub data only | Covered | 删除 managed container，但不误删外部目录 |
+| Delete managed skill cleans AgentsHub data only | Covered | 删除 managed container，但不误删外部目录 |
 | Project deploy with `copy` / `symlink` | Covered | 对外目录名保持逻辑 `skill.name` |
 | Platform install with logical-name activation | Covered | 平台侧按逻辑名激活，一个逻辑名同时只激活一个变体 |
 | Backup/restore preserves source identity | Covered | 现已恢复 `source_id/source_directory/canonical_skill_path` |
 | JSON export/import preserves source identity | Covered | 现已 round-trip `source_id` 与来源元数据 |
-| PromptHub-authored manual/AI skill enters managed repo | Covered main path | 创建后写入 managed `repo/SKILL.md`；无外部 `source_id` 属于预期 |
+| AgentsHub-authored manual/AI skill enters managed repo | Covered main path | 创建后写入 managed `repo/SKILL.md`；无外部 `source_id` 属于预期 |
 | Built-in `skills-sh` source identity and refresh semantics | Covered main path | `parseSkillsShDetail()` 现生成稳定 `source_id`，避免多个 community 条目按 undefined 折叠 |
 | Direct Git import vs persisted git store source | Covered main path | Create modal 的 direct Git 选择/已导入判断现优先使用 `source_id`，并兼容旧 `source_url` |
 | Default local scan import from platform paths | Needs audit | 作为外部本地目录导入 My Skills；需要确认 `source_id` / `local_repo_path` / managed repo 关系 |
@@ -452,7 +452,7 @@ skills/
 - 任一调用链如果绕过 `buildSkillSourceId()`，或输入字段口径不一致，就会把同一 skill 识别成新实例。
 
 2. **Instance vs logical-name confusion**
-- PromptHub 内部允许同名实例并存，但项目目录/平台目录必须按逻辑 skill 名落地；任何把内部 instance key 泄漏到外部分发目录的改动都属于高风险回归。
+- AgentsHub 内部允许同名实例并存，但项目目录/平台目录必须按逻辑 skill 名落地；任何把内部 instance key 泄漏到外部分发目录的改动都属于高风险回归。
 
 3. **Source-aware vs path-aware mismatch**
 - 网络 `git-repo` source 是 branch-aware 的；`local-dir` source 当前是 path-aware 的，而不是 branch-aware 的。用户若在同一路径切换 branch，当前实现不会把它自动视为两个 branch variant。
@@ -462,9 +462,9 @@ skills/
 
 除了“同名 skill 并存”本身，还必须一起考虑以下长期场景，否则结构很快又会失配：
 
-- PromptHub 自己维护官方 skill 商店
+- AgentsHub 自己维护官方 skill 商店
 - 同一个逻辑 skill 针对不同平台存在轻微变体
-- 用户直接在 PromptHub 内创建一个全新的 skill
+- 用户直接在 AgentsHub 内创建一个全新的 skill
 - 用户从本地目录 / 项目目录导入 skill 到 My Skills
 - 项目级部署继续支持 `copy / symlink`
 - 导出、备份、恢复后必须保留变体关系与平台激活关系
@@ -541,9 +541,9 @@ skills/
 
 但在当前阶段，完全可以先不创建 `overlays/` 目录，只保留将来扩展位。
 
-### 4.9 对“用户在 PromptHub 内创建 skill”的建议
+### 4.9 对“用户在 AgentsHub 内创建 skill”的建议
 
-用户在 PromptHub 内新建 skill 时，不应把它视为“无来源的例外数据”，而应直接成为一个合法 variant。
+用户在 AgentsHub 内新建 skill 时，不应把它视为“无来源的例外数据”，而应直接成为一个合法 variant。
 
 推荐规则：
 
@@ -556,7 +556,7 @@ skills/
 
 ### 4.10 对“官方商店 + 平台轻微变体”的建议
 
-未来如果 PromptHub 自己维护官方 skill 商店，建议商店条目以“逻辑 skill + variant + optional platform overlays”组织，而不是把每个平台版本直接发布成完全不同的 skill 名。
+未来如果 AgentsHub 自己维护官方 skill 商店，建议商店条目以“逻辑 skill + variant + optional platform overlays”组织，而不是把每个平台版本直接发布成完全不同的 skill 名。
 
 例如不要：
 
@@ -590,7 +590,7 @@ skills/
 
 建议统一语义：
 
-#### A. 导入到 My Skills（从外部目录进入 PromptHub）
+#### A. 导入到 My Skills（从外部目录进入 AgentsHub）
 
 - 不管 `copy` 还是 `symlink`，都必须先创建统一 variant 容器
 - 默认：`copy`

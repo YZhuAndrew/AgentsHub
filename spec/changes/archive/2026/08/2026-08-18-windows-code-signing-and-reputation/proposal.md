@@ -7,7 +7,7 @@
 - Primary requirements: `FR-WINSIGN-001`, `FR-WINSIGN-002`
 - Related issue: #92
 - Exit condition: published Windows installers and executable payloads carry a
-  verifiable PromptHub Authenticode signature and pass the release matrix.
+  verifiable AgentsHub Authenticode signature and pass the release matrix.
 
 ## Why
 

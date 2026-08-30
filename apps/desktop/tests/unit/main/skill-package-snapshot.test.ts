@@ -6,7 +6,7 @@ import * as os from "os";
 import * as path from "path";
 import { createHash } from "crypto";
 import { afterEach, describe, expect, it } from "vitest";
-import { computeSkillPackageFingerprintV1Sync } from "@prompthub/shared/utils/skill-source-update";
+import { computeSkillPackageFingerprintV1Sync } from "@agentshub/shared/utils/skill-source-update";
 import { readValidatedSkillPackageSnapshot } from "../../../src/main/services/skill-package-snapshot";
 
 const tempRoots: string[] = [];

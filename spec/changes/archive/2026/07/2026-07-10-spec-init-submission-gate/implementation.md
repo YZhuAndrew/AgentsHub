@@ -12,7 +12,7 @@ Implemented.
   in both localized rules indexes and AGENTS templates.
 - Added a scaffold regression test that initializes both supported languages
   and verifies the generated rule, AGENTS link, and mandatory test-status copy.
-- Added an explicit PromptHub submission gate to the embedded skill, root
+- Added an explicit AgentsHub submission gate to the embedded skill, root
   `AGENTS.md`, and `spec/rules/submission-traceability-rules.md`.
 - Required every non-trivial commit to include a body with its primary
   change/issue reference and actual verification status.

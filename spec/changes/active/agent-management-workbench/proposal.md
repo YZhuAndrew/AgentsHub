@@ -9,15 +9,15 @@
 
 ## Why
 
-PromptHub 已经预置 Claude Code、Codex CLI、Gemini CLI、OpenCode、OpenClaw、Cursor、Windsurf 等 Agent 平台，并能围绕这些平台分发 Skill、MCP、Rules 和 Plugin。当前缺口不是“没有 Agent”，而是这些 Agent 仍主要被当作资产分发目标和路径配置：
+AgentsHub 已经预置 Claude Code、Codex CLI、Gemini CLI、OpenCode、OpenClaw、Cursor、Windsurf 等 Agent 平台，并能围绕这些平台分发 Skill、MCP、Rules 和 Plugin。当前缺口不是“没有 Agent”，而是这些 Agent 仍主要被当作资产分发目标和路径配置：
 
 - 用户无法从 Claude Code 或 Codex 自身的视角查看当前供应商、模型、配置、资产、会话和健康状态。
-- PromptHub 自身的 AI Provider/Model 配置与各 Agent 的原生配置没有受控映射，也没有安全的导入、切换、差异预览和回滚流程。
+- AgentsHub 自身的 AI Provider/Model 配置与各 Agent 的原生配置没有受控映射，也没有安全的导入、切换、差异预览和回滚流程。
 - Skill、MCP、Rules、Plugin 已有各自事实来源，但缺少按 Agent 聚合的统一运营视图。
 - 平台历史会话、CLI 版本、配置文件和认证状态散落在文件系统中，没有统一的只读索引和诊断入口。
 - 切换供应商或修改 Agent 配置时，缺少保留外部修改、备份、原子写入和失败恢复边界。
 
-因此需要新增一个以现有预置 Agent 平台为核心的一级工作台，覆盖 CC Switch 的主要能力，并复用 PromptHub 已有的资产管理、版本、备份和分发基础。
+因此需要新增一个以现有预置 Agent 平台为核心的一级工作台，覆盖 CC Switch 的主要能力，并复用 AgentsHub 已有的资产管理、版本、备份和分发基础。
 
 ## Product Positioning
 
@@ -29,12 +29,12 @@ PromptHub 已经预置 Claude Code、Codex CLI、Gemini CLI、OpenCode、OpenCla
 4. **Agent Asset State**：Skill、MCP、Rules、Plugin 在该 Agent 上的已安装、可用、漂移或不兼容状态；事实来源仍由原资产域拥有。
 5. **Agent Profile / Persona**：以后用于组合角色、指令和资产的一套可复用方案。它不是第一阶段主对象，也不为每个预置 Agent 自动创建一份重复记录。
 
-“覆盖 CC Switch 大部分功能”指覆盖用户能力和核心工作流，不要求复制其界面、数据库结构或高风险实现。PromptHub 应优先利用自己的多平台注册表、资产库、版本和同步能力形成差异化。
+“覆盖 CC Switch 大部分功能”指覆盖用户能力和核心工作流，不要求复制其界面、数据库结构或高风险实现。AgentsHub 应优先利用自己的多平台注册表、资产库、版本和同步能力形成差异化。
 
 Google 已把普通用户的终端入口从 Gemini CLI 迁移到 Antigravity CLI。
 自 2026-06-18 起，Gemini CLI 不再为 Free、Google AI Pro 和 Ultra 用户
 提供请求服务；企业许可证、Google Cloud 和付费 Gemini API Key 场景仍受
-支持。PromptHub 因此把 Antigravity 作为当前 Google Agent 入口，同时保留
+支持。AgentsHub 因此把 Antigravity 作为当前 Google Agent 入口，同时保留
 `gemini` 身份作为企业/旧版兼容目标，避免破坏既有配置和资产路径。
 
 ## Scope Addendum 2026-07-25: Oh My Pi (#187)
@@ -48,13 +48,13 @@ asset and capability surfaces:
 - Skills under `skills/`, global `RULES.md`, user `mcp.json`, and project
   `.omp/mcp.json` with the native `mcpServers` JSON key;
 - the sibling user plugin directory `~/.omp/plugins` is exposed as a derived
-  path, but PromptHub does not claim package installation or marketplace
+  path, but AgentsHub does not claim package installation or marketplace
   ownership yet;
 - read-only, bounded JSONL session browsing with `omp --resume <id>` metadata.
 
 Provider switching, usage/quota, credential handling, profile management and
 plugin package installation remain planned capabilities. Oh My Pi session files
-remain platform-owned local state: PromptHub never edits, syncs, exports, or
+remain platform-owned local state: AgentsHub never edits, syncs, exports, or
 persists transcript bodies. Removing this batch is safe because it only removes
 the registry projection, derived target presets, and read-only adapter.
 
@@ -142,14 +142,14 @@ bars. Detailed inventory, composition, capacity and verification rules live in
 - Provider Profile、模型映射、当前激活状态、配置快照和切换历史。
 - 平台原生 provider adapter：读取、规范化、预览、写入、验证和回滚。
 - Skill、MCP、Rules、Plugin 的 Agent 聚合视图与跨域动作编排。
-- 外部配置变更检测和 smart backfill，避免 PromptHub 状态覆盖用户手工修改。
+- 外部配置变更检测和 smart backfill，避免 AgentsHub 状态覆盖用户手工修改。
 - 受支持平台的会话元数据索引、全文按需读取、搜索和 resume command。
 - 托盘快速切换、基础模型测试、备份恢复和 7 locales。
 - 自定义 Agent 在具备声明式 adapter 能力时接入；缺少 adapter 时仍展示路径与资产状态。
 
 ## Out Of Scope For The First Delivery
 
-- 新建通用 Agent 执行引擎、多 Agent 编排器或 PromptHub 内置聊天运行时。
+- 新建通用 Agent 执行引擎、多 Agent 编排器或 AgentsHub 内置聊天运行时。
 - 为每个预置平台自动创建 `AgentProfile` 或复制一份 Skill/MCP/Rules/Plugin 绑定表。
 - 默认修改、删除或同步外部平台会话、认证缓存和账号数据。
 - 静默接管用户已有原生配置；所有切换必须可预览、可验证、可回滚。
@@ -216,7 +216,7 @@ bars. Detailed inventory, composition, capacity and verification rules live in
 ## Risks
 
 - 各 Agent 的供应商协议和配置格式并不一致，过早抽象成通用 JSON 会丢失平台语义。
-- PromptHub 自身 AI Provider 配置与 Agent 原生 Provider Profile 相似但不等价，错误复用会导致密钥和模型字段混乱。
+- AgentsHub 自身 AI Provider 配置与 Agent 原生 Provider Profile 相似但不等价，错误复用会导致密钥和模型字段混乱。
 - 原生配置可能被 Agent 或用户并发修改，需要 digest、三方对账、文件锁和回滚。
 - 部分 Agent 使用 OAuth 或系统 keychain，不能假设所有凭据都可导入、导出或切换。
 - 会话和日志可能包含密钥、个人信息和大体积内容，必须默认本地、只读、按需加载。
@@ -245,10 +245,10 @@ bars. Detailed inventory, composition, capacity and verification rules live in
 ## Decisions Requiring Confirmation
 
 1. `[已确认]` 现有预置 Agent 是一级管理对象，不以 Agent Profile 取代或复制它们。
-2. `[已确认]` 产品方向是覆盖 CC Switch 大部分核心能力，同时复用 PromptHub 的资产管理优势。
+2. `[已确认]` 产品方向是覆盖 CC Switch 大部分核心能力，同时复用 AgentsHub 的资产管理优势。
 3. `[已确认，2026-08-01 更新]` registry 保留全部预置平台，但 Agents 工作台只展示本机已检测安装的 Agent；未安装 Agent 不因置顶、配置模板或搜索进入列表，旧选中状态下也只有概览可用。
 4. `[已确认]` Kimi 平台升级到当前独立 Kimi Code 契约：优先使用 `KIMI_CODE_HOME` / `~/.kimi-code`，仅在新根不存在时兼容 `KIMI_SHARE_DIR` / `~/.kimi`；两代会话和凭据不得混合。
-5. `[已确认]` PromptHub 自有 Provider Profile 凭据使用主进程安全存储引用；Agent 原生 OAuth、Keychain、认证缓存和 SecretRef 保持平台所有，不统一迁移。只有平台存在稳定明文配置契约且适配器通过安全验证时，才允许按需投影 PromptHub 托管密钥。
+5. `[已确认]` AgentsHub 自有 Provider Profile 凭据使用主进程安全存储引用；Agent 原生 OAuth、Keychain、认证缓存和 SecretRef 保持平台所有，不统一迁移。只有平台存在稳定明文配置契约且适配器通过安全验证时，才允许按需投影 AgentsHub 托管密钥。
 6. `[已确认]` 外部会话默认只读、本地、按需读取正文且不进入同步、备份、遥测或普通搜索索引。
 7. `[已确认]` 当前范围只做受支持平台的基础连接/模型测试；本地代理、协议转换、故障转移、请求拦截和 OAuth 账户池属于高风险独立范围，本变更不得实现。
 8. `[已确认]` Agent Profile/Persona 延期为后续组合能力，不进入当前数据模型。
@@ -260,7 +260,7 @@ Confirmed with the maintainer on 2026-07-20:
 1. The Overview tab is rebuilt as a navigation hub: live per-domain counts (Skills/MCP/Rules/Plugins/Sessions/Provider/Appearance/Usage), click-to-jump into the owning tab, capability-aware disabled states. The flat "Paths & capabilities" panel is collapsed into a secondary region.
 2. Usage route A is confirmed: Claude Code official subscription quota (five-hour and seven-day windows) via the platform's own OAuth credential and the Anthropic usage endpoint. Session-log estimation is not built in this batch.
 3. Verified integration facts (third-party evidence: cclimits, CodexBar, openusage, anthropics/claude-code issues): credential lives in macOS Keychain service `Claude Code-credentials` (newer builds may suffix an 8-char config-dir hash) or `<root>/.credentials.json` under `claudeAiOauth.accessToken`; quota endpoint is `GET https://api.anthropic.com/api/oauth/usage` with `Authorization: Bearer` and `anthropic-beta: oauth-2025-04-20`, returning `five_hour` / `seven_day` / `seven_day_opus` utilization and `resets_at`.
-4. Security boundary: the OAuth token never leaves the main process, is never persisted by PromptHub, never crosses IPC, never appears in logs or error payloads. PromptHub does not refresh tokens in this phase; expired credentials produce a guided re-authentication state. PromptHub never writes to the platform credential store.
+4. Security boundary: the OAuth token never leaves the main process, is never persisted by AgentsHub, never crosses IPC, never appears in logs or error payloads. AgentsHub does not refresh tokens in this phase; expired credentials produce a guided re-authentication state. AgentsHub never writes to the platform credential store.
 
 ## Scope Addendum 2026-07-20: Codex Third-Party Providers With Managed Keys
 
@@ -268,7 +268,7 @@ Confirmed with the maintainer on 2026-07-20:
 
 1. Goal: add third-party models to Codex without touching the ChatGPT subscription (`auth.json` and the built-in `openai` provider stay byte-identical), while keeping one-command switching.
 2. Platform scope: Codex only in this batch. Claude Code's `ANTHROPIC_BASE_URL` variant is deferred.
-3. Credential strategy confirmed: PromptHub-managed keys. The master copy lives in a new main-process secret store that reuses the audited Electron `safeStorage` encrypted-file pattern (`cloud-auth-storage.ts`: userData file, 0600, atomic rename, injectable encryption, main-only access). Codex has no env-free secure field contract, so at write time the key is projected into the provider's native `experimental_bearer_token` in `config.toml` (the platform's own field, file kept 0600); `env_key` entries remain supported for users who prefer environment variables. Keys are write-only over IPC: the renderer never receives a key back, backups and exports stay device-local and are excluded from sync.
+3. Credential strategy confirmed: AgentsHub-managed keys. The master copy lives in a new main-process secret store that reuses the audited Electron `safeStorage` encrypted-file pattern (`cloud-auth-storage.ts`: userData file, 0600, atomic rename, injectable encryption, main-only access). Codex has no env-free secure field contract, so at write time the key is projected into the provider's native `experimental_bearer_token` in `config.toml` (the platform's own field, file kept 0600); `env_key` entries remain supported for users who prefer environment variables. Keys are write-only over IPC: the renderer never receives a key back, backups and exports stay device-local and are excluded from sync.
 4. opencodex-style local proxy, protocol translation, account pooling, and failover remain gated as a separate Phase 3 subsystem and are explicitly out of scope.
 5. Reserved provider ids (`openai`, `ollama`, `lmstudio`) are never written; `model_provider` default switches go through the same backup/atomic-write/verify/rollback pipeline as existing model writes.
 
@@ -278,14 +278,14 @@ The user approved CC Switch as the Provider and credential workflow reference
 and explicitly approved a consent-gated migration from the existing Codex-only
 Provider implementation.
 
-- The unified Provider Profile database becomes PromptHub's management source
+- The unified Provider Profile database becomes AgentsHub's management source
   of truth. Agent-native files remain the runtime projection read by each
   Agent.
 - Existing `codex-provider:<providerId>` credentials and native inline tokens
   are discovered only in the main process. The renderer receives provider
   names, source type and credential readiness, never a secret or secret
   reference.
-- PromptHub shows a migration review before changing ownership. Declining or
+- AgentsHub shows a migration review before changing ownership. Declining or
   closing the review makes no database, secret-store or native-file change.
 - Confirmed migration copies credentials to stable
   `agent-provider:<profileId>` ownership, creates Profile records, verifies the
@@ -331,7 +331,7 @@ Confirmed with the maintainer on 2026-07-21:
 
 Confirmed with the maintainer on 2026-08-12:
 
-1. PromptHub may save multiple encrypted snapshots of Codex's official
+1. AgentsHub may save multiple encrypted snapshots of Codex's official
    `auth.json` and switch accounts by replacing the single active
    `~/.codex/auth.json`; it must not invent a multi-account JSON shape.
 2. The current account is preserved automatically before replacement when it
@@ -339,7 +339,7 @@ Confirmed with the maintainer on 2026-08-12:
    profiles, MCP, sessions or any other Codex-owned file.
 3. Imported authentication JSON is write-only across IPC, validated in the
    main process, encrypted with Electron `safeStorage`, stored in a private
-   PromptHub file and never returned to the renderer, logs, backups or sync.
+   AgentsHub file and never returned to the renderer, logs, backups or sync.
 4. Replacement is serialized, written atomically with owner-only permissions,
    re-read and verified. A failed verification restores the exact previous
    `auth.json`; the active account cannot be deleted.
@@ -377,7 +377,7 @@ localized.
 ## Scope Addendum 2026-07-31: Hermes Claw Family Taxonomy
 
 The Agent display-order settings now classify Hermes with OpenClaw and QClaw
-under PromptHub's Claw family. This is a presentation and ordering taxonomy for
+under AgentsHub's Claw family. This is a presentation and ordering taxonomy for
 the Agent workbench, not a claim that Hermes is an OpenClaw fork or that the
 three platforms share native files. Hermes keeps its independent `hermes` id,
 root path, capability declarations and adapters.
@@ -404,40 +404,40 @@ Confirmed with the maintainer on 2026-07-21:
 
 Confirmed with the maintainer on 2026-07-22:
 
-1. PromptHub adds **Qwen Code** as a separate built-in Agent with stable id `qwen`. It does not replace or alias Qoder: Qwen Code is the open-source terminal Agent maintained in `QwenLM/qwen-code`, while Qoder remains its own IDE/CLI product target.
+1. AgentsHub adds **Qwen Code** as a separate built-in Agent with stable id `qwen`. It does not replace or alias Qoder: Qwen Code is the open-source terminal Agent maintained in `QwenLM/qwen-code`, while Qoder remains its own IDE/CLI product target.
 2. The default user root is `~/.qwen`, with `QWEN_HOME` taking precedence. `QWEN_RUNTIME_DIR` is a separate runtime-output override and must not be treated as the configuration or asset root.
 3. First delivery covers the platform registry plus documented global/project Skills, SubAgents, MCP, Rules, Extensions, config inventory, and native session discovery. Each capability is enabled independently only after its adapter and regression contract pass.
-4. PromptHub manages canonical user/project assets, not Qwen-owned runtime state. Sessions, logs, todos, auto-memory, team memory, OAuth token files, credentials, extension caches, and extension-owned child assets remain local and are excluded from ordinary backup/sync unless a later explicit policy says otherwise.
-5. Qwen Code settings may contain provider keys, `env` values, MCP headers, MCP environment variables, OAuth client secrets, or token references. Renderer payloads, logs, snapshots, exports, and sync results must therefore be structural and redacted; PromptHub must never expose or silently rewrite secret-bearing fields.
+4. AgentsHub manages canonical user/project assets, not Qwen-owned runtime state. Sessions, logs, todos, auto-memory, team memory, OAuth token files, credentials, extension caches, and extension-owned child assets remain local and are excluded from ordinary backup/sync unless a later explicit policy says otherwise.
+5. Qwen Code settings may contain provider keys, `env` values, MCP headers, MCP environment variables, OAuth client secrets, or token references. Renderer payloads, logs, snapshots, exports, and sync results must therefore be structural and redacted; AgentsHub must never expose or silently rewrite secret-bearing fields.
 
 ## Scope Addendum 2026-07-28: Cursor Evidence And Native Plugin Boundary
 
-1. Cursor remains rooted at `~/.cursor`. PromptHub may expose only verified user-owned paths: `skills/`, `agents/`, `mcp.json`, and read-only Plugin discovery below `plugins/`. Project `.cursor/skills/`, `.cursor/agents/`, `.cursor/rules/`, `.cursor/mcp.json`, and `AGENTS.md` remain project-owned assets.
-2. Cursor user rules are settings-owned. PromptHub must not invent a global rule file or expose private settings databases, authentication state, checkpoints, snapshots, caches, or logs as editable Agent configuration. A later read-only History surface may consume the documented/local `agent-transcripts` export without treating it as editable configuration.
+1. Cursor remains rooted at `~/.cursor`. AgentsHub may expose only verified user-owned paths: `skills/`, `agents/`, `mcp.json`, and read-only Plugin discovery below `plugins/`. Project `.cursor/skills/`, `.cursor/agents/`, `.cursor/rules/`, `.cursor/mcp.json`, and `AGENTS.md` remain project-owned assets.
+2. Cursor user rules are settings-owned. AgentsHub must not invent a global rule file or expose private settings databases, authentication state, checkpoints, snapshots, caches, or logs as editable Agent configuration. A later read-only History surface may consume the documented/local `agent-transcripts` export without treating it as editable configuration.
 3. A generated `.cursor-plugin/plugin.json` package is not an installed or loaded Cursor Plugin. Cursor remains visible as a Plugin adapter target but distribution stays disabled until a bounded Marketplace or local-plugin workflow can preview, confirm, verify activation, and roll back.
-4. Cursor Provider, Usage, and Maintenance remain `planned`. Sessions are `partial` after the evidence-backed local transcript adapter: PromptHub reads bounded `agent-transcripts` JSONL and exposes native resume metadata, but does not claim ownership of Cursor's private history index, retention, checkpoints, or remote Background Agent chats.
+4. Cursor Provider, Usage, and Maintenance remain `planned`. Sessions are `partial` after the evidence-backed local transcript adapter: AgentsHub reads bounded `agent-transcripts` JSONL and exposes native resume metadata, but does not claim ownership of Cursor's private history index, retention, checkpoints, or remote Background Agent chats.
 
 ## Scope Addendum 2026-07-28: Cherry Studio Current Data Boundary
 
-1. Cherry Studio's default Electron user-data root remains platform-specific, with installed Skills under `Data/Skills`. A user-relocated Cherry data directory continues to require the existing explicit Agent root override; PromptHub does not infer it from private runtime stores.
-2. Current upstream v2 stores the primary database at `Data/cherrystudio.sqlite`. PromptHub must prefer that path before compatible `Data/agent.db`, `Data/agents.db`, or root-level legacy databases so a Skill operation cannot update an obsolete database while the current application reads another.
-3. PromptHub reuses the public schema contract and existing database-backed Skill adapter; it does not copy Cherry Studio source. Provider, MCP, agent/session, credential, memory, cache, and runtime tables remain Cherry-owned and are not exposed through Agent management in this batch.
+1. Cherry Studio's default Electron user-data root remains platform-specific, with installed Skills under `Data/Skills`. A user-relocated Cherry data directory continues to require the existing explicit Agent root override; AgentsHub does not infer it from private runtime stores.
+2. Current upstream v2 stores the primary database at `Data/cherrystudio.sqlite`. AgentsHub must prefer that path before compatible `Data/agent.db`, `Data/agents.db`, or root-level legacy databases so a Skill operation cannot update an obsolete database while the current application reads another.
+3. AgentsHub reuses the public schema contract and existing database-backed Skill adapter; it does not copy Cherry Studio source. Provider, MCP, agent/session, credential, memory, cache, and runtime tables remain Cherry-owned and are not exposed through Agent management in this batch.
 4. Cherry Studio has no single native Plugin bundle contract. Its composite Plugin target remains visible but disabled; the Skills owner remains the only supported package surface.
 
 ## Scope Addendum 2026-07-28: Windsurf Public Transcript Boundary
 
 1. Windsurf keeps its evidence-backed global Skills, MCP, global Rules, and macOS launch paths. Project Workflows, Rules, AGENTS.md, Hooks, and Skills remain project-owned and are not collapsed into a synthetic Plugin bundle.
-2. Current official Cascade Hooks documentation defines opt-in transcript files at `~/.windsurf/transcripts/<trajectory_id>.jsonl`, with `0600` permissions and an automatic 100-file retention limit. PromptHub may provide a bounded read-only adapter for these explicit transcript exports; it must not parse proprietary `~/.codeium/windsurf/cascade/*.pb` runtime files.
+2. Current official Cascade Hooks documentation defines opt-in transcript files at `~/.windsurf/transcripts/<trajectory_id>.jsonl`, with `0600` permissions and an automatic 100-file retention limit. AgentsHub may provide a bounded read-only adapter for these explicit transcript exports; it must not parse proprietary `~/.codeium/windsurf/cascade/*.pb` runtime files.
 3. The transcript adapter exposes only visible user input and planner response text. File contents, command output, tool arguments, code actions, and other sensitive tool payloads remain hidden even when present in the JSONL source.
-4. Public transcript JSONL does not provide a stable native resume command. PromptHub must show read-only history with `resume: null`, describe the capability as partial, and leave Provider, Usage, generic Config editing, Maintenance, and native Plugin installation unclaimed.
+4. Public transcript JSONL does not provide a stable native resume command. AgentsHub must show read-only history with `resume: null`, describe the capability as partial, and leave Provider, Usage, generic Config editing, Maintenance, and native Plugin installation unclaimed.
 
 ## Scope Addendum 2026-07-28: Kiro Current CLI And Power Boundary
 
-1. PromptHub reuses Kiro's documented settings, asset, session-command, and Power import contracts; it does not copy, vendor, or execute upstream source.
-2. The default root remains `~/.kiro`, with `KIRO_HOME` as the supported override. Global Skills, MCP, agents, and `settings/cli.json` stay Kiro-owned files that PromptHub only projects through bounded adapters. The multi-file `steering/` directory is not misrepresented through the current single-file Rules contract.
+1. AgentsHub reuses Kiro's documented settings, asset, session-command, and Power import contracts; it does not copy, vendor, or execute upstream source.
+2. The default root remains `~/.kiro`, with `KIRO_HOME` as the supported override. Global Skills, MCP, agents, and `settings/cli.json` stay Kiro-owned files that AgentsHub only projects through bounded adapters. The multi-file `steering/` directory is not misrepresented through the current single-file Rules contract.
 3. Kiro CLI model selection is limited to `chat.defaultModel`. Authentication, endpoints, credentials, account state, and provider selection remain platform-managed.
 4. Kiro CLI sessions may be browsed read-only from the locally verified `sessions/cli` runtime shape. Only visible prompt and assistant text is projected; thinking, tool calls, tool results, and unknown records remain hidden, and no resume command is synthesized.
-5. Writing a directory below `~/.kiro/powers` is not equivalent to Kiro's native Power import and registration workflow. Direct Plugin distribution remains disabled until PromptHub can invoke, preview, confirm, verify, and roll back an official import path.
+5. Writing a directory below `~/.kiro/powers` is not equivalent to Kiro's native Power import and registration workflow. Direct Plugin distribution remains disabled until AgentsHub can invoke, preview, confirm, verify, and roll back an official import path.
 
 ## Scope Addendum 2026-07-31: Copilot Read-Only History
 
@@ -447,11 +447,11 @@ search, visible user/assistant detail, and the native resume command; it does
 not make the database editable or portable. Missing, malformed, symlinked, or
 unreadable stores remain explicit empty/unavailable states. The rollback path
 is removal of the adapter/capability declaration, with no migration because
-PromptHub never writes or persists Copilot session rows.
+AgentsHub never writes or persists Copilot session rows.
 
 ## Scope Addendum 2026-07-31: Cline Read-Only History
 
-Cline now has an evidence-backed partial History adapter. PromptHub reads
+Cline now has an evidence-backed partial History adapter. AgentsHub reads
 platform-owned JSON snapshots from `~/.cline/data/sessions/`, optionally uses
 the adjacent `sessions.db` only for bounded metadata enrichment, and falls
 back to the documented `data/tasks/<taskId>/api_conversation_history.json`
@@ -475,7 +475,7 @@ same project using a user-reviewed portable handoff context and records the
 lineage between source and target. Cross-Agent continuation never claims to
 migrate native ids, hidden reasoning, tool state or checkpoints.
 
-Conversation management covers bounded discovery/read, existing PromptHub-owned
+Conversation management covers bounded discovery/read, existing AgentsHub-owned
 metadata projection, optional verified native deletion, and single/batch JSON or
 Markdown export. Conversation History does not expose a generic metadata editor
 or reversible soft-delete state. Native transcripts remain platform-owned and
@@ -508,7 +508,7 @@ explicitly changed.
 
 The Appearance Pet workspace becomes a complete filesystem-backed management
 surface rather than a preview-only gallery. Installed Pets remain owned by the
-selected Codex root and are never copied into PromptHub storage. Users can
+selected Codex root and are never copied into AgentsHub storage. Users can
 import, inspect, rename, describe, export, open and remove a Pet while seeing
 its sprite contract version.
 
@@ -544,7 +544,7 @@ Confirmed with the maintainer on 2026-08-06:
 
 ## Scope Addendum 2026-08-04: Menu Bar Agent Quotas (Presentation Superseded)
 
-The macOS PromptHub menu bar should surface the same provider-owned Agent quota
+The macOS AgentsHub menu bar should surface the same provider-owned Agent quota
 snapshots already used by the Agent Overview, without introducing a second
 credential reader. The first delivery covered six evidence-backed adapters:
 Claude Code, ChatGPT/Codex, Kimi Code, Antigravity, Gemini and GitHub Copilot.
@@ -559,7 +559,7 @@ retain the existing native-menu interaction. The popover reads the last renderer
 refreshes through the process-wide usage service and its 60-second cache, and
 bounds explicit refreshes to two provider operations. It retains the last
 successful presentation on refresh failure and never places credentials or raw
-provider errors in rendered copy or logs. PromptHub adapts CodexBar's actual
+provider errors in rendered copy or logs. AgentsHub adapts CodexBar's actual
 usage-card hierarchy -- product identity and plan first, followed by a named
 metric, compact remaining value, slim progress and reset time -- to the existing
 React/Electron boundary without vendoring its SwiftUI implementation or branded
@@ -583,7 +583,7 @@ dimensions, action placement, provider-row anatomy, detail headers, metadata
 rows and section surfaces must not fork by Agent.
 
 Pi keeps `models.json`, `settings.json` and `auth.json` as its native sources of
-truth. Its shared workbench toolbar adds an explicit PromptHub-provider import
+truth. Its shared workbench toolbar adds an explicit AgentsHub-provider import
 action. The import runs in the main process, selects one compatible chat model,
 writes the Pi provider and credential as one recoverable operation, and never
 returns a literal credential to the renderer. Unsupported protocols remain
@@ -629,7 +629,7 @@ branch is introduced.
 ## Scope Addendum 2026-08-10: Native Conversation Storage Actions
 
 Conversation History must describe the native session inventory rather than only
-PromptHub's registered projects. The project filter merges exact project paths
+AgentsHub's registered projects. The project filter merges exact project paths
 reported by loaded sessions with registered projects, and each session row shows
 the adapter-reported native storage size when that size has a truthful per-session
 meaning.
@@ -644,11 +644,11 @@ stores must never be deleted through a generic `sourcePath` unlink fallback.
 ## Scope Addendum 2026-08-10: Submitted Conversation Search
 
 Conversation History search is an explicit user submission, not a live filter.
-Typing changes only the input draft; PromptHub performs the search when the user
+Typing changes only the input draft; AgentsHub performs the search when the user
 presses Enter, and an empty submitted value restores the unfiltered inventory.
 
 Search results are limited to the displayed conversation title and project
-identity (project label or exact project path). Transcript text, PromptHub notes
+identity (project label or exact project path). Transcript text, AgentsHub notes
 and tags, model names, native redacted previews and session ids are outside this
 search surface. This keeps the result set predictable and avoids repeated native
 filesystem or SQLite work while the user is still composing a query.
@@ -660,14 +660,14 @@ filter. It orders the loaded inventory by newest update, oldest update, largest
 session or smallest session; unknown timestamps and sizes stay after known
 values. Loading another page merges those rows into the same selected order.
 
-Conversation names follow one explicit priority: a PromptHub metadata override,
+Conversation names follow one explicit priority: a AgentsHub metadata override,
 then the Agent's native renamed title, then the adapter's first-user-message
 fallback, then the session id. Codex stores native thread names in its bounded
-`session_index.jsonl`; PromptHub reads that index without modifying it. Archived
-PromptHub metadata remains visible and marked after the status selector is
+`session_index.jsonl`; AgentsHub reads that index without modifying it. Archived
+AgentsHub metadata remains visible and marked after the status selector is
 removed. The conversation domain does not retain soft-delete or Restore state;
 permanent native deletion remains the only destructive action and removes its
-PromptHub metadata row after the native file is deleted.
+AgentsHub metadata row after the native file is deleted.
 
 ## Scope Addendum 2026-08-10: Latest Transcript And Row Context Actions
 
@@ -706,7 +706,7 @@ handler and does not change transcript ownership, persistence or IPC contracts.
 ## Scope Addendum 2026-08-10: Claude Transcript And Project Projection
 
 Claude Code History must project user-visible conversation semantics rather
-than every native JSONL control record. PromptHub excludes Claude metadata,
+than every native JSONL control record. AgentsHub excludes Claude metadata,
 local-command wrappers and internal lifecycle records from the transcript and
 title fallback, while preserving visible user, assistant and tool-result
 entries. Ignored valid records are not parse failures.
@@ -728,11 +728,11 @@ The live reader and optional metadata index must agree on project, title, role
 and parse-error semantics.
 
 Cursor's `projects/<encoded-path>/` key is likewise not a user-facing project
-name. PromptHub may resolve it only when it uniquely matches an existing,
+name. AgentsHub may resolve it only when it uniquely matches an existing,
 non-symlink directory below the configured user home through a bounded
 component walk. Ambiguous, external, oversized or missing mappings remain
 unresolved and keep a compact unresolved-tail label with no project path;
-PromptHub must not invent an absolute path by replacing hyphens with separators.
+AgentsHub must not invent an absolute path by replacing hyphens with separators.
 
 ## Scope Addendum 2026-08-11: System History Acceleration And Symmetric Paging
 
@@ -804,12 +804,12 @@ but that implementation term must not leak into product copy.
 The detected native configuration remains Agent-owned and read-only. The
 workspace no longer offers to import it or convert it into an editable entry,
 including Pi's built-in-provider override shortcut. Users may add a provider
-or import one already managed by PromptHub. Existing low-level compatibility
+or import one already managed by AgentsHub. Existing low-level compatibility
 APIs are not removed by this UI-only follow-up.
 
 ## Scope Addendum 2026-08-11: Rich Provider Import And Protocol Adaptation
 
-Import from PromptHub must preserve the visual identity already used by Model
+Import from AgentsHub must preserve the visual identity already used by Model
 Services: provider rows show the matching local brand icon, and model choices
 show their inferred model-family icon rather than a text-only native select.
 Unknown providers and models use the existing themed fallback icons.
@@ -819,21 +819,21 @@ bounded set of protocols it can actually write, while the source provider's
 API protocol determines which of those choices are compatible. The dialog
 preselects the direct/recommended mapping, submits the chosen protocol through
 the typed source-import contract, and the main process validates it again
-before creating a provider or writing Pi's native catalog. PromptHub does not
+before creating a provider or writing Pi's native catalog. AgentsHub does not
 promise protocol conversion or expose a protocol the selected Agent cannot
 persist.
 
 ## Scope Addendum 2026-08-11: Provider Sidebar Entry Placement
 
-Provider creation and PromptHub import are peer actions. Both belong at the top
+Provider creation and AgentsHub import are peer actions. Both belong at the top
 of the provider sidebar, use the add icon and remain available through a list
 context menu. The prior bottom-only add placement is removed, and its label is
 made explicit as Add custom provider so it cannot be confused with importing
-an existing PromptHub provider.
+an existing AgentsHub provider.
 
 The visible buttons and context-menu commands invoke the same existing dialogs.
 This follow-up does not create another import path, write contract or durable
-state, and runtimes without local PromptHub import continue to omit that action.
+state, and runtimes without local AgentsHub import continue to omit that action.
 
 ## Scope Addendum 2026-08-19: Native Menu Bar Quotas
 

@@ -18,7 +18,7 @@
    `apps/desktop/src/main/database/index.ts`. The non-canonical
    `reconcileDesktopSkillRepoPaths` branch is unchanged (already idempotent,
    DB-only). The desktop wrapper re-exports the reset alongside the existing
-   `@prompthub/db` re-exports, and `packages/core/src/index.ts` re-exports the
+   `@agentshub/db` re-exports, and `packages/core/src/index.ts` re-exports the
    memo module.
 
 3. **Custom agents TTL cache** —

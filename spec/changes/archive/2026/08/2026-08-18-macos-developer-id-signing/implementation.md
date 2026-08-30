@@ -19,9 +19,9 @@
 - `PROMPTHUB_MAC_RELEASE_SIGN=true node -e 'const cfg=require("./apps/desktop/electron-builder.config.cjs"); console.log(cfg.mac.hardenedRuntime, cfg.mac.notarize)'`
 - `ruby -e 'require "yaml"; YAML.load_file(".github/workflows/release.yml"); puts "ok"'`
 - `git diff --check -- .github/workflows/release.yml apps/desktop/electron-builder.config.cjs apps/desktop/resources/entitlements.mac.plist apps/desktop/resources/entitlements.mac.inherit.plist apps/desktop/package.json apps/desktop/tsconfig.node.json apps/desktop/tests/unit/main/windows-installer-config.test.ts AGENTS.md README.md docs/README.*.md spec/changes/active/macos-developer-id-signing spec/releases/release-rules.md`
-- `pnpm --filter @prompthub/desktop test -- tests/unit/main/windows-installer-config.test.ts --run`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/main/windows-installer-config.test.ts --run`
 - `pnpm typecheck`
-- Local arm64 package reached Developer ID signing and Apple notarization returned `Accepted`; manual `stapler staple`, `stapler validate`, `codesign --verify --deep --strict`, and `spctl --assess` passed for `apps/desktop/dist/mac-arm64/PromptHub.app`.
+- Local arm64 package reached Developer ID signing and Apple notarization returned `Accepted`; manual `stapler staple`, `stapler validate`, `codesign --verify --deep --strict`, and `spctl --assess` passed for `apps/desktop/dist/mac-arm64/AgentsHub.app`.
 
 ## Synced Docs
 

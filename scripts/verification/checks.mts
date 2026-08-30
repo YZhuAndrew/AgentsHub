@@ -67,14 +67,14 @@ export const VERIFICATION_CHECKS: VerificationCheck[] = [
     "Shared package typecheck",
     ["shared"],
     ["static", "contract"],
-    ["--filter", "@prompthub/shared", "typecheck"],
+    ["--filter", "@agentshub/shared", "typecheck"],
   ),
   pnpmCheck(
     "shared-test",
     "Shared package tests",
     ["shared"],
     ["unit", "contract"],
-    ["--filter", "@prompthub/shared", "test"],
+    ["--filter", "@agentshub/shared", "test"],
     { timeoutMs: 180_000 },
   ),
   pnpmCheck(
@@ -82,21 +82,21 @@ export const VERIFICATION_CHECKS: VerificationCheck[] = [
     "Database package typecheck",
     ["database"],
     ["static", "contract"],
-    ["--filter", "@prompthub/db", "typecheck"],
+    ["--filter", "@agentshub/db", "typecheck"],
   ),
   pnpmCheck(
     "core-typecheck",
     "Core package typecheck",
     ["core"],
     ["static", "contract"],
-    ["--filter", "@prompthub/core", "typecheck"],
+    ["--filter", "@agentshub/core", "typecheck"],
   ),
   pnpmCheck(
     "core-test",
     "Core package tests",
     ["core"],
     ["unit", "contract"],
-    ["--filter", "@prompthub/core", "test"],
+    ["--filter", "@agentshub/core", "test"],
     { timeoutMs: 300_000, resourceGroup: "test-heavy" },
   ),
   pnpmCheck(
@@ -104,7 +104,7 @@ export const VERIFICATION_CHECKS: VerificationCheck[] = [
     "Core canonical storage performance budget",
     ["core"],
     ["performance"],
-    ["--filter", "@prompthub/core", "test:performance"],
+    ["--filter", "@agentshub/core", "test:performance"],
     {
       profiles: RELEASE_PROFILES,
       dependsOn: ["core-test"],
@@ -160,7 +160,7 @@ export const VERIFICATION_CHECKS: VerificationCheck[] = [
     "Desktop lint",
     ["desktop"],
     ["static"],
-    ["--filter", "@prompthub/desktop", "lint"],
+    ["--filter", "@agentshub/desktop", "lint"],
     { timeoutMs: 180_000 },
   ),
   pnpmCheck(
@@ -168,7 +168,7 @@ export const VERIFICATION_CHECKS: VerificationCheck[] = [
     "Desktop typecheck",
     ["desktop"],
     ["static", "contract"],
-    ["--filter", "@prompthub/desktop", "typecheck"],
+    ["--filter", "@agentshub/desktop", "typecheck"],
     { timeoutMs: 360_000 },
   ),
   ...Array.from({ length: 8 }, (_, shard) =>
@@ -179,7 +179,7 @@ export const VERIFICATION_CHECKS: VerificationCheck[] = [
       ["unit", "contract", "security"],
       [
         "--filter",
-        "@prompthub/desktop",
+        "@agentshub/desktop",
         "exec",
         "vitest",
         "run",
@@ -202,7 +202,7 @@ export const VERIFICATION_CHECKS: VerificationCheck[] = [
       ["integration", "contract"],
       [
         "--filter",
-        "@prompthub/desktop",
+        "@agentshub/desktop",
         "exec",
         "vitest",
         "run",
@@ -226,7 +226,7 @@ export const VERIFICATION_CHECKS: VerificationCheck[] = [
     "Desktop performance budget",
     ["desktop"],
     ["performance"],
-    ["--filter", "@prompthub/desktop", "test:perf"],
+    ["--filter", "@agentshub/desktop", "test:perf"],
     { profiles: RELEASE_PROFILES, timeoutMs: 300_000 },
   ),
   pnpmCheck(
@@ -234,7 +234,7 @@ export const VERIFICATION_CHECKS: VerificationCheck[] = [
     "Desktop build",
     ["desktop"],
     ["build"],
-    ["--filter", "@prompthub/desktop", "build"],
+    ["--filter", "@agentshub/desktop", "build"],
     {
       profiles: RELEASE_PROFILES,
       timeoutMs: 300_000,
@@ -246,7 +246,7 @@ export const VERIFICATION_CHECKS: VerificationCheck[] = [
     "Desktop bundle budget",
     ["desktop"],
     ["performance"],
-    ["--filter", "@prompthub/desktop", "bundle:budget"],
+    ["--filter", "@agentshub/desktop", "bundle:budget"],
     {
       profiles: RELEASE_PROFILES,
       dependsOn: ["desktop-build"],
@@ -259,7 +259,7 @@ export const VERIFICATION_CHECKS: VerificationCheck[] = [
     "Desktop built-artifact E2E smoke",
     ["desktop"],
     ["e2e"],
-    ["--filter", "@prompthub/desktop", "test:e2e:smoke:built"],
+    ["--filter", "@agentshub/desktop", "test:e2e:smoke:built"],
     {
       profiles: RELEASE_PROFILES,
       dependsOn: ["desktop-build"],
@@ -272,7 +272,7 @@ export const VERIFICATION_CHECKS: VerificationCheck[] = [
     "Desktop package proof",
     ["desktop"],
     ["package"],
-    ["--filter", "@prompthub/desktop", "electron:package:built"],
+    ["--filter", "@agentshub/desktop", "electron:package:built"],
     {
       profiles: ["package"],
       dependsOn: ["desktop-build"],
@@ -285,7 +285,7 @@ export const VERIFICATION_CHECKS: VerificationCheck[] = [
     "Self-hosted Web lint",
     ["web-self-hosted"],
     ["static"],
-    ["--filter", "@prompthub/web", "lint"],
+    ["--filter", "@agentshub/web", "lint"],
     { timeoutMs: 180_000 },
   ),
   pnpmCheck(
@@ -293,7 +293,7 @@ export const VERIFICATION_CHECKS: VerificationCheck[] = [
     "Self-hosted Web typecheck",
     ["web-self-hosted"],
     ["static", "contract"],
-    ["--filter", "@prompthub/web", "typecheck"],
+    ["--filter", "@agentshub/web", "typecheck"],
     { timeoutMs: 180_000 },
   ),
   pnpmCheck(
@@ -301,7 +301,7 @@ export const VERIFICATION_CHECKS: VerificationCheck[] = [
     "Self-hosted Web tests",
     ["web-self-hosted", "database"],
     ["unit", "contract", "security"],
-    ["--filter", "@prompthub/web", "test"],
+    ["--filter", "@agentshub/web", "test"],
     {
       timeoutMs: 360_000,
       resourceGroup: "test-heavy",
@@ -315,7 +315,7 @@ export const VERIFICATION_CHECKS: VerificationCheck[] = [
     "Self-hosted Web build",
     ["web-self-hosted"],
     ["build"],
-    ["--filter", "@prompthub/web", "build"],
+    ["--filter", "@agentshub/web", "build"],
     {
       profiles: RELEASE_PROFILES,
       timeoutMs: 300_000,
@@ -327,7 +327,7 @@ export const VERIFICATION_CHECKS: VerificationCheck[] = [
     "Self-hosted Web smoke",
     ["web-self-hosted"],
     ["integration"],
-    ["--filter", "@prompthub/web", "test:smoke"],
+    ["--filter", "@agentshub/web", "test:smoke"],
     {
       profiles: RELEASE_PROFILES,
       dependsOn: ["web-build"],
@@ -340,7 +340,7 @@ export const VERIFICATION_CHECKS: VerificationCheck[] = [
     "Cloudflare Worker lint",
     ["web-cloudflare"],
     ["static"],
-    ["--filter", "@prompthub/web-cloudflare", "lint"],
+    ["--filter", "@agentshub/web-cloudflare", "lint"],
     { timeoutMs: 180_000 },
   ),
   pnpmCheck(
@@ -348,7 +348,7 @@ export const VERIFICATION_CHECKS: VerificationCheck[] = [
     "Cloudflare Worker typecheck",
     ["web-cloudflare"],
     ["static", "contract"],
-    ["--filter", "@prompthub/web-cloudflare", "typecheck"],
+    ["--filter", "@agentshub/web-cloudflare", "typecheck"],
     { timeoutMs: 180_000 },
   ),
   pnpmCheck(
@@ -356,7 +356,7 @@ export const VERIFICATION_CHECKS: VerificationCheck[] = [
     "Cloudflare Worker tests",
     ["web-cloudflare"],
     ["unit", "contract", "security"],
-    ["--filter", "@prompthub/web-cloudflare", "test"],
+    ["--filter", "@agentshub/web-cloudflare", "test"],
     { timeoutMs: 300_000, resourceGroup: "test-heavy" },
   ),
   pnpmCheck(
@@ -366,7 +366,7 @@ export const VERIFICATION_CHECKS: VerificationCheck[] = [
     ["build"],
     [
       "--filter",
-      "@prompthub/web-cloudflare",
+      "@agentshub/web-cloudflare",
       "exec",
       "wrangler",
       "deploy",
@@ -389,7 +389,7 @@ export const VERIFICATION_CHECKS: VerificationCheck[] = [
     "Mobile typecheck",
     ["mobile"],
     ["static", "contract"],
-    ["--filter", "@prompthub/mobile", "typecheck"],
+    ["--filter", "@agentshub/mobile", "typecheck"],
     { timeoutMs: 180_000 },
   ),
   pnpmCheck(
@@ -397,7 +397,7 @@ export const VERIFICATION_CHECKS: VerificationCheck[] = [
     "Mobile tests",
     ["mobile"],
     ["unit", "contract"],
-    ["--filter", "@prompthub/mobile", "test"],
+    ["--filter", "@agentshub/mobile", "test"],
     { timeoutMs: 180_000 },
   ),
 ];

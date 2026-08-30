@@ -8,13 +8,13 @@ import type {
   SkillProject,
   SyncProviderKind,
   UpdateChannel,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import type {
   SkillSafetyChannel,
   SkillSafetyPolicySelection,
   SkillSafetyPolicyValue,
 } from "../../services/skill-safety-policy";
-import type { AIProtocol } from "@prompthub/shared/types";
+import type { AIProtocol } from "@agentshub/shared/types";
 
 export const SUPPORTED_LANGUAGES = [
   "zh",

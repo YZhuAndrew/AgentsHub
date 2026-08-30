@@ -25,9 +25,9 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      "@prompthub/core": path.resolve(__dirname, "../../packages/core/src"),
-      "@prompthub/shared": path.resolve(__dirname, "../../packages/shared"),
-      "@prompthub/db": path.resolve(__dirname, "../../packages/db/src"),
+      "@agentshub/core": path.resolve(__dirname, "../../packages/core/src"),
+      "@agentshub/shared": path.resolve(__dirname, "../../packages/shared"),
+      "@agentshub/db": path.resolve(__dirname, "../../packages/db/src"),
     },
   },
   build: {

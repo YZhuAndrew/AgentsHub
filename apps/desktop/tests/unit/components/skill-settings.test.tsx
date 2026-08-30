@@ -1,6 +1,6 @@
 import { act, fireEvent, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { SKILL_PLATFORMS } from "@prompthub/shared/constants/platforms";
+import { SKILL_PLATFORMS } from "@agentshub/shared/constants/platforms";
 
 import {
   SkillSafetySettingsSection,

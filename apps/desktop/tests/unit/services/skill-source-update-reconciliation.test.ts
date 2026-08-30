@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 
-import { computeDirectoryFingerprint } from "@prompthub/shared/utils/skill-identity";
+import { computeDirectoryFingerprint } from "@agentshub/shared/utils/skill-identity";
 import {
   LEGACY_STABLE_TEXT_FINGERPRINT_ALGORITHM,
   SKILL_PACKAGE_FINGERPRINT_ALGORITHM,
@@ -14,7 +14,7 @@ import {
   computeSkillPackageFingerprintV1,
   getSkillSourceUpdateActionPolicy,
   type SkillSourceSnapshot,
-} from "@prompthub/shared/utils/skill-source-update";
+} from "@agentshub/shared/utils/skill-source-update";
 
 function sha256Text(content: string): string {
   return createHash("sha256").update(content, "utf8").digest("hex");

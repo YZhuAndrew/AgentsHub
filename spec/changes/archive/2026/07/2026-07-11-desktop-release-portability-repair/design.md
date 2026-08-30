@@ -10,7 +10,7 @@
 
 `restoreFromBackup()` continues to preserve Skill identity, source provenance, source-update baselines, and package fingerprints. Before it calls `skill:create`, it removes only `local_repo_path` from the restored create payload.
 
-`local_repo_path` is a machine-specific filesystem write target, not portable backup state. The existing local-repo resolver then creates a PromptHub-managed repo from the restored Skill content and writes the backed-up directory files there. This prevents a restore from targeting a deleted managed directory or an external directory selected on another machine.
+`local_repo_path` is a machine-specific filesystem write target, not portable backup state. The existing local-repo resolver then creates a AgentsHub-managed repo from the restored Skill content and writes the backed-up directory files there. This prevents a restore from targeting a deleted managed directory or an external directory selected on another machine.
 
 ## Affected Areas
 

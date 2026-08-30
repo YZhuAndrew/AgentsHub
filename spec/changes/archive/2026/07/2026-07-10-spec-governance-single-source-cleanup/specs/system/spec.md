@@ -2,13 +2,13 @@
 
 ## `FR-GOV-001`: One project governance hierarchy
 
-PromptHub MUST use `AGENTS.md`, `spec-init.topology.yml`, and `spec/*` as the
+AgentsHub MUST use `AGENTS.md`, `spec-init.topology.yml`, and `spec/*` as the
 project governance hierarchy and MUST NOT maintain parallel always-on rules
 that define competing engineering or design behavior.
 
 ### Scenario: Agent locates project constraints
 
-- **GIVEN** an agent enters the PromptHub repository
+- **GIVEN** an agent enters the AgentsHub repository
 - **WHEN** it locates project instructions
 - **THEN** repository-wide constraints resolve through `AGENTS.md` and `spec/*`
 - **AND** `.agents/` contains reusable skills rather than duplicate project
@@ -16,12 +16,12 @@ that define competing engineering or design behavior.
 
 ## `FR-GOV-002`: One release-sync procedure
 
-PromptHub MUST maintain one reusable release-sync skill that references current
+AgentsHub MUST maintain one reusable release-sync skill that references current
 monorepo paths, stable release rules, and the root release harness.
 
 ## `FR-GOV-003`: One current delta-spec template
 
-PromptHub MUST expose one canonical delta-spec template for new active changes.
+AgentsHub MUST expose one canonical delta-spec template for new active changes.
 
 ## `FR-GOV-004`: Superseded topology changes leave active state
 

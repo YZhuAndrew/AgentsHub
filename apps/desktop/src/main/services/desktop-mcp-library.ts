@@ -4,7 +4,7 @@ import {
   CoreMcpLibraryService,
   getRuntimeStorageContext,
   getSecretsDir,
-} from "@prompthub/core";
+} from "@agentshub/core";
 import { safeStorage } from "electron";
 
 import { createCanonicalMcpResourceSecretStore } from "./mcp-resource-secret-store";

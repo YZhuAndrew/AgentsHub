@@ -18,7 +18,7 @@ import type {
   CloudStoreReportReason,
   CloudStoreRelease,
   CloudUser,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 export type CloudFetch = (
   input: RequestInfo | URL,

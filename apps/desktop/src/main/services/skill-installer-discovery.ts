@@ -4,9 +4,9 @@ import type {
   ScannedSkill,
   Skill,
   SkillManifest,
-} from "@prompthub/shared/types";
-import { SKILL_PLATFORMS } from "@prompthub/shared/constants/platforms";
-import { shouldIgnoreSkillDirectoryEntry } from "@prompthub/shared/utils/skill-identity";
+} from "@agentshub/shared/types";
+import { SKILL_PLATFORMS } from "@agentshub/shared/constants/platforms";
+import { shouldIgnoreSkillDirectoryEntry } from "@agentshub/shared/utils/skill-identity";
 import { sanitizeImportedSkillDraft } from "./skill-import-sanitize";
 import { fileExists, getErrorCode } from "./skill-installer-internal";
 import { isManagedRepoPath } from "./skill-installer-repo";
@@ -200,7 +200,7 @@ export async function getScannedSkillInstallMetadata(
 ): Promise<{
   installMode: ScannedSkill["installMode"];
   symlinkTargetPath?: string;
-  isPromptHubManagedLink?: boolean;
+  isAgentsHubManagedLink?: boolean;
 }> {
   const stat = await fs.lstat(skillFolderPath).catch(() => null);
   if (!stat?.isSymbolicLink()) return { installMode: "copy" };
@@ -210,13 +210,13 @@ export async function getScannedSkillInstallMetadata(
       ? rawTarget
       : path.resolve(path.dirname(skillFolderPath), rawTarget)
     : undefined;
-  const isPromptHubManagedLink = symlinkTargetPath
+  const isAgentsHubManagedLink = symlinkTargetPath
     ? await isManagedRepoPath(symlinkTargetPath).catch(() => false)
     : false;
   return {
     installMode: "symlink",
     symlinkTargetPath,
-    isPromptHubManagedLink,
+    isAgentsHubManagedLink,
   };
 }
 

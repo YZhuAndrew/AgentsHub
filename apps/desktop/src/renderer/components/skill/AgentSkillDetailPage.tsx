@@ -1,4 +1,4 @@
-import type { AgentScannedSkill, Skill } from "@prompthub/shared/types";
+import type { AgentScannedSkill, Skill } from "@agentshub/shared/types";
 import { SkillFullDetailPage } from "./SkillFullDetailPage";
 
 interface AgentSkillDetailPageProps {

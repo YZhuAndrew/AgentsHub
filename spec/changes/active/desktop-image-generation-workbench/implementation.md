@@ -207,7 +207,7 @@
   reference picker reaches 100% lines, functions and branches. Desktop typecheck,
   focused ESLint, file-size guard and production build pass. The build retains the
   existing large-chunk and mixed static/dynamic `fflate` warnings.
-- Visual Computer Use verification was attempted against PromptHub, but the local native
+- Visual Computer Use verification was attempted against AgentsHub, but the local native
   Computer Use pipe did not start. No duplicate Electron process or development server
   was started; component interaction tests cover the picker, drop target, limit, removal,
   ordering, paging and unsupported-model states.

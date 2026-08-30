@@ -2,7 +2,7 @@
 
 ## Why
 
-Current PromptHub export, backup, and sync flows no longer share a single durable payload contract:
+Current AgentsHub export, backup, and sync flows no longer share a single durable payload contract:
 
 - Web `/api/sync/*` accepts a richer snapshot shape than web `/api/import`.
 - Desktop selective ZIP export embeds `import-with-prompthub.json`, but that JSON is currently a slim export envelope rather than a truly re-importable full snapshot.
@@ -14,8 +14,8 @@ This creates a real risk that data exported from one entry point cannot be faith
 
 - Unify web import/export parsing around the same snapshot normalization used by sync.
 - Align missing imported settings fallback with the shared web `DEFAULT_SETTINGS` contract across import and sync entry points.
-- Ensure desktop ZIP export embeds a re-importable full PromptHub snapshot in `import-with-prompthub.json`.
-- Preserve compatibility with existing PromptHub backup/export envelopes and legacy prompt version fields.
+- Ensure desktop ZIP export embeds a re-importable full AgentsHub snapshot in `import-with-prompthub.json`.
+- Preserve compatibility with existing AgentsHub backup/export envelopes and legacy prompt version fields.
 - Make desktop data settings clearly mark unavailable sync capabilities instead of implying that unimplemented S3 or save-triggered sync actions already work.
 - Add regression coverage for JSON export/import, ZIP export/import, and self-hosted/web sync payload consistency.
 

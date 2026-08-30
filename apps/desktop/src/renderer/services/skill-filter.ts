@@ -1,4 +1,4 @@
-import type { ScannedSkill, Skill } from "@prompthub/shared/types";
+import type { ScannedSkill, Skill } from "@agentshub/shared/types";
 import type {
   SkillFilterType,
   SkillStoreView,

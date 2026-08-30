@@ -15,12 +15,12 @@
 
 ## Why
 
-PromptHub will provide two account-backed products:
+AgentsHub will provide two account-backed products:
 
 1. an official cloud provider that desktop users can select to back up and
    recover local data; and
 2. an official SaaS edition where users sign in through a browser and directly
-   create, edit, version, search, and organize PromptHub data.
+   create, edit, version, search, and organize AgentsHub data.
 
 These products may share accounts, entitlements, billing, object storage, and
 operational infrastructure, but they do not have the same data semantics. A

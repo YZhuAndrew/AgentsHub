@@ -25,7 +25,7 @@ async function setup() {
   const [{ registerSkillPackageOperationHandlers }, { IPC_CHANNELS }] =
     await Promise.all([
       import("../../../src/main/ipc/skill/package-operation-handlers"),
-      import("@prompthub/shared/constants/ipc-channels"),
+      import("@agentshub/shared/constants/ipc-channels"),
     ]);
   const db = { getById: vi.fn() };
   registerSkillPackageOperationHandlers({ db } as never);

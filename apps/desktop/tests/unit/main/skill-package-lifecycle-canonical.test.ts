@@ -5,19 +5,19 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
-import { DatabaseAdapter, SCHEMA } from "@prompthub/db";
+import { DatabaseAdapter, SCHEMA } from "@agentshub/db";
 import type {
   RegistrySkill,
   SkillPackageOperationRequest,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { CanonicalSkillDB } from "@prompthub/core/canonical-skill-db";
-import { readSkillResourceBundle } from "@prompthub/core/skill-resource-schema";
+import { CanonicalSkillDB } from "@agentshub/core/canonical-skill-db";
+import { readSkillResourceBundle } from "@agentshub/core/skill-resource-schema";
 import {
   writeCanonicalStorageAuthority,
   writeRuntimeLayoutState,
-} from "@prompthub/core";
+} from "@agentshub/core";
 import {
   configureRuntimePaths,
   getDataDir,
@@ -35,7 +35,7 @@ const registrySkill: RegistrySkill = {
   name: "Canonical Writer",
   description: "Write under canonical authority",
   category: "general",
-  author: "PromptHub",
+  author: "AgentsHub",
   source_id: "source-canonical-writer",
   source_url: "https://example.com/canonical-writer/SKILL.md",
   tags: [],

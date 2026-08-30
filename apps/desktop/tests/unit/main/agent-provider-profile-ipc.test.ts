@@ -4,7 +4,7 @@ import type {
   AgentProviderProfilePublic,
   CreateAgentProviderProfileRequest,
   UpdateAgentProviderProfileRequest,
-} from "@prompthub/shared";
+} from "@agentshub/shared";
 
 const handleMock = vi.fn();
 
@@ -36,7 +36,7 @@ async function setup() {
   const [{ registerAgentProviderProfileIPC }, { IPC_CHANNELS }] =
     await Promise.all([
       import("../../../src/main/ipc/agent-provider-profile.ipc"),
-      import("@prompthub/shared/constants/ipc-channels"),
+      import("@agentshub/shared/constants/ipc-channels"),
     ]);
   const service = {
     list: vi.fn(async () => [publicProfile]),

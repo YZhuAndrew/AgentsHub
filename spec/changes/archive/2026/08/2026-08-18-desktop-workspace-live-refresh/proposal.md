@@ -6,7 +6,7 @@
 - Status: design-ready
 - Primary requirement: `FR-REFRESH-001`
 - Related issues: #198; #199 is a duplicate subset
-- Exit condition: externally committed PromptHub data is visible without an
+- Exit condition: externally committed AgentsHub data is visible without an
   application restart, with drafts, selection, and resource use protected.
 
 ## Why

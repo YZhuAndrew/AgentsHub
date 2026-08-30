@@ -1,7 +1,7 @@
 {
-  "name": "@prompthub/db",
+  "name": "@agentshub/db",
   "version": "0.1.0",
-  "description": "PromptHub database layer – schema, adapter, and CRUD classes for SQLite",
+  "description": "AgentsHub database layer – schema, adapter, and CRUD classes for SQLite",
   "license": "MIT",
   "private": true,
   "type": "module",
@@ -19,7 +19,7 @@
     "uuid": "^13.0.0"
   },
   "peerDependencies": {
-    "@prompthub/shared": "workspace:*"
+    "@agentshub/shared": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",

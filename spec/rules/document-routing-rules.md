@@ -1,6 +1,6 @@
-# PromptHub Document Routing Rules
+# AgentsHub Document Routing Rules
 
-这个文件定义 PromptHub 在接入锁定的 `spec-init` 基线（`f83def1`）后的文档语义到目录路径映射规则。
+这个文件定义 AgentsHub 在接入锁定的 `spec-init` 基线（`f83def1`）后的文档语义到目录路径映射规则。
 
 ## 目标
 
@@ -30,7 +30,7 @@
 
 - 单次需求、bugfix、重构、流程变化：`spec/changes/active/<change-key>/`
 - 已完成 change 语义入口：`spec/changes/completed/`
-- PromptHub 当前真实归档目录：`spec/changes/archive/<YYYY>/<MM>/<YYYY-MM-DD>-<change-key>/`
+- AgentsHub 当前真实归档目录：`spec/changes/archive/<YYYY>/<MM>/<YYYY-MM-DD>-<change-key>/`
 - 仅保留历史价值的旧变更资料：`spec/changes/legacy/`
 
 ### Records
@@ -59,9 +59,9 @@
 - 提交、编号、PR 和发布引用：`spec/rules/submission-traceability-rules.md`
 - 记录 ID、索引、生命周期目录和年月归档：`spec/rules/document-archive-rules.md`
 
-## PromptHub 当前稳定真相源
+## AgentsHub 当前稳定真相源
 
-PromptHub 已经完成第一轮稳定文档迁移，当前长期真相源直接落在以下目录：
+AgentsHub 已经完成第一轮稳定文档迁移，当前长期真相源直接落在以下目录：
 
 - `spec/workflow/*`：项目级背景、需求、设计、实施、验证与任务入口
 - `spec/knowledge/context/`：长期稳定的角色、术语、产品边界
@@ -75,7 +75,7 @@ PromptHub 已经完成第一轮稳定文档迁移，当前长期真相源直接�
 - 新增项目级文档统一写入 `spec/workflow/*`
 - 根目录下不再保留重复的 `00-intake` ~ `05-tasks` 目录
 - 根目录下不再保留 `spec/domains/`、`spec/architecture/`、`spec/logic/`、`spec/assets/` 旧稳定层
-- 从 `spec-init` 同步规则时必须改写通用 `docs/*` 路由，不能在 PromptHub 内新增平行内部 `docs/workflow/*`、`docs/issues/*` 或 `docs/rules/*` 真相源
+- 从 `spec-init` 同步规则时必须改写通用 `docs/*` 路由，不能在 AgentsHub 内新增平行内部 `docs/workflow/*`、`docs/issues/*` 或 `docs/rules/*` 真相源
 
 ## 目录命名与编号规则
 

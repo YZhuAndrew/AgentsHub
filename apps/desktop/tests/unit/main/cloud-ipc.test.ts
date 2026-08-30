@@ -122,7 +122,7 @@ describe("Cloud IPC", () => {
     };
 
     const { registerCloudIPC } = await import("../../../src/main/ipc/cloud.ipc");
-    const { IPC_CHANNELS } = await import("@prompthub/shared/constants/ipc-channels");
+    const { IPC_CHANNELS } = await import("@agentshub/shared/constants/ipc-channels");
     registerCloudIPC(client);
     const handlers = getHandlers();
 
@@ -169,7 +169,7 @@ describe("Cloud IPC", () => {
       listInstallations: vi.fn(),
     } as unknown as CloudDesktopApi;
     const { registerCloudIPC } = await import("../../../src/main/ipc/cloud.ipc");
-    const { IPC_CHANNELS } = await import("@prompthub/shared/constants/ipc-channels");
+    const { IPC_CHANNELS } = await import("@agentshub/shared/constants/ipc-channels");
     registerCloudIPC(client);
     const handlers = getHandlers();
 
@@ -211,7 +211,7 @@ describe("Cloud IPC", () => {
       reportStoreListing: vi.fn(),
     } as unknown as CloudDesktopApi;
     const { registerCloudIPC } = await import("../../../src/main/ipc/cloud.ipc");
-    const { IPC_CHANNELS } = await import("@prompthub/shared/constants/ipc-channels");
+    const { IPC_CHANNELS } = await import("@agentshub/shared/constants/ipc-channels");
     registerCloudIPC(client);
     const handlers = getHandlers();
 

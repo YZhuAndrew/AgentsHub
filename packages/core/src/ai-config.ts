@@ -3,7 +3,7 @@ import fs from "fs";
 import path from "path";
 
 import { getConfigDir } from "./runtime-paths";
-import type { AIProtocol } from "@prompthub/shared/types";
+import type { AIProtocol } from "@agentshub/shared/types";
 
 export type CoreAIModelType = "chat" | "image";
 export type CoreAIModelRoute =

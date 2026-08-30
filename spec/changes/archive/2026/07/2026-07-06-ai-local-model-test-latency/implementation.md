@@ -14,8 +14,8 @@ Implemented.
 
 ## Verification
 
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/services/ai-transport.test.ts --testNamePattern "lightweight"`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/services/ai-transport.test.ts`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/ai-settings-prototype.test.tsx --testNamePattern "test"`
-- `pnpm --filter @prompthub/desktop exec tsc --noEmit --pretty false`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/services/ai-transport.test.ts --testNamePattern "lightweight"`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/services/ai-transport.test.ts`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/ai-settings-prototype.test.tsx --testNamePattern "test"`
+- `pnpm --filter @agentshub/desktop exec tsc --noEmit --pretty false`
 - `git diff --check`

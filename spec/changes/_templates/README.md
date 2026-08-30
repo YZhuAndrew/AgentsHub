@@ -4,14 +4,14 @@ This directory provides the default template set for new `spec/changes/active/<c
 
 ## How This Aligns With OpenSpec
 
-PromptHub borrows OpenSpec's core artifact-guided workflow:
+AgentsHub borrows OpenSpec's core artifact-guided workflow:
 
 - stable project docs live in `spec/workflow/*`, `spec/knowledge/*`, `spec/rules/`, `spec/releases/`, and `spec/adr/`
 - active changes live in `spec/changes/active/<change-key>/`
 - each change owns delta specs under `specs/<domain>/spec.md`
 - completed changes move to `spec/changes/archive/`
 
-PromptHub keeps a few project-specific additions:
+AgentsHub keeps a few project-specific additions:
 
 - `implementation.md` is required
 - `spec/knowledge/structure/` stores stable engineering guidance

@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 import type { MouseEvent } from "react";
-import type { Prompt } from "@prompthub/shared/types";
+import type { Prompt } from "@agentshub/shared/types";
 import type { TFunction } from "i18next";
 import type { usePromptAiWorkbench } from "./usePromptAiWorkbench";
 import type { usePromptWorkspaceDerived } from "./usePromptWorkspaceDerived";

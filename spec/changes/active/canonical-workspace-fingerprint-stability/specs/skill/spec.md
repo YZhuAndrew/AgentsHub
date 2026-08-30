@@ -34,3 +34,48 @@ per skill per mounted detail view, regardless of `updated_at` churn.
 
 - **WHEN** the auto-sync changes the row and the effect re-runs
 - **THEN** the re-run resolves content from the store without syncing again
+
+## ADDED Requirements (residual sweep, 2026-08-29)
+
+### Requirement: Every package scanner excludes the hydration marker
+
+All package file inventories that feed canonical storage artifacts —
+including the desktop canonical storage projector, not only fingerprinting —
+MUST exclude `.canonical-bundle-hash`. Two projections of the same unchanged
+skill MUST be byte-identical.
+
+#### Scenario: Projector scans a hydrated workspace
+
+- **WHEN** the canonical storage projector collects package files for a
+  skill whose workspace contains `.canonical-bundle-hash`
+- **THEN** the shadow package inventory lists only real package content
+
+### Requirement: Canonical skill publication skips unchanged state
+
+`publishCanonicalSkill` MUST NOT create a new bundle revision when the
+portable skill document (excluding row-level `updated_at` bookkeeping), the
+version set, and the collected package file hashes all equal the current
+bundle. A no-op DB mutation MUST NOT bump the revision or rewrite the
+workspace.
+
+#### Scenario: No-op update
+
+- **WHEN** the DB re-stamps `updated_at` but no persisted field changes
+- **THEN** the bundle revision and content hash stay unchanged
+
+#### Scenario: Repeated identical metadata update
+
+- **WHEN** the same field value is written twice
+- **THEN** only the first write publishes; the second is skipped
+
+#### Scenario: Package content changes
+
+- **WHEN** a workspace package file changes and a mutation publishes
+- **THEN** the new bundle carries the updated package file content
+
+### Requirement: All fingerprint entry hashing is realm-safe
+
+`getEntryContentHash` (used by `computeDirectoryFingerprint`) MUST accept
+binary entry data via `ArrayBuffer.isView`, matching
+`buildPackageManifestEntrySync`. A foreign-realm `Uint8Array` MUST produce
+the same fingerprint as a host-realm `Uint8Array` with identical bytes.

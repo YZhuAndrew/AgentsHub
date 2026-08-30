@@ -2,7 +2,7 @@
 
 ## Summary
 
-将 PromptHub 的应用壳调整为三段式：
+将 AgentsHub 的应用壳调整为三段式：
 
 1. 最左侧一级功能栏（global left rail）
 2. 第二列模块侧边栏（module sidebar）
@@ -155,7 +155,7 @@ type SkillSection =
 
 ## UI Principles
 
-- 保留 PromptHub 当前桌面端视觉语言，不直接复制外部产品界面
+- 保留 AgentsHub 当前桌面端视觉语言，不直接复制外部产品界面
 - 采用“最左侧一级图标栏”的导航结构，而不是照搬界面样式
 - 最左栏强调稳定、低噪音、可扩展
 - 第二列承担模块内部复杂度
@@ -167,7 +167,7 @@ type SkillSection =
 
 ### Product Role
 
-它承载“规则工作台”，用于集中查看和编辑 PromptHub 工作流里的规则文件，而不是把这些文件分散在外部编辑器里管理。
+它承载“规则工作台”，用于集中查看和编辑 AgentsHub 工作流里的规则文件，而不是把这些文件分散在外部编辑器里管理。
 
 ### Initial Managed Files
 

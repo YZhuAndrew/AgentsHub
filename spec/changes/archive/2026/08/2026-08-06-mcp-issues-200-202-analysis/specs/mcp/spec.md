@@ -11,7 +11,7 @@ files.
 
 ### `FR-MCP-TRIAGE-001`: Separate native Pi MCP from extension compatibility
 
-PromptHub MUST document Pi and Oh My Pi as separate Agent products. A
+AgentsHub MUST document Pi and Oh My Pi as separate Agent products. A
 third-party Pi MCP extension or adapter MUST NOT be represented as native Pi
 MCP support unless a verified native contract and target writer exist.
 
@@ -25,14 +25,14 @@ MCP support unless a verified native contract and target writer exist.
 #### Scenario: Pi adapter is evaluated later
 
 - GIVEN `pi-mcp-adapter` reads multiple host and project configuration paths
-- WHEN PromptHub evaluates compatibility
+- WHEN AgentsHub evaluates compatibility
 - THEN the adapter is recorded as extension-owned input
 - AND its precedence, discovery mode, write behavior, and package execution
   risk are reviewed before any integration
 
 ### `FR-MCP-TRIAGE-002`: Define the MCP header and environment security gate
 
-PromptHub MUST document the distinction between the current raw local MCP
+AgentsHub MUST document the distinction between the current raw local MCP
 value model and a future agent-specific reference model.
 
 #### Scenario: Existing literal value behavior
@@ -55,7 +55,7 @@ value model and a future agent-specific reference model.
 
 ### `FR-MCP-TRIAGE-003`: Make Project MCP a first-class library distribution
 
-PromptHub MUST treat project/workspace MCP targets as first-class distribution
+AgentsHub MUST treat project/workspace MCP targets as first-class distribution
 surfaces when they are registered and writable.
 
 #### Scenario: Project target exists
@@ -74,7 +74,7 @@ surfaces when they are registered and writable.
 
 ### `FR-MCP-TRIAGE-004`: Keep public issue state separate from local delivery
 
-PromptHub MUST keep the remote GitHub state, local triage state, and product
+AgentsHub MUST keep the remote GitHub state, local triage state, and product
 implementation state in separate records.
 
 #### Scenario: Issue analyzed but not implemented
@@ -123,7 +123,7 @@ be labeled `[待确认]` or `planned`.
 
 ## Deferred decisions
 
-- `[待确认]` Whether PromptHub should import Pi host config files as a
+- `[待确认]` Whether AgentsHub should import Pi host config files as a
   read-only compatibility source or only support explicit Pi package exports.
 - `[待确认]` Whether the future MCP secret value model uses environment
   references, an OS keychain, encrypted local storage, or a combination.

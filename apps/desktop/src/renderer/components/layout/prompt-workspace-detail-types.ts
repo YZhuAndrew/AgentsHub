@@ -10,7 +10,7 @@ import type {
   Prompt,
   PromptRelation,
   PromptSummary,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import type { SelectOption } from "../ui/Select";
 import type {
   DetailInlineEditDraft,

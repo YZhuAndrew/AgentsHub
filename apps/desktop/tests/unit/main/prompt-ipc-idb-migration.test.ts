@@ -7,14 +7,14 @@ import path from "path";
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { IPC_CHANNELS } from "@prompthub/shared/constants/ipc-channels";
+import { IPC_CHANNELS } from "@agentshub/shared/constants/ipc-channels";
 import type {
   Folder,
   OutputFormatItem,
   Prompt,
   PromptRelation,
   PromptVersion,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 import DatabaseAdapter from "../../../src/main/database/sqlite";
 import { FolderDB } from "../../../src/main/database/folder";

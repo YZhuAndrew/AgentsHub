@@ -2,7 +2,7 @@
 
 ## Summary
 
-This archive preserves the historical REST API design for PromptHub Web, including auth, prompts, folders, skills, settings, media, and compatibility with desktop semantics where appropriate.
+This archive preserves the historical REST API design for AgentsHub Web, including auth, prompts, folders, skills, settings, media, and compatibility with desktop semantics where appropriate.
 
 ## Historical Source
 

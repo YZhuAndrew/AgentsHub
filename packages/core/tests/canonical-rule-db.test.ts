@@ -3,8 +3,8 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
-import { DatabaseAdapter, SCHEMA } from "@prompthub/db";
-import type { RuleRecord, RuleVersionRecord } from "@prompthub/shared/types";
+import { DatabaseAdapter, SCHEMA } from "@agentshub/db";
+import type { RuleRecord, RuleVersionRecord } from "@agentshub/shared/types";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { CanonicalRuleDB } from "../src/canonical-rule-db";

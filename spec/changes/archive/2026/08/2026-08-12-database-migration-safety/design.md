@@ -16,7 +16,7 @@ stage in that broader boundary.
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
 | `AUDIT-DATA-001` | Core runtime getters independently prefer canonical paths and fall back to legacy paths.                                                          | One process can combine a canonical database with legacy Skills, Prompts, images, or videos.                 |
 | `AUDIT-DATA-002` | Desktop duplicates Core runtime-path logic; self-hosted Web implements a separate multi-user layout while comments imply alignment.               | Path behavior can drift and documentation cannot identify one physical topology accurately.                  |
-| `AUDIT-DATA-003` | A data root is considered PromptHub data when any broad marker exists, including empty `data`, `config`, `backups`, or `logs` directories.        | Switch/overwrite can accept an unrelated directory as an owned PromptHub root.                               |
+| `AUDIT-DATA-003` | A data root is considered AgentsHub data when any broad marker exists, including empty `data`, `config`, `backups`, or `logs` directories.        | Switch/overwrite can accept an unrelated directory as an owned AgentsHub root.                               |
 | `AUDIT-DATA-004` | The boot pointer is written directly and data-root migration copies top-level items into the target without a complete staged publish.            | A crash or copy error can leave an ambiguous target and a pointer whose durability is not proven.            |
 | `AUDIT-DATA-005` | Upgrade backup copies most of the user-data tree, including browser/runtime and configuration state, using file copies.                           | Safety points include non-durable or sensitive state and do not prove a consistent SQLite image.             |
 | `AUDIT-DATA-006` | Upgrade restore removes/replaces top-level entries sequentially; database recovery copies the database first and merges files afterward.          | A later failure can expose a database/filesystem combination that never existed as one committed state.      |
@@ -76,7 +76,7 @@ resolutionReason
 
 All domain getters accept or read this resolved context. They do not check the
 filesystem again and independently switch to a legacy path. The external boot
-pointer remains below the platform application-data location so PromptHub can
+pointer remains below the platform application-data location so AgentsHub can
 find a custom root before binding it. Pointer writes use a temporary file,
 flush, atomic rename, and parent-directory flush where supported.
 
@@ -109,10 +109,10 @@ must not claim byte-for-byte Desktop layout alignment.
 `switch`, `migrate`, and `overwrite` share one planner but have different
 preconditions:
 
-- `switch`: target must already be a verified complete PromptHub root.
+- `switch`: target must already be a verified complete AgentsHub root.
 - `migrate`: target must be absent/empty; source remains authoritative until
   staged publication succeeds.
-- `overwrite`: target must be a recognized PromptHub root. Unknown non-empty
+- `overwrite`: target must be a recognized AgentsHub root. Unknown non-empty
   directories are never adopted or cleared.
 
 The operation is:
@@ -266,7 +266,7 @@ that immediately ignores the database or deletes browser state:
 1. Define versioned canonical bundles/manifests for every local durable domain.
    Prompt bundles must cover fields currently missing from workspace Markdown,
    including versions, relations, output-format links, media references, and
-   any PromptHub-owned metadata that must survive a database rebuild.
+   any AgentsHub-owned metadata that must survive a database rebuild.
 2. Add a one-time renderer-state migrator. It reads allowlisted legacy keys,
    validates their schema, writes canonical configuration/domain files and the
    device-bound secret store atomically, verifies reload, then records a durable
@@ -303,7 +303,7 @@ service tables remain explicit server-authoritative exceptions.
 ## `DES-DATA-012`: Final Local Durable Asset Topology
 
 The approved target keeps the existing canonical database path to avoid a
-cosmetic migration, but makes every PromptHub-owned user asset recoverable from
+cosmetic migration, but makes every AgentsHub-owned user asset recoverable from
 versioned files below `data/`:
 
 ```text

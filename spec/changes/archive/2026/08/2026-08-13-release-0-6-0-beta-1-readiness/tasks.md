@@ -1,4 +1,4 @@
-# PromptHub 0.6.0-beta.1 Readiness Tasks
+# AgentsHub 0.6.0-beta.1 Readiness Tasks
 
 - [x] `T-BETA1-000` Record requirements, design, verification, scope, and
       analyze result before implementation.

@@ -26,7 +26,7 @@ import type {
   AgentPetStorePage,
   AgentPetSummary,
   UpdateAgentPetInput,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { Modal } from "../ui/Modal";
 import {
   AgentAssetActionButton,

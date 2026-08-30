@@ -28,9 +28,9 @@
 
 ## Verification
 
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/main/runtime-paths.test.ts tests/unit/main/data-layout-migration.test.ts tests/unit/main/data-recovery.test.ts tests/unit/main/prompt-workspace.test.ts`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/main/runtime-paths.test.ts tests/unit/main/data-layout-migration.test.ts tests/unit/main/data-recovery.test.ts tests/unit/main/prompt-workspace.test.ts`
   - 结果：通过（57/57）
-- `pnpm --filter @prompthub/desktop lint`
+- `pnpm --filter @agentshub/desktop lint`
   - 结果：通过
 
 ## Test Coverage Added

@@ -2,7 +2,7 @@ import type {
   CreateFolderDTO,
   Folder,
   UpdateFolderDTO,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 import {
   ensureNoUnknownOptions,

@@ -3,7 +3,7 @@
  */
 import { describe, expect, it, vi } from "vitest";
 
-import type { AgentUsageQuota } from "@prompthub/shared/types";
+import type { AgentUsageQuota } from "@agentshub/shared/types";
 import {
   AGENT_USAGE_TRAY_AGENTS,
   createAgentUsageTrayProjection,

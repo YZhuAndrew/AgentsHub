@@ -12,7 +12,7 @@ import type {
   AgentProviderSourceCandidate,
   ImportAgentProviderSourceRequest,
   ManagedAgentSummary,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { Button, ConfirmDialog, Input, Modal } from "../ui";
 import { EditPiModelDialog, EditPiProviderDialog } from "./AgentPiEditDialogs";
 import { AgentPiProviderDetail } from "./AgentPiProviderDetail";

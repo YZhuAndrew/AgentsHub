@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { AppCommand } from "@prompthub/shared/types";
+import type { AppCommand } from "@agentshub/shared/types";
 import {
   createAgentDeepLinkRouter,
   registerAgentDeepLinkClient,

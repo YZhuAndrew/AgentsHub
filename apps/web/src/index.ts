@@ -16,6 +16,6 @@ serve(
     hostname: config.host,
   },
   (info) => {
-    console.log(`PromptHub server listening on http://${info.address}:${info.port}`);
+    console.log(`AgentsHub server listening on http://${info.address}:${info.port}`);
   },
 );

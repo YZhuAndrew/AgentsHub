@@ -3,13 +3,13 @@
 ## Clarify And Analyze
 
 - [x] `T-AGENT-001` 盘点现有预置/custom Agent、路径、AI config、Skill、MCP、Rules、Plugin、backup、tray 和 session 边界。
-- [x] `T-AGENT-002` 核对 CC Switch 官方功能，并建立 PromptHub current/target/phase 覆盖矩阵。
+- [x] `T-AGENT-002` 核对 CC Switch 官方功能，并建立 AgentsHub current/target/phase 覆盖矩阵。
 - [x] `T-AGENT-003` 确认现有预置 Agent 是一级对象，Agent Profile/Persona 不作为第一阶段主模型。
 - [x] `T-AGENT-004` 固化启用中预置/custom Agent 的展示清单、常用优先级、默认排序和用户置顶规则；disabled 平台隐藏，但不以 adapter 完成度过滤启用平台。
 - [x] `T-AGENT-005` 完成凭据威胁模型与现有 AI config 密钥存储审计，确认 OS secure storage 投影策略。结论记录于 `platform-capability-research.md`：现有 `ai-models.json` 明文密钥不可复用；抽取 cloud auth 的 `safeStorage` 加密、原子替换和 main-only 访问模式。
 - [x] `T-AGENT-006` 建立 31 个内置平台的 capability inventory：installation/path、provider/model、Skills、MCP、Rules、Plugins、config files、sessions、usage/quota、launch、maintenance/CLI、backup/export/import、secret/runtime exclusion 和 appearance。
 - [x] `T-AGENT-007` 收集首批 provider/session 原生配置 fixture、格式版本和真实外部修改样本。Claude、Codex、Gemini、Grok、Kimi、OpenCode、Qwen 的 Provider 原生文件和已验证 Session adapter 均有版本化真实结构 fixture；外部修改由真实文件 digest race、部分写入、重读不一致和精确 rollback 样本覆盖。
-- [x] `T-AGENT-008` 确认外部会话正文保持平台所有、本地、按需读取且不进入同步；PromptHub 不编辑 transcript。删除优先调用平台原生命令，raw-file adapter 仅在另行通过回收站/回滚测试后提供删除。
+- [x] `T-AGENT-008` 确认外部会话正文保持平台所有、本地、按需读取且不进入同步；AgentsHub 不编辑 transcript。删除优先调用平台原生命令，raw-file adapter 仅在另行通过回收站/回滚测试后提供删除。
 - [x] `T-AGENT-009` 确认本地代理、协议转换、故障转移、请求拦截和 OAuth 账户池属于高风险独立范围，当前变更不实现。
 - [x] `T-AGENT-010` 完成实现前 Analyze：阶段状态与范围决策已统一；全部 FR/NFR、DES、TEST、T 定义唯一且进入追踪表；无阻塞性待确认。
 - [x] `T-AGENT-226` 按 `FR-AGENT-136` / `DES-AGENT-155` 将本地 Plugin 来源保存到现有 device projection，并覆盖 canonical reread、restart、update、snapshot、删除和不安全来源失败回滚。
@@ -29,7 +29,7 @@ UI screen structure, interaction states, responsive behavior and component bound
 - [x] `TEST-AGENT-215` MCP 非秘密生命周期：单元测试先复现空 secret 更新在 unavailable encryption 下错误失败，并保持非空 secret 失败分支；真实 Electron 完成 create/read/update、canonical resource/version、restart、delete 与再次 restart 后无残留。
 - [x] `TEST-AGENT-214` 未检测 Agent usage 副作用：单元测试断言缺失 root 时不调用 Antigravity local helper、keychain resolver 或网络；真实 Electron 启动等待 tray quota scan 后断言 Antigravity/Gemini 均不可见且 `.gemini` 不存在。
 - [x] `TEST-AGENT-213` Provider display label identity：DB 黑盒允许同平台 exact/case-only duplicate 与重名 rename；迁移测试从旧 unique index 原位升级并保留稳定 ID；canonical shadow rebuild 保留同名图；真实 Electron 创建同名 Provider 后重启仍按 ID 分离且不改原生配置。
-- [x] `TEST-AGENT-212` Skill 删除所有权：组件断言确认文案明确删除 PromptHub 记录、托管包和版本历史并保留外部链接源；main IPC 断言外部路径不进入 managed 删除；真实 Electron 用例断言托管包、canonical state、DB/版本在删除和重启后消失，且无关 Agent 文件不变。
+- [x] `TEST-AGENT-212` Skill 删除所有权：组件断言确认文案明确删除 AgentsHub 记录、托管包和版本历史并保留外部链接源；main IPC 断言外部路径不进入 managed 删除；真实 Electron 用例断言托管包、canonical state、DB/版本在删除和重启后消失，且无关 Agent 文件不变。
 - [x] `TEST-AGENT-001` Agent registry 回归：enabled built-in、enabled custom、configured-but-not-detected 均可见；常用/安装/配置/置顶排序正确；disabled built-in/custom 隐藏；侧栏仅保留搜索；置顶操作垂直居中；不自动创建 Profile。
 - [x] `TEST-AGENT-002` capability 决策表：检测与 provider/session/CLI 支持互不混淆，unsupported 不伪装 failed/success。
 - [x] `TEST-AGENT-003` DB 黑盒/事务：Provider Profile CRUD、重复名称、归档、模型映射、级联和并发更新。
@@ -69,7 +69,7 @@ UI screen structure, interaction states, responsive behavior and component bound
 - [x] `TEST-AGENT-034` 资产卡片契约：徽标语义（managed/symlink/copy/未托管/built-in）、筛选 chips、加入托管流程、卸载确认与 built-in 拦截、安装我的 Skill、点击卡片打开详情页并携带 agent 上下文、7 locales。
 - [x] `TEST-AGENT-035` Antigravity 当前会话额度：可信语言服务进程与回环端口解析、月度提示额度和模型额度映射、本地会话优先、过期可续期钥匙串语义、token/CSRF 隔离、未运行专用 UI 引导和 7 locales。
 - [x] `TEST-AGENT-037` Agent 启动与 Antigravity 分组额度：应用路径允许列表、IPC 路由、当前 2.x 进程识别、weekly/5h 双组圆环、总 credits 单进度条和未运行态直接打开。
-- [ ] `TEST-AGENT-036` Qwen Code 集成回归：`QWEN_HOME`/默认根/PromptHub override 与 `QWEN_RUNTIME_DIR` 分离；用户/项目 Skills 完整包与 `.agents/skills` 兼容发现；SubAgent frontmatter；`QWEN.md`/`QWEN.local.md` scope；MCP `mcpServers` 结构化合并、未知字段保留、secret redaction、原子回滚；Extension 父资产所有权；`qwen sessions list --json` 畸形/超时/超限输出；session/memory/token 文件不进入普通 backup/sync；7 locales 与平台唯一性。
+- [ ] `TEST-AGENT-036` Qwen Code 集成回归：`QWEN_HOME`/默认根/AgentsHub override 与 `QWEN_RUNTIME_DIR` 分离；用户/项目 Skills 完整包与 `.agents/skills` 兼容发现；SubAgent frontmatter；`QWEN.md`/`QWEN.local.md` scope；MCP `mcpServers` 结构化合并、未知字段保留、secret redaction、原子回滚；Extension 父资产所有权；`qwen sessions list --json` 畸形/超时/超限输出；session/memory/token 文件不进入普通 backup/sync；7 locales 与平台唯一性。
 - [x] `TEST-AGENT-038` 常用 Agent 历史会话回归：Codex active/archive 去重、ChatGPT 展示身份不改变 `codex` adapter、Grok summary/chat history、OpenClaw 越界 transcript 拒绝、Qwen native JSONL 与 runtime realpath、畸形记录隔离、2 MiB 截断、列表上限、resume 参数和 capability 白名单。
 - [x] `TEST-AGENT-040` 会话规模回归：offset/limit 校验、分页去重、原生 total/hasMore、50 条首屏、追加页、off-screen content visibility、80 条 transcript 首批、渐进展开、2 MiB 截断提示和 Agent 原生空状态。
 - [x] `TEST-AGENT-039` 工作台就地编辑回归：内置 Agent 从 ⋯ 菜单打开弹窗、当前值、平台默认重置、保存 override、关闭后仍留在工作台、刷新菜单不回归，头部不重复展示管理 Skills；custom Agent 复用同一弹窗并保存名称、启用状态与路径。
@@ -134,7 +134,7 @@ UI screen structure, interaction states, responsive behavior and component bound
   - 每项能力的状态与真实 adapter 一致；`supported` 必须有正常、缺失、畸形、超限、权限、软链接/越界、并发外部修改和兼容性测试。
   - 任何写入均具备受控 backup、原子替换、重新读取验证和失败回滚；不得覆盖未知字段或静默接管外部配置。
   - secret/token/auth header 不进入 renderer、SQLite 公共 JSON、日志、错误、portable export、普通 backup 或 transcript index。
-  - Sessions 只读且按需加载；PromptHub 不编辑、删除、同步或默认备份外部 transcript 和认证缓存。
+  - Sessions 只读且按需加载；AgentsHub 不编辑、删除、同步或默认备份外部 transcript 和认证缓存。
   - UI 的列表、详情、计数、badge 和动作共享同一 capability/query source；planned/unsupported 能力保持可解释且不触发 IPC。
 
   **关闭条件**
@@ -164,7 +164,7 @@ UI screen structure, interaction states, responsive behavior and component bound
 - [x] `T-AGENT-080` 完成非 Codex Provider Profile renderer 批次：统一列表/详情、公共凭据态、CRUD/创建副本/复制无凭据文本、独立改名、确认删除且移除详情归档操作、write-only 凭据动作、显式原生导入、逐字段 activation preview、verified/rollback 结果和稳定错误边界；编辑保留 adapter-owned `config`，不把 durable 状态复制进 renderer store。
 - [x] `T-AGENT-082` 完成 capability 指引与工作台 tab 可访问性批次：planned/unsupported 页签及概览入口显示状态对应说明；禁用页签不触发 Provider IPC；可用页签实现 roving tabindex、ArrowLeft/ArrowRight/Home/End 导航和 tab/tabpanel 关联；新增文案覆盖 7 locales。
 - [x] `T-AGENT-083` 完成 Agent renderer 异步测试 harness 收敛：`renderWithI18n` 提供显式、默认关闭的 effect settlement 选项；工作台和 legacy Codex Provider 测试仅在需要时启用，覆盖初始加载与重新进入 Overview，不改变生产组件或持久化边界。
-- [x] `T-AGENT-084` 以 CC Switch v3.18.0 公开协议和交互流程为参考，在 PromptHub 边界内独立实现 Codex legacy -> unified Profile 显式迁移、main-only 凭据复制与批次补偿、完整 Codex Provider activation adapter，并在回归通过后移除 legacy renderer 事实源。完成 `FR-AGENT-024`、`DES-AGENT-020`、`TEST-AGENT-049` 和 `T-AGENT-079`；推进但不替代仍需全平台验证的 `TEST-AGENT-004`、`TEST-AGENT-005`、`TEST-AGENT-007` 与 tray 尚未完成的 `TEST-AGENT-013`。
+- [x] `T-AGENT-084` 以 CC Switch v3.18.0 公开协议和交互流程为参考，在 AgentsHub 边界内独立实现 Codex legacy -> unified Profile 显式迁移、main-only 凭据复制与批次补偿、完整 Codex Provider activation adapter，并在回归通过后移除 legacy renderer 事实源。完成 `FR-AGENT-024`、`DES-AGENT-020`、`TEST-AGENT-049` 和 `T-AGENT-079`；推进但不替代仍需全平台验证的 `TEST-AGENT-004`、`TEST-AGENT-005`、`TEST-AGENT-007` 与 tray 尚未完成的 `TEST-AGENT-013`。
 
 ## Phase 1: Core Workbench
 
@@ -172,7 +172,7 @@ UI screen structure, interaction states, responsive behavior and component bound
 - [x] `T-AGENT-018` 实现 Codex CLI provider adapter：inspect/import/plan/apply/verify/rollback 与隔离连通性检查。统一 Profile adapter 已完成完整激活链路；连通性检查使用 main-only 凭据、受限 `/models` 请求、SSRF/DNS 防护、8 秒总超时、1 MiB 上限、零重试和稳定脱敏分类。
 - [x] `T-AGENT-085` 完成 `TEST-AGENT-012` 的显式流式模型测试：最小推理、首 token 延迟、用户 abort、connect/first-token/total timeout、一次有限重试、quota 确认和安全响应预览；该结果与 `/models` 连通性检查分别展示。
 - [x] `T-AGENT-019` 为仍受支持的企业/付费 API 场景实现 Gemini CLI provider adapter：inspect/import/plan/apply/verify/rollback/test；普通用户入口保持 Antigravity。
-- [x] `T-AGENT-086` 实现 Kimi Code 完整 Provider adapter：基于官方 `config.toml` provider/model 协议完成 inspect/import/plan/apply/verify/rollback/test，平台 OAuth/ADC/custom headers 保持外部所有，PromptHub-owned key 使用 secure secret 与加密备份；不复制或 vendoring 上游源码。
+- [x] `T-AGENT-086` 实现 Kimi Code 完整 Provider adapter：基于官方 `config.toml` provider/model 协议完成 inspect/import/plan/apply/verify/rollback/test，平台 OAuth/ADC/custom headers 保持外部所有，AgentsHub-owned key 使用 secure secret 与加密备份；不复制或 vendoring 上游源码。
 - [x] `T-AGENT-087` 实现 Qwen Code 完整 Provider adapter：基于官方 current `settings.json`/`.env` provider-model 合同完成 inspect/import/plan/apply/verify/rollback/test；自定义 provider 通过 `providerProtocol` 映射，平台所有的 OAuth/ADC/Coding Plan 和非 Profile credential source 保持只读；不复制或 vendoring 上游源码。
 - [x] `T-AGENT-088` 实现 OpenCode 完整 Provider adapter：基于官方 current v1 `opencode.json(c)` 与 XDG data-root `auth.json` 合同完成 inspect/import/plan/apply/verify/rollback/test；仅支持官方文档明确的 OpenAI-compatible custom provider 包，原生 API/OAuth/well-known/environment/file/cloud credential 保持只读，v2 plural provider 合同保持拒写；不复制或 vendoring 上游源码。
 - [x] `T-AGENT-089` 按 `FR-AGENT-036` / `DES-AGENT-036` 实现 GitHub Copilot CLI current root/asset inventory 与 `partial` model-only adapter，完成 `TEST-AGENT-054`；环境型 BYOK、原生 auth、session store、permission 和 Plugin metadata 保持平台所有。
@@ -221,7 +221,7 @@ UI screen structure, interaction states, responsive behavior and component bound
 - [x] `T-AGENT-128` 按 `FR-AGENT-058` / `DES-AGENT-073` 通过已有 shell boundary 精确 reveal 当前规则文件并补齐错误反馈；不得增加 IPC。
 - [x] `TEST-AGENT-092` Agent 资产视觉与顺序回归：覆盖 Skills/MCP/Plugins 连续排列、Qwen Definitions 不拆散资产组、MCP/Plugin 共用有界双列卡片网格，以及 Plugin 使用 `PlugIcon`。
 - [x] `T-AGENT-129` 按 `FR-AGENT-059` / `DES-AGENT-074` 统一 MCP/Plugin 与 Skill 的卡片语言并调整 tab 顺序；继续复用 owning-domain inventory，不增加 store、IPC、持久化或伪动作。
-- [x] `TEST-AGENT-093` Agent 资产管理回归：覆盖 Skills/MCP/Plugins 共用同一管理 surface 与右侧加号主操作、长本地化筛选不把主操作换到第二行、各自主操作进入 Skill 选择/MCP 目标/Plugin 商店 owning workflow、无 MCP 目标时仍可添加首个目标、MCP/Plugin 卡片选择、详情、配置/导入/分发/打开目录/卸载快捷操作，PromptHub 管理的 Plugin 分发和 My Plugins 删除均需二次确认，外部 Plugin 不伪造删除动作；目标按 Agent 隔离，刷新与失败状态可观察，新增文案覆盖七种语言，工具条不显示原始资产路径，且不回归 Skills 操作。
+- [x] `TEST-AGENT-093` Agent 资产管理回归：覆盖 Skills/MCP/Plugins 共用同一管理 surface 与右侧加号主操作、长本地化筛选不把主操作换到第二行、各自主操作进入 Skill 选择/MCP 目标/Plugin 商店 owning workflow、无 MCP 目标时仍可添加首个目标、MCP/Plugin 卡片选择、详情、配置/导入/分发/打开目录/卸载快捷操作，AgentsHub 管理的 Plugin 分发和 My Plugins 删除均需二次确认，外部 Plugin 不伪造删除动作；目标按 Agent 隔离，刷新与失败状态可观察，新增文案覆盖七种语言，工具条不显示原始资产路径，且不回归 Skills 操作。
 - [x] `T-AGENT-130` 按 `FR-AGENT-060` / `DES-AGENT-075` 将 Agent MCP/Plugin 页接入现有管理工作台和 owning stores；删除只读泛化卡片路径，并抽取 Skills/MCP/Plugins 共用的 toolbar、筛选、右侧加号主操作、双列 grid、card、action footer、空态与 pager 原语。共享工具条保持单行，筛选区有界横向滚动，刷新和添加动作固定在右侧；工具条只保留本地化筛选、刷新与主操作而不展示原始路径，三个域只保留自己的数据和动作。Plugin 目标卡通过已分发目标关联 My Plugins，并复用确认弹窗和 canonical remove/delete store 操作，不新增持久化、IPC 或外部目录删除。
 - [x] `TEST-AGENT-094` Agent family 分组回归：验证 Hermes 与 OpenClaw/QClaw 同属 Claw 分组，Code / Work 平台仍保持独立，规则排序与设置页复用同一分类策略。
 - [x] `T-AGENT-131` 按 `FR-AGENT-061` / `DES-AGENT-076` 将 Hermes 加入显式 Claw family registry；保持独立 platform id、根目录、能力声明和规则文件路径，不引入产品别名或兼容性推断。
@@ -267,7 +267,7 @@ UI screen structure, interaction states, responsive behavior and component bound
 - [x] `T-AGENT-110` 按 `FR-AGENT-049` / `DES-AGENT-055` 将 Agent scope 接入选择性 ZIP、Full Backup 和升级前备份，修复用户可见完整备份遗漏 Provider Profile 的差异；不复制 Settings 或 owning-domain 资产。
 - [x] `TEST-AGENT-075` 覆盖 session source preference 的旧格式兼容、严格格式/容量/重复校验、绝对路径与 runtime 数据排除、当前设备根目录重绑定、unsupported 报告和 session 写入失败时的整段事务回滚。
 - [x] `T-AGENT-111` 按 `FR-AGENT-050` / `DES-AGENT-056` 将有界 session enabled preference 接入唯一 Agent 备份格式，复用现有 session descriptor 和 SQLite owner 完成跨设备路径重绑定，不备份 index/transcript/runtime。
-- [x] `T-AGENT-100` 固化 CC Switch 复用边界：以 MIT `v3.18.0` 为已审计证据，允许按组件复用公开工作流、协议和小型独立实现；每次源码级复用必须记录上游路径、tag/commit、许可证、PromptHub ownership 与安全/回归验证，禁止把外部 checkout 或整套 Tauri/Rust/SQLite/UI 子系统复制进应用 `public/` 或发行包。本批未引入 CC Switch 运行时代码。
+- [x] `T-AGENT-100` 固化 CC Switch 复用边界：以 MIT `v3.18.0` 为已审计证据，允许按组件复用公开工作流、协议和小型独立实现；每次源码级复用必须记录上游路径、tag/commit、许可证、AgentsHub ownership 与安全/回归验证，禁止把外部 checkout 或整套 Tauri/Rust/SQLite/UI 子系统复制进应用 `public/` 或发行包。本批未引入 CC Switch 运行时代码。
 - [x] `T-AGENT-020` 接入 desktop main IPC、preload `agent` domain API 和 renderer query/action store。（config/model/session、Provider Profile CRUD、import/preview/activation main IPC/preload 与 Provider Profile renderer query/action store 已完成；具体 UI 由 `T-AGENT-021`/各平台 adapter 任务按 capability 接入）
 - [x] `T-AGENT-021` 按 `ui-design.md` 和 `assets/agent-workbench-overview.png` 实现所有 Agent 共用的一级工作区和 detail shell：Overview、Provider & Model、Skills、MCP、Rules、Plugins、Config Files、Sessions、Usage、Maintenance；仅由 capability state 和已解析路径控制可用性，不引入 Assets 二级入口。
 - [x] `T-AGENT-021A` 启用 allowlisted Config Files 页：补齐首批已验证平台配置路径、复用受限文件编辑器、打开 Agent 根目录、禁止结构性文件变更且不创建版本历史。
@@ -283,7 +283,7 @@ UI screen structure, interaction states, responsive behavior and component bound
 ## Project Conversation Continuation
 
 - [ ] `T-AGENT-136` 先实现 `TEST-AGENT-099` 红测，再把所有 verified session adapters 接入统一 device-local catalog，复用现有 project registry，完成精确路径关联、`needs-project`、跨 Agent/项目分页搜索和 Agent detail filtered projection；不得建立第二 transcript 或 project store。
-- [x] `T-AGENT-137` 先实现 `TEST-AGENT-100` 红测，再扩展 PromptHub-owned conversation annotations、archive 和 adapter-owned native-delete gate；会话域不提供软删除或恢复，原生删除失败不得修改 metadata，不得改写或通用 unlink 原生 transcript。（PromptHub metadata、archive 与 Codex adapter-owned native delete gate 已交付；其他 Agent 继续保持无删除能力。）
+- [x] `T-AGENT-137` 先实现 `TEST-AGENT-100` 红测，再扩展 AgentsHub-owned conversation annotations、archive 和 adapter-owned native-delete gate；会话域不提供软删除或恢复，原生删除失败不得修改 metadata，不得改写或通用 unlink 原生 transcript。（AgentsHub metadata、archive 与 Codex adapter-owned native delete gate 已交付；其他 Agent 继续保持无删除能力。）
 - [x] `T-AGENT-138` 先实现 `TEST-AGENT-101` 红测，再增加 main-owned native resume plan/apply IPC、preload contract 和 UI 主动作；执行时重新解析 session、Agent executable 和 project cwd，使用 typed args、`shell: false` 与稳定错误，不再把 Copy command 作为唯一恢复入口。
 - [ ] `T-AGENT-139` 先实现 `TEST-AGENT-102` 红测，再定义 target-Agent handoff capability matrix、full/recent/summary-only context planner、预算和 exact preview；默认不调用 AI，不暴露 hidden/tool/credential/path 数据。
 - [ ] `T-AGENT-140` 先实现 `TEST-AGENT-103` 红测，再实现 target-specific direct 与 launch-only apply adapters、临时 payload 生命周期、取消和部分失败补偿；不得通过 renderer 或 shell 拼接命令。（Claude/Codex macOS direct 与跨平台 launch-only 已交付，fallback 不写剪贴板；其余 target-specific direct adapter 和显式取消仍待实现。）
@@ -296,7 +296,7 @@ UI screen structure, interaction states, responsive behavior and component bound
 1. **Registry and shell:** complete Agent query, ordering, capability states and the shared UI shell first. All preset Agents must appear before any deep adapter is treated as complete.
 2. **Provider foundation:** land secure secret, reconciliation, backup/write/verify/rollback, then add provider adapters one platform at a time behind capability declarations.
 3. **Assets and config:** connect owning Skill/MCP/Rules/Plugin services and allowlisted config inventory without introducing duplicate state.
-4. **Conversation catalog:** land project association, PromptHub-owned CRUD and
+4. **Conversation catalog:** land project association, AgentsHub-owned CRUD and
    shared source indexing before replacing the per-Agent History projection.
 5. **Continuation and export:** land native resume execution, target capability
    matrix, handoff preview/apply, lineage and JSON/Markdown export before
@@ -363,7 +363,7 @@ Every batch must run its targeted failing tests first, then `pnpm typecheck`, af
 - [x] `T-AGENT-045` 实现 main 进程 `agent-secret-store.ts`：复用 cloud-auth safeStorage 模式、secret_ref 键控、0600/原子写、fail-closed，并完成 `TEST-AGENT-026` 的存储部分。
 - [x] `T-AGENT-046` 定义 Codex provider shared contract、`agent:providers:*` IPC channels 与 preload 方法。
 - [x] `T-AGENT-047` 实现 `agent-codex-provider-service.ts`：model_providers/profiles 增删改、默认 provider 切换、bearer token 投影、连通性测试（SSRF+脱敏），复用备份/原子写/verify/回滚管线并完成 `TEST-AGENT-025` 与 `TEST-AGENT-026`。
-- [x] `T-AGENT-048` 实现 Provider & Model tab 第三方 provider 区（列表/新增编辑对话框/删除守卫/设默认/测试）并完成 `TEST-AGENT-027`，补齐 7 locales；凭据编辑借鉴 CC Switch v3.18.0 的可用交互，但继续使用 PromptHub Profile + main-only safeStorage 边界，不复制上游组件或存储模型。
+- [x] `T-AGENT-048` 实现 Provider & Model tab 第三方 provider 区（列表/新增编辑对话框/删除守卫/设默认/测试）并完成 `TEST-AGENT-027`，补齐 7 locales；凭据编辑借鉴 CC Switch v3.18.0 的可用交互，但继续使用 AgentsHub Profile + main-only safeStorage 边界，不复制上游组件或存储模型。
 - [x] `T-AGENT-049` 全量回归与文档同步（implementation.md、追溯表勾选）。
 - [x] `T-AGENT-050` 重构 workspace 壳层：顶格布局（去页边距/max-width）、固定工具栏 + 内容区滚动、维护并入头部 ⋯ 菜单、概览资产格直达所属页签。
 - [x] `T-AGENT-051` 实现 Skills/MCP/Rules/Plugins 顶部直达页签（无通用 Assets 入口和二级导航）、配置文件/外观/用量/会话 tab 的顶格紧凑化，并完成 `TEST-AGENT-028` 对应部分。
@@ -393,7 +393,7 @@ distribution, not this transcript browsing surface.
 
 Registry、shell、allowlisted raw config、非敏感 model config 和只读 session 批次已进入实现。Kiro 已完成 `chat.defaultModel`、平台托管凭据、可见 Prompt/Assistant session 文本、macOS launch 和禁用 Power 直接分发的当前边界；多文件 steering 未伪装为单文件 Rules。Grok Build 已完成基于 `$GROK_HOME`/`~/.grok/config.toml` 公开合同的完整 Provider & Model adapter：支持三种直接协议、env-owned custom Provider、native session/inline auth 只读保留、main-only probe、加密备份、原子写、语义重读验证和失败回滚，不向 renderer 或 TOML 投影凭据。Amp 已校正为当前 `~/.config/amp` user root 和 Windows legacy fallback，并通过 owning MCP domain 管理 user/project settings 中的 literal `amp.mcpServers`；Provider、hosted threads/usage、raw Config 和 Plugin 文件系统安装没有被误报为 supported。Provider Profile 的 legacy secret 替换已按 DB-first compensation 顺序修复：清理旧 ref 失败时先恢复 Profile/mapping，再恢复 secret；若 DB 补偿失败则保留当前 Profile 仍引用的新 secret 并返回稳定 rollback error。Device-local session source/index schema、幂等迁移、full/incremental scan transaction、missing/parse-error 状态、annotation preservation、bounded query、取消 commit barrier 和 10,000 条规模回归已完成；它只保存 redacted metadata，不保存 transcript body。Claude/Gemini 已接入显式 opt-in 持久化索引，其余 verified adapter 继续使用有界 live reader，未被伪装为已持久化。Model config 仅更新平台原生默认模型字段，保留平台认证所有权；Claude、Codex、Gemini、Grok Build、Kimi Code、Kiro、OpenClaw、OpenCode、Qwen Code、Oh My Pi 的已验证 session 适配器只做有界读取、搜索和可用时的恢复命令。Windsurf 仅对 opt-in `~/.windsurf/transcripts/*.jsonl` 公开导出提供 partial、只读会话浏览，隐藏 code/tool/file payload，`resume` 保持为空，proprietary Cascade protobuf runtime 不解析。ChatGPT 仅是 `codex` 的展示身份，不改变会话根或 adapter。Kimi 已采用 `~/.kimi-code` current root，并对 `KIMI_CODE_HOME`、`KIMI_SHARE_DIR` 和 `~/.kimi` 提供兼容解析。Qwen Code 的 registry、官方图标、root、Skills、MCP、全局 Rules、Extensions、脱敏 model config 和 Sessions 已实现；Oh My Pi 使用 `~/.omp/agent`/`PI_CODING_AGENT_DIR`、`skills/`、`RULES.md`、`mcp.json`、项目 `.omp/mcp.json` 和有界 JSONL Sessions，`models.yml`/`config.yml` 的脱敏 model projection 也已实现。项目 SubAgent/Commands 专用管理、Kiro directory Rules/native Power import、Oh My Pi Usage/凭据/plugin installation、其余 adapter 的持久化索引资格和完整 Electron E2E 仍受各自后续门禁约束。Cursor Sessions 已在 `FR-AGENT-065` 中按 evidence-backed `agent-transcripts` 适配器收敛为 partial、只读；Antigravity CLI 已按当前 `.db` identity、cache 项目映射和 generated transcript projection 实现 partial History 与 `agy --conversation` 原生续接，legacy desktop `.pb` 和 SQLite protobuf body 仍明确排除。其余平台的完整 Provider Profile 切换、凭据投影、删除/清理与同步仍受后续安全、fixture、回滚和性能 gate 约束。
 
-- [x] `TEST-AGENT-119` PromptHub Provider 导入回归：覆盖全局 provider/model 关联、协议与平台兼容矩阵、图片模型过滤、无模型/无凭据、畸形与 stale source、主进程密钥复制、renderer/IPC 脱敏、取消零写入和 Agent 工作台可见状态。
+- [x] `TEST-AGENT-119` AgentsHub Provider 导入回归：覆盖全局 provider/model 关联、协议与平台兼容矩阵、图片模型过滤、无模型/无凭据、畸形与 stale source、主进程密钥复制、renderer/IPC 脱敏、取消零写入和 Agent 工作台可见状态。
 - [x] `T-AGENT-156` 按 `FR-AGENT-084` / `DES-AGENT-099` 接通全局供应商到独立 Agent Provider Profile 的脱敏列表与显式导入；复用既有 Profile、安全存储、激活预览和回滚链路，不建立共享可变记录。
 - [x] `TEST-AGENT-120` 覆盖 Hermes、Reasonix、NanoClaw、CoPaw 与 Qoder 当前格式的真实列表、正文搜索、完整 offset 分页、source-bound cursor 详情分页、超长消息、超大 JSONL 单行、损坏记录、schema/identity 不匹配、symlink、路径越界和隐藏 runtime/tool/reasoning 排除；验证 capability 精确区分 17 supported、7 partial 和 11 planned 平台。
 - [x] `T-AGENT-157` 按 `FR-AGENT-085` / `DES-AGENT-100` 接入五个 current-format 只读 reader；Qoder 只解析官方 transcript JSONL，QoderWork 在官方未公布 transcript 合同前继续 planned，不伪造原生命令续接。
@@ -425,11 +425,11 @@ Registry、shell、allowlisted raw config、非敏感 model config 和只读 ses
 ## Confirmed Unified Provider Design Follow-up
 
 - [x] `TEST-AGENT-136` 先复现 Claude/Pi Provider & Model 使用不同 sidebar、
-      toolbar、provider row 和 detail section，以及 Pi 缺少 PromptHub 导入入口；
+      toolbar、provider row 和 detail section，以及 Pi 缺少 AgentsHub 导入入口；
       覆盖共享布局、兼容/不兼容来源、main-only credential、IPC/preload 合同、
       duplicate 零写入和双文件失败回滚。
 - [x] `T-AGENT-182` 按 `FR-AGENT-095` / `DES-AGENT-113` 提取共享 Provider
-      workbench 视觉 primitives，并实现 PromptHub Provider 到 Pi 原生
+      workbench 视觉 primitives，并实现 AgentsHub Provider 到 Pi 原生
       `models.json` / `auth.json` 的有界、可回滚导入。
 - [x] `TEST-AGENT-137` 复现 Pi 工具栏缺少当前配置导入入口；覆盖双按钮顺序、
       确认与取消、已是自定义/未配置时禁用、main-owned 当前供应商解析、同 ID
@@ -483,7 +483,7 @@ Registry、shell、allowlisted raw config、非敏感 model config 和只读 ses
 
 ## Conversation Ordering And Native Title Follow-up
 
-- [x] `TEST-AGENT-180` 先复现状态筛选占用排序入口、已归档会话不可见、大小未知值顺序不稳定、当前软删除错误显示“恢复”，以及 Codex 忽略 `session_index.jsonl` 原生改名的问题；覆盖四种排序、未知值置后、分页追加重排、PromptHub 标题优先级、硬删除 metadata、无软删除/恢复合同、Codex latest-valid thread name、畸形/危险记录和 fallback。
+- [x] `TEST-AGENT-180` 先复现状态筛选占用排序入口、已归档会话不可见、大小未知值顺序不稳定、当前软删除错误显示“恢复”，以及 Codex 忽略 `session_index.jsonl` 原生改名的问题；覆盖四种排序、未知值置后、分页追加重排、AgentsHub 标题优先级、硬删除 metadata、无软删除/恢复合同、Codex latest-valid thread name、畸形/危险记录和 fallback。
 - [x] `T-AGENT-189` 按 `FR-AGENT-102` / `DES-AGENT-120` 将第二个会话选择器替换为已加载清单排序，以紧凑状态图标保留归档语义，移除会话软删除/恢复状态与 IPC，并把 Codex 原生 thread name 接入只读标题投影；完成七语言、component/adapter/helper 回归、typecheck、lint、build 与文档收敛。
 
 ## Latest Transcript And Row Context Actions Follow-up
@@ -507,7 +507,7 @@ Registry、shell、allowlisted raw config、非敏感 model config 和只读 ses
 - [x] `TEST-AGENT-186` 先复现 Grok Build Usage 仍为 planned、会员与周额度不可见以及历史行大小未知的问题；覆盖官方 auth host、畸形/超限/过期 credential、user/billing 成功与部分失败、周额度映射、plan 可读化、token 隔离和精确 `chat_history.jsonl` 字节数。
 - [x] `T-AGENT-195` 按 `FR-AGENT-108` / `DES-AGENT-126` 接入 Grok Build 官方 user/billing Usage adapter，并为 Grok history 投影精确 transcript 路径与大小；复用共享 quota UI、缓存、超时与 contained-file 边界，不新增 renderer 专用实现、schema、IPC 或原生写操作。
 - [x] `TEST-AGENT-187` 先复现 Claude/Gemini 等文件会话大小未知、索引投影丢失删除能力、非 Codex 删除全部返回 unsupported，以及共享数据库会话误用整库大小的风险；覆盖单文件、多文件、目录、原生 CLI、SQLite 行级删除、二次确认、路径逃逸/软链接/目标变化、部分失败与其他会话保持完整。
-- [x] `T-AGENT-196` 按 `FR-AGENT-110` / `DES-AGENT-127` 为所有已返回历史记录的 adapter 注册真实 footprint 与永久删除策略，统一 live/index capability，确保 main 重新解析、原生内容先删除、PromptHub metadata 后清理，并补齐受影响文档、单元、Electron E2E、类型、lint、构建与资源回收门禁。
+- [x] `T-AGENT-196` 按 `FR-AGENT-110` / `DES-AGENT-127` 为所有已返回历史记录的 adapter 注册真实 footprint 与永久删除策略，统一 live/index capability，确保 main 重新解析、原生内容先删除、AgentsHub metadata 后清理，并补齐受影响文档、单元、Electron E2E、类型、lint、构建与资源回收门禁。
 
 ## Missing Agent Rule Creation Follow-up
 
@@ -541,7 +541,7 @@ Registry、shell、allowlisted raw config、非敏感 model config 和只读 ses
 
 ## Provider Terminology And Native Ownership Follow-up
 
-- [x] `TEST-AGENT-194` 先复现共享 Provider 工作台和 Pi 目录仍暴露“导入当前配置/转为可编辑配置”，以及列表、表单、激活和删除界面泄漏 Profile/配置档案术语；覆盖原生配置只读、PromptHub 导入保留和七语言供应商文案。
+- [x] `TEST-AGENT-194` 先复现共享 Provider 工作台和 Pi 目录仍暴露“导入当前配置/转为可编辑配置”，以及列表、表单、激活和删除界面泄漏 Profile/配置档案术语；覆盖原生配置只读、AgentsHub 导入保留和七语言供应商文案。
 - [x] `T-AGENT-203` 按 `FR-AGENT-116` / `DES-AGENT-134` 移除 renderer 原生配置导入入口与弹窗，统一用户侧供应商术语；保留内部 Provider Profile 类型、存储、IPC 兼容名和官方还原流程，不新增迁移或持久化状态。
 
 ## Plugin Empty State And Download Proxy Authority Follow-up
@@ -551,12 +551,12 @@ Registry、shell、allowlisted raw config、非敏感 model config 和只读 ses
 
 ## Rich Provider Import Follow-up
 
-- [x] `TEST-AGENT-196` 先复现 PromptHub 供应商导入缺少供应商/模型图标、模型使用原生文字下拉、协议不可选择以及 main 静默固定协议的问题；覆盖 Codex/OpenCode/Pi 的双协议选择、Claude/Gemini/Qwen 的单协议约束、默认直连映射、篡改协议拒绝和暗色图标复用。
+- [x] `TEST-AGENT-196` 先复现 AgentsHub 供应商导入缺少供应商/模型图标、模型使用原生文字下拉、协议不可选择以及 main 静默固定协议的问题；覆盖 Codex/OpenCode/Pi 的双协议选择、Claude/Gemini/Qwen 的单协议约束、默认直连映射、篡改协议拒绝和暗色图标复用。
 - [x] `T-AGENT-205` 按 `FR-AGENT-118` / `DES-AGENT-136` 复用 Model Services 图标与共享 Select，扩展 source candidate/request 合同并由 main 按 source × Agent 交集验证所选协议；不得新增图标注册表、格式转换代理、无证据协议或存储迁移。
 
 ## Provider Sidebar Entry Follow-up
 
-- [x] `TEST-AGENT-197` 先复现新增供应商仍固定在侧栏底部、PromptHub 导入仍用数据库图标且供应商列表右键没有创建/导入入口的问题；覆盖共享 Profile 工作台、Pi 原生目录、顶部双加号、右键复用和 Web 不暴露本地导入。
+- [x] `TEST-AGENT-197` 先复现新增供应商仍固定在侧栏底部、AgentsHub 导入仍用数据库图标且供应商列表右键没有创建/导入入口的问题；覆盖共享 Profile 工作台、Pi 原生目录、顶部双加号、右键复用和 Web 不暴露本地导入。
 - [x] `T-AGENT-206` 按 `FR-AGENT-119` / `DES-AGENT-137` 提取共享供应商操作展示，将新增自定义供应商移到顶部并为列表增加同流程右键入口；不得复制创建/导入业务逻辑、新增 IPC、持久化状态或后台任务。
 
 ## Internal CLI Maintenance Boundary Follow-up

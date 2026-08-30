@@ -11,10 +11,10 @@
 
 ## Verification
 
-- `pnpm --filter @prompthub/desktop exec vitest run tests/integration/components/main-content-selection-restore.integration.test.tsx`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/stores/prompt-save-sync.test.ts tests/integration/components/main-content-selection-restore.integration.test.tsx tests/integration/components/main-content-inline-edit.integration.test.tsx`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/integration/components/main-content-selection-restore.integration.test.tsx`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/stores/prompt-save-sync.test.ts tests/integration/components/main-content-selection-restore.integration.test.tsx tests/integration/components/main-content-inline-edit.integration.test.tsx`
   - 结果：通过（11/11）
-- `pnpm --filter @prompthub/desktop lint`
+- `pnpm --filter @agentshub/desktop lint`
   - 结果：通过
 
 ## Synced Docs

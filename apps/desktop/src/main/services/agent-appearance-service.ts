@@ -8,7 +8,7 @@ import type {
   AgentDesktopThemeSummary,
   AgentPetSummary,
   UpdateAgentPetInput,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 const DEFAULT_MAX_PET_IMAGE_BYTES = 20 * 1024 * 1024;
 const SAFE_ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/;

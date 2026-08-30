@@ -34,25 +34,25 @@
 
 ## Remaining Delivery
 
-- Formal My MCP version history under PromptHub-owned data.
+- Formal My MCP version history under AgentsHub-owned data.
 - No persistent backup artifact for external Agent/project MCP projection.
 - Atomic projection, in-operation rollback, verification, and crash
   reconciliation.
 - Entry-level import/overwrite conflict handling.
-- Previewed and confirmed cleanup for legacy PromptHub sidecars.
+- Previewed and confirmed cleanup for legacy AgentsHub sidecars.
 
 ## Verification Status
 
 - Test-first evidence: the changed Desktop projection tests failed against the
   previous sidecar implementation before production code changed.
-- `pnpm --filter @prompthub/core exec vitest run
+- `pnpm --filter @agentshub/core exec vitest run
 tests/mcp-target-projection.test.ts --coverage
 --coverage.include=src/mcp-target-projection.ts --coverage.reporter=text`:
   9 tests passed; the changed projection helper reached 100% statements,
   branches, functions, and lines.
 - Focused Desktop MCP suite: 3 files and 52 tests passed.
-- `pnpm --filter @prompthub/core typecheck`: passed.
-- `pnpm --filter @prompthub/shared typecheck`: passed.
+- `pnpm --filter @agentshub/core typecheck`: passed.
+- `pnpm --filter @agentshub/shared typecheck`: passed.
 - Empty-placeholder and vault-degradation regression suite: 2 Core files and
   23 tests passed; 3 Desktop files and 25 tests passed.
 - Changed Core MCP coverage run: 23 tests passed; canonical migration reached

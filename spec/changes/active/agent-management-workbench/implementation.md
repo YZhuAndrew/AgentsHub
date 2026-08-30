@@ -134,14 +134,14 @@
 - Added `DES-AGENT-061` in `deep-link-designs.md` to define the first
   versioned `prompthub://import` slice.
 - The design adapts CC Switch's preview-and-confirm workflow but keeps parsing,
-  persistence, secure credential custody and activation inside PromptHub's
+  persistence, secure credential custody and activation inside AgentsHub's
   existing shared/Electron/Provider boundaries.
 - The first allowed object type is `provider-profile`. Existing Skill, MCP,
   Rule and Plugin domains remain rejected until their owning contracts expose
   an equivalent portable preview.
 - Literal credentials are rejected rather than accepted through an OS-visible
   URL. The deep link may declare `requiresSecret`; the user adds that secret
-  through PromptHub's existing secure form after import.
+  through AgentsHub's existing secure form after import.
 - No database, backup, native Agent configuration or credential contract
   changes in this batch. Implementation and `TEST-AGENT-079` are pending.
 
@@ -153,11 +153,11 @@
   contained no later stable tag at verification time.
 - CC Switch remains an approved Provider and credential workflow reference.
   Selective source-level reuse is allowed for a bounded component when its
-  provenance, license, ownership boundary and PromptHub tests are recorded.
+  provenance, license, ownership boundary and AgentsHub tests are recorded.
   Whole-repository copying and bundling the checkout into an application
   `public/` directory remain prohibited.
 - No CC Switch runtime source, dependency or asset was incorporated in this
-  documentation batch. Existing PromptHub Profile, `safeStorage`, DB, IPC and
+  documentation batch. Existing AgentsHub Profile, `safeStorage`, DB, IPC and
   activation services remain the implementation source of truth.
 
 ## Provider endpoint credential exclusion (2026-07-29)
@@ -297,10 +297,10 @@
   `SkillStore.tsx` (1,536), `SkillStoreDetail.tsx` (1,536) and
   `agent-provider-profile-workbench.test.tsx` (1,512).
 - A regression run exposed that the first descriptor resolver path initialized
-  the configured PromptHub database through an unrelated platform-context
+  the configured AgentsHub database through an unrelated platform-context
   dependency. The resolver now constructs the verified Claude/Gemini session
   descriptor directly from the current home and an absolute Claude override,
-  performs no PromptHub database access and returns `null` for unsupported
+  performs no AgentsHub database access and returns `null` for unsupported
   persistent indexes. Both the live database and the automatically created
   pre-migration recovery copy passed SQLite integrity checks; the recovery copy
   was preserved rather than deleted or used to overwrite current user data.
@@ -330,14 +330,14 @@
 - 为 Claude Code、Codex CLI、Gemini CLI、OpenCode、Cline、Kimi、Reasonix、Augment、ZCode、Grok Build、CodeBuddy 和 WorkBuddy 接入已验证的用户级配置文件声明。
 - 新增 `agent:*` main/preload IPC 域；main process 解析 Agent root，拒绝绝对路径、盘符、空字节、`..` 和未声明文件，并复用现有 realpath/symlink 受控文件 IO。
 - 复用 `SkillFileEditor` 的受限模式：支持读取、编辑和保存允许的文本配置，允许保存缺失的声明文件；隐藏任意新建、重命名、删除和目录操作，不触发 Skill WebDAV 保存同步。
-- Config Files 页提供已有 shell path action 的“打开 Agent 文件夹”入口；本批不创建 PromptHub 配置快照、版本或恢复记录。
+- Config Files 页提供已有 shell path action 的“打开 Agent 文件夹”入口；本批不创建 AgentsHub 配置快照、版本或恢复记录。
 - Electron E2E 使用隔离临时 HOME 和无敏感信息 fixture，避免测试或截图读取开发机真实 Agent 配置。
 - 新增 Claude、Codex、Gemini、OpenCode、OpenClaw 非敏感模型配置 adapter：结构化读取平台原生配置，只更新模型相关字段，保存前建立本地备份，写后重新解析验证；Codex 明示 TOML 注释/排版可能变化。
 - Provider 状态只返回供应商、脱敏 endpoint、模型和凭据 readiness；endpoint 会移除 user info、query 和 fragment，API key/token 不进入 renderer、日志或普通配置快照。
 - 新增 Claude、Gemini、OpenCode 只读 session adapter：Claude/Gemini 使用限定根目录、文件数、metadata/detail bytes 和 entry bytes 的容错文件读取；OpenCode 使用 `session list --format json` 与 `export --sanitize`，不递归扫描其数据目录。
 - Sessions 页支持本地列表、搜索、按需 transcript、截断提示和恢复命令复制；不编辑 transcript，不提供通用 raw-file 删除。
 - Provider & Model 和 Sessions 按 capability 启用，其他平台继续显示但对应 tab 置灰，不把“平台可见”与“深度管理已实现”混为一谈。
-- 将 Kimi 平台从旧版 `kimi-cli` 假设升级到独立 Kimi Code：保持稳定 `kimi` identity，默认根目录改为 `~/.kimi-code`，并按 PromptHub override、`KIMI_CODE_HOME`、current default、`KIMI_SHARE_DIR`、legacy `~/.kimi` 的优先级兼容已有安装。
+- 将 Kimi 平台从旧版 `kimi-cli` 假设升级到独立 Kimi Code：保持稳定 `kimi` identity，默认根目录改为 `~/.kimi-code`，并按 AgentsHub override、`KIMI_CODE_HOME`、current default、`KIMI_SHARE_DIR`、legacy `~/.kimi` 的优先级兼容已有安装。
 - Kimi Config Files 现声明 `config.toml`、`tui.toml`、`mcp.json`，资产根声明 `skills/`、`plugins/` 和 `AGENTS.md`；renderer 使用 main process 返回的已解析根目录，避免检测、资产和配置页面各自推断路径。
 - 新增 Kimi TOML model adapter：只读取/更新 `default_model` 及其非敏感 provider 元数据，过滤 key/token，使用备份、原子写入、重新解析和 `kimi doctor config <path>` 验证；验证失败自动恢复原文件。
 - 新增独立 Kimi session adapter：从追加式 `session_index.jsonl` 的有界尾部读取最新索引，按上限读取 `sessions/<id>/state.json` 与 `agents/main/wire.jsonl`，识别官方 wire event，隔离畸形行并拒绝路径/realpath/软链接越界。会话正文只读，恢复命令为 `kimi --session <id>`。
@@ -348,7 +348,7 @@
 - Pet service 直接管理 resolved Codex root 下的 `pets/<id>`，只接受受控 `pet.json` 与 PNG/WebP spritesheet；扫描、预览、原子导入、导出和确认删除均拒绝路径穿越、软链接、畸形或超限输入，不复制到 SQLite、backup 或 sync。
 - Pet 卡片不再把整张 spritesheet 当普通图片显示；renderer 根据清单版本按 v1 `8x9`、v2 `8x11` 合同裁切首行，以 Codex 的六帧 idle 节奏循环播放。系统启用 reduced motion 时固定在首帧，不额外生成或持久化 GIF 副本。
 - 内置 `codex` 的默认用户可见名称统一为 `Codex`，移除 `CLI` 后缀；设置页新增 Codex/ChatGPT 名称与图标两组独立选择及实时预览。稳定平台 id、`~/.codex`、provider、session、asset、appearance 与 IPC 合同保持不变。
-- ChatGPT 图标不再复用通用 OpenAI provider 标识；改为打包本机 ChatGPT.app `Assets.car` 中完整的 1024x1024 Aqua / Dark Aqua Blossom 资源，并由 PromptHub 当前主题切换，运行时不读取外部应用包。
+- ChatGPT 图标不再复用通用 OpenAI provider 标识；改为打包本机 ChatGPT.app `Assets.car` 中完整的 1024x1024 Aqua / Dark Aqua Blossom 资源，并由 AgentsHub 当前主题切换，运行时不读取外部应用包。
 - Codex/ChatGPT 名称与图标分段控件采用实色主色背景、主色描边、对比文字和显式勾选标记，选中状态不再依赖难以分辨的浅阴影；保留 `aria-pressed` 与键盘焦点状态。
 - `agentIdentityPreferences.codex` 作为非敏感展示设置进入 Zustand 持久化和既有 settings snapshot；hydrate 对名称和图标逐字段执行 `codex | chatgpt` 白名单规范化，拒绝任意路径、data URL 或远程图标。Managed Agent 投影在排序、搜索和 list/detail 渲染前统一解析名称和图标，并在设置变更后即时刷新内存投影。
 - 为避免继续扩张超长设置文件，将原有 GitHub Token 设置区等价抽到 `GithubTokenSettings.tsx`；`SkillSettings.tsx` 从 1565 行降至 1488 行，既有交互回归保持通过。
@@ -356,7 +356,7 @@
 - 依据 Google 2026-05-19 官方迁移公告修正产品生命周期：Antigravity CLI (`agy`) 与 Antigravity 2.0 是普通用户当前入口；Gemini CLI 自 2026-06-18 起停止服务 Free、Google AI Pro 和 Ultra 用户，仅保留企业、Google Cloud 和付费 API Key 支持。
 - 将 `antigravity` 标记为 current 并排在 `gemini` 前；内置显示名统一为 `Antigravity` 与 `Gemini`，不携带 `CLI` 后缀；`gemini` 标记为 enterprise-legacy 并指向 Antigravity，在详情中显示 7 locales 的迁移提示，但不在列表或标题旁重复显示兼容标签；同时保留原 id、路径和 adapter，避免破坏企业用户与既有资产。
 - 将 Antigravity 管理根从桌面运行态 `~/.gemini/antigravity` 修正为官方共享定制根 `~/.gemini/config`，声明 `skills/`、`mcp_config.json`、`plugins/` 和共享 `~/.gemini/GEMINI.md`；CLI/桌面会话、缓存、凭据、更新器和 artifact 继续由产品运行时拥有。
-- 完成 Qwen Code 第一批实现：以独立 built-in id `qwen` 接入平台 registry 和官方图标；按 `PromptHub override -> QWEN_HOME -> ~/.qwen` 解析配置根，并保持 `QWEN_RUNTIME_DIR` 仅用于会话运行态。Skills 同时发现原生 `<root>/skills` 与只读兼容 `~/.agents/skills`，MCP 支持用户/项目 `settings.json` 的 `mcpServers`，Rules 支持全局 `QWEN.md`，Extensions 按父 bundle 发现，Provider/Model 只投影脱敏字段，Sessions 使用有界原生 CLI 列表和受控 JSONL 读取。原始 `settings.json` 不进入 Config Files 编辑器，Usage 保持 planned；项目 SubAgent/Commands 专用工作区和完整 Electron E2E 仍属于 `TEST-AGENT-036` 后续门禁。
+- 完成 Qwen Code 第一批实现：以独立 built-in id `qwen` 接入平台 registry 和官方图标；按 `AgentsHub override -> QWEN_HOME -> ~/.qwen` 解析配置根，并保持 `QWEN_RUNTIME_DIR` 仅用于会话运行态。Skills 同时发现原生 `<root>/skills` 与只读兼容 `~/.agents/skills`，MCP 支持用户/项目 `settings.json` 的 `mcpServers`，Rules 支持全局 `QWEN.md`，Extensions 按父 bundle 发现，Provider/Model 只投影脱敏字段，Sessions 使用有界原生 CLI 列表和受控 JSONL 读取。原始 `settings.json` 不进入 Config Files 编辑器，Usage 保持 planned；项目 SubAgent/Commands 专用工作区和完整 Electron E2E 仍属于 `TEST-AGENT-036` 后续门禁。
 - 完成 Oh My Pi (#187) 第一批实现：以独立 built-in id `oh-my-pi` 接入平台 registry，默认根为 `~/.omp/agent`，并支持 `PI_CODING_AGENT_DIR`；声明 `skills/`、`RULES.md`、`mcp.json`、项目 `.omp/mcp.json`、兄弟 `../plugins` 和 allowlisted config files。MCP 使用原生 `mcpServers` JSON key。新增有界只读 JSONL session adapter：只扫描 `<root>/sessions` 下一层的项目 transcript，读取标题、cwd、模型和可见 user/assistant/tool 记录，统计畸形行，拒绝嵌套 subagent、软链接和不安全 id，并提供 `omp --resume <id>` 元数据。Provider/Usage、凭据、插件安装和 profile/XDG 扩展保持 planned，不写入或同步 Oh My Pi transcript。
 - Agent 详情头部 ⋯ 菜单的“打开 Agent 设置”改为工作台内“编辑 Agent”弹窗，不再切换到应用设置页。弹窗复用 `BuiltinAgentEditor` 与现有 settings actions：内置 Agent 编辑 root/Skills/MCP/Rules/Agents/Config/可用 Plugin 路径及 Codex 身份，自定义 Agent 同时编辑名称和启用状态；Reset 只重置草稿，Save 后沿原同步链路刷新 managed Agent projection。
 - 移除 Agent 详情头部重复的“管理 Skills”主按钮；右上角仅保留启动 Agent、刷新和更多操作，Skills 统一从 Overview 卡片或顶部 Skills 页签进入。
@@ -384,7 +384,7 @@
 ## Product Decisions Recorded
 
 - Confirmed: built-in/custom Agent platforms are the first-class managed objects.
-- Confirmed: the product aims to cover most CC Switch core capabilities while preserving PromptHub asset-management strengths.
+- Confirmed: the product aims to cover most CC Switch core capabilities while preserving AgentsHub asset-management strengths.
 - Confirmed: every enabled preset Agent is shown; disabled Agents are hidden, while common, detected, configured, and pinned Agents are prioritized and deep adapters expand independently.
 - Recommended, pending confirmation: proxy/failover and OAuth capabilities use separate changes.
 - Recommended, pending confirmation: Agent Profile/Persona is deferred beyond the first delivery.
@@ -399,9 +399,9 @@
 
 - Qwen Code first-class Agent batch (2026-07-22, `FR-AGENT-029`, `DES-AGENT-025`, partial `TEST-AGENT-036`, `T-AGENT-063` in progress):
   - Registry/path: distinct `qwen` identity, official 512x512 icon, default ordering, `QWEN_HOME` override including the documented relative-to-CWD behavior, and strict separation from `QWEN_RUNTIME_DIR`.
-  - Assets: complete-package native Skill discovery under `<root>/skills`, read-only compatibility discovery under `~/.agents/skills`, user/project MCP presets, global Qwen rule, and extension parent-bundle inventory. Compatibility Skills can be imported into PromptHub but cannot be uninstalled through the native Qwen target action.
+  - Assets: complete-package native Skill discovery under `<root>/skills`, read-only compatibility discovery under `~/.agents/skills`, user/project MCP presets, global Qwen rule, and extension parent-bundle inventory. Compatibility Skills can be imported into AgentsHub but cannot be uninstalled through the native Qwen target action.
   - Provider/session: structured model inspection and updates preserve unrelated JSON while excluding raw secret-bearing settings from renderer file editing; session listing uses `qwen sessions list --json --limit`, bounds output, isolates malformed rows, validates transcript realpaths, and emits the native `qwen --resume <id>` command.
-  - Persistence: Qwen runtime sessions, transcripts, logs, memory, todos, tokens, and auth caches remain platform-owned and are not added to PromptHub database backup/sync payloads.
+  - Persistence: Qwen runtime sessions, transcripts, logs, memory, todos, tokens, and auth caches remain platform-owned and are not added to AgentsHub database backup/sync payloads.
   - Verification so far: affected Qwen registry/path/model/session/Skill/MCP/Rules/Plugin/icon/UI/backup suites passed (15 files / 258 tests); desktop, shared, and core typechecks passed; seven-locale regression passed (5 files / 36 tests); scoped ESLint, Spec governance/index checks, changed-file formatting, and the desktop production build passed. The build retains only existing chunk-size and mixed static/dynamic import warnings. The file-size gate now reports only the unchanged vendored Dream Skin `injector.mjs` at 1,822 lines; `skill-installer.ts` is 1,431 lines and the database-backup test was reduced to exactly 1,500 lines. Full `TEST-AGENT-036` Electron E2E and the full desktop suite remain pending and are not claimed as complete.
 
 - Oh My Pi first-class Agent batch (2026-07-25, issue #187, `FR-AGENT-033`, `DES-AGENT-029`, `TEST-AGENT-042`, `T-AGENT-071`):
@@ -413,7 +413,7 @@
   - Model projection reads the preferred `config.yml` or `config.yaml` fallback and the optional `models.yml` catalog from the resolved `~/.omp/agent` root. It returns only the selected `provider/model`, allowlisted model selectors, sanitized `baseUrl`, and presence-only credential readiness; API keys, headers, OAuth data, model metadata, and unknown fields never cross the IPC contract.
   - Updating a model changes only `modelRoles.default`, preserves unrelated YAML/comments as supported by the YAML document writer, creates the existing per-Agent backup, uses atomic replacement, re-reads and verifies, and restores the exact original bytes if verification fails. Secret-bearing `models.yml` remains excluded from the raw Config Files editor; credentials, provider activation, usage/quota, and plugin package installation remain out of scope.
   - Verification: focused model/platform/managed-Agent regression passed (3 files / 31 tests), including missing/config.yaml fallback, malformed and oversized YAML, secret redaction, endpoint sanitization, backup, unknown-field/comment preservation, missing-file creation, invalid selector bounds, credential readiness, and rollback when the provider catalog is invalid. The full desktop unit suite passed (407 files / 3,778 tests); desktop, core, and shared typechecks, scoped desktop ESLint, spec governance, file-size checks, `git diff --check`, and the desktop production build passed. Focused whole-module V8 coverage reached 94.68% statements, 85.29% branches, 100% functions, and 94.68% lines; every added Oh My Pi decision branch is exercised, while untouched legacy Codex/Kimi/JSON recovery branches keep the whole legacy module below the repository-wide 100% branch target. The build retains only the existing chunk-size and mixed static/dynamic import warnings.
-  - Evidence re-audit (2026-07-28): upstream revision `cc00ab161b2721e50d8a96a0dc9552abfd258b8b` confirms that native stored API keys/OAuth accounts and broker snapshots are owned by Oh My Pi through `<root>/agent.db`, with additional runtime/environment resolution. The capability therefore remains accurately `partial`: PromptHub supports verified non-secret model selection, but does not read or mutate `agent.db`, migrate native credentials, or claim full Profile endpoint/credential activation. Public contracts were reused as evidence; no upstream source was copied or vendored.
+  - Evidence re-audit (2026-07-28): upstream revision `cc00ab161b2721e50d8a96a0dc9552abfd258b8b` confirms that native stored API keys/OAuth accounts and broker snapshots are owned by Oh My Pi through `<root>/agent.db`, with additional runtime/environment resolution. The capability therefore remains accurately `partial`: AgentsHub supports verified non-secret model selection, but does not read or mutate `agent.db`, migrate native credentials, or claim full Profile endpoint/credential activation. Public contracts were reused as evidence; no upstream source was copied or vendored.
 
 - Skill asset cards batch (2026-07-22, `FR-AGENT-028`, `DES-AGENT-024`, `TEST-AGENT-034`, `T-AGENT-060`):
   - Renderer-only change: the direct Skills tab renders `AgentSkillAssetPanel` through `AgentAssetsWorkspace` — a toolbar (domain title, search, all/managed/unmanaged/copy/symlink filter chips, refresh, and an "Install My Skill" primary action) above a responsive card grid; direct MCP, Rules, and Plugins tabs keep the compact row inventory.
@@ -428,10 +428,10 @@
   - Renderer: `AgentUsageBanner` renders windows as rings and quotas as progress bars (used/total/unit, remaining thresholds), caps model-quota lists with a "+N more" summary, and localizes known metric ids; usage capability flips to supported for `kimi`, `antigravity`, `gemini`, `copilot`.
   - Tests: 45 new adapter tests (`TEST-AGENT-032`), banner/managed-agents suites migrated plus new polymorphic cases (`TEST-AGENT-033`); main suite 110 files/1578 tests green; three pre-existing failures caused by a parallel PlatformIcon change were fixed by making the codex-icon assertions cardinality-tolerant; i18n regression, ESLint, and `tsc --noEmit` green; full desktop suite green (405 files / 3734 tests).
   - Contract migration fix (2026-07-21): `readCachedQuota` now rejects cached entries without a `metrics` array (written by the pre-polymorphic contract) and the banner guards `Array.isArray(quota.metrics)`, fixing a white-screen crash on launch for users with old-format usage caches; regression test seeds an old-format cache entry; full desktop suite green (405 files / 3735 tests).
-  - Adapter follow-up fixes (2026-07-21): the Antigravity adapter falls back to the shared `~/.gemini/oauth_creds.json` for Antigravity 2.0 installs (the 1.x token file no longer exists there); guided-state copy (`noCredentials`/`expired`) is agent-aware via `{{agent}}` interpolation across all seven locales instead of hardcoding Claude Code. Known limitation recorded: Gemini CLI and Kimi legacy credential fallbacks use short-lived access tokens, and PromptHub does not refresh those provider tokens itself. Full desktop suite green (405 files / 3739 tests).
+  - Adapter follow-up fixes (2026-07-21): the Antigravity adapter falls back to the shared `~/.gemini/oauth_creds.json` for Antigravity 2.0 installs (the 1.x token file no longer exists there); guided-state copy (`noCredentials`/`expired`) is agent-aware via `{{agent}}` interpolation across all seven locales instead of hardcoding Claude Code. Known limitation recorded: Gemini CLI and Kimi legacy credential fallbacks use short-lived access tokens, and AgentsHub does not refresh those provider tokens itself. Full desktop suite green (405 files / 3739 tests).
   - Antigravity desktop-session correction (2026-07-22, `TEST-AGENT-035`, `T-AGENT-061`): quota discovery now prefers the running Antigravity language server's authenticated loopback `GetUserStatus` response, maps monthly prompt credits and per-model quota buckets, and reports the current tier without exporting or refreshing OAuth credentials. Process discovery requires an Antigravity marker, a bounded CSRF argument, and loopback-only listening ports; requests use fixed time and response-size limits, and secrets never enter IPC, logs, or error payloads. A stale Keychain access token with a refresh token is treated as a renewable desktop session rather than a logout, so a stopped app reports `antigravity-not-running` instead of the misleading `expired` state. Real-machine verification returned `Google AI Pro`, one prompt-credit metric, and eleven model quota metrics; the temporary Antigravity instance used for verification was then stopped. Focused usage regression passed (6 files / 147 tests), together with scoped ESLint, `pnpm typecheck`, `pnpm build`, and the full desktop suite (406 files / 3762 tests).
   - Antigravity grouped-quota and launch follow-up (2026-07-22, `TEST-AGENT-037`, `T-AGENT-065`): the live adapter now combines `GetUserStatus` with the language server's `RetrieveUserQuotaSummary`, producing four window metrics (Gemini weekly/5h and Claude/GPT weekly/5h) plus one monthly prompt-credit total. The renderer shows every reset window as a remaining-quota ring and reserves progress bars for metrics with numeric used/total values. The header and Antigravity guidance can open or focus declared desktop apps through a main-process platform allowlist; no renderer path or shell string crosses IPC. Current-machine read-only verification while the user's Antigravity instance remained running returned `Google AI Pro` and exactly the expected one total plus four windows. Focused regression passed (7 files / 144 tests), the 7-locale regression passed (5 files / 36 tests), and scoped ESLint, `pnpm typecheck`, `pnpm build`, and `git diff --check` passed. The full desktop run completed with 3768/3777 tests passing; its nine failures are confined to the concurrently added but not yet implemented Qwen registry/model/session/icon/MCP expectations tracked by `TEST-AGENT-036`, so they are not masked or reclassified as part of this follow-up.
-  - Antigravity background-quota correction (2026-07-22, `TEST-AGENT-041`, `T-AGENT-070`): closing the Antigravity desktop window no longer blocks current quota. On macOS, when no trusted running language service is found, PromptHub starts the installed application's allowlisted native helper with fixed arguments, the sanitized installed app version, telemetry and the built-in Chrome DevTools MCP disabled, a reserved HTTP loopback port and an ephemeral CSRF token; it retries only bounded startup-readiness failures, requests grouped quota before optional account status, and always terminates the helper with a bounded `SIGTERM`/`SIGKILL` sequence. No OAuth client credential is copied or refreshed by PromptHub. A production-function probe with Antigravity 2.3.1 stopped returned `Google AI Pro`, one monthly-credit total and four weekly/five-hour windows in 10.6 seconds; the temporary helper was then confirmed absent from the process list. Focused regression passed (2 files / 67 tests), covering process-discovery fallbacks, path allowlisting, dynamic versioning, HTTP/gRPC port separation, bounded readiness retry, optional status, failure cleanup and force termination.
+  - Antigravity background-quota correction (2026-07-22, `TEST-AGENT-041`, `T-AGENT-070`): closing the Antigravity desktop window no longer blocks current quota. On macOS, when no trusted running language service is found, AgentsHub starts the installed application's allowlisted native helper with fixed arguments, the sanitized installed app version, telemetry and the built-in Chrome DevTools MCP disabled, a reserved HTTP loopback port and an ephemeral CSRF token; it retries only bounded startup-readiness failures, requests grouped quota before optional account status, and always terminates the helper with a bounded `SIGTERM`/`SIGKILL` sequence. No OAuth client credential is copied or refreshed by AgentsHub. A production-function probe with Antigravity 2.3.1 stopped returned `Google AI Pro`, one monthly-credit total and four weekly/five-hour windows in 10.6 seconds; the temporary helper was then confirmed absent from the process list. Focused regression passed (2 files / 67 tests), covering process-discovery fallbacks, path allowlisting, dynamic versioning, HTTP/gRPC port separation, bounded readiness retry, optional status, failure cleanup and force termination.
 
 - Agent sidebar visibility polish (2026-07-21): removed status/sort selectors, filtered disabled built-in platforms at the shared managed-Agent projection, refreshed an already-loaded workspace after Agent settings mutations, aligned the row pin action at the centered right edge, and removed the decorative frame around the selected Agent icon. Test-first regressions cover search-only chrome, disabled projection, selected-Agent fallback, pin placement, frameless identity rendering, and settings-triggered refresh. Targeted suites passed (3 files / 41 tests), `pnpm typecheck`, scoped ESLint, `pnpm build`, browser screenshot inspection at the existing Vite server, and the full desktop suite passed (404 files / 3683 tests). The browser-only preview has no Electron platform API and therefore verified the sidebar structure/empty state; populated rows are covered by component tests.
 - Agent row spacing follow-up (2026-07-21): moved the centered pin action from `right-7` to `right-2` and made the 64px detail identity slot frameless while preserving its stable dimensions. The focused Agent workspace suite passed (1 file / 18 tests), scoped ESLint passed, and `pnpm build` passed. `pnpm typecheck` was attempted but is currently blocked by concurrent Agent usage work whose production code references shared `AgentUsageWindow`, `fiveHour`, `sevenDay`, and `sevenDayOpus` fields that are not yet present in the shared contract.
@@ -525,11 +525,11 @@
   - Google platform registry regression: superseded by the 2026-07-21 lifecycle correction below; the earlier assertion incorrectly treated ongoing enterprise releases as general consumer availability.
   - Google lifecycle correction (2026-07-21): tests cover Antigravity-first ordering, suffix-free `Antigravity` / `Gemini` display names, `current` / `enterprise-legacy` projection, replacement metadata, preserved Gemini paths and adapters, the consumer cutoff notice with enterprise/paid API exceptions, and all seven locales.
     - `pnpm exec vitest run tests/unit/services/managed-agents.test.ts tests/unit/renderer/agent-root-paths.test.ts --reporter=dot`: passed, 2 files / 26 tests.
-    - `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/agents-workspace.test.tsx --reporter=dot`: passed, 1 file / 14 tests; existing async overview cells still emit React `act(...)` warnings.
-    - `pnpm --filter @prompthub/shared typecheck` and `pnpm --filter @prompthub/desktop typecheck`: passed.
+    - `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/agents-workspace.test.tsx --reporter=dot`: passed, 1 file / 14 tests; existing async overview cells still emit React `act(...)` warnings.
+    - `pnpm --filter @agentshub/shared typecheck` and `pnpm --filter @agentshub/desktop typecheck`: passed.
     - Seven-locale JSON parse and i18n hardcode/init regression (2 files / 5 tests): passed.
     - Targeted ESLint, changed-file Prettier, `pnpm spec:test`, `pnpm spec:index:check`, `git diff --check`, and the desktop production build: passed.
-  - `pnpm --filter @prompthub/shared typecheck` and `pnpm --dir apps/desktop typecheck`: passed.
+  - `pnpm --filter @agentshub/shared typecheck` and `pnpm --dir apps/desktop typecheck`: passed.
   - `pnpm spec:index:check`: passed.
   - `pnpm lint:file-size`
   - Result: the new Kimi session module is 355 lines and all changed production files remain below policy limits. The repository-wide command remains blocked by the pre-existing 1511-line `apps/desktop/tests/unit/services/database-backup.test.ts`; targeted ESLint for this change passed.
@@ -543,7 +543,7 @@
   - Removed duplicate trace ids by retaining quota as `FR-AGENT-027` / `DES-AGENT-023`, retaining Provider UI as `TEST-AGENT-027`, and moving Codex presentation identity to `FR-AGENT-035` / `DES-AGENT-031` / `TEST-AGENT-044`.
   - Rebuilt the traceability table with explicit full ids. A definition/trace audit reported zero duplicate definitions and zero unreferenced FR/NFR, DES, TEST, or T ids.
   - Added a shared 31-platform capability inventory and renderer projection. The focused red test failed before the module existed; after implementation, 2 files / 19 tests passed.
-  - `@prompthub/shared` and desktop typechecks passed. Desktop affected lint passed; shared affected lint passed with the desktop flat config explicitly selected. `pnpm spec:test`, `pnpm spec:index:check`, and the file-size gate passed.
+  - `@agentshub/shared` and desktop typechecks passed. Desktop affected lint passed; shared affected lint passed with the desktop flat config explicitly selected. `pnpm spec:test`, `pnpm spec:index:check`, and the file-size gate passed.
   - Full desktop, integration, E2E, and release-quick suites were not run for this documentation/contract batch; they remain required at the later delivery and convergence gates.
 
 - Provider Profile persistence foundation (2026-07-28, `FR-AGENT-003` to `FR-AGENT-006`, `DES-AGENT-004`, `TEST-AGENT-003`, `T-AGENT-074`; partial `T-AGENT-012`):
@@ -557,7 +557,7 @@
 - Provider adapter registry and three-way reconciliation foundation (2026-07-28, `FR-AGENT-003` to `FR-AGENT-007`, `DES-AGENT-005`, `DES-AGENT-006`, `TEST-AGENT-006`, `T-AGENT-075`; partial `T-AGENT-011` and `T-AGENT-013`):
   - Added shared serializable provider comparable-state, desired-state, field-decision, activation-plan, adapter-context, import-preview, apply-receipt, verification, and rollback-result contracts. Secret values are not part of these contracts.
   - Added a capability-oriented core registry whose provider adapter is optional. It rejects duplicate platform registrations, platform-id mismatches, and blank adapter versions while retaining explicit empty registrations without inventing support.
-  - Added pure field-level three-way reconciliation across baseline, native current state, and desired PromptHub state. It distinguishes preserve, apply, backfill, external modification, conflict, unsupported fields, and blocked prerequisites; decisions are stable-sorted and input objects remain unchanged.
+  - Added pure field-level three-way reconciliation across baseline, native current state, and desired AgentsHub state. It distinguishes preserve, apply, backfill, external modification, conflict, unsupported fields, and blocked prerequisites; decisions are stable-sorted and input objects remain unchanged.
   - The failing regression initially reported six failures because the registry and reconciliation modules did not exist. The completed focused suite passed 7 tests, and focused V8 coverage reached 100% statements, branches, functions, and lines for `packages/core/src/agent-management`.
   - The full core suite passed 11 files / 76 tests; the full desktop suite passed 416 files / 3,830 tests. Core, shared, and desktop typechecks, affected lint, Spec governance/index checks, formatting, `git diff --check`, and the file-size gate passed.
   - Native filesystem apply/verify/rollback implementations, Provider Profile IPC, unified Agent query, asset aggregation, and concrete platform adapter registration are not claimed by this batch. Existing expected failure-injection logs and React `act(...)` warnings remain visible in the desktop suite but did not fail it.
@@ -619,15 +619,15 @@
   - Updated the existing sibling source checkout
     `/Users/lingxiaotian/Programs/public/cc-switch` to stable tag `v3.18.0`,
     commit `606e7bbe75db7f8285f7a3be006fac22b5d22796`; the checkout is clean and
-    intentionally remains outside PromptHub build-facing `public/`
+    intentionally remains outside AgentsHub build-facing `public/`
     directories.
   - Audited the MIT license plus Provider SQLite schema, explicit import
     commands, Provider service/live projection and Codex atomic-write/restore
-    paths. PromptHub will reuse the consent/import/switch/rollback workflow
+    paths. AgentsHub will reuse the consent/import/switch/rollback workflow
     while retaining safeStorage-based main-only credential custody; CC
     Switch's credential-bearing SQLite `settings_config` is not adopted.
   - Recorded the user-confirmed source-of-truth migration: unified Profile DB
-    is the PromptHub management owner, native config is the runtime projection,
+    is the AgentsHub management owner, native config is the runtime projection,
     and legacy `codex-provider:*` custody is migrated only after a redacted
     review and explicit consent with batch compensation.
   - The audit itself changed no production code or user data. The subsequent
@@ -638,7 +638,7 @@
 - Codex legacy Provider credential migration batch (2026-07-28;
   `FR-AGENT-024`, `DES-AGENT-020`, partial `TEST-AGENT-049` and
   `T-AGENT-084`):
-  - Added a main-only source inspection service for legacy PromptHub-managed,
+  - Added a main-only source inspection service for legacy AgentsHub-managed,
     environment-variable and native-inline Codex credentials. The renderer
     receives a redacted preview with readiness state and native-file digest,
     never credential values or secret references.
@@ -777,7 +777,7 @@
   - Unified Profiles support direct Anthropic and Anthropic-compatible
     gateways with an explicit `ANTHROPIC_API_KEY` or
     `ANTHROPIC_AUTH_TOKEN` credential kind. The secret is resolved only in
-    main. Platform-native Claude authentication removes PromptHub-managed
+    main. Platform-native Claude authentication removes AgentsHub-managed
     direct-provider env keys and never reads or rewrites Claude-owned
     `.credentials.json`. Bedrock, Vertex and Foundry imports remain read-only.
   - Added bounded native Anthropic `/v1/models` and `/v1/messages` SSE probes
@@ -803,7 +803,7 @@
   (2026-07-28; `FR-AGENT-011`, `DES-AGENT-009`,
   `TEST-AGENT-050`, `T-AGENT-019`):
   - Verified the public `google-gemini/gemini-cli` implementation at commit
-    `bef6119500b0238ad84f6396d2a6cabda9991554`. PromptHub uses the documented
+    `bef6119500b0238ad84f6396d2a6cabda9991554`. AgentsHub uses the documented
     `settings.json`, `.env`, auth-type and Gemini API contracts as evidence; no
     upstream source is copied or vendored.
   - Added a complete two-file adapter for inspect/import/plan/apply/verify/
@@ -815,7 +815,7 @@
   - Paid API profiles use the main-only `GEMINI_API_KEY` secret and native
     `/v1beta/models` plus `streamGenerateContent` probes. OAuth personal,
     Vertex AI, compute ADC, Cloud Shell and gateway authentication stay
-    platform-owned: PromptHub preserves those modes and neither borrows nor
+    platform-owned: AgentsHub preserves those modes and neither borrows nor
     tests their credentials.
   - The unified Profile form now defaults Gemini to `google-gemini` /
     `google-generative-ai`, clears managed credentials when switching to a
@@ -841,7 +841,7 @@
   `T-AGENT-086`):
   - Verified the official Kimi Code provider, config-file and environment
     contracts and the public `MoonshotAI/kimi-cli` implementation at revision
-    `4a550effdfcb29a25a5d325bf935296cc50cd417`. PromptHub reuses the documented
+    `4a550effdfcb29a25a5d325bf935296cc50cd417`. AgentsHub reuses the documented
     TOML contract and existing bounded Provider probes; no upstream source was
     copied or vendored.
   - Added a full `config.toml` adapter for inspect/import/plan/apply/verify/
@@ -888,7 +888,7 @@
   - Verified the current `settings.json`, `.env`, authentication, custom
     provider and model-provider contracts against the official
     `QwenLM/qwen-code` documentation and public implementation at revision
-    `bfd4c8e519f96ca5bdc6cdd9f7a635b9345dbf11`. PromptHub reuses only the
+    `bfd4c8e519f96ca5bdc6cdd9f7a635b9345dbf11`. AgentsHub reuses only the
     documented contract and its existing Provider infrastructure; no upstream
     source was copied or vendored.
   - Added inspect/import/plan/apply/verify/rollback/test for the current
@@ -943,7 +943,7 @@
     JSONC comments and unrelated provider/model fields, and writes only the
     documented `@ai-sdk/openai-compatible` Chat or `@ai-sdk/openai` Responses
     custom-provider shapes.
-  - Direct activation stores the PromptHub-owned API key only as
+  - Direct activation stores the AgentsHub-owned API key only as
     `{ type: "api", key }` in main-resolved XDG `auth.json`. Native API,
     OAuth, well-known, environment, file, cloud and unsupported-package
     credentials are imported as redacted read-only state and are never
@@ -976,7 +976,7 @@
   (2026-07-28; `FR-AGENT-036`, `DES-AGENT-036`, `TEST-AGENT-054`,
   `T-AGENT-089`):
   - Re-audited the installed Copilot CLI `1.0.48` and GitHub's public CLI
-    configuration references. PromptHub reuses documented contracts only; no
+    configuration references. AgentsHub reuses documented contracts only; no
     upstream source is copied or vendored.
   - The canonical registry now resolves `COPILOT_HOME` before `~/.copilot` and
     exposes the documented user-owned Skills, SubAgents, MCP, Rules, installed
@@ -1006,11 +1006,11 @@
   (2026-07-28; `FR-AGENT-037`, `DES-AGENT-037`, `TEST-AGENT-055`,
   `T-AGENT-090`):
   - Corrected the target matrix so Copilot remains visible as an Adapter but is
-    disabled until PromptHub has a real `copilot plugin install` integration.
+    disabled until AgentsHub has a real `copilot plugin install` integration.
     Direct distribution now fails in the shared target gate before path
     resolution or filesystem mutation.
   - Preserved read-only discovery of valid packages under the documented
-    `installed-plugins/<name>/<version>/` tree. PromptHub no longer equates a
+    `installed-plugins/<name>/<version>/` tree. AgentsHub no longer equates a
     generated `plugin.json` or a copied directory with native registration.
   - The focused Plugin regression passed 5 files / 57 tests, including
     fail-before-write and installed-package discovery. Desktop/core typechecks
@@ -1049,7 +1049,7 @@
   `T-AGENT-092`):
   - Re-audited Cherry Studio's public path registry and Skill service at
     upstream revision `9785c652a6d477fcf3ab86719f4bdd1e57736bbd`.
-    PromptHub references the public contract only; no upstream source is copied
+    AgentsHub references the public contract only; no upstream source is copied
     or vendored.
   - The existing database-backed Skill adapter now probes current
     `Data/cherrystudio.sqlite` before compatible `Data/agent.db`,
@@ -1127,7 +1127,7 @@
     access. Existing Power package structures remain available for bounded
     read-only inventory; native import/registration is a separate future
     adapter.
-  - PromptHub reuses documented behavior and verified runtime contracts only;
+  - AgentsHub reuses documented behavior and verified runtime contracts only;
     no Kiro or CC Switch source file is copied, vendored, or loaded at runtime.
   - The red phase reproduced nine missing capability/path/adapter gates plus the
     native Power distribution misclaim. The expanded focused suite passes 8
@@ -1144,9 +1144,9 @@
   - Added the verified `$GROK_HOME` or `~/.grok` root and a dedicated adapter
     for the public `[models].default` plus `[model.<alias>]` contract in
     `config.toml`. The adapter maps `chat_completions`, `responses`, and
-    `messages` to PromptHub's existing direct-provider protocols while
+    `messages` to AgentsHub's existing direct-provider protocols while
     preserving unrelated TOML fields.
-  - Custom Provider Profiles are environment-owned: PromptHub stores only the
+  - Custom Provider Profiles are environment-owned: AgentsHub stores only the
     environment-variable name and resolves its value inside bounded
     main-process probes. Native session/OIDC, `XAI_API_KEY`, inline
     `api_key`, and sensitive headers remain Grok-owned; imported inline
@@ -1187,13 +1187,13 @@
     applicable platform and the tray path pass them.
   - Current Kilo documentation proves a split-root contract:
     `~/.kilo/skills/` for global Skills and `~/.config/kilo/` for global
-    config, Agents and instructions. PromptHub's existing
+    config, Agents and instructions. AgentsHub's existing
     `~/.kilo/rules/global.md` projection is stale; it is recorded as a design
     conflict and is not promoted to supported capability. Correcting the
     shared path contract requires an explicit compatibility decision before
     production code changes.
-  - The CC Switch checkout remains a research reference outside PromptHub's
-    build and public assets. PromptHub reuses only public protocol and workflow
+  - The CC Switch checkout remains a research reference outside AgentsHub's
+    build and public assets. AgentsHub reuses only public protocol and workflow
     evidence and keeps independently implemented storage, secret and rollback
     boundaries.
 
@@ -1230,10 +1230,10 @@
 - Provider Profile credential replacement compensation
   (2026-07-29; `FR-AGENT-044`, `DES-AGENT-044`, `TEST-AGENT-062`,
   `T-AGENT-097`):
-  - Audited PromptHub's Provider Profile transaction against the public
+  - Audited AgentsHub's Provider Profile transaction against the public
     CC Switch `v3.18.0` Provider write and compensation workflow. The checkout
     remains at `/Users/lingxiaotian/Programs/public/cc-switch`, outside every
-    PromptHub application asset directory; no source file, runtime dependency
+    AgentsHub application asset directory; no source file, runtime dependency
     or bundled public asset was copied.
   - Reproduced a cross-store failure where SQLite had committed the stable
     replacement secret reference, cleanup of the legacy reference failed, and
@@ -1271,7 +1271,7 @@
     paths.
   - External transcript files remain platform-owned. The tables contain only
     bounded redacted metadata, device-local paths, stable scan state and
-    PromptHub-owned tags/note; no transcript body column or remote sync/export
+    AgentsHub-owned tags/note; no transcript body column or remote sync/export
     projection was added.
   - Added transactional full and incremental scan commits. Full scans mark
     unseen rows missing, incremental scans leave them untouched, observed rows
@@ -1307,7 +1307,7 @@
     commit. A cancelled scan leaves the prior source/index state unchanged.
     Other failures record one stable source error without deleting the prior
     inventory. Missing transcripts become metadata-only `missing` rows while
-    PromptHub annotations remain.
+    AgentsHub annotations remain.
   - Stored titles redact supported key/token/password shapes, previews remain
     null, and transcript bodies are never persisted. Indexed search uses
     SQLite pagination; detail reads always return to the live adapter, so a
@@ -1458,7 +1458,7 @@
     Profile triggers a fresh main-process query.
   - The interaction borrows the discoverable current-card concept from CC
     Switch v3.18.0 `ProviderList.tsx` and `ProviderCard.tsx`, while retaining
-    PromptHub's stricter native verification, secret separation and existing
+    AgentsHub's stricter native verification, secret separation and existing
     React/Tailwind architecture. No upstream runtime code, assets, database,
     Tauri/Rust layer or bundled checkout was introduced.
   - Test-first verification initially failed for the absent service method,
@@ -1577,7 +1577,7 @@
   objects and literal credentials fail closed. The existing Profile service is
   called only after preview confirmation, creates one inactive Profile, and
   performs no native activation. CC Switch remains a pinned MIT workflow
-  reference outside PromptHub and contributes no runtime, asset, or copied
+  reference outside AgentsHub and contributes no runtime, asset, or copied
   subsystem. Full evidence is in `verification-evidence.md`.
 
 - Source-of-truth boundary: documented; Agent identity and assets reuse existing owners.
@@ -1591,7 +1591,7 @@
   in process, strips internal paths from list results, and revalidates the
   selected transcript below `QWEN_RUNTIME_DIR`; focused coverage is 100%.
 - Provider credential editing now requires an explicit keep, replace or remove
-  action and reveals only a newly typed renderer draft. PromptHub retains its
+  action and reveals only a newly typed renderer draft. AgentsHub retains its
   existing main-only secure store; CC Switch is interaction evidence only.
 - Remaining implementation blockers are generic fixture/security aggregation,
   maintenance install plus non-OpenCode update lifecycle, broader Electron E2E
@@ -1599,7 +1599,7 @@
   Unsupported platform actions remain disabled with status-specific guidance.
 - Registry, shared shell, allowlisted config, Provider activation, read-only
   sessions, portable Agent backup/restore and tray Provider switching are
-  implemented. PromptHub intentionally does not edit, delete, synchronize or
+  implemented. AgentsHub intentionally does not edit, delete, synchronize or
   back up external transcript bodies; destructive session actions are outside
   this change rather than an unfinished blocker.
 - npm-managed Codex installs now reuse the main-owned CLI lifecycle for
@@ -1621,7 +1621,7 @@
   - Initial inventory loading and a missing-descriptor refresh are bounded to
     one automatic attempt each per Agent/path key. Missing and failed reads
     remain explicitly retryable.
-  - The shared rule registry now covers QClaw's PromptHub compatibility
+  - The shared rule registry now covers QClaw's AgentsHub compatibility
     `workspace/SOUL.md` and CodeBuddy's `CODEBUDDY.md`; Antigravity continues to
     share Gemini's exact rule path rather than creating a duplicate descriptor.
   - Verification passes 6 focused files / 68 tests, including 23 real
@@ -1767,7 +1767,7 @@
     The five MCP counter/filter keys now exist in all seven locale bundles, and
     the MCP locale parity test prevents future English fallback regressions.
   - Follow-up on 2026-08-03 links Agent-installed Plugin cards back to their
-    PromptHub-managed distribution. The card can now remove that distribution
+    AgentsHub-managed distribution. The card can now remove that distribution
     only after destructive confirmation; My Plugins deletion keeps its own
     confirmation, while external-only packages remain import/open-only instead
     of receiving an unsafe raw filesystem delete operation.
@@ -1892,10 +1892,10 @@
 
 - Implemented device-local `agent_conversation_metadata` and
   `agent_conversation_handoffs` projections with idempotent migration,
-  parameterized access and no transcript/message body persistence. PromptHub
+  parameterized access and no transcript/message body persistence. AgentsHub
   owns titles, project association, tags, notes, favorite/archive state and
   handoff lineage; native Agent files remain authoritative.
-- Agent History now overlays existing PromptHub metadata on the adapter-backed
+- Agent History now overlays existing AgentsHub metadata on the adapter-backed
   native session list, supports project filtering and archive metadata, displays
   the live bounded transcript and exposes verified permanent native delete,
   native resume and JSON/Markdown export actions. It does not expose a generic
@@ -1990,7 +1990,7 @@
 ## Antigravity CLI Conversation History
 
 - Completed `FR-AGENT-076` / `DES-AGENT-091` / `TEST-AGENT-111` / `T-AGENT-148`: the main process now discovers current Antigravity CLI conversation identities from regular UUID-named files below `~/.gemini/antigravity-cli/conversations`, adds project ownership from bounded CLI cache maps and reads only known visible rows from the matching generated transcript projection.
-- Database-only conversations remain listable and resumable through typed `agy --conversation <id>` metadata, but their detail is intentionally empty. PromptHub does not decode SQLite protobuf blobs or legacy Antigravity desktop `.pb` files and does not index, mutate, delete, back up or synchronize native conversation data.
+- Database-only conversations remain listable and resumable through typed `agy --conversation <id>` metadata, but their detail is intentionally empty. AgentsHub does not decode SQLite protobuf blobs or legacy Antigravity desktop `.pb` files and does not index, mutate, delete, back up or synchronize native conversation data.
 - Search, metadata and detail reads are byte-bounded; unsafe ids, path traversal, symlinks, malformed cache/transcript records, unknown event types and private code/tool payloads fail closed or remain hidden. The capability is `partial` because not every valid database conversation has a generated readable projection.
 - Verification: the focused Antigravity adapter suite passes 3 tests; the combined session/service/renderer regression passes 4 files / 39 tests; the focused capability assertion, desktop TypeScript checking, affected ESLint, Prettier, diff check and production build pass. The complete capability test file was also attempted and has 10 passing assertions plus 3 stale failures that still expect pre-existing Cursor, Cherry Studio and Windsurf Config/Session states; those assertions belong to parallel capability work and were not weakened here. A read-only probe against the current local CLI root found 7 real database conversations, all 7 natively resumable, one project association and 3 readable generated projections without reading message contents into the verification record.
 
@@ -2077,7 +2077,7 @@
   header and tab list so the owning detail fills the complete workspace to the
   right of the Agent list. Back restores the same Agent, tab and list state.
 - Fixed the development white screen caused by the renderer facade broadly
-  re-exporting `@prompthub/core/agent-management`, which pulled the
+  re-exporting `@agentshub/core/agent-management`, which pulled the
   main-process `agent-inventory` dependency on `fs/promises` into Vite's
   browser bundle. The facade now exports only the browser-safe
   `agent-root-config` module, with a source-boundary regression test.
@@ -2122,7 +2122,7 @@
   are covered separately. The hook also observes the store's loading state so a
   rapid tab transition cannot duplicate an in-flight library read.
 - Target-installed Plugins now share one adapter while the distinct
-  PromptHub-library Plugin flow continues to use `PluginFullDetailPage`
+  AgentsHub-library Plugin flow continues to use `PluginFullDetailPage`
   directly. No durable state, IPC, filesystem or route ownership changed.
 - Focused verification passed 8 component suites / 89 tests covering Skills,
   MCP and Plugins across owning and Agents workspaces. Desktop typecheck,
@@ -2161,11 +2161,11 @@
   capability/index regressions. Affected ESLint, traceability, diff check and
   the desktop production build also passed.
 
-## PromptHub Provider Import Projection
+## AgentsHub Provider Import Projection
 
 - Completed `FR-AGENT-084` / `DES-AGENT-099` / `TEST-AGENT-119` /
   `T-AGENT-156`. The Agent Provider & Model workspace can now list global
-  PromptHub providers and import one selected chat model as an independent
+  AgentsHub providers and import one selected chat model as an independent
   per-Agent Provider Profile.
 - The main-process source service re-reads the current global AI configuration
   for both list and import, joins only chat models whose provider, protocol and
@@ -2193,7 +2193,7 @@
   used for the title. Native resume therefore launches
   `claude --resume <session-id>` from the conversation's real project rather
   than the user's home directory. Unsafe relative paths and malformed ids are
-  ignored, while the source filename remains PromptHub's stable list identity.
+  ignored, while the source filename remains AgentsHub's stable list identity.
 - The History transcript now uses a 10px message-stack gap and 16px vertical
   viewport padding. Message bubbles no longer add a generic Markdown `mt-2`
   margin on top of their own padding; only tool/system notices retain a small
@@ -2238,7 +2238,7 @@
 
 - Completed `FR-AGENT-086` / `DES-AGENT-101` / `TEST-AGENT-121` /
   `T-AGENT-158`. Provider & Model now treats the current native Agent
-  configuration as a first-class entry even when PromptHub has no saved
+  configuration as a first-class entry even when AgentsHub has no saved
   Provider Profile or activation snapshot.
 - The main process derives a redacted native summary from each platform
   adapter's current-config import contract. The renderer receives provider,
@@ -2279,11 +2279,11 @@
   fields and renders only values accepted by the selected Agent adapter.
   OpenCode keeps its supported secondary model; Claude, Codex and Gemini no
   longer offer a mapping their adapters reject. Codex direct profiles support
-  either a write-only PromptHub-managed credential or an environment-variable
+  either a write-only AgentsHub-managed credential or an environment-variable
   reference. Official platform-native credentials remain platform-managed.
 - CC Switch's proxy-only model catalog, request conversion, custom user-agent,
   pricing and failover controls were reviewed but not exposed because the
-  current PromptHub direct adapters cannot persist or execute them.
+  current AgentsHub direct adapters cannot persist or execute them.
 - Verification passed the focused Provider UI suites (4 files / 37 tests),
   Provider service, persistence, IPC, preload, connectivity and store suites
   (9 files / 80 tests), the seven-locale smoke suite (5 files / 36 tests),
@@ -2418,7 +2418,7 @@
   `legeling/awesome-codex-pet` raw assets. Main-process fetches reject redirects
   and non-allowlisted paths, enforce a ten-second timeout and per-resource byte
   limits, cache catalog reads for five minutes, and stage installation under
-  the PromptHub data root before delegating to the existing atomic Pet import.
+  the AgentsHub data root before delegating to the existing atomic Pet import.
   Staging is removed after success or failure; renderer catalog requests use a
   generation guard so an older search cannot replace the latest result.
 - The live upstream schema was checked against 172 catalog entries. Its
@@ -2556,7 +2556,7 @@
 ### Direct Tray Quotas And CodexBar Hierarchy
 
 - Completed `TEST-AGENT-132` / `T-AGENT-169`. On macOS, primary-clicking the
-  PromptHub status icon now opens the rendered quota surface directly; the
+  AgentsHub status icon now opens the rendered quota surface directly; the
   redundant second-level quota command is gone. Secondary click explicitly
   opens the remaining native action menu. Windows and Linux retain their
   existing context-menu and quota-command behavior.
@@ -2565,7 +2565,7 @@
   small inline remaining value, visible full-width slim progress and reset
   time. Raw provider plan identifiers such as `LEVEL_INTERMEDIATE` are
   normalized for display, while disconnected and expired states remain text
-  rather than fake percentages. The implementation stays in PromptHub's
+  rather than fake percentages. The implementation stays in AgentsHub's
   React, token and platform-icon system; no SwiftUI source or upstream assets
   were copied.
 - The macOS popover window now opts into Electron's native `popover` vibrancy
@@ -2665,7 +2665,7 @@
 - This intermediate renderer dialog was removed by `FR-AGENT-103`; Conversation
   History no longer exposes generic title, project, tag, note, favorite or
   archive editing.
-- Clarified that archive is local PromptHub metadata. It marks the conversation
+- Clarified that archive is local AgentsHub metadata. It marks the conversation
   without excluding it from the current history list; the native Agent
   transcript remains untouched and is never moved or deleted by this control.
 - The former modal regression was replaced with assertions that toolbar and row
@@ -2707,7 +2707,7 @@
   Provider Profiles, current native configuration and Pi now use the same
   geometry, spacing, selection treatment and 8 px surface radius while keeping
   their platform-specific controls.
-- Pi now exposes the PromptHub provider import action in the shared toolbar.
+- Pi now exposes the AgentsHub provider import action in the shared toolbar.
   Renderer requests contain only platform/source/model identifiers. Main maps
   OpenAI, Anthropic and Gemini protocols into Pi APIs, resolves the selected
   credential without exposing it, and projects the provider into native
@@ -2732,7 +2732,7 @@
 ### Pi Current Provider Import Parity
 
 - Added the missing current-configuration import control before Pi's existing
-  PromptHub-source import control, matching the generic Provider toolbar order,
+  AgentsHub-source import control, matching the generic Provider toolbar order,
   icon treatment, tooltip behavior and confirmation boundary. The action is
   disabled when Pi has no current provider/model or the current provider already
   has a custom override.
@@ -2924,7 +2924,7 @@
 
 - Completed `FR-AGENT-099` / `DES-AGENT-117` / `TEST-AGENT-177` /
   `T-AGENT-186`. The generic Profile and Pi Provider workbenches now render the
-  existing current-configuration and PromptHub-source import commands as
+  existing current-configuration and AgentsHub-source import commands as
   one-column icon-and-text buttons. The commands keep their accessible names,
   tooltips and original handlers; no Provider, credential, persistence or IPC
   behavior changed.
@@ -2981,7 +2981,7 @@
   shared destructive confirmation dialog, and sends no IPC mutation on cancel.
   Main re-resolves the Codex session through its configured active and archived
   roots, validates each contained regular file without following symlinks,
-  deletes all matching rollout copies, and then hard-deletes the PromptHub
+  deletes all matching rollout copies, and then hard-deletes the AgentsHub
   metadata row. Native deletion failure leaves metadata unchanged. Unsupported
   adapters fail before mutation; no renderer-provided path or generic unlink
   fallback exists.
@@ -3009,7 +3009,7 @@
   inventory. Pagination continues with the submitted value even if the draft
   changes afterward.
 - Renderer, live session-index projection and persistent SQLite index now limit
-  matches to title, project label and project path. PromptHub metadata notes and
+  matches to title, project label and project path. AgentsHub metadata notes and
   tags, model names, native body-only matches and indexed redacted previews no
   longer expand results. The search placeholder names the title/project scope in
   all seven locales.
@@ -3031,14 +3031,14 @@
   `T-AGENT-189`. The second Conversation History selector now orders the loaded
   inventory by newest, oldest, largest or smallest. Unknown primary values stay
   last, ties are deterministic, input arrays are not mutated, and appended pages
-  are merged into the active order. PromptHub archive metadata remains visible
+  are merged into the active order. AgentsHub archive metadata remains visible
   through a compact row icon instead of excluding native sessions. Legacy
   The current development-only soft-delete field, Restore IPC/preload contract,
   removed-state icon and Restore menu branch were deleted rather than retained
   as compatibility behavior. Permanent native deletion now hard-deletes the
-  matching PromptHub metadata row after the adapter succeeds.
+  matching AgentsHub metadata row after the adapter succeeds.
 - Added one effective-title projection for list, destructive-confirmation and
-  handoff surfaces: PromptHub override, native adapter title, then session id. The Codex
+  handoff surfaces: AgentsHub override, native adapter title, then session id. The Codex
   adapter now reads the latest safe `thread_name` from a contained, read-only,
   8 MiB-bounded tail of native `session_index.jsonl`; malformed, unsafe, missing
   or unusable index data keeps the first-visible-user-message fallback.
@@ -3245,7 +3245,7 @@ clientWidth`, the table wrapper owned horizontal overflow, and the inspected
   passed at 1440 x 900. It verified the visible `X Premium` badge, 85 percent
   weekly ring and seven history rows whose exact transcript sizes were all
   known. The inspected Overview and Sessions screenshots had no overlap or
-  horizontal overflow. The test Electron process, isolated PromptHub user-data
+  horizontal overflow. The test Electron process, isolated AgentsHub user-data
   directory, temporary test file and screenshots were removed afterward.
 
 ### Missing Agent Rule File Creation
@@ -3300,7 +3300,7 @@ clientWidth`, the table wrapper owned horizontal overflow, and the inspected
   data rather than one file. Main re-lists the native session immediately
   before mutation, validates all filesystem targets before removing the first,
   rejects missing/symlinked/escaped targets, and only then allows the existing
-  PromptHub metadata cleanup.
+  AgentsHub metadata cleanup.
 - Verification passed 25 session unit files / 134 tests, the focused
   conversation UI/service/IPC set at 3 files / 35 tests, desktop typecheck,
   affected ESLint and the production build. The new lifecycle registry reaches
@@ -3483,7 +3483,7 @@ clientWidth`, the table wrapper owned horizontal overflow, and the inspected
   `T-AGENT-203`. Agent Provider & Model now presents one supplier-oriented
   workbench across the shared adapter and Pi catalog. Native configuration is
   a read-only projection and no longer exposes “Import current configuration”
-  or “Create editable profile”; Add provider, PromptHub import and explicit
+  or “Create editable profile”; Add provider, AgentsHub import and explicit
   official restore remain available where supported.
 - Seven locale bundles now use supplier/provider terminology throughout the
   list, forms, connection tests, activation, deletion, source import and deep
@@ -3499,7 +3499,7 @@ clientWidth`, the table wrapper owned horizontal overflow, and the inspected
 ### Rich Provider Import And Agent-Aware Protocols
 
 - Completed `FR-AGENT-118` / `DES-AGENT-136` / `TEST-AGENT-196` /
-  `T-AGENT-205`. PromptHub source rows now reuse the existing Model Services
+  `T-AGENT-205`. AgentsHub source rows now reuse the existing Model Services
   provider icon registry, while the shared model selector derives and renders
   the model-family icon from the selected model id. The dialog uses the shared
   custom Select for both model and protocol instead of a native text-only menu.
@@ -3529,13 +3529,13 @@ clientWidth`, the table wrapper owned horizontal overflow, and the inspected
 ### Provider Sidebar Creation And Import Entries
 
 - Completed `FR-AGENT-119` / `DES-AGENT-137` / `TEST-AGENT-197` /
-  `T-AGENT-206`. Import from PromptHub and Add custom provider now share the
+  `T-AGENT-206`. Import from AgentsHub and Add custom provider now share the
   top sidebar action area and both use the add icon. The previous fixed bottom
   add action was removed from the shared layout.
 - Right-clicking a provider row or empty list space opens the same two commands
   and delegates to the existing import/create dialogs. The Profile-backed
   workbench and Pi catalog share one presentation component; Web keeps only
-  custom creation because local PromptHub import is unavailable there.
+  custom creation because local AgentsHub import is unavailable there.
 - Test-first verification reproduced the old bottom-only add entry, database
   import icon and missing context commands before implementation. The focused
   component suite passed 2 files / 66 tests, and the shared action component
@@ -3639,7 +3639,7 @@ clientWidth`, the table wrapper owned horizontal overflow, and the inspected
   Native import, activation planning, atomic write, verification and rollback
   all read the same route set.
 - Activation writes the optional routes to Claude Code's documented environment
-  keys and clears stale PromptHub-managed route values when a later profile
+  keys and clears stale AgentsHub-managed route values when a later profile
   omits them. Unrelated JSON and environment values remain unchanged. Unknown,
   duplicate or parameterized mappings fail before any write.
 - The shared provider form exposes five model inputs and saves only non-empty
@@ -3705,7 +3705,7 @@ clientWidth`, the table wrapper owned horizontal overflow, and the inspected
   `T-AGENT-213`. Codex's official provider detail now saves the current login,
   accepts a named write-only `auth.json` snapshot, lists only masked account
   metadata, switches accounts and deletes inactive snapshots.
-- PromptHub stores at most 32 exact authentication snapshots in a main-only,
+- AgentsHub stores at most 32 exact authentication snapshots in a main-only,
   system-encrypted vault under the application user-data root. Switching
   serializes mutations, refreshes a saved snapshot when Codex has rotated the
   current account's tokens, replaces only the single native `auth.json` through

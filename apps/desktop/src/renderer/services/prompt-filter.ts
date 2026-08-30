@@ -1,4 +1,4 @@
-import type { Folder, Prompt, PromptSummary } from "@prompthub/shared/types";
+import type { Folder, Prompt, PromptSummary } from "@agentshub/shared/types";
 import type { SortBy, SortOrder } from "../stores/prompt.store";
 
 interface FilterVisiblePromptsOptions {

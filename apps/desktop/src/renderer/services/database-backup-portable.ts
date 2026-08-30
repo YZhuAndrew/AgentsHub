@@ -1,4 +1,4 @@
-import { redactMcpLibraryForTransport } from "@prompthub/shared/utils/mcp-config";
+import { redactMcpLibraryForTransport } from "@agentshub/shared/utils/mcp-config";
 
 import type { DatabaseBackup, ExportScope } from "./database-backup-format";
 

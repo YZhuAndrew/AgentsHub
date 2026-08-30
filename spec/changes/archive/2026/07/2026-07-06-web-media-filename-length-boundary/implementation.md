@@ -13,17 +13,17 @@
 
 ## Failure-First Evidence
 
-- `pnpm --filter @prompthub/web test -- --run src/services/media-filename.test.ts`
+- `pnpm --filter @agentshub/web test -- --run src/services/media-filename.test.ts`
   failed before the helper enforced the byte limit.
-- `pnpm --filter @prompthub/web test -- --run src/routes/media.test.ts -t "path traversal reads"`
+- `pnpm --filter @agentshub/web test -- --run src/routes/media.test.ts -t "path traversal reads"`
   failed before oversized route names returned `400 BAD_REQUEST`.
 
 ## Verification
 
-- `pnpm --filter @prompthub/web test -- --run src/routes/media.test.ts src/services/media-base64.test.ts src/services/media-filename.test.ts`
+- `pnpm --filter @agentshub/web test -- --run src/routes/media.test.ts src/services/media-base64.test.ts src/services/media-filename.test.ts`
   passed with 14 tests across 3 files.
-- `pnpm --filter @prompthub/web typecheck` passed.
-- `pnpm --filter @prompthub/web lint` passed.
+- `pnpm --filter @agentshub/web typecheck` passed.
+- `pnpm --filter @agentshub/web lint` passed.
 - `git diff --check -- apps/web/src/routes/media.test.ts apps/web/src/services/media-filename.ts apps/web/src/services/media-filename.test.ts spec/changes/archive/2026/07/2026-07-06-web-media-filename-length-boundary`
   passed.
 

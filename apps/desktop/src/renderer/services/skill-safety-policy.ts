@@ -2,7 +2,7 @@ import type {
   RegistrySkill,
   SkillSafetyScanMode,
   SkillStoreSource,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 export const SKILL_SAFETY_CHANNELS = [
   "official",

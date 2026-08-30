@@ -3,8 +3,8 @@ import type {
   PluginLibraryEntry,
   PluginMarketEntry,
   PluginTargetInstalledPlugin,
-} from "@prompthub/shared/types/plugin";
-import type { ScannedSkill } from "@prompthub/shared/types";
+} from "@agentshub/shared/types/plugin";
+import type { ScannedSkill } from "@agentshub/shared/types";
 import type { CustomStoreSourceType } from "../../services/custom-store-source";
 
 export interface PluginAgentTargetPickerState {

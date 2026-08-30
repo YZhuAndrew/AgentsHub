@@ -15,7 +15,7 @@ vi.mock("electron", () => ({
   ipcMain: { handle: mocks.handle },
 }));
 
-vi.mock("@prompthub/core/mcp-market-source-registry", () => ({
+vi.mock("@agentshub/core/mcp-market-source-registry", () => ({
   authorizeMcpMarketFetch: mocks.authorize,
   readRegisteredMcpMarketSources: mocks.readSources,
   replaceCustomMcpMarketSources: mocks.replaceSources,
@@ -32,7 +32,7 @@ async function setupHandlers(
 ): Promise<Record<string, IpcHandler>> {
   const [{ registerMcpIPC }, { IPC_CHANNELS }] = await Promise.all([
     import("../../../src/main/ipc/mcp.ipc"),
-    import("@prompthub/shared/constants/ipc-channels"),
+    import("@agentshub/shared/constants/ipc-channels"),
   ]);
   registerMcpIPC(service as never);
   return Object.fromEntries(
@@ -61,7 +61,7 @@ describe("MCP market IPC", () => {
     mocks.fetchRemoteContent.mockResolvedValue('{"servers":[]}');
     const handlers = await setupHandlers();
     const { IPC_CHANNELS } =
-      await import("@prompthub/shared/constants/ipc-channels");
+      await import("@agentshub/shared/constants/ipc-channels");
 
     await expect(
       handlers[IPC_CHANNELS.MCP_FETCH_REMOTE_CONTENT](null, {
@@ -86,7 +86,7 @@ describe("MCP market IPC", () => {
   it("rejects malformed fetch requests before authorization", async () => {
     const handlers = await setupHandlers();
     const { IPC_CHANNELS } =
-      await import("@prompthub/shared/constants/ipc-channels");
+      await import("@agentshub/shared/constants/ipc-channels");
 
     await expect(
       handlers[IPC_CHANNELS.MCP_FETCH_REMOTE_CONTENT](null, {
@@ -124,7 +124,7 @@ describe("MCP market IPC", () => {
     };
     const handlers = await setupHandlers(service);
     const { IPC_CHANNELS } =
-      await import("@prompthub/shared/constants/ipc-channels");
+      await import("@agentshub/shared/constants/ipc-channels");
 
     const library = await handlers[IPC_CHANNELS.MCP_LIBRARY_GET](null);
 

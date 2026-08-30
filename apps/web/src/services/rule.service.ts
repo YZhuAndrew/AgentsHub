@@ -4,7 +4,7 @@ import type {
   RuleFileDescriptor,
   RuleFileId,
   RuleVersionSnapshot,
-} from '@prompthub/shared';
+} from '@agentshub/shared';
 import {
   createProjectRule as createWorkspaceProjectRule,
   exportRuleBackupRecords,

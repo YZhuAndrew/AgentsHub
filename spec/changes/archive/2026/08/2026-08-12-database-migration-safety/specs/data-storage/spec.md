@@ -4,7 +4,7 @@
 
 ### `FR-DATA-001`: Canonical Storage Catalog
 
-PromptHub must classify every durable or generated artifact by owner, source of
+AgentsHub must classify every durable or generated artifact by owner, source of
 truth, physical location, backup/sync eligibility, retention, and recovery
 behavior. At minimum the catalog distinguishes relational data, durable file
 content, derived projections, device configuration, secrets, cache, logs,
@@ -51,21 +51,21 @@ partially copied target.
 
 #### Scenario: User selects an arbitrary non-empty directory
 
-If the target is not an empty directory or a recognized PromptHub root with a
-valid manifest, PromptHub refuses switch/overwrite before writing. It reports
+If the target is not an empty directory or a recognized AgentsHub root with a
+valid manifest, AgentsHub refuses switch/overwrite before writing. It reports
 the unknown entries and does not infer ownership from an empty `logs/`,
 `config/`, or `data/` directory alone.
 
 ### `FR-DATA-004`: Distinct Version, Rollback, Backup, And Recovery Artifacts
 
-PromptHub must not use one unnamed "backup" mechanism for different product
+AgentsHub must not use one unnamed "backup" mechanism for different product
 semantics. Domain version history, ephemeral projection rollback, managed
 safety points, portable backup/sync snapshots, and recovery candidates must
 have distinct locations, metadata, retention, and user-facing names.
 
 #### Scenario: MCP is projected to an Agent configuration
 
-The MCP domain version is retained in PromptHub-managed history. The external
+The MCP domain version is retained in AgentsHub-managed history. The external
 file is replaced atomically with ephemeral rollback material that is removed
 after verification. Repeated edits do not leave timestamped
 `.prompthub-mcp-backup-*` files beside the Agent configuration.
@@ -118,7 +118,7 @@ configured chunk/queue size and the snapshot identifies the consistency point.
 
 Recovery candidates and safety points must live under the managed recovery or
 backup root, have stable identities and manifests, and obey finite retention.
-PromptHub may discover legacy adjacent database/MCP/Agent backup files
+AgentsHub may discover legacy adjacent database/MCP/Agent backup files
 read-only, but new operations must not create unbounded timestamped siblings or
 per-Agent backup trees without cleanup.
 
@@ -126,7 +126,7 @@ per-Agent backup trees without cleanup.
 
 Each operation either removes its verified rollback material or registers a
 bounded managed recovery artifact. The Agent directory contains only native
-configuration, not an ever-growing history of PromptHub sidecars.
+configuration, not an ever-growing history of AgentsHub sidecars.
 
 ### `FR-DATA-009`: Explicit Product Storage Topology
 
@@ -174,36 +174,36 @@ silently converted into local user-editable files by this requirement.
 #### Scenario: Renderer storage is cleared
 
 After the one-time compatibility migration has completed, clearing Electron
-LocalStorage, IndexedDB, and SessionStorage and restarting PromptHub preserves
+LocalStorage, IndexedDB, and SessionStorage and restarting AgentsHub preserves
 all user content, non-secret configuration, credentials, sync identities,
 marketplace sources, and version history. Only disposable UI/cache state is
 recreated or reset.
 
 #### Scenario: The local SQLite catalog is rebuilt
 
-PromptHub stages a new database from canonical files, validates counts, stable
+AgentsHub stages a new database from canonical files, validates counts, stable
 identities, hashes, Prompt versions, relations, output-format links, media
-references, Skill/Rule/MCP/Plugin state, and PromptHub-owned Agent metadata, then
+references, Skill/Rule/MCP/Plugin state, and AgentsHub-owned Agent metadata, then
 atomically publishes it. A missing or malformed canonical record fails closed;
 the active database remains unchanged.
 
 ### `FR-DATA-012`: Complete Durable Asset Root
 
 The local `data/` tree must contain the canonical representation of every
-PromptHub-owned user asset required to reconstruct the library: Prompts, Skills,
+AgentsHub-owned user asset required to reconstruct the library: Prompts, Skills,
 Rules, MCP definitions, Plugins, managed Agent definitions, generations,
 Folders, Tags, relations, output formats, domain versions, and referenced media.
 The database, browser storage, cache, external Agent projection, and adjacent
 backup file must never be the only remaining copy of such data.
 
 Native Agent conversation history remains externally owned until the user
-explicitly imports or enables PromptHub management for it. Imported or managed
+explicitly imports or enables AgentsHub management for it. Imported or managed
 conversation resources then follow the same canonical bundle, version, media,
 and portability rules under `data/`.
 
 #### Scenario: The user copies only the durable data tree to a fresh root
 
-PromptHub validates the layout and resource schemas, stages a new catalog, and
+AgentsHub validates the layout and resource schemas, stages a new catalog, and
 reconstructs stable IDs, versions, Folder/Tag membership, relations, output
 formats, and media references. Device credentials and disposable UI state may
 require reauthentication or reset, but no user-authored asset is missing.

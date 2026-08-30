@@ -9,7 +9,7 @@ import type {
   McpTargetBinding,
   McpTargetSyncCheck,
   McpTargetSyncStatus,
-} from "@prompthub/shared/types/mcp";
+} from "@agentshub/shared/types/mcp";
 
 const binding: McpTargetBinding = {
   id: "codex:global:/tmp/config.toml",

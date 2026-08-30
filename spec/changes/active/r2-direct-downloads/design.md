@@ -6,17 +6,17 @@
 prompthub-releases/                      ← R2 bucket
 ├── README.md                            (uploaded once, documents the layout)
 ├── latest/                              ← MUTABLE, fixed filenames, README/website link target
-│   ├── PromptHub-arm64.dmg
-│   ├── PromptHub-x64.dmg
-│   ├── PromptHub-Setup-x64.exe
-│   ├── PromptHub-Setup-arm64.exe
-│   ├── PromptHub-x64.AppImage
-│   ├── PromptHub-amd64.deb
+│   ├── AgentsHub-arm64.dmg
+│   ├── AgentsHub-x64.dmg
+│   ├── AgentsHub-Setup-x64.exe
+│   ├── AgentsHub-Setup-arm64.exe
+│   ├── AgentsHub-x64.AppImage
+│   ├── AgentsHub-amd64.deb
 │   ├── prompthub-cli-latest.tgz
 │   ├── checksums.txt                    (sha256, signs the 7 binaries above)
 │   └── latest.json                      (machine-readable version pointer)
 ├── v0.5.7/                              ← IMMUTABLE archive (filenames retain version suffix)
-│   ├── PromptHub-0.5.7-arm64.dmg
+│   ├── AgentsHub-0.5.7-arm64.dmg
 │   ├── ... (same 7 artifact set, version-suffixed)
 │   └── checksums.txt
 ├── v0.5.8/
@@ -68,7 +68,7 @@ The sync step:
      "version": "0.5.7",
      "tag": "v0.5.7",
      "released_at": "2026-XX-XXTXX:XX:XXZ",
-     "downloads": { "macArm64": "PromptHub-arm64.dmg", ... }
+     "downloads": { "macArm64": "AgentsHub-arm64.dmg", ... }
    }
    ```
 6. Uploads each file via `wrangler r2 object put`, with explicit
@@ -79,7 +79,7 @@ The sync step:
 Two reasons:
 
 1. **Stable URL property.** Anyone bookmarking
-   `https://pub-fff1cbc0121241d480624bd3de5a2735.r2.dev/latest/PromptHub-arm64.dmg`
+   `https://pub-fff1cbc0121241d480624bd3de5a2735.r2.dev/latest/AgentsHub-arm64.dmg`
    gets the freshest stable build forever, no editing required.
 2. **CDN cache friendliness.** R2's r2.dev CDN caches by URL. Keeping the
    URL stable means the cache stays warm across versions — first-byte time

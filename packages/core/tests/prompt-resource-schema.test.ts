@@ -1,4 +1,4 @@
-import type { Prompt, PromptVersion } from "@prompthub/shared/types";
+import type { Prompt, PromptVersion } from "@agentshub/shared/types";
 import { describe, expect, it } from "vitest";
 
 import {

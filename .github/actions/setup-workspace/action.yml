@@ -1,4 +1,4 @@
-name: Setup PromptHub workspace
+name: Setup AgentsHub workspace
 description: Install Node.js, pnpm, the shared dependency cache, and workspace dependencies.
 
 runs:

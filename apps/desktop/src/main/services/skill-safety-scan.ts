@@ -7,9 +7,9 @@ import type {
   SkillSafetyLevel,
   SkillSafetyReport,
   SkillSafetyScanInput,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { chatCompletion } from "./ai-client";
-import { sanitizeSkillPackageSourceUrl } from "@prompthub/core/skills/package-operation";
+import { sanitizeSkillPackageSourceUrl } from "@agentshub/core/skills/package-operation";
 import { resolvePublicAddress } from "./skill-installer-remote";
 import { isInternalSkillRepoEntry } from "./skill-installer-repo";
 

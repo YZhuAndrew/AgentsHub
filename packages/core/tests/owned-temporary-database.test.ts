@@ -10,7 +10,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import {
   cleanupOwnedTemporaryDatabase,
   createOwnedTemporaryDatabasePath,
-} from "@prompthub/db";
+} from "@agentshub/db";
 
 describe("owned temporary database paths", () => {
   const roots: string[] = [];

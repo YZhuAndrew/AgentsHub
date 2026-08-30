@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Close the gap between the standalone PromptHub CLI and the desktop product for automation, scripting, and portable workspace migration.
+Close the gap between the standalone AgentsHub CLI and the desktop product for automation, scripting, and portable workspace migration.
 
 ## Why
 

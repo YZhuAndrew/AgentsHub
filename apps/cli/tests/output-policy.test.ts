@@ -3,14 +3,14 @@ import path from "path";
 
 import { afterEach, describe, expect, it } from "vitest";
 
-import { closeDatabase, resetRuntimePaths } from "@prompthub/core";
+import { closeDatabase, resetRuntimePaths } from "@agentshub/core";
 import {
   countSkillFiles,
   skillOutputPayload,
   summarizeSkill,
   summarizeSkillVersion,
-} from "@prompthub/core/cli/skill-output";
-import type { Skill, SkillVersion } from "@prompthub/shared/types";
+} from "@agentshub/core/cli/skill-output";
+import type { Skill, SkillVersion } from "@agentshub/shared/types";
 
 import {
   execCli,

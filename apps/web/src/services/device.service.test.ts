@@ -77,7 +77,7 @@ describe('DeviceService', () => {
       service.heartbeat('device-user', {
         id: 'browser-new',
         type: 'browser',
-        name: 'PromptHub Web',
+        name: 'AgentsHub Web',
         platform: 'Browser',
       }),
     ).toThrow('simulated interrupted device registry write');

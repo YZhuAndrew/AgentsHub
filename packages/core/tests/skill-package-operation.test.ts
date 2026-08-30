@@ -11,12 +11,12 @@ import type {
   RegistrySkill,
   Skill,
   SkillPackageOperationRequest,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import {
   MAX_SKILL_PACKAGE_DEPTH,
   MAX_SKILL_PACKAGE_PATH_LENGTH,
   MAX_SKILL_PACKAGE_TEXT_BYTES,
-} from "@prompthub/shared/constants/skill-package";
+} from "@agentshub/shared/constants/skill-package";
 
 const registrySkill: RegistrySkill = {
   slug: "writer",

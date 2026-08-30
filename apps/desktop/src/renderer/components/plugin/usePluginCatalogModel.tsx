@@ -11,7 +11,7 @@ import { useTranslation } from "react-i18next";
 import type {
   PluginLibraryEntry,
   PluginMarketEntry,
-} from "@prompthub/shared/types/plugin";
+} from "@agentshub/shared/types/plugin";
 import { usePluginStore } from "../../stores/plugin.store";
 import type { PluginLibraryGalleryColumnMode } from "../../stores/plugin.store";
 import { useSkillStore } from "../../stores/skill.store";

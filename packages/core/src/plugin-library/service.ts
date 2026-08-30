@@ -27,7 +27,7 @@ import type {
   PluginVersion,
   PluginVersionFile,
   PluginVersionRollbackResult,
-} from "@prompthub/shared/types/plugin";
+} from "@agentshub/shared/types/plugin";
 
 import {
   CorePluginError,
@@ -67,7 +67,7 @@ import {
   manifestFieldStrings,
   normalizeMarketEntry,
   parseGitHubRepositoryRef,
-  readLocalPromptHubMarketplace,
+  readLocalAgentsHubMarketplace,
   resolveManifestAssetUrl,
 } from "./marketplace";
 import {

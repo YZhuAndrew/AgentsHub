@@ -9,9 +9,9 @@
 
 ## Verification
 
-- `pnpm --filter @prompthub/desktop test -- tests/unit/components/skill-store-remote.test.tsx --run`
-- `pnpm --filter @prompthub/desktop typecheck`
-- `pnpm --filter @prompthub/desktop lint`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/components/skill-store-remote.test.tsx --run`
+- `pnpm --filter @agentshub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop lint`
 
 ## Synced Docs
 

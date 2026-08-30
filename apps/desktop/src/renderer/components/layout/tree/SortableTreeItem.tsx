@@ -3,7 +3,7 @@ import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { ChevronRightIcon, MoreHorizontalIcon, LockIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import type { Folder } from '@prompthub/shared/types';
+import type { Folder } from '@agentshub/shared/types';
 import { renderFolderIcon } from '../folderIconHelper';
 import { indentationWidth } from './utilities';
 

@@ -1,7 +1,7 @@
 import type { Context } from "hono";
-import type { CreateFolderDTO, Folder, Settings, UpdateFolderDTO } from "@prompthub/shared/types";
-import type { CreatePromptDTO, Prompt, PromptVersion, SearchQuery, UpdatePromptDTO } from "@prompthub/shared/types/prompt";
-import type { SyncSnapshot } from "@prompthub/shared/types/sync";
+import type { CreateFolderDTO, Folder, Settings, UpdateFolderDTO } from "@agentshub/shared/types";
+import type { CreatePromptDTO, Prompt, PromptVersion, SearchQuery, UpdatePromptDTO } from "@agentshub/shared/types/prompt";
+import type { SyncSnapshot } from "@agentshub/shared/types/sync";
 import { ErrorCode, failure, paginated, readJson, success } from "./response";
 import { loadSnapshot, saveSnapshot } from "./sync";
 import type { AuthUser, Env } from "./types";

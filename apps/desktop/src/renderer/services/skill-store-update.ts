@@ -3,13 +3,13 @@ import type {
   Skill,
   SkillPackageSnapshot,
   SkillSourceSnapshot,
-} from "@prompthub/shared/types";
-import { normalizeSkillMdForHash } from "@prompthub/core/skills/skill-frontmatter";
-import { computeStableTextHash } from "@prompthub/shared/utils/skill-identity";
+} from "@agentshub/shared/types";
+import { normalizeSkillMdForHash } from "@agentshub/core/skills/skill-frontmatter";
+import { computeStableTextHash } from "@agentshub/shared/utils/skill-identity";
 import {
   buildSkillSourceUpdateCheck,
   type SkillSourceStaleTarget,
-} from "@prompthub/shared/utils/skill-source-update";
+} from "@agentshub/shared/utils/skill-source-update";
 import type { SkillSourceResolverKind } from "./skill-source-resolver";
 
 export type RegistrySkillUpdateStatus =

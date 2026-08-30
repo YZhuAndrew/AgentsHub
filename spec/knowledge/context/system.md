@@ -2,7 +2,7 @@
 
 ## Purpose
 
-本规范定义 PromptHub 当前系统级稳定真相，覆盖仓库文档分层、内部 SSD 流程、核心产品边界与稳定入口约束。
+本规范定义 AgentsHub 当前系统级稳定真相，覆盖仓库文档分层、内部 SSD 流程、核心产品边界与稳定入口约束。
 
 ## Stable Requirements
 
@@ -53,4 +53,4 @@ When a repository visitor needs public-facing information:
 
 ## Notes
 
-- 该规范参考 OpenSpec 的稳定 specs / delta specs / archive / iterative workflow 思想，但仍保留 PromptHub 自己的 `legacy` 与 `issues` 分层，以容纳历史内部文档与持续质量跟踪。
+- 该规范参考 OpenSpec 的稳定 specs / delta specs / archive / iterative workflow 思想，但仍保留 AgentsHub 自己的 `legacy` 与 `issues` 分层，以容纳历史内部文档与持续质量跟踪。

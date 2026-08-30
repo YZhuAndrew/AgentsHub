@@ -47,8 +47,8 @@ as `T-RULES-COPY-019`; this change is not archive-eligible.
 - 扩展 Web 端 `BackupService`、`/api/sync/*`、`/api/import`、`/api/export`，让 Rules 可通过自托管同步和手工导入导出完整 round-trip。
 - 新增/更新回归测试：`self-hosted-sync.test.ts`、`webdav.test.ts`、`data-settings.test.tsx`、`sync.test.ts`、`import-export.test.ts`、`rule-workspace.test.ts`。
 - 修复 Rules 详情页打开位置按钮：renderer 现在传外部规则文件的父目录给 `shell:openPath`，不再把 `AGENTS.md` 文件路径直接传给只接受目录的主进程接口。
-- 扩展 Rules 冲突读取与解决链路：`rules:read` 在 `out-of-sync` 时返回外部 target content；新增 `rules:resolveConflict`，支持 `use-managed` 写回外部文件和 `use-target` 导入外部文件覆盖 PromptHub 托管副本。
-- Rules UI 在选中已冲突规则时展示 PromptHub 版本与外部文件版本，并要求用户显式选择同步方向，避免静默覆盖用户绕过 PromptHub 修改的 `AGENTS.md` / `CLAUDE.md`。
+- 扩展 Rules 冲突读取与解决链路：`rules:read` 在 `out-of-sync` 时返回外部 target content；新增 `rules:resolveConflict`，支持 `use-managed` 写回外部文件和 `use-target` 导入外部文件覆盖 AgentsHub 托管副本。
+- Rules UI 在选中已冲突规则时展示 AgentsHub 版本与外部文件版本，并要求用户显式选择同步方向，避免静默覆盖用户绕过 AgentsHub 修改的 `AGENTS.md` / `CLAUDE.md`。
 - 优化 Rules 冲突弹窗文案：从“导入/覆盖”改为“保留哪个版本作为事实来源”，并在执行覆盖前增加二次确认。
 - 修复设置变更后的 Rules 刷新顺序：修改内置/custom agent 的 root path、`rulesRelativePath` 或启用状态时，先等待 settings 同步到 main/DB，再强制重扫 Rules，避免扫描读到旧的 `AGENTS.md` 路径。
 - 补齐旧版 `rule-history` 迁移：首次 materialize 规则时会读取旧版 user data 同级 `rule-history/*.json`，支持数组、`versions` 对象、按 rule id 分组的 map，以及声明 `ruleId` / `fileId` / `ruleFileId` 的散落 JSON；目标文件存在时合并为历史版本，目标文件缺失时用最新 legacy 版本恢复托管正文并保留 `target-missing`。
@@ -56,7 +56,7 @@ as `T-RULES-COPY-019`; this change is not archive-eligible.
 - 将 Rules 托管正文、元数据、版本正文和版本索引改为同目录临时文件 + rename 写入；备份导入替换版本目录时先写 staging，再发布，失败时保留旧版本目录。
 - 修复长规则冲突弹窗无法纵向滚动：根因是只有 `max-height` 的 flex 容器无法为内层滚动节点提供确定高度，同时中间层 `overflow-hidden` 裁掉了溢出内容。现在冲突布局使用确定高度与 `min-height: 0`，差异和并排视图共享一个可聚焦的纵向滚动区，标题、模式切换与底部决策按钮保持可见。
 - 新增真实 Electron E2E 回归，使用隔离用户目录创建 220 段 PromptHub/外部规则冲突，分别验证差异模式和并排模式的滚轮滚动，以及底部操作持续可见。
-- 重做冲突来源信息：工具行固定展示 PromptHub 托管内部副本与磁盘外部文件两个版本，分别关联红色减项和绿色增项计数；保留操作使用完整版本名称，长差异行和页脚之间增加可读间距。
+- 重做冲突来源信息：工具行固定展示 AgentsHub 托管内部副本与磁盘外部文件两个版本，分别关联红色减项和绿色增项计数；保留操作使用完整版本名称，长差异行和页脚之间增加可读间距。
 - 收紧冲突工具栏密度：来源容器不再使用 `flex-1` 拉伸，两个来源状态块在桌面宽度下各自限制为 `19rem`，窄屏自动换行；固定工具栏与滚动正文之间保留稳定间距。
 
 ## `TEST-RULESCROLL-001` Conflict Scroll Verification
@@ -107,8 +107,8 @@ as `T-RULES-COPY-019`; this change is not archive-eligible.
   legacy project-placement hydration, stale cached-path reconciliation,
   managed target-missing visibility, portable placement consistency, and
   renderer selection regressions pass in 78 focused tests.
-- `pnpm --filter @prompthub/core typecheck` passed.
-- `pnpm --filter @prompthub/desktop typecheck` passed.
+- `pnpm --filter @agentshub/core typecheck` passed.
+- `pnpm --filter @agentshub/desktop typecheck` passed.
 - `pnpm lint:file-size` passed; `packages/core/src/rules-workspace.ts` is below
   the 1,500-line new-file limit after removing the duplicate DB-first list
   policy.
@@ -118,26 +118,26 @@ as `T-RULES-COPY-019`; this change is not archive-eligible.
   was the CLI wall-clock budget: all 16 files and 123 tests passed, but the
   86.237-second run exceeded the 75-second budget. No Rules assertion failed.
 
-- 方案已对齐现有 PromptHub 数据布局：内部持久化资源集中在 `userData/data/`，例如 `data/skills`、`data/assets/images`、`data/assets/videos`。
+- 方案已对齐现有 AgentsHub 数据布局：内部持久化资源集中在 `userData/data/`，例如 `data/skills`、`data/assets/images`、`data/assets/videos`。
 - 当前实现已新增 `data/rules/` 真相源目录，并将 Rules 纳入 ZIP 导出和 JSON backup 载荷。
 - 当前实现已新增 `rules` / `rule_versions` SQLite 索引层，并在 `rules-workspace.ts` 中同步维护。
 - 当前实现已为 Rules 建立 renderer/store/main/backup 的关键回归测试覆盖。
 - 当前实现已将 Rules 纳入桌面端 WebDAV、自托管同步，以及 Web 端 `/api/sync` / `/api/import` / `/api/export` 数据链路。
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/main/rules-workspace.test.ts tests/unit/main/rules-ipc.test.ts tests/unit/components/rules-manager.test.tsx tests/unit/stores/rules.store.test.ts` 通过。
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/main/rules-workspace.test.ts tests/unit/main/rules-ipc.test.ts tests/unit/components/rules-manager.test.tsx tests/unit/stores/rules.store.test.ts tests/unit/stores/settings-rules-sync.test.ts` 通过。
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/main/rules-workspace.test.ts --testNamePattern "legacy rule-history"` 通过。
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/main/rules-workspace.test.ts` 通过。
-- `pnpm --filter @prompthub/desktop typecheck` 通过。
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/main/rules-workspace.test.ts tests/unit/main/rules-ipc.test.ts tests/unit/components/rules-manager.test.tsx tests/unit/stores/rules.store.test.ts` 通过。
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/main/rules-workspace.test.ts tests/unit/main/rules-ipc.test.ts tests/unit/components/rules-manager.test.tsx tests/unit/stores/rules.store.test.ts tests/unit/stores/settings-rules-sync.test.ts` 通过。
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/main/rules-workspace.test.ts --testNamePattern "legacy rule-history"` 通过。
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/main/rules-workspace.test.ts` 通过。
+- `pnpm --filter @agentshub/desktop typecheck` 通过。
 - `pnpm lint` 通过。
-- 尝试运行 `pnpm --filter @prompthub/desktop exec vitest run`；Rules 相关测试通过，但完整套件当前被其他未合并 Skill/TopBar 变更导致的既有失败阻断（例如 `skill-ui.integration.test.tsx`、`skill-filter*.test.ts`、`skill-platform-sync.test.ts`、`skill-db-versioning.test.ts`）。
+- 尝试运行 `pnpm --filter @agentshub/desktop exec vitest run`；Rules 相关测试通过，但完整套件当前被其他未合并 Skill/TopBar 变更导致的既有失败阻断（例如 `skill-ui.integration.test.tsx`、`skill-filter*.test.ts`、`skill-platform-sync.test.ts`、`skill-db-versioning.test.ts`）。
 - `pnpm build` 通过。
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/rules-manager.test.tsx --reporter=dot` 通过（10/10）。
-- `pnpm --filter @prompthub/desktop typecheck` 通过。
-- `pnpm --filter @prompthub/desktop exec eslint src/renderer/components/rules/RulesManager.tsx tests/unit/components/rules-manager.test.tsx tests/e2e/rules-conflict-scroll.spec.ts --report-unused-disable-directives --max-warnings 0` 通过。
-- `pnpm --filter @prompthub/desktop build` 通过；仅保留既有 Vite chunk size 与 `fflate` dynamic/static import 警告。
-- `pnpm --filter @prompthub/desktop exec playwright test tests/e2e/rules-conflict-scroll.spec.ts --reporter=list` 通过（1/1），隔离测试目录已由 harness 清理。
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/renderer-i18n-smoke.test.tsx --reporter=dot` 通过（2/2）。
-- 第二轮 `pnpm --filter @prompthub/desktop exec playwright test tests/e2e/rules-conflict-scroll.spec.ts --reporter=list` 通过（1/1），同时验证来源标识与正文区域无重叠。
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/rules-manager.test.tsx --reporter=dot` 通过（10/10）。
+- `pnpm --filter @agentshub/desktop typecheck` 通过。
+- `pnpm --filter @agentshub/desktop exec eslint src/renderer/components/rules/RulesManager.tsx tests/unit/components/rules-manager.test.tsx tests/e2e/rules-conflict-scroll.spec.ts --report-unused-disable-directives --max-warnings 0` 通过。
+- `pnpm --filter @agentshub/desktop build` 通过；仅保留既有 Vite chunk size 与 `fflate` dynamic/static import 警告。
+- `pnpm --filter @agentshub/desktop exec playwright test tests/e2e/rules-conflict-scroll.spec.ts --reporter=list` 通过（1/1），隔离测试目录已由 harness 清理。
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/renderer-i18n-smoke.test.tsx --reporter=dot` 通过（2/2）。
+- 第二轮 `pnpm --filter @agentshub/desktop exec playwright test tests/e2e/rules-conflict-scroll.spec.ts --reporter=list` 通过（1/1），同时验证来源标识与正文区域无重叠。
 - 使用隔离 Electron 数据目录对长规则冲突页进行实际截图检查：模式切换、两个来源卡片和正文区互不重叠，红/绿差异行具有稳定间距，两个完整版本操作在页脚中持续可见；临时截图已在验收后清理。
 - 紧凑工具栏回归再次通过组件测试、typecheck、定向 ESLint、生产构建和 Electron E2E（1/1）；实际截图确认两个来源状态块按内容宽度左对齐，不再横跨整行，临时截图与 Playwright 结果目录均已清理。
 

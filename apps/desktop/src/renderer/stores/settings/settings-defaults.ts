@@ -1,4 +1,4 @@
-import { DEFAULT_NETWORK_PROXY_SETTINGS } from "@prompthub/shared/types";
+import { DEFAULT_NETWORK_PROXY_SETTINGS } from "@agentshub/shared/types";
 import i18n from "../../i18n";
 import {
   DEFAULT_BACKGROUND_IMAGE_BLUR,

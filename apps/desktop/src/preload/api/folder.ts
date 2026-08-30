@@ -1,10 +1,10 @@
 import { ipcRenderer } from "electron";
-import { IPC_CHANNELS } from "@prompthub/shared/constants/ipc-channels";
+import { IPC_CHANNELS } from "@agentshub/shared/constants/ipc-channels";
 import type {
   CreateFolderDTO,
   Folder,
   UpdateFolderDTO,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 export const folderApi = {
   create: (data: CreateFolderDTO) =>

@@ -9,6 +9,6 @@
 - Added a desktop component regression test covering skill tag rename behavior.
 
 ## Verification
-- `pnpm --filter @prompthub/desktop test -- tests/unit/components/tag-manager-modal.test.tsx tests/unit/components/sidebar.test.tsx --run`
-- `pnpm --filter @prompthub/desktop typecheck`
-- `pnpm --filter @prompthub/desktop lint`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/components/tag-manager-modal.test.tsx tests/unit/components/sidebar.test.tsx --run`
+- `pnpm --filter @agentshub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop lint`

@@ -28,10 +28,10 @@ const mainExternalModules = new Set([
 
 const aliases = {
   "@": path.resolve(__dirname, "src"),
-  "@prompthub/core": path.resolve(__dirname, "../../packages/core/src"),
+  "@agentshub/core": path.resolve(__dirname, "../../packages/core/src"),
   "@shared": path.resolve(__dirname, "../../packages/shared"),
-  "@prompthub/shared": path.resolve(__dirname, "../../packages/shared"),
-  "@prompthub/db": path.resolve(__dirname, "../../packages/db/src"),
+  "@agentshub/shared": path.resolve(__dirname, "../../packages/shared"),
+  "@agentshub/db": path.resolve(__dirname, "../../packages/db/src"),
   "@renderer": path.resolve(__dirname, "src/renderer"),
 };
 

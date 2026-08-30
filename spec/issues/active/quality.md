@@ -52,7 +52,7 @@
   - 处理：新增受限 byte/text body reader，并让 `parseJsonBody()` 在读取过程中
     执行默认 1 MiB 上限；auth、AI、sync/import、media 上传保留各自业务上限。
   - 结果：新增无 `Content-Length` 的 auth streamed oversized 回归测试；
-    `pnpm --filter @prompthub/web typecheck`、目标 Web 路由测试、Web lint 和
+    `pnpm --filter @agentshub/web typecheck`、目标 Web 路由测试、Web lint 和
     `git diff --check` 均通过。
 
 - 2026-06-10 Web multipart import streaming limit
@@ -61,7 +61,7 @@
   - 处理：multipart import 现在先通过受限 byte reader 按 50 MiB import 上限
     读取请求，再构造临时 `Request` 解析 `formData()`。
   - 结果：新增无 `Content-Length` 的 streamed multipart import 超限回归测试；
-    `pnpm --filter @prompthub/web typecheck` 和目标 import-export 测试通过。
+    `pnpm --filter @agentshub/web typecheck` 和目标 import-export 测试通过。
 
 - 2026-06-10 Desktop media IPC filename boundary
   - 发现：`video:getPath` 对非法文件名会直接抛出 IPC 异常，且媒体文件名校验
@@ -666,7 +666,7 @@
 
 - 现象：`pnpm build` 曾提示 renderer chunk size warning，先后来自主入口和
   `SkillFileEditor-*.js` CodeMirror 冷路径 chunk。
-- 当前状态：2026-06-10 `pnpm --filter @prompthub/desktop bundle:budget`
+- 当前状态：2026-06-10 `pnpm --filter @agentshub/desktop bundle:budget`
   通过，renderer 主入口为 `122.95 kB gzip` / `150 kB` budget，已显著低于
   早期 `768.05 kB` 主入口。`SkillFileEditor-*.js` 为 `127.31 kB gzip` /
   `150 kB` budget，raw chunk 已降到 Vite 默认 500 kB 提示阈值以下。

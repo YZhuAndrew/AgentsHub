@@ -11,7 +11,7 @@ review, or rollback.
 
 - Given the selected AI model rejects its token
 - When the user previews or installs a Store Skill
-- Then PromptHub returns a `preflight` safety report instead of a raw provider error
+- Then AgentsHub returns a `preflight` safety report instead of a raw provider error
 - And the final staged package is still scanned locally before any durable write
 - And blocked or high-risk local findings retain their normal block/review behavior
 

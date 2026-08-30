@@ -3,14 +3,14 @@ import type {
   AgentConfigContext,
   AgentProviderProfileService,
   AgentUserConfigFileService,
-} from "@prompthub/core";
+} from "@agentshub/core";
 import {
   AGENT_SERVICE_DOMAINS,
   type AgentInventoryItem,
   type AgentServiceDomain,
   type CreateAgentProviderProfileRequest,
   type UpdateAgentProviderProfileRequest,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { getAuthUser } from "../middleware/auth.js";
 import { AgentInventoryService } from "../services/agent-inventory.service.js";
 import { createDefaultAgentServicesService } from "../services/agent-services.dependencies.js";

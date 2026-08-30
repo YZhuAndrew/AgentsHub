@@ -5,12 +5,12 @@
 - Phase: implement
 - Status: in-progress
 - Primary requirement: `FR-GROK-001`
-- Exit condition: Grok Build is available as a built-in PromptHub Agent and Skill target with verified rules, configuration, Agent, command, and Plugin discovery paths; MCP and Plugin bundle distribution remain unavailable until they have Grok-specific adapters.
+- Exit condition: Grok Build is available as a built-in AgentsHub Agent and Skill target with verified rules, configuration, Agent, command, and Plugin discovery paths; MCP and Plugin bundle distribution remain unavailable until they have Grok-specific adapters.
 
 ## Why
 
 Grok Build is an extensible coding agent with documented user and project Skill,
-Plugin, MCP, and configuration surfaces. PromptHub should expose it as a native
+Plugin, MCP, and configuration surfaces. AgentsHub should expose it as a native
 platform target instead of requiring users to create a generic custom agent.
 
 ## Scope
@@ -21,8 +21,8 @@ platform target instead of requiring users to create a generic custom agent.
 ## Risks
 
 - Grok Build is beta and its local contracts may change quickly.
-- User and project configuration have different ownership; PromptHub must not write project configuration without an explicit project workflow.
-- Grok's TOML MCP schema uses `headers`, while PromptHub's existing Codex TOML adapter writes `http_headers`; treating them as the same target would produce invalid Grok remote MCP configuration.
+- User and project configuration have different ownership; AgentsHub must not write project configuration without an explicit project workflow.
+- Grok's TOML MCP schema uses `headers`, while AgentsHub's existing Codex TOML adapter writes `http_headers`; treating them as the same target would produce invalid Grok remote MCP configuration.
 
 ## Rollback Thinking
 

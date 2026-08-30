@@ -10,7 +10,7 @@ import type {
   ScannedSkill,
   Skill,
   SkillInstallMode,
-} from "@prompthub/shared/types/skill";
+} from "@agentshub/shared/types/skill";
 import type { SkillState } from "../../stores/skill/skill-store-types";
 import { matchScannedSkillToLibrary } from "../../services/skill-scan-status";
 import { isCompleteImport } from "./create-skill-modal-utils";

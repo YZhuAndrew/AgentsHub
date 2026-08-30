@@ -2,9 +2,9 @@ import type {
   Skill,
   SkillInstallMode,
   SkillPlatformInstallResult,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
-export type { SkillInstallMode } from "@prompthub/shared/types";
+export type { SkillInstallMode } from "@agentshub/shared/types";
 
 export interface BatchSkillSyncFallback {
   skillId: string;

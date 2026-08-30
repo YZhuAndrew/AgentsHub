@@ -18,13 +18,13 @@ export class PromptHubCaptchaAuthBoundaryError extends Error {
   }
 }
 
-export function isPromptHubCaptchaAuthBoundaryError(
+export function isAgentsHubCaptchaAuthBoundaryError(
   error: unknown,
 ): error is PromptHubCaptchaAuthBoundaryError {
   return error instanceof PromptHubCaptchaAuthBoundaryError;
 }
 
-export function normalizePromptHubWebBaseUrl(url: string): string {
+export function normalizeAgentsHubWebBaseUrl(url: string): string {
   const trimmed = url.trim().replace(/\/+$/, "");
   if (!trimmed) {
     return trimmed;
@@ -174,7 +174,7 @@ function decodeSvgDataUri(imageData: string): string {
   throw new Error("AgentsHub captcha decoder requires base64 support");
 }
 
-function extractPromptHubCaptchaPathAttributes(svg: string): string[] {
+function extractAgentsHubCaptchaPathAttributes(svg: string): string[] {
   if (typeof DOMParser === "function") {
     const document = new DOMParser().parseFromString(svg, "image/svg+xml");
     return [...document.querySelectorAll("path")].map((path) => {
@@ -197,7 +197,7 @@ function extractPromptHubCaptchaPathAttributes(svg: string): string[] {
   );
 }
 
-export function solvePromptHubCaptchaPrompt(prompt: string): string {
+export function solveAgentsHubCaptchaPrompt(prompt: string): string {
   const match = prompt.match(/^\s*(\d+)\s*([+-])\s*(\d+)\s*=\s*\?\s*$/);
   if (!match) {
     throw new Error(`Unsupported AgentsHub captcha prompt: ${prompt}`);
@@ -209,13 +209,13 @@ export function solvePromptHubCaptchaPrompt(prompt: string): string {
   return String(operator === "+" ? left + right : left - right);
 }
 
-function decodePromptHubCaptchaImageData(imageData: string): string {
+function decodeAgentsHubCaptchaImageData(imageData: string): string {
   if (!imageData.startsWith(SVG_CAPTCHA_DATA_URI_PREFIX)) {
     throw new Error("Unsupported AgentsHub captcha image format");
   }
 
   const svg = decodeSvgDataUri(imageData);
-  const glyphs = extractPromptHubCaptchaPathAttributes(svg)
+  const glyphs = extractAgentsHubCaptchaPathAttributes(svg)
     .map((attrs) => {
       const fill = attrs.match(/\bfill="([^"]+)"/)?.[1];
       const pathData = attrs.match(/\bd="([^"]+)"/)?.[1];
@@ -253,11 +253,11 @@ function decodePromptHubCaptchaImageData(imageData: string): string {
     .toLowerCase();
 }
 
-export async function issueSolvedPromptHubCaptcha(baseUrl: string): Promise<{
+export async function issueSolvedAgentsHubCaptcha(baseUrl: string): Promise<{
   captchaId: string;
   captchaAnswer: string;
 }> {
-  const normalizedBaseUrl = normalizePromptHubWebBaseUrl(baseUrl);
+  const normalizedBaseUrl = normalizeAgentsHubWebBaseUrl(baseUrl);
   const controller = new AbortController();
   const timeoutId = globalThis.setTimeout(
     () => controller.abort(),
@@ -301,14 +301,14 @@ export async function issueSolvedPromptHubCaptcha(baseUrl: string): Promise<{
   if (prompt) {
     return {
       captchaId: payload.data.captchaId,
-      captchaAnswer: solvePromptHubCaptchaPrompt(prompt),
+      captchaAnswer: solveAgentsHubCaptchaPrompt(prompt),
     };
   }
 
   if (imageData) {
     return {
       captchaId: payload.data.captchaId,
-      captchaAnswer: decodePromptHubCaptchaImageData(imageData),
+      captchaAnswer: decodeAgentsHubCaptchaImageData(imageData),
     };
   }
 

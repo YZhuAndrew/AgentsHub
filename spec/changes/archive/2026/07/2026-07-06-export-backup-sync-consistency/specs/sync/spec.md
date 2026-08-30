@@ -2,10 +2,10 @@
 
 ## Modified
 
-- PromptHub export, backup, and sync entry points must share a recoverable snapshot contract for prompts, folders, versions, rules, skills, settings, and referenced media.
-- PromptHub export, backup, and sync entry points must preserve the complete current-format user-owned agent asset set: My Skills, My MCP, My Plugins, custom store source lists, and the managed `data/mcp` plus `data/plugins` file snapshots.
+- AgentsHub export, backup, and sync entry points must share a recoverable snapshot contract for prompts, folders, versions, rules, skills, settings, and referenced media.
+- AgentsHub export, backup, and sync entry points must preserve the complete current-format user-owned agent asset set: My Skills, My MCP, My Plugins, custom store source lists, and the managed `data/mcp` plus `data/plugins` file snapshots.
 - `import-with-prompthub.json` inside desktop ZIP exports must itself be importable without needing ZIP side-channel reconstruction.
-- Web `/api/import` must accept PromptHub backup/export envelopes and normalized sync snapshots with equivalent semantics.
+- Web `/api/import` must accept AgentsHub backup/export envelopes and normalized sync snapshots with equivalent semantics.
 - When an imported snapshot omits `settings`, web import and sync routes must apply the shared web `DEFAULT_SETTINGS` contract rather than route-local fallback values.
 - Web import and sync snapshot parsing must preserve the same supported shared settings preferences that the live web settings API accepts, instead of silently stripping fields during restore.
 - Desktop sync settings must keep unavailable capabilities visible but clearly disabled when the backing feature is not implemented.
@@ -21,7 +21,7 @@
 
 - Scenario: Update dialog manual backup reuses desktop full backup contract
   - Given a desktop user clicks the manual backup action from the update dialog
-  - When PromptHub prepares the pre-upgrade backup artifact
+  - When AgentsHub prepares the pre-upgrade backup artifact
   - Then it creates the same local upgrade snapshot as before
   - And the user-facing exported backup uses the desktop full ZIP backup contract instead of the legacy JSON-only backup download
 
@@ -50,12 +50,12 @@
 - Scenario: Desktop settings expose unfinished sync providers
   - Given a desktop sync capability is not wired to a real execution path yet
   - When the user opens the corresponding settings section
-  - Then PromptHub keeps the controls visible for consistency but disables them and explains that the capability is not available yet
+  - Then AgentsHub keeps the controls visible for consistency but disables them and explains that the capability is not available yet
 
 - Scenario: Multiple backup targets remain enabled but only one auto-sync source runs
   - Given desktop has more than one cloud backup target enabled
   - When startup sync, periodic sync, or save-triggered sync is evaluated
-  - Then PromptHub runs automatic sync only for the selected `syncProvider` and leaves the other enabled targets available for manual backup and restore actions
+  - Then AgentsHub runs automatic sync only for the selected `syncProvider` and leaves the other enabled targets available for manual backup and restore actions
 
 - Scenario: Cloud-backup submenu reflects provider state
   - Given one or more desktop cloud backup providers are enabled

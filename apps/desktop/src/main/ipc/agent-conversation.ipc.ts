@@ -1,13 +1,13 @@
 import { ipcMain } from "electron";
 
-import { IPC_CHANNELS } from "@prompthub/shared/constants/ipc-channels";
+import { IPC_CHANNELS } from "@agentshub/shared/constants/ipc-channels";
 import type {
   AgentConversationExportResult,
   AgentConversationHandoffRequest,
   AgentConversationResumeRequest,
   ContinueAgentConversationRequest,
   UpsertAgentConversationMetadataInput,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import type { AgentConversationService } from "../services/agent-conversation-service";
 
 interface AgentConversationIpcOptions {

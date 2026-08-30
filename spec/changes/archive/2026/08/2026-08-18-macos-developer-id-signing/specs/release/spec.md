@@ -4,7 +4,7 @@
 
 ### `FR-MAC-001` macOS Releases Are Signed And Notarized
 
-PromptHub macOS release artifacts MUST be built with Hardened Runtime enabled, signed with a Developer ID Application certificate, submitted for Apple notarization, and stapled before upload.
+AgentsHub macOS release artifacts MUST be built with Hardened Runtime enabled, signed with a Developer ID Application certificate, submitted for Apple notarization, and stapled before upload.
 
 #### `SC-MAC-001` Release job has signing credentials
 

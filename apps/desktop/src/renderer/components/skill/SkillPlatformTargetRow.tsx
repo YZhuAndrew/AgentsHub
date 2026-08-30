@@ -1,7 +1,7 @@
 import { CheckIcon } from "lucide-react";
 import type { TFunction } from "i18next";
-import type { SkillPlatform } from "@prompthub/shared/constants/platforms";
-import { SHARED_AGENT_SKILLS_TARGET_ID } from "@prompthub/shared/constants/skill-distribution-targets";
+import type { SkillPlatform } from "@agentshub/shared/constants/platforms";
+import { SHARED_AGENT_SKILLS_TARGET_ID } from "@agentshub/shared/constants/skill-distribution-targets";
 
 import { getSkillDistributionTargetName } from "../../services/shared-skill-distribution-target";
 import { PlatformIcon } from "../ui/PlatformIcon";

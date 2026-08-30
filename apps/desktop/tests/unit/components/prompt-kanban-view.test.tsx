@@ -1,6 +1,6 @@
 import { act, fireEvent, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { Prompt } from "@prompthub/shared/types";
+import type { Prompt } from "@agentshub/shared/types";
 
 import { PromptKanbanView } from "../../../src/renderer/components/prompt/PromptKanbanView";
 import { renderWithI18n } from "../../helpers/i18n";

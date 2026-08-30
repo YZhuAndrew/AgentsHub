@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { DEFAULT_SETTINGS } from "@prompthub/shared";
+import { DEFAULT_SETTINGS } from "@agentshub/shared";
 import { buildRemotePayload } from "./sync.test-fixtures";
 import {
   SYNC_ROUTE_TEST_TIMEOUT,
@@ -210,7 +210,7 @@ describe("web sync import merge and settings", () => {
   );
 
   it(
-    "accepts PromptHub envelopes on sync data import and normalizes desktop settings snapshots",
+    "accepts AgentsHub envelopes on sync data import and normalizes desktop settings snapshots",
     async () => {
       const dataDir = fs.mkdtempSync(
         path.join(os.tmpdir(), "prompthub-web-sync-envelope-"),

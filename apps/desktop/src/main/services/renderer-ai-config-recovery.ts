@@ -7,7 +7,7 @@ import {
   type CoreAIConfigFile,
   type RendererHydratedState,
   type RendererPersistenceEncryption,
-} from "@prompthub/core";
+} from "@agentshub/core";
 
 import {
   listUpgradeBackups,

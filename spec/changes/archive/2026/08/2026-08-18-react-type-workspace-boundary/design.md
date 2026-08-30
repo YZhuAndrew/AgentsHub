@@ -2,7 +2,7 @@
 
 ## `DES-CI-001`: Root-owned public-hoist type selection
 
-PromptHub uses `shamefullyHoist: true`, while Desktop and Web use React 18 and
+AgentsHub uses `shamefullyHoist: true`, while Desktop and Web use React 18 and
 mobile uses React 19. Transitive declarations such as Lucide and React Router
 resolve `@types/react` from the public-hoisted workspace boundary. The root
 therefore owns an exact React 18 type pin; Desktop and Web keep their own React

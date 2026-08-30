@@ -1,4 +1,4 @@
-import type { ScannedSkill, Skill } from "@prompthub/shared/types";
+import type { ScannedSkill, Skill } from "@agentshub/shared/types";
 import { normalizeProjectPathForComparison } from "./project-skill-targets";
 
 export type ScannedSkillInstallBadge =
@@ -22,7 +22,7 @@ export interface ScannedSkillIdentityInput extends Pick<
   ScannedSkill,
   | "directory_fingerprint"
   | "installMode"
-  | "isPromptHubManagedLink"
+  | "isAgentsHubManagedLink"
   | "localPath"
   | "symlinkTargetPath"
 > {
@@ -102,10 +102,10 @@ export function isExternalScannedSkillInstall(
   if (scannedSkill.installMode !== "symlink") {
     return !isInMySkills;
   }
-  if (scannedSkill.isPromptHubManagedLink === false) {
+  if (scannedSkill.isAgentsHubManagedLink === false) {
     return true;
   }
-  if (scannedSkill.isPromptHubManagedLink === true) {
+  if (scannedSkill.isAgentsHubManagedLink === true) {
     return false;
   }
   return !isInMySkills;

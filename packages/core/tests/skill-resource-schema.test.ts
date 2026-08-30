@@ -2,7 +2,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
-import type { Skill, SkillVersion } from "@prompthub/shared/types";
+import type { Skill, SkillVersion } from "@agentshub/shared/types";
 import { afterEach, describe, expect, it } from "vitest";
 
 import {

@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
 
-import type { DatabaseAdapter } from "@prompthub/db";
+import type { DatabaseAdapter } from "@agentshub/db";
 
 const MARKER_KIND = "prompthub-desktop-skill-repo-reconciliation";
 

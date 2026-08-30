@@ -2,8 +2,8 @@ import fs from "fs";
 import fsp from "fs/promises";
 import path from "path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { createRulesWorkspaceService } from "@prompthub/core";
-import { getPlatformById } from "@prompthub/shared/constants/platforms";
+import { createRulesWorkspaceService } from "@agentshub/core";
+import { getPlatformById } from "@agentshub/shared/constants/platforms";
 
 import {
   closeDatabase,

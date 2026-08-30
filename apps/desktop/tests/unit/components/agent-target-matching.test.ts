@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { ManagedAgentSummary } from "@prompthub/shared/types";
+import type { ManagedAgentSummary } from "@agentshub/shared/types";
 import { matchesManagedAgentTarget } from "../../../src/renderer/components/agent/agent-target-matching";
 
 function agent(

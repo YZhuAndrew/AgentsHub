@@ -33,13 +33,13 @@ import type {
   McpServerDraft,
   McpTargetSyncApplyResult,
   McpTargetSyncCheck,
-} from "@prompthub/shared/types/mcp";
+} from "@agentshub/shared/types/mcp";
 import {
   getMcpEnvReferences,
   MCP_REDACTED_VALUE,
   inferMcpEnvRequirements,
   toMcpServerEntry,
-} from "@prompthub/shared/utils/mcp-config";
+} from "@agentshub/shared/utils/mcp-config";
 import { copyTextToClipboard } from "../../utils/clipboard";
 import {
   DETAIL_PAGE_CONTENT_CLASS,

@@ -2,7 +2,7 @@
 
 ## Summary
 
-Implemented a guarded desktop preview-update opt-in flow. Stable remains the default channel, and users must explicitly confirm preview risks and backup guidance before PromptHub switches update checks to prerelease builds.
+Implemented a guarded desktop preview-update opt-in flow. Stable remains the default channel, and users must explicitly confirm preview risks and backup guidance before AgentsHub switches update checks to prerelease builds.
 
 ## Delivered Changes
 
@@ -23,9 +23,9 @@ Implemented a guarded desktop preview-update opt-in flow. Stable remains the def
 ## Verification
 
 - Commands run:
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/components/about-settings.test.tsx tests/unit/components/update-dialog.test.tsx tests/unit/main/updater.test.ts`
-- `pnpm --filter @prompthub/desktop lint`
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/components/about-settings.test.tsx tests/unit/components/update-dialog.test.tsx tests/unit/components/renderer-i18n-smoke.test.tsx`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/components/about-settings.test.tsx tests/unit/components/update-dialog.test.tsx tests/unit/main/updater.test.ts`
+- `pnpm --filter @agentshub/desktop lint`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/components/about-settings.test.tsx tests/unit/components/update-dialog.test.tsx tests/unit/components/renderer-i18n-smoke.test.tsx`
 - Tests passed:
 - `tests/unit/components/about-settings.test.tsx`
 - `tests/unit/components/update-dialog.test.tsx`

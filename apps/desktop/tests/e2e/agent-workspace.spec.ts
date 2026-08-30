@@ -7,8 +7,8 @@ import { once } from "events";
 import { parse as parseJsonc } from "jsonc-parser";
 
 import {
-  closePromptHub,
-  launchPromptHub,
+  closeAgentsHub,
+  launchAgentsHub,
   sendAppCommand,
   setAppLanguage,
 } from "./helpers/electron";
@@ -319,7 +319,7 @@ test.describe("E2E: Agent workspace", () => {
       ),
     );
 
-    const { app, page } = await launchPromptHub(null, {
+    const { app, page } = await launchAgentsHub(null, {
       userDataDir,
       env: {
         HOME: homeDir,
@@ -733,7 +733,7 @@ test.describe("E2E: Agent workspace", () => {
         animations: "disabled",
       });
     } finally {
-      await closePromptHub(app, userDataDir);
+      await closeAgentsHub(app, userDataDir);
       await new Promise<void>((resolve) =>
         providerServer.close(() => resolve()),
       );

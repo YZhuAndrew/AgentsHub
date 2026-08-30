@@ -6,7 +6,7 @@ import path from "path";
 import type {
   CanonicalMcpSecretStore,
   ExtractedMcpSecret,
-} from "@prompthub/core";
+} from "@agentshub/core";
 
 const STORE_KIND = "prompthub-mcp-resource-secret-store";
 const MAX_REF_LENGTH = 512;

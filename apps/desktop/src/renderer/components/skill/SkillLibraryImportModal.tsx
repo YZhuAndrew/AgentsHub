@@ -13,7 +13,7 @@ import type {
   ScannedSkill,
   Skill,
   SkillProject,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { useSettingsStore } from "../../stores/settings.store";
 import { getProjectTargetDirsRequiringDeployment } from "../../services/project-skill-targets";
 import { Modal } from "../ui/Modal";

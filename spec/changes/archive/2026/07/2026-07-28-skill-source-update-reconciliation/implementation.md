@@ -322,10 +322,10 @@ Verification for this follow-up:
 - `pnpm --dir apps/desktop exec vitest run tests/unit/services/skill-store-update.test.ts tests/unit/services/skill-source-update-reconciliation.test.ts tests/unit/stores/skill.store.test.ts`
 - `pnpm --dir apps/desktop exec vitest run tests/unit/components/skill-full-detail-async-actions.test.tsx -t "renders source update action state"`
 - `pnpm --dir apps/desktop exec vitest run tests/unit/main/skill-installer-remote-git-package.test.ts tests/unit/main/skill-safety-scan.test.ts tests/unit/main/skill-local-repo-ipc.test.ts tests/unit/main/skill-repo-sync.test.ts tests/unit/main/skill-version-ipc.test.ts`
-- `pnpm --filter @prompthub/shared typecheck`
-- `pnpm --filter @prompthub/db typecheck`
-- `pnpm --filter @prompthub/desktop typecheck`
-- `pnpm --filter @prompthub/core typecheck`
+- `pnpm --filter @agentshub/shared typecheck`
+- `pnpm --filter @agentshub/db typecheck`
+- `pnpm --filter @agentshub/desktop typecheck`
+- `pnpm --filter @agentshub/core typecheck`
 - `pnpm --filter @prompthub/cli typecheck`
 - `pnpm --dir apps/desktop exec vitest run tests/unit/services/skill-source-resolver.test.ts tests/unit/stores/skill.store.test.ts`
 - Source diagnostics follow-up regression suite: 12 files / 157 tests passed, including local-linked, managed-copy, remote Git/ZIP/content URL/store diagnostics and UI toast rendering.
@@ -333,17 +333,17 @@ Verification for this follow-up:
 - `pnpm --dir apps/desktop exec vitest run tests/unit/services/skill-source-resolver.test.ts tests/unit/services/skill-store-update.test.ts tests/unit/services/skill-source-update-reconciliation.test.ts tests/unit/stores/skill.store.test.ts tests/unit/main/skill-source-update-db.test.ts tests/unit/main/skill-installer-remote-git-package.test.ts tests/unit/main/skill-safety-scan.test.ts tests/unit/main/skill-local-repo-ipc.test.ts tests/unit/main/skill-repo-sync.test.ts tests/unit/main/skill-version-ipc.test.ts tests/unit/components/skill-full-detail-async-actions.test.tsx tests/unit/components/skill-store-remote.test.tsx`
 - `pnpm --dir apps/desktop exec vitest run tests/unit/services/github-skill-store.test.ts tests/unit/main/skill-source-update-db.test.ts tests/unit/services/skill-source-update-reconciliation.test.ts tests/unit/stores/skill.store.test.ts tests/unit/main/skill-installer.test.ts`
 - `pnpm --dir apps/desktop exec vitest run tests/unit/stores/skill.store.test.ts tests/unit/components/skill-store-remote.test.tsx tests/unit/main/skill-installer-remote-git-package.test.ts`
-- `pnpm --filter @prompthub/db typecheck`
-- `pnpm --filter @prompthub/shared typecheck`
-- `pnpm --filter @prompthub/desktop typecheck`
-- `pnpm --filter @prompthub/core typecheck`
+- `pnpm --filter @agentshub/db typecheck`
+- `pnpm --filter @agentshub/shared typecheck`
+- `pnpm --filter @agentshub/desktop typecheck`
+- `pnpm --filter @agentshub/core typecheck`
 - `pnpm --filter @prompthub/cli typecheck`
 - `pnpm --dir apps/cli exec vitest run tests/run.test.ts`
 - `git diff --check`
 - Static audits with `rg` for direct `directory_fingerprint` / `installed_directory_fingerprint` writes, legacy hash utility use, source update UI labels, and source fetch/clone paths.
 - `pnpm verify:release:quick` passed in 329.7s after the repo-copy staging expectation was updated in the legacy installer regression test.
 - `pnpm verify:release:quick` passed in 500.2s after the review follow-up fixes for tree/API fingerprints, legacy fingerprint algorithm migration, content-url baselines, and source error URL credential redaction.
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop typecheck`
 - `git diff --check`
 - Manual regression probe: `git ls-remote https://clawhub.ai/mineru-extract/mineru-document-extractor HEAD` still fails because the page URL redirects, while ClawHub `SKILL.md` and package zip API endpoints for `mineru-document-extractor` return HTTP 200; the updated source resolver now uses the package zip endpoint for ClawHub updates.
 

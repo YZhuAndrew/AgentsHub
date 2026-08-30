@@ -1,4 +1,4 @@
-import type { Language } from "@prompthub/shared/types";
+import type { Language } from "@agentshub/shared/types";
 import type Database from "../database/sqlite";
 
 const SUPPORTED_LANGUAGES = new Set<Language>([

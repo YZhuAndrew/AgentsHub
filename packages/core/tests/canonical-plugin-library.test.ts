@@ -5,7 +5,7 @@ import path from "node:path";
 import type {
   PluginLibraryEntry,
   PluginLibraryFile,
-} from "@prompthub/shared/types/plugin";
+} from "@agentshub/shared/types/plugin";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import {

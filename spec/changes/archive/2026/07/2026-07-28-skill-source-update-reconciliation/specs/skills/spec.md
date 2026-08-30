@@ -4,7 +4,7 @@
 
 ### `FR-SU-001` Stable Source Identity
 
-PromptHub must identify a Skill source by stable source metadata, not by display name, translated name, slug alone, or current UI row.
+AgentsHub must identify a Skill source by stable source metadata, not by display name, translated name, slug alone, or current UI row.
 
 Stable source identity inputs, in priority order:
 
@@ -16,7 +16,7 @@ Stable source identity inputs, in priority order:
 
 ### `FR-SU-002` Source Origin Separation
 
-PromptHub must keep source origin separate from install/distribution mode.
+AgentsHub must keep source origin separate from install/distribution mode.
 
 - Source origin answers where the My Skills record came from.
 - Install mode answers how a project or agent target has the Skill: copy, symlink, external, built-in.
@@ -24,7 +24,7 @@ PromptHub must keep source origin separate from install/distribution mode.
 
 ### `FR-SU-003` Three-Way Reconciliation
 
-PromptHub must check Skill updates by comparing:
+AgentsHub must check Skill updates by comparing:
 
 - `B`: baseline stored from the last successful source install/update.
 - `L`: current local package content after syncing from the active `local_repo_path`.
@@ -37,7 +37,7 @@ The update result must report both booleans:
 
 ### `FR-SU-004` Package-Level Baseline
 
-PromptHub must track both entry content and full package baseline.
+AgentsHub must track both entry content and full package baseline.
 
 - `installed_content_hash`: baseline hash for normalized `SKILL.md`.
 - `installed_directory_fingerprint`: baseline fingerprint for the distributable Skill package.
@@ -48,12 +48,12 @@ For raw `content-url` sources that provide only a single `SKILL.md`, the package
 
 ### `FR-SU-005` Deterministic Fingerprint Algorithm
 
-PromptHub must use a deterministic package fingerprint algorithm with explicit versioning.
+AgentsHub must use a deterministic package fingerprint algorithm with explicit versioning.
 
 - v1 durable package fingerprints must use `skill-package-sha256-v1`.
 - The database must use one `fingerprint_algorithm` field for both `directory_fingerprint` and `installed_directory_fingerprint`; when the algorithm changes, current and installed fingerprints must be recomputed as one compatible pair.
 - The user-facing term may be “hash” or “fingerprint”; it must not imply MD5 if MD5 is not the stored algorithm.
-- If legacy installs lack `installed_directory_fingerprint`, PromptHub must silently upgrade the baseline only when the old `installed_content_hash` / `SKILL.md` hash proves local `L` still matches remote `R`; otherwise it must return `baseline-missing`.
+- If legacy installs lack `installed_directory_fingerprint`, AgentsHub must silently upgrade the baseline only when the old `installed_content_hash` / `SKILL.md` hash proves local `L` still matches remote `R`; otherwise it must return `baseline-missing`.
 
 ### `FR-SU-006` Ignore Local Environment Noise
 
@@ -79,13 +79,13 @@ Must include:
 
 ### `FR-SU-007` Update Status Matrix
 
-PromptHub must expose the following source update statuses (excluding downstream stale check and redirect lineage which are decoupled from source update checks):
+AgentsHub must expose the following source update statuses (excluding downstream stale check and redirect lineage which are decoupled from source update checks):
 
 | Status               | Condition                                                                                 | User Meaning                                                | Default Action                                       |
 | -------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------- | ---------------------------------------------------- |
 | `no-source`          | no source metadata exists                                                                 | Skill is local/authored only                                | Hide source update action                            |
-| `source-unavailable` | source metadata exists but cannot be reached or validated                                 | PromptHub cannot check source now                           | Keep local, show retry/source settings               |
-| `baseline-missing`   | source exists but durable baseline is absent or legacy-only and cannot be safely inferred | PromptHub cannot tell whether local or source changed first | Ask user to initialize baseline or reset from source |
+| `source-unavailable` | source metadata exists but cannot be reached or validated                                 | AgentsHub cannot check source now                           | Keep local, show retry/source settings               |
+| `baseline-missing`   | source exists but durable baseline is absent or legacy-only and cannot be safely inferred | AgentsHub cannot tell whether local or source changed first | Ask user to initialize baseline or reset from source |
 | `up-to-date`         | `L == B` and `R == B`                                                                     | local matches source baseline                               | No update; optionally refresh stale metadata         |
 | `update-available`   | `L == B` and `R != B`                                                                     | source changed, local is pristine                           | Allow update from source                             |
 | `local-modified`     | `L != B` and `R == B`                                                                     | user/local package changed                                  | Do not overwrite by default                          |
@@ -103,15 +103,15 @@ For linked local imports, the external directory is the My Skills content source
 - Reading, editing, syncing, and fingerprinting must operate on the external `local_repo_path`.
 - Deleting the My Skills record must not delete the external source directory.
 - Checking remote source updates for a linked local source is allowed only when explicit remote source metadata exists.
-- PromptHub must not infer Git upstream from a linked folder unless a later accepted design adds that behavior.
-- PromptHub v1 must block direct remote overwrite updates to a `local-linked` external directory, even when the check result is `update-available` or `conflict`.
-- When the user requests update on a linked external directory, the UI must guide them to either convert the Skill to a PromptHub-managed copy before updating, or manually pull/update the external folder in their editor or VCS tool.
+- AgentsHub must not infer Git upstream from a linked folder unless a later accepted design adds that behavior.
+- AgentsHub v1 must block direct remote overwrite updates to a `local-linked` external directory, even when the check result is `update-available` or `conflict`.
+- When the user requests update on a linked external directory, the UI must guide them to either convert the Skill to a AgentsHub-managed copy before updating, or manually pull/update the external folder in their editor or VCS tool.
 
 ### `FR-SU-009` Safe Update Application
 
 Applying a source update must be rollback-aware.
 
-Before mutating current local content, PromptHub must:
+Before mutating current local content, AgentsHub must:
 
 1. Create a version snapshot of the current package.
 2. Materialize the remote/source package into a temporary location.
@@ -124,7 +124,7 @@ If any step fails, the previous local package and DB row must remain usable.
 
 ### `FR-SU-010` User Resolution Actions
 
-PromptHub must expose different actions per status:
+AgentsHub must expose different actions per status:
 
 - `update-available`: update from source.
 - `local-modified`: keep local, reset from source, or detach/mark as local copy.
@@ -146,7 +146,7 @@ Existing directory fingerprint ignore rules remain the baseline, but implementat
 ### `FR-SU-013` ClawHub Page Source Resolution
 
 An installed ClawHub page URL must resolve through ClawHub content and package
-API endpoints. PromptHub must not treat a ClawHub page URL as a Git repository
+API endpoints. AgentsHub must not treat a ClawHub page URL as a Git repository
 or reuse an installed local package fingerprint as a remote fingerprint when a
 store entry is unavailable.
 
@@ -210,14 +210,14 @@ when no package or multiple matching packages are found.
 
 Given a Skill has no `source_id`, `source_url`, `content_url`, or external source metadata
 When the user checks for source updates
-Then PromptHub returns `no-source`
+Then AgentsHub returns `no-source`
 And no source update action is shown.
 
 ### Scenario `SC-SU-002`: Remote update with pristine local package
 
 Given `L == B`
 And `R != B`
-When PromptHub checks for source updates
+When AgentsHub checks for source updates
 Then it returns `update-available`
 And update from source creates a version snapshot before applying `R`.
 
@@ -225,43 +225,43 @@ And update from source creates a version snapshot before applying `R`.
 
 Given `L != B`
 And `R == B`
-When PromptHub checks for source updates
+When AgentsHub checks for source updates
 Then it returns `local-modified`
-And PromptHub must not overwrite local content without explicit user confirmation.
+And AgentsHub must not overwrite local content without explicit user confirmation.
 
 ### Scenario `SC-SU-004`: Local and remote both changed
 
 Given `L != B`
 And `R != B`
-When PromptHub checks for source updates
+When AgentsHub checks for source updates
 Then it returns `conflict`
-And PromptHub requires explicit resolution.
+And AgentsHub requires explicit resolution.
 
 ### Scenario `SC-SU-005`: Non-SKILL resources changed remotely
 
 Given local `SKILL.md` content hash matches baseline
 And remote `SKILL.md` content hash matches baseline
 And remote package fingerprint differs from `installed_directory_fingerprint`
-When PromptHub checks for source updates
+When AgentsHub checks for source updates
 Then it returns `update-available`.
 
 ### Scenario `SC-SU-006`: Cache and local env files change
 
 Given the only local changes are ignored files such as `.env.local`, `__pycache__/`, `.pytest_cache/`, `node_modules/`, or `*.log`
-When PromptHub recomputes package fingerprint
+When AgentsHub recomputes package fingerprint
 Then `directory_fingerprint` does not change.
 
 ### Scenario `SC-SU-007`: Distributable env template changes
 
 Given `.env.example`, `.env.sample`, or `.env.template` changes
-When PromptHub recomputes package fingerprint
+When AgentsHub recomputes package fingerprint
 Then `directory_fingerprint` changes.
 
 ### Scenario `SC-SU-008`: Source unavailable
 
 Given source metadata exists
 And remote source fetch, clone, registry parse, or package validation fails
-When PromptHub checks for source updates
+When AgentsHub checks for source updates
 Then it returns `source-unavailable`
 And does not mutate local package or baseline fields.
 
@@ -270,22 +270,22 @@ And does not mutate local package or baseline fields.
 Given source metadata exists
 And `installed_directory_fingerprint` is absent
 And the row has legacy `installed_content_hash` or old `SKILL.md` hash data
-When PromptHub checks for source updates
+When AgentsHub checks for source updates
 Then it compares legacy local entry content against remote entry content
 And if legacy entry hashes match, it silently computes `skill-package-sha256-v1` fingerprints for local and remote, writes `installed_directory_fingerprint`, `directory_fingerprint`, and `fingerprint_algorithm`, and returns `up-to-date`
 Otherwise it returns `baseline-missing`.
 
 ### Scenario `SC-SU-010`: Linked local source
 
-Given a Skill has `local_repo_path` pointing outside PromptHub managed repos
-When PromptHub syncs or fingerprints the Skill
+Given a Skill has `local_repo_path` pointing outside AgentsHub managed repos
+When AgentsHub syncs or fingerprints the Skill
 Then it reads the external directory
-And does not copy it into PromptHub managed storage unless the user explicitly converts import mode.
+And does not copy it into AgentsHub managed storage unless the user explicitly converts import mode.
 
 ### Scenario `SC-SU-011`: Raw content URL behaves as single-file package
 
 Given a Skill source is a raw `content-url` that resolves only one `SKILL.md`
-When PromptHub computes package reconciliation snapshots
+When AgentsHub computes package reconciliation snapshots
 Then the package fingerprint equals the normalized `installed_content_hash` / current content hash for that single file
 And no directory walk-specific status branch is required.
 
@@ -295,13 +295,13 @@ Given a My Skills package is updated from source
 And one or more project/agent target installs are copies, not symlinks
 When target scans run
 Then copied targets whose fingerprint differs from My Skills source are labeled as stale in the distribution scan report or returned through auxiliary `hasStaleTargets` / `staleTargets` fields
-And PromptHub offers redistribution via the distribution view instead of changing the My Skills source update status.
+And AgentsHub offers redistribution via the distribution view instead of changing the My Skills source update status.
 
 ### Scenario `SC-SU-013`: Installed ClawHub page resolves without a store row
 
 Given an installed Skill has a ClawHub page URL and the current store result no
 longer contains that Skill
-When PromptHub checks for source updates
+When AgentsHub checks for source updates
 Then it derives the ClawHub slug from the page URL
 And fetches the ClawHub `SKILL.md` and package zip API endpoints
 And never attempts to clone the page URL as Git.
@@ -309,7 +309,7 @@ And never attempts to clone the page URL as Git.
 ### Scenario `SC-SU-014`: Source failure identifies its adapter
 
 Given a source check fails after source resolution
-When PromptHub reports `source-unavailable`
+When AgentsHub reports `source-unavailable`
 Then it includes the resolved adapter kind, sanitized source reference, and
 sanitized failure reason.
 
@@ -318,7 +318,7 @@ sanitized failure reason.
 Given an installed Skill is bound to an explicitly configured private-network
 Gitea repository
 And the registry entry also contains a raw `content_url`
-When PromptHub checks or applies a source update
+When AgentsHub checks or applies a source update
 Then it clones the repository through the Git transport
 And compares the selected package's `SKILL.md` plus package fingerprint
 And it does not call the generic remote content fetcher for the Gitea raw URL.
@@ -326,7 +326,7 @@ And it does not call the generic remote content fetcher for the Gitea raw URL.
 ### Scenario `SC-SU-016`: Legacy raw-only Git source recovers its repository
 
 Given a legacy Skill retains only a GitHub or Gitea raw `SKILL.md` URL
-When PromptHub checks for source updates
+When AgentsHub checks for source updates
 Then it derives the canonical repository, branch, and package directory
 And it uses the Git snapshot adapter rather than generic HTTP.
 
@@ -335,13 +335,13 @@ And it uses the Git snapshot adapter rather than generic HTTP.
 Given a copied Agent Skill stores a concrete external local source path
 And a loaded catalog entry reuses the same `source_id`
 When the user checks the installed Skill source
-Then PromptHub reads and fingerprints the local directory
+Then AgentsHub reads and fingerprints the local directory
 And it does not clone or fetch the catalog source.
 
 ### Scenario `SC-SU-018`: ZIP source check uses extracted package bytes
 
 Given a registry Skill has a package archive URL
-When PromptHub checks for source updates
+When AgentsHub checks for source updates
 Then one validated extracted package supplies both `SKILL.md` and the complete
 package fingerprint
 And cached registry content is not mixed with the extracted package state.
@@ -349,7 +349,7 @@ And cached registry content is not mixed with the extracted package state.
 ### Scenario `SC-SU-019`: Authenticated Git transport does not disclose credentials
 
 Given a private Git source uses URL userinfo for clone authentication
-When PromptHub resolves, checks, scans, or reports a package failure
+When AgentsHub resolves, checks, scans, or reports a package failure
 Then the Git clone descriptor retains the credentials needed by Git
 And the safety prompt, trusted-source identity, and failure diagnostic contain
 only the credential-free canonical repository URL.
@@ -366,7 +366,7 @@ And the validated complete package is materialized successfully.
 
 ### `FR-SU-018` Stable Multi-Skill Repository Selection
 
-PromptHub must carry one explicit Skill selector across source resolution,
+AgentsHub must carry one explicit Skill selector across source resolution,
 package-operation validation, installation, fingerprinting, and update
 snapshots whenever a Git repository contains more than one Skill and no
 verified physical directory is available.
@@ -382,7 +382,7 @@ verified physical directory is available.
 
 Given a repository contains multiple Skills and the catalog supplies a Skill
 selector but no verified directory
-When PromptHub installs, checks, or updates that Skill
+When AgentsHub installs, checks, or updates that Skill
 Then the same selector crosses the renderer, shared contract, main-process
 staging, fingerprint, and snapshot boundaries
 And fallback source identities distinguish two selected Skills from the same
@@ -414,7 +414,7 @@ to the header.
 
 Given an installed Skill has source metadata and local changes
 When the user clicks the single check-update action
-Then PromptHub opens a local-versus-source comparison dialog
+Then AgentsHub opens a local-versus-source comparison dialog
 And no overwrite button appears in the detail header
 And keeping the local version performs no update
 And accepting the source version invokes the existing rollback-aware update
@@ -467,7 +467,7 @@ not describe the actual package decision.
 Given `image-to-video` and `video-edit` share one Git repository
 And an older installed row has a stale source id and truncated repository URL
 When the user checks `image-to-video` for updates
-Then PromptHub selects `image-to-video` by its stable registry slug or exact
+Then AgentsHub selects `image-to-video` by its stable registry slug or exact
 package identity
 And it never compares or installs `video-edit`
 And an up-to-date result repairs the installed source id, canonical URL,

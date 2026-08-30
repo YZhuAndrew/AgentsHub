@@ -1,4 +1,4 @@
-import type { AgentSessionEntry } from "@prompthub/shared/types";
+import type { AgentSessionEntry } from "@agentshub/shared/types";
 
 const MAX_ENTRY_TEXT = 64 * 1024;
 

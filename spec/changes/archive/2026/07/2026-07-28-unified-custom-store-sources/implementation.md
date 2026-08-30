@@ -38,9 +38,9 @@ Implemented.
     the same source list shown in UI.
   - `CorePluginLibraryService` now accepts optional source overrides for list,
     preview, and install operations instead of assuming only built-in sources.
-- Unified store naming around the PromptHub-maintained built-in channel.
+- Unified store naming around the AgentsHub-maintained built-in channel.
   - MCP and Plugin sidebars now display `Official Store` /
-    `官方商店` for the PromptHub-maintained built-in source while keeping
+    `官方商店` for the AgentsHub-maintained built-in source while keeping
     underlying provenance and source metadata intact.
   - Sidebar source lists for MCP and Plugin now include a dedicated
     `添加商店` / `Add store` entry that routes users into the shared custom
@@ -60,18 +60,18 @@ Implemented.
 
 ## Verification
 
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/components/skill-store-custom-sources.test.tsx tests/unit/components/mcp-manager.test.tsx tests/unit/components/plugin-manager.test.tsx tests/unit/components/sidebar.test.tsx tests/unit/components/skill-settings.test.tsx tests/unit/components/use-skill-platform.test.ts tests/unit/main/mcp-library.test.ts tests/unit/main/plugin-library.test.ts tests/unit/main/skill-installer-utils.test.ts tests/unit/services/mcp-remote-store.test.ts`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/components/skill-store-custom-sources.test.tsx tests/unit/components/mcp-manager.test.tsx tests/unit/components/plugin-manager.test.tsx tests/unit/components/sidebar.test.tsx tests/unit/components/skill-settings.test.tsx tests/unit/components/use-skill-platform.test.ts tests/unit/main/mcp-library.test.ts tests/unit/main/plugin-library.test.ts tests/unit/main/skill-installer-utils.test.ts tests/unit/services/mcp-remote-store.test.ts`
   - Result: passed (10 files, 243 tests).
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop typecheck`
   - Result: passed.
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/main/plugin-target-inventory.test.ts tests/unit/services/skill-store-search.test.ts tests/unit/components/skill-store-custom-sources.test.tsx tests/unit/components/skill-store-remote.test.tsx`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/main/plugin-target-inventory.test.ts tests/unit/services/skill-store-search.test.ts tests/unit/components/skill-store-custom-sources.test.tsx tests/unit/components/skill-store-remote.test.tsx`
   - Result: passed (4 files, 114 tests), including all three custom Skill Store source types and the existing built-in search behavior.
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/main/plugin-target-inventory.test.ts tests/unit/components/skill-store-custom-sources.test.tsx tests/unit/components/skill-store-remote.test.tsx tests/unit/stores/skill-registry-selectors.test.ts tests/unit/services/skill-store-search.test.ts`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/main/plugin-target-inventory.test.ts tests/unit/components/skill-store-custom-sources.test.tsx tests/unit/components/skill-store-remote.test.tsx tests/unit/stores/skill-registry-selectors.test.ts tests/unit/services/skill-store-search.test.ts`
   - Result: passed (5 files, 119 tests), including custom search-empty guidance
     and source-switch query/detail reset.
-- `pnpm --filter @prompthub/desktop lint`
+- `pnpm --filter @agentshub/desktop lint`
   - Result: passed.
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit`
   - Result: passed through the final quick release harness confirmation run
     (288 files, 2,808 tests).
 - `pnpm verify:release:quick`

@@ -1,7 +1,7 @@
 import type {
   RegistrySkill,
   ScannedSkill,
-} from "@prompthub/shared/types/skill";
+} from "@agentshub/shared/types/skill";
 
 export type CreateMode = "select" | "github" | "manual" | "scan" | "ai" | "batch";
 

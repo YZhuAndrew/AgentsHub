@@ -4,7 +4,7 @@
 
 ### `FR-BATCH-001`: Install a skill from a local ZIP archive
 
-PromptHub MUST install a skill from a local `.zip` archive through the atomic
+AgentsHub MUST install a skill from a local `.zip` archive through the atomic
 package lifecycle, reusing the hardened ZIP extractor. The lifecycle MUST
 validate the package, fingerprint it, run safety review, and apply it atomically
 with rollback on failure — identical guarantees to remote-zip install.
@@ -27,13 +27,13 @@ with rollback on failure — identical guarantees to remote-zip install.
 
 ### `FR-BATCH-002`: Preview a local ZIP without installing
 
-PromptHub MUST provide a read-only snapshot of a local `.zip` (parsed
+AgentsHub MUST provide a read-only snapshot of a local `.zip` (parsed
 SKILL.md identity + fingerprint) so the user can review a batch before
 applying. The snapshot MUST NOT write to the managed skills directory or DB.
 
 ### `FR-BATCH-003`: Batch import from multiple sources
 
-PromptHub MUST install multiple skill sources in one action: a mix of local
+AgentsHub MUST install multiple skill sources in one action: a mix of local
 `.zip` archives and GitHub URLs. The batch MUST run sequentially, update
 progress per item, isolate each item's failure (one bad source does not abort
 the rest), route safety-review-required items through the existing review

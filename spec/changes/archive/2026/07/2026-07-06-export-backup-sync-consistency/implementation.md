@@ -2,7 +2,7 @@
 
 ## Shipped Changes
 
-- Web import/export now reuses `parseSyncSnapshot()` as the normalization boundary for JSON and ZIP imports, preserving PromptHub envelope compatibility, legacy `versions`, numeric timestamps, media payloads, and desktop `settings.state` snapshots.
+- Web import/export now reuses `parseSyncSnapshot()` as the normalization boundary for JSON and ZIP imports, preserving AgentsHub envelope compatibility, legacy `versions`, numeric timestamps, media payloads, and desktop `settings.state` snapshots.
 - Web `/api/import` now keeps validation failures on the `VALIDATION_ERROR`/422 contract while still accepting the broader normalized sync snapshot shape.
 - Web backup export/import now includes `skillFiles`, and skill workspace rebuilds preserve or restore additional skill repo files instead of silently dropping everything except `SKILL.md` and `versions/`.
 - Web sync snapshot parsing now rejects unsafe imported skill file paths, including traversal, absolute/root paths, ASCII control characters, `skill.json`, `versions`, and `versions/*`, for both `skillFiles` and skill-version `filesSnapshot` entries before any database import or workspace write can occur.
@@ -15,7 +15,7 @@
 - Web import, direct sync import, WebDAV pull, and `BackupService.import()` now also preflight physical skill workspace paths implied by imported skills, skill versions, and restored skill files before media, database, or workspace writes. Over-long skill directory paths now fail with 422 validation instead of partially importing records and then failing during workspace rebuild.
 - Web skill workspace rebuild now also preflights physical paths derived from the current DB before clearing `data/skills`, so a bad existing skill name or version path cannot erase the last good workspace during failed rebuild.
 - Web import, direct sync import, WebDAV pull, and `BackupService.import()` now preflight imported rule workspace path segments before media, database, or workspace writes. Rule records with traversal, path separators, drive-letter-like segments, control characters, or over-long physical paths now fail with 422 validation instead of writing managed rule files outside the expected user rules layout.
-- Web `/api/sync/data` and WebDAV `/api/sync/pull` now reuse the same `parseSyncSnapshot()` normalization boundary as `/api/import`, so PromptHub envelopes, legacy `versions`, numeric timestamps, media payloads, and desktop `settings.state` snapshots no longer depend on a duplicated route-local schema.
+- Web `/api/sync/data` and WebDAV `/api/sync/pull` now reuse the same `parseSyncSnapshot()` normalization boundary as `/api/import`, so AgentsHub envelopes, legacy `versions`, numeric timestamps, media payloads, and desktop `settings.state` snapshots no longer depend on a duplicated route-local schema.
 - Web `/api/import` and `/api/sync/*` now fill missing snapshot `settings` from shared `DEFAULT_SETTINGS`, removing the prior `zh` vs `en` route-level fallback split.
 - Web settings validation now has a shared service schema used by both
   `PUT /api/settings` and sync snapshot parsing. Supported shared preferences
@@ -53,12 +53,12 @@
 - Follow-up settings hydration audit found the same class of bug for desktop background image preferences: a current-version persisted `backgroundImageFileName` could keep an unsafe remote URL in store state because the same-version `merge` path bypassed migration normalization. Desktop settings now sanitize the background image file name and clamp opacity/blur during `persist.merge`, before rehydration applies CSS variables or later persistence/sync can retain the bad state.
 - Follow-up backup auto-sync audit found that periodic auto-sync timers were only created once after app initialization. If a user configured S3/WebDAV/self-hosted automatic sync after the app was already open, the new interval would not start until a reload/restart. Periodic auto-sync now uses a settings-subscribed controller that starts, clears, and switches provider timers whenever the active provider or interval changes.
 - Desktop data settings now surface a `Current sync source` selector, keep non-selected providers available for manual backup/restore, and explain when a provider is enabled but inactive for automatic sync.
-- Desktop data submenu labels now use provider-oriented names (`Self-Hosted PromptHub`, `WebDAV`, `S3 Compatible Storage`) and show `common.enabled` state directly in the submenu. The submenu buttons now also expose a space-separated accessible label so screen readers and tests report `WebDAV Enabled` instead of concatenated text.
+- Desktop data submenu labels now use provider-oriented names (`Self-Hosted AgentsHub`, `WebDAV`, `S3 Compatible Storage`) and show `common.enabled` state directly in the submenu. The submenu buttons now also expose a space-separated accessible label so screen readers and tests report `WebDAV Enabled` instead of concatenated text.
 - Desktop locale coverage for the sync-source chooser and renamed provider menu labels is now present in all 7 locales.
 - Desktop regression coverage now also guards two provider-switch hazards that would have produced real user-facing sync conflicts: disabling the active provider must force `syncProvider` back to `manual`, and switching the active provider must cancel stale save-sync timers from the previous provider before they can upload.
 - Desktop full backup UI no longer exports the legacy `.phub.gz` envelope from the primary Settings action. The `Full backup` button now reuses the same full ZIP export contract as selective export (all scopes enabled), while restore remains compatible with `.json`, `.zip`, and legacy `.phub.gz` files.
 - Desktop update-dialog manual backup now also reuses that same full ZIP export contract: the pre-upgrade backup action still records a local rollback snapshot, but the user-facing download is no longer the legacy JSON-only `prompthub-backup-*.json` flow.
-- Desktop self-hosted E2E coverage now matches the shipped runtime behavior: startup auto-sync assertions expect replace-mode pull semantics, startup-sync tests explicitly disable `minimizeOnLaunch` so hidden-launch gating does not suppress the startup pull, and the live self-hosted settings test enters the `Self-Hosted PromptHub` data submenu before clicking manual connection/upload/download actions.
+- Desktop self-hosted E2E coverage now matches the shipped runtime behavior: startup auto-sync assertions expect replace-mode pull semantics, startup-sync tests explicitly disable `minimizeOnLaunch` so hidden-launch gating does not suppress the startup pull, and the live self-hosted settings test enters the `Self-Hosted AgentsHub` data submenu before clicking manual connection/upload/download actions.
 - Desktop release verification is green again: the full `pnpm test:release` gate now passes end-to-end after rechecking the full unit suite, current self-hosted smoke semantics, and the desktop build + smoke Playwright path.
 - Desktop main-process production builds now keep `@aws-sdk/client-s3` external instead of bundling the Smithy CommonJS chain through Vite. This removes the build-time `[commonjs] Cannot read properties of undefined (reading 'resolved')` failure that appeared while transforming `@smithy/core` during desktop production builds.
 - Follow-up S3 sync audit added renderer adapter regression coverage for normalized S3 object keys, incremental `data.json` / `manifest.json` upload, and incremental download restoration of prompts, rules, skills, versions, and `skillFiles`.
@@ -69,103 +69,103 @@
 
 ## Verification
 
-- `pnpm --filter @prompthub/web exec tsc --noEmit`
-- `pnpm --filter @prompthub/web test -- src/routes/import-export.test.ts --run`
-- `pnpm --filter @prompthub/web test -- src/routes/sync.test.ts --run`
-- `pnpm --filter @prompthub/web test -- --run src/services/sync-media.test.ts`
-- `pnpm --filter @prompthub/web test -- --run src/services/media-base64.test.ts`
-- `pnpm --filter @prompthub/web test -- --run src/routes/media.test.ts`
-- `pnpm --filter @prompthub/web test -- --run src/services/sync-orchestrator.test.ts`
-- `pnpm --filter @prompthub/web test -- --run src/services/webdav.server.test.ts`
-- `pnpm --filter @prompthub/web test -- --run src/utils/remote-http.test.ts`
-- `pnpm --filter @prompthub/web test -- --run src/routes/media.test.ts src/services/skill.service.test.ts src/services/webdav.server.test.ts src/services/sync-orchestrator.test.ts src/utils/remote-http.test.ts`
-- `pnpm --filter @prompthub/web test -- --run src/utils/remote-http.test.ts src/services/webdav.server.test.ts src/services/sync-orchestrator.test.ts src/routes/ai.test.ts src/routes/media.test.ts`
-- `pnpm --filter @prompthub/web test -- --run src/routes/sync.test.ts`
-- `pnpm --filter @prompthub/web test -- --run src/routes/sync.test.ts -t "does not leave media files"`
-- `pnpm --filter @prompthub/web test -- --run src/routes/settings.test.ts`
-- Failure-first check: `pnpm --filter @prompthub/web test -- --run src/routes/import-export.test.ts -t "round-trips data"` failed because imported settings kept stale local values for route-supported preference fields that sync snapshot parsing stripped.
-- `pnpm --filter @prompthub/web test -- --run src/routes/import-export.test.ts -t "round-trips data"`
-- `pnpm --filter @prompthub/web test -- --run src/routes/settings.test.ts`
-- `pnpm --filter @prompthub/web test -- --run src/routes/import-export.test.ts`
-- `pnpm --filter @prompthub/web test -- --run src/routes/sync.test.ts`
-- `pnpm --filter @prompthub/web typecheck`
-- `pnpm --filter @prompthub/web lint`
-- `pnpm --filter @prompthub/web test -- --run src/routes/import-export.test.ts -t "round-trips data|malformed persisted preference fields"`
-- `pnpm --filter @prompthub/web test -- --run src/routes/settings.test.ts -t "clears defaultFolderId|supported live preference"`
-- `pnpm --filter @prompthub/web test -- --run src/routes/sync.test.ts -t "malformed persisted settings preference fields|fills missing settings"`
+- `pnpm --filter @agentshub/web exec tsc --noEmit`
+- `pnpm --filter @agentshub/web test -- src/routes/import-export.test.ts --run`
+- `pnpm --filter @agentshub/web test -- src/routes/sync.test.ts --run`
+- `pnpm --filter @agentshub/web test -- --run src/services/sync-media.test.ts`
+- `pnpm --filter @agentshub/web test -- --run src/services/media-base64.test.ts`
+- `pnpm --filter @agentshub/web test -- --run src/routes/media.test.ts`
+- `pnpm --filter @agentshub/web test -- --run src/services/sync-orchestrator.test.ts`
+- `pnpm --filter @agentshub/web test -- --run src/services/webdav.server.test.ts`
+- `pnpm --filter @agentshub/web test -- --run src/utils/remote-http.test.ts`
+- `pnpm --filter @agentshub/web test -- --run src/routes/media.test.ts src/services/skill.service.test.ts src/services/webdav.server.test.ts src/services/sync-orchestrator.test.ts src/utils/remote-http.test.ts`
+- `pnpm --filter @agentshub/web test -- --run src/utils/remote-http.test.ts src/services/webdav.server.test.ts src/services/sync-orchestrator.test.ts src/routes/ai.test.ts src/routes/media.test.ts`
+- `pnpm --filter @agentshub/web test -- --run src/routes/sync.test.ts`
+- `pnpm --filter @agentshub/web test -- --run src/routes/sync.test.ts -t "does not leave media files"`
+- `pnpm --filter @agentshub/web test -- --run src/routes/settings.test.ts`
+- Failure-first check: `pnpm --filter @agentshub/web test -- --run src/routes/import-export.test.ts -t "round-trips data"` failed because imported settings kept stale local values for route-supported preference fields that sync snapshot parsing stripped.
+- `pnpm --filter @agentshub/web test -- --run src/routes/import-export.test.ts -t "round-trips data"`
+- `pnpm --filter @agentshub/web test -- --run src/routes/settings.test.ts`
+- `pnpm --filter @agentshub/web test -- --run src/routes/import-export.test.ts`
+- `pnpm --filter @agentshub/web test -- --run src/routes/sync.test.ts`
+- `pnpm --filter @agentshub/web typecheck`
+- `pnpm --filter @agentshub/web lint`
+- `pnpm --filter @agentshub/web test -- --run src/routes/import-export.test.ts -t "round-trips data|malformed persisted preference fields"`
+- `pnpm --filter @agentshub/web test -- --run src/routes/settings.test.ts -t "clears defaultFolderId|supported live preference"`
+- `pnpm --filter @agentshub/web test -- --run src/routes/sync.test.ts -t "malformed persisted settings preference fields|fills missing settings"`
 - `git diff --check -- apps/web/src/routes/settings.ts apps/web/src/routes/settings.test.ts apps/web/src/routes/import-export.test.ts apps/web/src/routes/sync.test.ts apps/web/src/services/sync-snapshot.ts apps/web/src/services/settings-validation.ts spec/changes/archive/2026/07/2026-07-06-web-settings-security-boundary spec/changes/archive/2026/07/2026-07-06-export-backup-sync-consistency`
-- `pnpm --filter @prompthub/web typecheck`
-- `pnpm --filter @prompthub/web lint`
+- `pnpm --filter @agentshub/web typecheck`
+- `pnpm --filter @agentshub/web lint`
 - `git diff --check -- apps/web/src/services/media-filename.ts apps/web/src/services/sync-media.ts apps/web/src/services/sync-media.test.ts apps/web/src/routes/media.ts apps/web/src/routes/media.test.ts spec/changes/archive/2026/07/2026-07-06-export-backup-sync-consistency/tasks.md spec/changes/archive/2026/07/2026-07-06-export-backup-sync-consistency/design.md spec/changes/archive/2026/07/2026-07-06-export-backup-sync-consistency/implementation.md spec/changes/archive/2026/07/2026-07-06-web-media-upload-fixes/tasks.md spec/changes/archive/2026/07/2026-07-06-web-media-upload-fixes/implementation.md`
-- `pnpm --filter @prompthub/web exec tsc --noEmit`
-- `pnpm --filter @prompthub/web test -- src/services/skill-workspace.test.ts --run`
-- `pnpm --filter @prompthub/web test -- --run src/services/skill-workspace.test.ts`
-- `pnpm --filter @prompthub/web test -- --run src/routes/import-export.test.ts -t "skill workspace paths"`
-- `pnpm --filter @prompthub/web test -- --run src/routes/sync.test.ts -t "skill workspace path limits"`
-- `pnpm --filter @prompthub/web test -- --run src/routes/import-export.test.ts src/routes/sync.test.ts`
-- `pnpm --filter @prompthub/web test -- --run src/services/skill-workspace.test.ts src/services/prompt-workspace.test.ts`
+- `pnpm --filter @agentshub/web exec tsc --noEmit`
+- `pnpm --filter @agentshub/web test -- src/services/skill-workspace.test.ts --run`
+- `pnpm --filter @agentshub/web test -- --run src/services/skill-workspace.test.ts`
+- `pnpm --filter @agentshub/web test -- --run src/routes/import-export.test.ts -t "skill workspace paths"`
+- `pnpm --filter @agentshub/web test -- --run src/routes/sync.test.ts -t "skill workspace path limits"`
+- `pnpm --filter @agentshub/web test -- --run src/routes/import-export.test.ts src/routes/sync.test.ts`
+- `pnpm --filter @agentshub/web test -- --run src/services/skill-workspace.test.ts src/services/prompt-workspace.test.ts`
 - `git diff --check -- apps/web/src/services/skill-workspace.ts apps/web/src/services/backup.service.ts apps/web/src/routes/import-export.ts apps/web/src/routes/sync.ts apps/web/src/routes/import-export.test.ts apps/web/src/routes/sync.test.ts apps/web/src/services/skill-workspace.test.ts apps/web/src/services/prompt-workspace.test.ts spec/changes/archive/2026/07/2026-07-06-export-backup-sync-consistency/design.md spec/changes/archive/2026/07/2026-07-06-export-backup-sync-consistency/tasks.md spec/changes/archive/2026/07/2026-07-06-export-backup-sync-consistency/implementation.md spec/issues/active/quality.md`
-- `pnpm --filter @prompthub/web test -- --run src/services/rule-workspace.test.ts src/routes/import-export.test.ts src/routes/sync.test.ts`
+- `pnpm --filter @agentshub/web test -- --run src/services/rule-workspace.test.ts src/routes/import-export.test.ts src/routes/sync.test.ts`
 - `git diff --check -- apps/web/src/services/rule-workspace.ts apps/web/src/services/rule-workspace.test.ts apps/web/src/services/backup.service.ts apps/web/src/routes/import-export.ts apps/web/src/routes/import-export.test.ts apps/web/src/routes/sync.ts apps/web/src/routes/sync.test.ts`
-- `pnpm --filter @prompthub/desktop test -- tests/unit/services/self-hosted-sync.test.ts --run`
-- `pnpm --filter @prompthub/desktop test -- tests/unit/services/self-hosted-sync.test.ts --run`
-- `pnpm --filter @prompthub/desktop test -- tests/unit/services/sync-backup-core.test.ts --run`
-- `pnpm --filter @prompthub/desktop test -- tests/unit/components/data-settings.test.tsx --run`
-- `pnpm --filter @prompthub/desktop test -- tests/unit/services/webdav-save-sync.test.ts --run`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/services/self-hosted-sync.test.ts --run`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/services/self-hosted-sync.test.ts --run`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/services/sync-backup-core.test.ts --run`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/components/data-settings.test.tsx --run`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/services/webdav-save-sync.test.ts --run`
 - Failure-first check:
-  - `pnpm --filter @prompthub/desktop test -- --run tests/unit/stores/settings-background-image.test.ts -t "same-version persisted background"`
+  - `pnpm --filter @agentshub/desktop test -- --run tests/unit/stores/settings-background-image.test.ts -t "same-version persisted background"`
   - Failed because a current-version persisted remote background image URL
     remained in `useSettingsStore.getState().backgroundImageFileName`.
 - Passing checks:
-  - `pnpm --filter @prompthub/desktop test -- --run tests/unit/stores/settings-background-image.test.ts -t "same-version persisted background"`
-  - `pnpm --filter @prompthub/desktop test -- --run tests/unit/stores/settings-background-image.test.ts`
-- `pnpm --filter @prompthub/desktop typecheck`
-- `pnpm --filter @prompthub/desktop test:run tests/unit/services/database-backup.test.ts`
-- `pnpm --filter @prompthub/desktop test:run tests/unit/main/agent-asset-file-snapshot.test.ts`
-- `pnpm --filter @prompthub/desktop test:run tests/unit/main/plugin-library.test.ts`
-- `pnpm --filter @prompthub/desktop test:run tests/unit/services/self-hosted-sync.test.ts`
-- `pnpm --filter @prompthub/desktop test:run tests/unit/services/sync-backup-core.test.ts`
-- `pnpm --filter @prompthub/web test src/services/sync-snapshot.test.ts src/services/agent-assets-sync.test.ts`
-- `pnpm --filter @prompthub/web typecheck`
-  - `pnpm --filter @prompthub/desktop lint`
-- `pnpm --filter @prompthub/desktop test -- tests/unit/services/sync-backup-core.test.ts --run`
-- `pnpm --filter @prompthub/desktop test -- tests/unit/services/webdav.test.ts --run`
-- `pnpm --filter @prompthub/desktop test -- tests/unit/services/backup-orchestrator.test.ts --run`
-- `pnpm --filter @prompthub/desktop test -- tests/unit/services/app-background.test.ts --run`
-- `pnpm --filter @prompthub/desktop test -- tests/unit/services/s3-sync.test.ts --run`
-- `pnpm --filter @prompthub/desktop test -- tests/unit/components/skill-file-editor.test.tsx --run`
-- `pnpm --filter @prompthub/desktop test -- tests/unit/components/data-settings.test.tsx --run`
-- `pnpm --filter @prompthub/desktop test -- tests/unit/components/settings-page.test.tsx --run`
-- `pnpm --filter @prompthub/desktop test -- tests/unit/stores/settings-sync-provider.test.ts --run`
-- `pnpm --filter @prompthub/desktop test -- tests/unit/stores/prompt-save-sync.test.ts --run`
-- `pnpm --filter @prompthub/desktop test -- tests/unit/stores/folder-save-sync.test.ts --run`
-- `pnpm --filter @prompthub/desktop test -- tests/unit/stores/rules.store.test.ts --run`
-- `pnpm --filter @prompthub/desktop test -- tests/unit/stores/skill.store.test.ts --run`
-- `pnpm --filter @prompthub/desktop test -- tests/unit/components/data-settings.test.tsx --run -t "WebDAV sync-on-save"`
-- `pnpm --filter @prompthub/desktop test -- tests/unit/components/data-settings.test.tsx --run -t "enables S3 actions once storage is enabled in settings"`
-- `pnpm --filter @prompthub/desktop test -- tests/unit/components/data-settings.test.tsx --run -t "runs S3 connection checks from the settings panel"`
-- `pnpm --filter @prompthub/desktop test -- tests/unit/components/data-settings.test.tsx --run -t "runs S3 uploads from the settings panel"`
-- `pnpm --filter @prompthub/desktop test -- tests/unit/components/data-settings.test.tsx --run -t "runs S3 downloads from the settings panel"`
-- `pnpm --filter @prompthub/desktop test -- tests/unit/services/webdav-save-sync.test.ts --run`
-- `pnpm --filter @prompthub/desktop test -- tests/unit/services/app-background.test.ts --run`
-- `pnpm --filter @prompthub/desktop test -- tests/unit/services/self-hosted-sync.test.ts --run`
-- `pnpm --filter @prompthub/desktop test -- tests/unit/services/sync-backup-core.test.ts --run`
-- `pnpm --filter @prompthub/desktop test -- tests/unit/stores/settings-sync-provider.test.ts tests/unit/services/webdav-save-sync.test.ts tests/unit/services/app-background.test.ts tests/unit/components/data-settings.test.tsx tests/unit/components/settings-page.test.tsx --run`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/stores/settings-sync-provider.test.ts tests/unit/services/webdav-save-sync.test.ts tests/unit/services/app-background.test.ts --coverage --coverage.include=src/renderer/stores/settings.store.ts --coverage.include=src/renderer/services/webdav-save-sync.ts --coverage.include=src/renderer/services/app-background.ts`
-- `pnpm --filter @prompthub/desktop test -- tests/unit/services/backup-orchestrator.test.ts tests/unit/services/database-backup.test.ts tests/unit/components/data-settings.test.tsx --run`
-- `pnpm --filter @prompthub/web lint`
-- `pnpm --filter @prompthub/desktop lint`
-- `pnpm --filter @prompthub/desktop exec tsc --noEmit`
-- `pnpm --filter @prompthub/web build`
-- `pnpm --filter @prompthub/desktop build`
+  - `pnpm --filter @agentshub/desktop test -- --run tests/unit/stores/settings-background-image.test.ts -t "same-version persisted background"`
+  - `pnpm --filter @agentshub/desktop test -- --run tests/unit/stores/settings-background-image.test.ts`
+- `pnpm --filter @agentshub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop test:run tests/unit/services/database-backup.test.ts`
+- `pnpm --filter @agentshub/desktop test:run tests/unit/main/agent-asset-file-snapshot.test.ts`
+- `pnpm --filter @agentshub/desktop test:run tests/unit/main/plugin-library.test.ts`
+- `pnpm --filter @agentshub/desktop test:run tests/unit/services/self-hosted-sync.test.ts`
+- `pnpm --filter @agentshub/desktop test:run tests/unit/services/sync-backup-core.test.ts`
+- `pnpm --filter @agentshub/web test src/services/sync-snapshot.test.ts src/services/agent-assets-sync.test.ts`
+- `pnpm --filter @agentshub/web typecheck`
+  - `pnpm --filter @agentshub/desktop lint`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/services/sync-backup-core.test.ts --run`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/services/webdav.test.ts --run`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/services/backup-orchestrator.test.ts --run`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/services/app-background.test.ts --run`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/services/s3-sync.test.ts --run`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/components/skill-file-editor.test.tsx --run`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/components/data-settings.test.tsx --run`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/components/settings-page.test.tsx --run`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/stores/settings-sync-provider.test.ts --run`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/stores/prompt-save-sync.test.ts --run`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/stores/folder-save-sync.test.ts --run`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/stores/rules.store.test.ts --run`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/stores/skill.store.test.ts --run`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/components/data-settings.test.tsx --run -t "WebDAV sync-on-save"`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/components/data-settings.test.tsx --run -t "enables S3 actions once storage is enabled in settings"`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/components/data-settings.test.tsx --run -t "runs S3 connection checks from the settings panel"`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/components/data-settings.test.tsx --run -t "runs S3 uploads from the settings panel"`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/components/data-settings.test.tsx --run -t "runs S3 downloads from the settings panel"`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/services/webdav-save-sync.test.ts --run`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/services/app-background.test.ts --run`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/services/self-hosted-sync.test.ts --run`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/services/sync-backup-core.test.ts --run`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/stores/settings-sync-provider.test.ts tests/unit/services/webdav-save-sync.test.ts tests/unit/services/app-background.test.ts tests/unit/components/data-settings.test.tsx tests/unit/components/settings-page.test.tsx --run`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/stores/settings-sync-provider.test.ts tests/unit/services/webdav-save-sync.test.ts tests/unit/services/app-background.test.ts --coverage --coverage.include=src/renderer/stores/settings.store.ts --coverage.include=src/renderer/services/webdav-save-sync.ts --coverage.include=src/renderer/services/app-background.ts`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/services/backup-orchestrator.test.ts tests/unit/services/database-backup.test.ts tests/unit/components/data-settings.test.tsx --run`
+- `pnpm --filter @agentshub/web lint`
+- `pnpm --filter @agentshub/desktop lint`
+- `pnpm --filter @agentshub/desktop exec tsc --noEmit`
+- `pnpm --filter @agentshub/web build`
+- `pnpm --filter @agentshub/desktop build`
 - `pnpm build` (from `apps/desktop`)
 - `pnpm exec playwright test tests/e2e/self-hosted-sync.spec.ts --reporter=line` (from `apps/desktop`)
-- `pnpm --filter @prompthub/desktop test:release`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/services/s3-sync.test.ts tests/unit/services/sync-backup-core.test.ts tests/unit/services/backup-orchestrator.test.ts`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/data-settings.test.tsx --testNamePattern "S3"`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/services/periodic-auto-sync.test.ts`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/services/periodic-auto-sync.test.ts tests/unit/services/app-background.test.ts tests/unit/services/webdav-save-sync.test.ts tests/unit/services/backup-orchestrator.test.ts tests/unit/services/sync-backup-core.test.ts tests/unit/services/s3-sync.test.ts tests/unit/services/webdav.test.ts`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/stores/prompt-save-sync.test.ts tests/unit/stores/folder-save-sync.test.ts tests/unit/stores/rules.store.test.ts tests/unit/stores/skill.store.test.ts tests/unit/stores/settings-sync-provider.test.ts`
+- `pnpm --filter @agentshub/desktop test:release`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/services/s3-sync.test.ts tests/unit/services/sync-backup-core.test.ts tests/unit/services/backup-orchestrator.test.ts`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/data-settings.test.tsx --testNamePattern "S3"`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/services/periodic-auto-sync.test.ts`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/services/periodic-auto-sync.test.ts tests/unit/services/app-background.test.ts tests/unit/services/webdav-save-sync.test.ts tests/unit/services/backup-orchestrator.test.ts tests/unit/services/sync-backup-core.test.ts tests/unit/services/s3-sync.test.ts tests/unit/services/webdav.test.ts`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/stores/prompt-save-sync.test.ts tests/unit/stores/folder-save-sync.test.ts tests/unit/stores/rules.store.test.ts tests/unit/stores/skill.store.test.ts tests/unit/stores/settings-sync-provider.test.ts`
 
 ## Follow-up
 
@@ -187,11 +187,11 @@
   - `persist.merge` 与 `migrate` 都复用同一 timing normalizer，且迁移路径在 legacy
     `syncProvider` 推断前先清洗 timing 值。
 - 验证：
-  - `pnpm --filter @prompthub/desktop test -- --run tests/unit/stores/settings-sync-provider.test.ts -t "sync timing"`
-  - `pnpm --filter @prompthub/desktop test -- --run tests/unit/stores/settings-sync-provider.test.ts`
-  - `pnpm --filter @prompthub/desktop test -- --run tests/unit/services/periodic-auto-sync.test.ts`
-  - `pnpm --filter @prompthub/desktop typecheck`
-  - `pnpm --filter @prompthub/desktop lint`
+  - `pnpm --filter @agentshub/desktop test -- --run tests/unit/stores/settings-sync-provider.test.ts -t "sync timing"`
+  - `pnpm --filter @agentshub/desktop test -- --run tests/unit/stores/settings-sync-provider.test.ts`
+  - `pnpm --filter @agentshub/desktop test -- --run tests/unit/services/periodic-auto-sync.test.ts`
+  - `pnpm --filter @agentshub/desktop typecheck`
+  - `pnpm --filter @agentshub/desktop lint`
   - `git diff --check -- apps/desktop/src/renderer/stores/settings.store.ts apps/desktop/tests/unit/stores/settings-sync-provider.test.ts spec/changes/archive/2026/07/2026-07-06-export-backup-sync-consistency spec/issues/active/quality.md`
 
 ## 2026-06-10 desktop backup download URL cleanup
@@ -208,8 +208,8 @@
   - 清理时先检查 `a.isConnected`，确保 DOM 状态变化不会阻断 blob URL 回收。
 - 验证：
   - Failure-first:
-    `pnpm --filter @prompthub/desktop test -- --run tests/unit/services/database-backup.test.ts`
+    `pnpm --filter @agentshub/desktop test -- --run tests/unit/services/database-backup.test.ts`
     initially failed because the click-failure path did not remove the anchor
     or revoke `blob:failed-download`.
-  - `pnpm --filter @prompthub/desktop test -- --run tests/unit/services/database-backup.test.ts`
-  - `pnpm --filter @prompthub/desktop typecheck`
+  - `pnpm --filter @agentshub/desktop test -- --run tests/unit/services/database-backup.test.ts`
+  - `pnpm --filter @agentshub/desktop typecheck`

@@ -2,11 +2,11 @@
 
 ## Why
 
-PromptHub Desktop has multiple network-dependent workflows: Skill remote
+AgentsHub Desktop has multiple network-dependent workflows: Skill remote
 imports, GitHub/custom stores, MCP remote source import, Plugin marketplace
 fetches, WebDAV/S3 sync, image downloads, updater checks, and AI endpoints.
 Users in restricted network environments need one visible setting that controls
-whether PromptHub uses direct, system, or manual proxy routing.
+whether AgentsHub uses direct, system, or manual proxy routing.
 The same settings entry should also own release mirror acceleration because it
 is a network source selection, not product/about metadata.
 
@@ -19,7 +19,7 @@ is a network source selection, not product/about metadata.
 - Sync the setting from renderer settings to the main process settings store.
 - Apply the setting to Electron session proxy configuration.
 - Apply manual proxy configuration to main-process Node HTTP(S) requests where
-  PromptHub owns the request layer.
+  AgentsHub owns the request layer.
 - Apply manual proxy environment variables for spawned Git commands used by
   Skill and Plugin imports.
 

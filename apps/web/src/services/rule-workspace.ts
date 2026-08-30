@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import type { CreateRuleProjectInput, RuleBackupRecord, RuleVersionSnapshot } from '@prompthub/shared';
+import type { CreateRuleProjectInput, RuleBackupRecord, RuleVersionSnapshot } from '@agentshub/shared';
 import { getRulesDir, getUserRulesDir } from '../runtime-paths.js';
 
 const RULE_VERSION_LIMIT = 20;

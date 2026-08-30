@@ -5,7 +5,7 @@ import {
   filterVisibleMcpTargetPresets,
   mergeMcpTargetPresets,
 } from "../../../src/renderer/services/mcp-target-presets";
-import { getMcpTargetPresets, type McpTargetPreset } from "@prompthub/core";
+import { getMcpTargetPresets, type McpTargetPreset } from "@agentshub/core";
 
 describe("mcp target presets", () => {
   it("derives one workspace MCP target per agent from registered projects", () => {

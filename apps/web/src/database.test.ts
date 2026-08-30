@@ -9,7 +9,7 @@ let dataRoot: string | undefined;
 
 describe('self-hosted Web database bootstrap', () => {
   afterEach(async () => {
-    const db = await import('@prompthub/db');
+    const db = await import('@agentshub/db');
     db.closeDatabase();
     vi.resetModules();
 

@@ -1,11 +1,11 @@
 import type { CSSProperties, HTMLAttributes } from "react";
 import type { TFunction } from "i18next";
-import type { McpTargetPreset } from "@prompthub/core";
+import type { McpTargetPreset } from "@agentshub/core";
 import type {
   McpServerConfig,
   McpServerDraft,
   McpTargetStatusEntry,
-} from "@prompthub/shared/types/mcp";
+} from "@agentshub/shared/types/mcp";
 
 export const ALL_MCP_SOURCE_FILTER = "all";
 export const MCP_GALLERY_COLUMNS = ["auto", "2", "3", "4", "5", "6"] as const;

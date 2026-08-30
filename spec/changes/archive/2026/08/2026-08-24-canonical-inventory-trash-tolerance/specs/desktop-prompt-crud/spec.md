@@ -4,7 +4,7 @@
 
 ### `FR-PDC-001`: 新建 prompt 失败必须可见且不丢用户输入
 
-PromptHub desktop MUST 在新建 prompt 保存失败时保留表单全部已填内容，并以 toast
+AgentsHub desktop MUST 在新建 prompt 保存失败时保留表单全部已填内容，并以 toast
 展示可读的失败原因；仅在保存成功后清空并关闭弹窗。
 
 #### Scenario: 保存失败保留表单并提示

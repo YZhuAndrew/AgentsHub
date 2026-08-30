@@ -8,7 +8,7 @@ import {
   StickyNoteIcon,
   XIcon,
 } from "lucide-react";
-import type { Skill } from "@prompthub/shared/types";
+import type { Skill } from "@agentshub/shared/types";
 import {
   DETAIL_PAGE_CONTENT_CLASS,
   DETAIL_PAGE_PREVIEW_GRID_CLASS,

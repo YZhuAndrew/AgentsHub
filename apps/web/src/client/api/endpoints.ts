@@ -6,7 +6,7 @@ import type {
   SkillSafetyScanInput,
   SkillVersion,
   SyncProviderKind,
-} from '@prompthub/shared';
+} from '@agentshub/shared';
 import { fetchWithAuthRetry } from './auth-session';
 
 interface ApiEnvelope<T> {

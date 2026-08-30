@@ -2,7 +2,7 @@ import type {
   CoreAIConfigFile,
   CoreAIModelConfig,
   CoreAIProviderConfig,
-} from "@prompthub/core";
+} from "@agentshub/core";
 import type {
   AgentPiCustomProviderInput,
   AgentPiWriteResult,
@@ -10,8 +10,8 @@ import type {
   AgentProviderSourceCandidate,
   CreateAgentProviderProfileRequest,
   ImportAgentProviderSourceRequest,
-} from "@prompthub/shared";
-import { normalizeAgentProviderEndpoint } from "@prompthub/shared/utils/agent-provider-config";
+} from "@agentshub/shared";
+import { normalizeAgentProviderEndpoint } from "@agentshub/shared/utils/agent-provider-config";
 
 interface AgentProviderSourceServiceOptions {
   readConfig: () => CoreAIConfigFile;

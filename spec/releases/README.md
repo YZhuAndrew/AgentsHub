@@ -1,10 +1,10 @@
-# PromptHub Releases
+# AgentsHub Releases
 
 `spec/releases/` 对齐 `spec-init` 的 releases 边界，用来记录版本级对外交付摘要。
 
 在锁定的 `spec-init` 基线（`f83def1`）中，这一层属于 `records.releases`。
 
-当前 PromptHub 对外版本说明的主入口仍然是：
+当前 AgentsHub 对外版本说明的主入口仍然是：
 
 - `CHANGELOG.md`
 - `docs/README.*`

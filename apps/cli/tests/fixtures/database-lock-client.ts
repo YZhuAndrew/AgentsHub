@@ -1,4 +1,4 @@
-import { closeDatabase, initDatabase } from "@prompthub/db";
+import { closeDatabase, initDatabase } from "@agentshub/db";
 
 const [dbPath, mode] = process.argv.slice(2);
 

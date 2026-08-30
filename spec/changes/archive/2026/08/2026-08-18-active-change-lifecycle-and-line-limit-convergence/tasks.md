@@ -1,7 +1,7 @@
 # Tasks
 
 - [x] `T-CONVERGE-001` Read lifecycle, archive, definition-of-done, code-quality,
-      TDD, and PromptHub `spec-init` rules; inspect all active change task and
+      TDD, and AgentsHub `spec-init` rules; inspect all active change task and
       implementation records (`FR-CONVERGE-001`, `DES-CONVERGE-001`).
 - [x] `T-CONVERGE-002` Record the 60-change audit, archive eligible completed
       changes, and correct inconsistent active statuses

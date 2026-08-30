@@ -9,9 +9,9 @@
 
 ## Verification
 
-- `pnpm --filter @prompthub/desktop test -- tests/integration/components/main-content-inline-edit.integration.test.tsx --run`
-- `pnpm --filter @prompthub/desktop test -- tests/unit/components/prompt-gallery-view.test.tsx --run`
-- `pnpm --filter @prompthub/desktop exec tsc --noEmit`
+- `pnpm --filter @agentshub/desktop test -- tests/integration/components/main-content-inline-edit.integration.test.tsx --run`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/components/prompt-gallery-view.test.tsx --run`
+- `pnpm --filter @agentshub/desktop exec tsc --noEmit`
 
 ## Synced Docs
 

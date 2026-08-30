@@ -4,7 +4,7 @@ import {
   type PluginLibraryEntry,
   type RuleBackupRecord,
   type Skill,
-} from "@prompthub/shared";
+} from "@agentshub/shared";
 
 import { readCanonicalStorageShadow } from "./canonical-storage-shadow";
 import {

@@ -20,7 +20,7 @@ This change adds:
 
 ## Non-goals
 
-- This change does not claim that PromptHub is the `pi-mcp-adapter` runtime. PromptHub writes compatible config files; Pi or the adapter remains the runtime owner.
+- This change does not claim that AgentsHub is the `pi-mcp-adapter` runtime. AgentsHub writes compatible config files; Pi or the adapter remains the runtime owner.
 - This change does not invent a new secret vault or change the existing agent secret-store contract. Direct values remain backward-compatible local values; environment references are the recommended portable form.
 - This change does not close GitHub issues before a release containing the change is published.
 
@@ -34,4 +34,4 @@ The serialized library shape remains version 1 with additive optional fields. A 
 
 - A target may accept a different interpolation syntax than its documentation currently describes. The renderer therefore has an explicit capability table and never substitutes a secret value into a reference.
 - Redacted transport snapshots cannot restore a literal value that is absent locally. Restore preserves an existing local literal value when the incoming snapshot contains the redaction marker; a missing local value must be entered again.
-- Pi exposes several paths with precedence. Applying to more than one Pi preset is intentional and visible in the target list; PromptHub does not silently collapse them.
+- Pi exposes several paths with precedence. Applying to more than one Pi preset is intentional and visible in the target list; AgentsHub does not silently collapse them.

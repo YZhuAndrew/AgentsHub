@@ -239,10 +239,10 @@ describe("RulesManager", () => {
     );
     expect(comparisonRegion).toHaveAttribute("tabindex", "0");
     expect(
-      within(sourceKey).getByText("PromptHub managed version"),
+      within(sourceKey).getByText("AgentsHub managed version"),
     ).toBeVisible();
     expect(
-      within(sourceKey).getByText("PromptHub internal copy"),
+      within(sourceKey).getByText("AgentsHub internal copy"),
     ).toBeVisible();
     expect(within(sourceKey).getByText("External file version")).toBeVisible();
     expect(within(sourceKey).getByText("File on disk")).toBeVisible();

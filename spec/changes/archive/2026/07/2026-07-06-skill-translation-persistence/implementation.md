@@ -17,9 +17,9 @@
 
 ## Verification
 
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/stores/skill.store.test.ts tests/unit/components/skill-preview-pane.test.tsx tests/unit/components/skill-i18n-smoke.test.tsx tests/unit/components/skill-store-remote.test.tsx`
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/main/skill-installer-platform.test.ts`
-- `pnpm --filter @prompthub/desktop lint`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/stores/skill.store.test.ts tests/unit/components/skill-preview-pane.test.tsx tests/unit/components/skill-i18n-smoke.test.tsx tests/unit/components/skill-store-remote.test.tsx`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/main/skill-installer-platform.test.ts`
+- `pnpm --filter @agentshub/desktop lint`
 
 ## Synced Docs
 

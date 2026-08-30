@@ -2,7 +2,7 @@
 
 ## Summary
 
-This archived change captures the monorepo migration that split PromptHub into workspace packages and apps.
+This archived change captures the monorepo migration that split AgentsHub into workspace packages and apps.
 
 ## Delivered Changes
 

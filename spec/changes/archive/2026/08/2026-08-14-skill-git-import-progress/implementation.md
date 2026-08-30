@@ -45,9 +45,9 @@ None. Progress is transient UI state carried over IPC events; nothing is persist
 
 ## Verification
 
-- `pnpm --filter @prompthub/core typecheck` — pass.
-- `pnpm --filter @prompthub/shared typecheck` — pass.
-- `pnpm --filter @prompthub/desktop typecheck` — pass for all changed files (the only remaining error, `startupModule` in `settings-general-actions.ts`, is pre-existing and belongs to the separate `startup-behavior-settings` change).
+- `pnpm --filter @agentshub/core typecheck` — pass.
+- `pnpm --filter @agentshub/shared typecheck` — pass.
+- `pnpm --filter @agentshub/desktop typecheck` — pass for all changed files (the only remaining error, `startupModule` in `settings-general-actions.ts`, is pre-existing and belongs to the separate `startup-behavior-settings` change).
 - `pnpm lint` (root) — pass; file-size limit pass; ESLint 0 warnings.
 - Focused tests (all pass):
   - `packages/core/tests/skill-package-operation.test.ts` (20) — added `requestId` validator cases.

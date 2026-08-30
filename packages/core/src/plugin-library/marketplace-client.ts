@@ -5,7 +5,7 @@ import type {
   PluginMarketEntry,
   PluginMarketPreview,
   PluginMarketSource,
-} from "@prompthub/shared/types/plugin";
+} from "@agentshub/shared/types/plugin";
 
 import {
   CorePluginError,
@@ -30,7 +30,7 @@ import {
   manifestFieldStrings,
   normalizeMarketEntry,
   parseGitHubRepositoryRef,
-  readLocalPromptHubMarketplace,
+  readLocalAgentsHubMarketplace,
   resolveManifestAssetUrl,
 } from "./marketplace";
 import {
@@ -313,7 +313,7 @@ export class PluginMarketplaceClient {
   private async readMarketplace(
     source: PluginMarketSource,
   ): Promise<PluginMarketEntry[]> {
-    const local = readLocalPromptHubMarketplace(source);
+    const local = readLocalAgentsHubMarketplace(source);
     const content = local ?? (await this.fetchText(source.rawJsonUrl));
     const marketplace = parseJsonObject(
       content,

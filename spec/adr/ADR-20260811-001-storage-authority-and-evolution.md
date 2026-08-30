@@ -8,7 +8,7 @@ SaaS portions remain gated by their child changes and verification evidence.
 
 ## Context
 
-PromptHub has published multiple local-first versions while durable state has
+AgentsHub has published multiple local-first versions while durable state has
 accumulated across SQLite, domain files, renderer storage, settings files,
 external Agent directories, scattered rollback copies, portable snapshots, and
 remote sync stores. Future products add an official encrypted backup provider
@@ -22,11 +22,11 @@ redesigning storage ownership for every feature.
 
 ## Decision
 
-PromptHub adopts one logical resource model with product-specific physical
+AgentsHub adopts one logical resource model with product-specific physical
 authority:
 
 1. Desktop and local CLI use versioned canonical files under `data/` for all
-   PromptHub-owned user assets. Local SQLite is a rebuildable catalog/search
+   AgentsHub-owned user assets. Local SQLite is a rebuildable catalog/search
    projection plus explicitly classified operational state.
 2. Renderer LocalStorage, IndexedDB, SessionStorage, cache, and external Agent
    projections are not authoritative user-asset stores.

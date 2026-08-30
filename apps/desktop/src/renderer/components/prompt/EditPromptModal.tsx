@@ -34,7 +34,7 @@ import type {
   CreatePromptDTO,
   Prompt,
   UpdatePromptDTO,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import {
   buildPromptPayload,
   createPromptFormData,
@@ -358,28 +358,40 @@ export function EditPromptModal({
     ? t("prompt.translateDetectedEnglish", "检测到英文内容，翻译为当前语言")
     : t("prompt.translateFromEnglish", "从英文翻译到当前语言");
 
-  // 当 prompt 变化时更新表单
+  // 调用方常以每次新建的对象传入（如 App 每次渲染内联重建导入 initialData），
+  // 按身份触发的重置会在父组件任意重渲染时清掉用户正在编辑的内容。仅在
+  // 表单输入源（prompt 身份/时间戳或导入内容）真正变化时重置，关闭时复位。
+  const appliedFormSignatureRef = useRef<string | null>(null);
   useEffect(() => {
-    if (isOpen) {
-      const form = createPromptFormData(prompt || initialData, {
-        promptType: "text",
-      });
-      setTitle(form.title);
-      setDescription(form.description);
-      setPromptType(form.promptType);
-      setSystemPrompt(form.systemPrompt);
-      setSystemPromptEn(form.systemPromptEn);
-      setUserPrompt(form.userPrompt);
-      setUserPromptEn(form.userPromptEn);
-      setTags(form.tags);
-      setFolderId(form.folderId);
-      setSource(form.source);
-      setNotes(form.notes);
-      setShowEnglishVersion(!!(form.systemPromptEn || form.userPromptEn));
-      setRewriteInstruction("");
-      setRewriteSummary(null);
-      setRewriteSnapshot(null);
+    if (!isOpen) {
+      appliedFormSignatureRef.current = null;
+      return;
     }
+    const form = createPromptFormData(prompt || initialData, {
+      promptType: "text",
+    });
+    const signature = JSON.stringify([
+      prompt?.id ?? null,
+      prompt?.updatedAt ?? null,
+      form,
+    ]);
+    if (appliedFormSignatureRef.current === signature) return;
+    appliedFormSignatureRef.current = signature;
+    setTitle(form.title);
+    setDescription(form.description);
+    setPromptType(form.promptType);
+    setSystemPrompt(form.systemPrompt);
+    setSystemPromptEn(form.systemPromptEn);
+    setUserPrompt(form.userPrompt);
+    setUserPromptEn(form.userPromptEn);
+    setTags(form.tags);
+    setFolderId(form.folderId);
+    setSource(form.source);
+    setNotes(form.notes);
+    setShowEnglishVersion(!!(form.systemPromptEn || form.userPromptEn));
+    setRewriteInstruction("");
+    setRewriteSummary(null);
+    setRewriteSnapshot(null);
   }, [prompt, initialData, isOpen]);
 
   const handleSubmit = async () => {

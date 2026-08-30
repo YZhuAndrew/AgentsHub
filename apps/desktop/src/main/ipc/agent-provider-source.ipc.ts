@@ -1,6 +1,6 @@
 import { ipcMain } from "electron";
-import type { ImportAgentProviderSourceRequest } from "@prompthub/shared";
-import { IPC_CHANNELS } from "@prompthub/shared/constants/ipc-channels";
+import type { ImportAgentProviderSourceRequest } from "@agentshub/shared";
+import { IPC_CHANNELS } from "@agentshub/shared/constants/ipc-channels";
 
 interface AgentProviderSourceOperations {
   list(platformId: string): unknown;

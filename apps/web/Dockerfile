@@ -22,7 +22,7 @@ COPY packages/db packages/db
 # Extract version from root package.json and inject into client build via Vite's define
 RUN VITE_APP_VERSION=$(node -p "require('./package.json').version") \
     pnpm rebuild esbuild && \
-    VITE_APP_VERSION=$VITE_APP_VERSION pnpm --filter @prompthub/web build
+    VITE_APP_VERSION=$VITE_APP_VERSION pnpm --filter @agentshub/web build
 
 FROM node:24-bookworm-slim AS runner
 

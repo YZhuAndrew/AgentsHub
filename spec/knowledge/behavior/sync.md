@@ -2,7 +2,7 @@
 
 ## Purpose
 
-本规范定义 PromptHub 的稳定同步与远程备份语义，包括 WebDAV/S3 在线同步、自部署 Web 不可变备份与显式恢复，以及内部数据契约边界。
+本规范定义 AgentsHub 的稳定同步与远程备份语义，包括 WebDAV/S3 在线同步、自部署 Web 不可变备份与显式恢复，以及内部数据契约边界。
 
 ## Stable Requirements
 

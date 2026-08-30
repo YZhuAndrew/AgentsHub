@@ -1,12 +1,12 @@
 import { ipcMain } from "electron";
 
-import { IPC_CHANNELS } from "@prompthub/shared/constants/ipc-channels";
+import { IPC_CHANNELS } from "@agentshub/shared/constants/ipc-channels";
 import type {
   AgentSessionDetail,
   AgentSessionDetailPageInput,
   AgentSessionIndexPublicState,
   AgentSessionListResult,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import type {
   AgentSessionIndexListOptions,
   AgentSessionIndexRefreshOptions,

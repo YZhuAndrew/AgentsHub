@@ -7,7 +7,7 @@ Polish the desktop update/settings UI and the Skill Store remote-error experienc
 ## Why
 
 - The current preview-channel warning block breaks the visual rhythm of the About settings page and looks crowded against adjacent setting rows.
-- The Skill Store rate-limit error currently tells users to add a GitHub token in settings, but PromptHub does not provide that settings flow, which creates confusion.
+- The Skill Store rate-limit error currently tells users to add a GitHub token in settings, but AgentsHub does not provide that settings flow, which creates confusion.
 - The About settings page also lacks direct community-entry points, forcing users to leave the app and search manually for Discord / QQ channels.
 - Custom marketplace JSON sources can load successfully with zero skills, but the UI previously made this look like a generic search miss or unresolved loading state.
 - Users can add a syntactically valid Marketplace JSON URL whose document contains no usable skills or nested registries, which then appears as `Loaded 0` after saving.

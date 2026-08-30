@@ -5,7 +5,7 @@
 - Phase: plan
 - Status: research-gated
 - Primary requirement: `FR-SKILL194-001`
-- Exit condition: PromptHub can safely manage an experimental user-level
+- Exit condition: AgentsHub can safely manage an experimental user-level
   `.agents/skills` target with ownership receipts, conflict protection, and an
   evidence-backed compatibility matrix on macOS, Windows, and Linux.
 
@@ -29,7 +29,7 @@ symlink behavior.
   - default to the current user's `.agents/skills` directory on all supported
     operating systems and allow a validated override;
   - support copy, symlink with explicit fallback, status, update, and uninstall;
-  - add PromptHub ownership receipts so unmanaged files are never silently
+  - add AgentsHub ownership receipts so unmanaged files are never silently
     deleted or overwritten;
   - detect same-path and known double-discovery conflicts when shared and
     platform-specific targets are selected together;
@@ -60,7 +60,7 @@ symlink behavior.
 
 The feature starts disabled/experimental and adds no SQLite schema. Removing
 the target registry and UI does not move or delete installed directories.
-Receipts remain in PromptHub data so a downgraded build does not mistake
+Receipts remain in AgentsHub data so a downgraded build does not mistake
 managed files for platform state. A future cleanup command may remove orphaned
 receipts after verifying targets, but rollback itself performs no deletion.
 

@@ -10,7 +10,7 @@ import {
   createDatabaseSafetyPoint,
   listDatabaseSafetyPoints,
   pruneDatabaseSafetyPoints,
-} from "@prompthub/db";
+} from "@agentshub/db";
 import DatabaseAdapter from "../../../src/main/database/sqlite";
 
 describe("database safety points", () => {

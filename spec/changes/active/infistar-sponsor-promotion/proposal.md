@@ -2,7 +2,7 @@
 
 ## Why
 
-PromptHub has accepted sponsorship and model-service support from Infistar.ai.
+AgentsHub has accepted sponsorship and model-service support from Infistar.ai.
 The public sponsor surfaces originally listed only individual donations and did
 not provide the sponsor-approved campaign for an active commercial partner.
 

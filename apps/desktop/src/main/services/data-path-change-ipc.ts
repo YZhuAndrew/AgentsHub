@@ -2,7 +2,7 @@ import fs from "fs";
 import path from "path";
 import { app, ipcMain } from "electron";
 
-import { applyStorageRootChange, classifyStorageRoot } from "@prompthub/core";
+import { applyStorageRootChange, classifyStorageRoot } from "@agentshub/core";
 import Database from "../database/sqlite";
 import {
   getStorageOperationControlDirectory,
@@ -251,18 +251,18 @@ export function registerDataPathChangeIPC(
       if (classification.kind === "unknown") {
         return {
           success: false,
-          error: `Target is a non-empty directory not owned by PromptHub: ${classification.unknownEntries.join(", ")}`,
+          error: `Target is a non-empty directory not owned by AgentsHub: ${classification.unknownEntries.join(", ")}`,
         };
       }
       const isCurrentPath = path.resolve(currentPath) === targetPath;
-      const hasPromptHubData =
+      const hasAgentsHubData =
         classification.kind === "canonical" || classification.kind === "legacy";
       return {
         success: true,
         targetPath,
         currentPath,
         exists: classification.kind !== "missing",
-        hasPromptHubData,
+        hasAgentsHubData,
         isCurrentPath,
         markers: classification.databasePath
           ? [{ name: path.relative(targetPath, classification.databasePath) }]
@@ -271,7 +271,7 @@ export function registerDataPathChangeIPC(
         targetSummary: summarizeDataPath(targetPath, options.getDatabase),
         recommendedAction: isCurrentPath
           ? "switch"
-          : hasPromptHubData
+          : hasAgentsHubData
             ? "switch"
             : "migrate",
       };

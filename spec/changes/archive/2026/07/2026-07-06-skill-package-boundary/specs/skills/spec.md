@@ -4,12 +4,12 @@
 
 ### REQ-SKILL-PKG-001: Skill Package Definition
 
-PromptHub MUST model a Skill as a directory-level package. `SKILL.md` is the required entrypoint inside that package, not the package itself.
+AgentsHub MUST model a Skill as a directory-level package. `SKILL.md` is the required entrypoint inside that package, not the package itself.
 
 #### Scenario: Single-file skill remains a package
 
 Given a Skill has no supporting files
-When PromptHub creates or imports it
+When AgentsHub creates or imports it
 Then the managed representation is still `<skill-root>/SKILL.md`
 And all APIs must treat `<skill-root>` as the Skill identity and file boundary.
 
@@ -39,7 +39,7 @@ Content-only APIs that write a `SKILL.md` string MAY be used for new UI-authored
 
 Given a registry entry carries `source_url`, branch/directory metadata, canonical path, or a directory fingerprint
 When the user installs it
-Then PromptHub must resolve and persist the source package directory
+Then AgentsHub must resolve and persist the source package directory
 And a fallback to writing only `SKILL.md` must be treated as incomplete unless the source is explicitly single-file.
 
 ### REQ-SKILL-PKG-004: Installed Package Safety Scan Uses Managed Files
@@ -52,14 +52,14 @@ Given a Skill was installed from a custom Gitea store
 And the Skill has a managed local repo path with `SKILL.md` and nested resource files
 And its `source_url` or `content_url` resolves to an internal or otherwise blocked address
 When the user runs safety scan from the installed Skill or store detail
-Then PromptHub scans the managed local package files with the configured AI model
+Then AgentsHub scans the managed local package files with the configured AI model
 And the blocked/internal source is surfaced as provenance context for review
 And the scan does not fail with `SAFETY_SCAN_BLOCKED_SOURCE`.
 
 #### Scenario: AI review receives full package text evidence
 
 Given a managed Skill package contains `SKILL.md`, scripts, docs, references, and other text resources
-When PromptHub runs safety scan for that installed Skill
+When AgentsHub runs safety scan for that installed Skill
 Then the AI scan prompt includes the repository file tree
 And includes every readable package text file content within the deterministic scan prompt budget
 And includes explicit truncation or omission notices when the budget is exhausted
@@ -68,7 +68,7 @@ And does not silently narrow the review to `SKILL.md` or script extensions only.
 #### Scenario: Repository structure findings are review evidence
 
 Given a managed Skill package contains high-risk repository structure such as workflow files, launch agent files, or executable artifacts
-When PromptHub runs safety scan
+When AgentsHub runs safety scan
 Then deterministic repository preflight findings are included in the AI prompt with code, severity, title, detail, and file path
 And the final scan still uses the configured AI model as the unified review path.
 
@@ -77,14 +77,14 @@ And the final scan still uses the configured AI model as the unified review path
 Given a store entry is not installed locally
 And no managed local repo path is available
 When its source URL resolves to an internal or otherwise blocked address
-Then PromptHub blocks the pre-install scan before calling AI.
+Then AgentsHub blocks the pre-install scan before calling AI.
 
 #### Scenario: User-selected custom Git store resolves to private network
 
 Given the user configured or entered a custom Git/Gitea repository as a Skill store
 And that repository host is an RFC1918/private network address or resolves to one
-When PromptHub refreshes or scans that Git repository for importable Skills
-Then PromptHub may access the private network address for that Git repository scan
+When AgentsHub refreshes or scans that Git repository for importable Skills
+Then AgentsHub may access the private network address for that Git repository scan
 And HTTP may be used only for that explicit private-network Git repository scan
 And ordinary remote URL fetches, public HTTP URLs, and localhost hostnames remain blocked by default.
 

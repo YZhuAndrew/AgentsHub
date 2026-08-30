@@ -5,7 +5,7 @@ import fs from "fs";
 import os from "os";
 import path from "path";
 
-import { createPortableSnapshot } from "@prompthub/core";
+import { createPortableSnapshot } from "@agentshub/core";
 import { afterEach, describe, expect, it } from "vitest";
 import { zipSync } from "fflate";
 

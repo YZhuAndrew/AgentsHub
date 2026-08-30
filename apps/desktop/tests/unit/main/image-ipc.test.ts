@@ -165,7 +165,7 @@ async function setupImageIpc() {
 
   const [{ registerImageIPC }, { IPC_CHANNELS }] = await Promise.all([
     import("../../../src/main/ipc/image.ipc"),
-    import("@prompthub/shared/constants/ipc-channels"),
+    import("@agentshub/shared/constants/ipc-channels"),
   ]);
 
   registerImageIPC();

@@ -3,7 +3,7 @@ import {
   buildHeadersForProtocol,
   resolveAIProtocol,
   resolveProtocolBase,
-} from "@prompthub/shared/utils/ai-protocol";
+} from "@agentshub/shared/utils/ai-protocol";
 import type {
   AIConfig,
   AITestResult,
@@ -55,7 +55,7 @@ export {
 export {
   getBaseUrl,
   normalizeApiUrlInput,
-} from "@prompthub/shared/utils/ai-protocol";
+} from "@agentshub/shared/utils/ai-protocol";
 
 /**
  * AI Service - Call various AI model APIs

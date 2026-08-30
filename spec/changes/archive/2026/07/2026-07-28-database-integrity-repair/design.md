@@ -26,7 +26,7 @@ timeout before preparing `quick_check` or running `VACUUM`. This keeps integrity
 validation behind real overlapping writers without weakening the bounded
 conflict behavior used by CLI and Desktop callers.
 
-The repair does not delete the backup. SQLite owns `VACUUM` atomicity; PromptHub
+The repair does not delete the backup. SQLite owns `VACUUM` atomicity; AgentsHub
 does not copy a partially rewritten database over the original.
 
 ## `DES-DBIR-003`: Unsupported corruption boundary

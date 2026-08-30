@@ -15,7 +15,7 @@ import {
   Link2Icon,
 } from "lucide-react";
 import { useState, useMemo } from "react";
-import type { ScannedSkill, SkillInstallMode } from "@prompthub/shared/types";
+import type { ScannedSkill, SkillInstallMode } from "@agentshub/shared/types";
 
 interface SkillScanPreviewProps {
   scannedSkills: ScannedSkill[];

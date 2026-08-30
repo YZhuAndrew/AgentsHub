@@ -13,8 +13,8 @@ import {
   writeCanonicalStorageAuthority,
   writeRuntimeLayoutState,
   type StorageRestorePublicationStage,
-} from "@prompthub/core";
-import { DatabaseAdapter } from "@prompthub/db";
+} from "@agentshub/core";
+import { DatabaseAdapter } from "@agentshub/db";
 
 import {
   createCanonicalCheckpointFromClosedDatabase,

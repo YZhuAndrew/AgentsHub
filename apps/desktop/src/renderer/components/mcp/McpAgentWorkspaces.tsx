@@ -1,9 +1,9 @@
 import type { TFunction } from "i18next";
-import type { McpTargetPreset } from "@prompthub/core";
+import type { McpTargetPreset } from "@agentshub/core";
 import type {
   McpServerConfig,
   McpTargetStatusEntry,
-} from "@prompthub/shared/types/mcp";
+} from "@agentshub/shared/types/mcp";
 import { McpAgentsView } from "./McpAgentsView";
 import { McpViewTransition } from "./mcp-manager-utils";
 

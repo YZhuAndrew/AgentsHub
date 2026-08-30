@@ -6,7 +6,7 @@ import {
   getPlatformRootTemplate,
   type SkillPlatform,
   type SkillPlatformOsKey,
-} from "@prompthub/shared/constants/platforms";
+} from "@agentshub/shared/constants/platforms";
 
 function resolvePlatformPath(template: string): string {
   const home = os.homedir();

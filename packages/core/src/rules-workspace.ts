@@ -6,11 +6,11 @@ import path from "path";
 import {
   getPlatformById,
   type SkillPlatform,
-} from "@prompthub/shared/constants/platforms";
+} from "@agentshub/shared/constants/platforms";
 import {
   KNOWN_RULE_FILE_TEMPLATES,
   PROJECT_RULE_FILE_TEMPLATES,
-} from "@prompthub/shared/constants/rules";
+} from "@agentshub/shared/constants/rules";
 import type {
   CustomRuleFileId,
   CreateRuleProjectInput,
@@ -26,7 +26,7 @@ import type {
   RuleSyncStatus,
   RuleVersionRecord,
   RuleVersionSnapshot,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 import { RuleDB } from "./database";
 export type {

@@ -1,9 +1,9 @@
 ---
 name: release-sync
-description: PromptHub release update skill. Use for `/update-readme`, version bumps, changelog updates, website sync, GUI screenshot/doc refresh, and multilingual release/documentation alignment.
+description: AgentsHub release update skill. Use for `/update-readme`, version bumps, changelog updates, website sync, GUI screenshot/doc refresh, and multilingual release/documentation alignment.
 ---
 
-# PromptHub Release Sync
+# AgentsHub Release Sync
 
 Use this skill for version bumps, release preparation, changelog or README
 updates, website release sync, screenshots, and multilingual release material.

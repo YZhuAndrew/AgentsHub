@@ -5,9 +5,9 @@ import type {
   McpCreateSourceKind,
   McpDetectedSourceKind,
   McpServerDraft,
-} from "@prompthub/shared/types/mcp";
-import { sanitizeMcpServerName } from "@prompthub/shared/utils/mcp-config";
-import { parseGitRepo, isGitHubHost } from "@prompthub/shared/utils/git-repo";
+} from "@agentshub/shared/types/mcp";
+import { sanitizeMcpServerName } from "@agentshub/shared/utils/mcp-config";
+import { parseGitRepo, isGitHubHost } from "@agentshub/shared/utils/git-repo";
 
 export interface McpSourceInference {
   detectedKind: McpDetectedSourceKind;

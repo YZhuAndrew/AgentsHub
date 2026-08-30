@@ -71,7 +71,7 @@ envelopes created before this scope existed MUST remain importable.
 
 #### Scenario: Create a Full Backup ZIP
 
-- Given the user chooses Full Backup or PromptHub creates a pre-upgrade backup
+- Given the user chooses Full Backup or AgentsHub creates a pre-upgrade backup
 - When the shared selective ZIP workflow runs
 - Then its scope includes Agents
 - And the embedded payload can restore portable Provider Profile data
@@ -114,4 +114,4 @@ path.
 - But given a valid imported preference cannot be resolved by the current
   platform registry
 - Then it is reported as unresolved
-- And PromptHub does not invent a root or enable an unrelated adapter
+- And AgentsHub does not invent a root or enable an unrelated adapter

@@ -6,7 +6,7 @@ Adding `https://github.com/sickn33/antigravity-awesome-skills` as a Git skill st
 
 `Error invoking remote method 'skill:fetchRemoteContent': Error: Remote content exceeds size limit`
 
-The GitHub recursive tree endpoint can return a large JSON metadata payload for big repositories. The real issue repository returns a non-truncated tree with 21,553 entries and a JSON payload of 6,329,653 bytes, which is above PromptHub's old 5MB remote content cap.
+The GitHub recursive tree endpoint can return a large JSON metadata payload for big repositories. The real issue repository returns a non-truncated tree with 21,553 entries and a JSON payload of 6,329,653 bytes, which is above AgentsHub's old 5MB remote content cap.
 
 The fix is to raise the unified remote fetch cap from 5MB to 10MB.
 
@@ -24,4 +24,4 @@ The fix is to raise the unified remote fetch cap from 5MB to 10MB.
 
 ## Risk
 
-The higher limit increases the maximum remote response size PromptHub will read, but SSRF checks, protocol restrictions, transfer timeout, redirect limit, and the byte cap itself still apply.
+The higher limit increases the maximum remote response size AgentsHub will read, but SSRF checks, protocol restrictions, transfer timeout, redirect limit, and the byte cap itself still apply.

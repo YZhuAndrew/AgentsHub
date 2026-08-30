@@ -15,12 +15,12 @@ even though full exports already carry additional agent assets.
 
 ## Scope
 
-- Route dropped PromptHub SQLite backup files to the recovery candidate preview.
-- Scan every PromptHub-generated standalone database backup filename.
+- Route dropped AgentsHub SQLite backup files to the recovery candidate preview.
+- Scan every AgentsHub-generated standalone database backup filename.
 - Preserve archive import as a separate merge workflow.
 - Require candidate inspection and explicit user confirmation before replacing
   the active database.
-- Detect, preview, and restore all durable PromptHub data classes from manually
+- Detect, preview, and restore all durable AgentsHub data classes from manually
   selected historical directories, including MCP, Rules, Plugins, config, and
   media.
 - Make SQLite backup selection consistent between the file picker and drag

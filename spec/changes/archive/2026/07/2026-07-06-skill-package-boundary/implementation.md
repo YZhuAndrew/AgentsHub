@@ -27,10 +27,10 @@ Read:
 - Updated registry install/update orchestration so custom Git/Gitea package sources with directory/canonical/fingerprint metadata use clone-backed package persistence, then `syncFromRepo`.
 - Kept content-only `SKILL.md` writes for explicit content flows such as user-authored skills and GitHub raw-content sources that do not advertise package metadata.
 - Filtered `.git` and `.prompthub` internal directories when copying package sources into the managed repo.
-- Upgraded manual Skill creation: when the user leaves instructions blank, PromptHub now creates a starter `SKILL.md` with frontmatter, workflow, verification guidance, and package notes for `references/`, `scripts/`, and `assets/`.
+- Upgraded manual Skill creation: when the user leaves instructions blank, AgentsHub now creates a starter `SKILL.md` with frontmatter, workflow, verification guidance, and package notes for `references/`, `scripts/`, and `assets/`.
 - Replaced the placeholder built-in `skill-creator` content with package-aware best practices and removed its `content_url` so the built-in guidance is not overwritten by remote placeholder content.
-- Added a built-in `prompthub-cli-operator` Skill that teaches agents to inspect and operate PromptHub via CLI commands, including `prompthub skill repo-files` and safety rules for destructive operations.
-- Tightened package install atomicity: if a registry entry requires clone-backed package persistence and that persistence fails, PromptHub now rolls back the just-created DB skill and surfaces the install error instead of leaving a half-installed `SKILL.md`-only skill.
+- Added a built-in `prompthub-cli-operator` Skill that teaches agents to inspect and operate AgentsHub via CLI commands, including `prompthub skill repo-files` and safety rules for destructive operations.
+- Tightened package install atomicity: if a registry entry requires clone-backed package persistence and that persistence fails, AgentsHub now rolls back the just-created DB skill and surfaces the install error instead of leaving a half-installed `SKILL.md`-only skill.
 - Strengthened `AGENTS.md`, `spec/rules/testing-standards.md`, and `spec/rules/tdd-design-gate.md` so new or changed production code targets 100% line, function, branch, and condition coverage, with critical boundary modules requiring 100% branch and condition coverage for touched behavior.
 - Audited and tightened full-package safety scan prompt construction:
   - Ordinary text files such as `docs/*.md` and `references/*.md` are now included in the AI prompt, not just `SKILL.md` and script/config extensions.
@@ -61,65 +61,65 @@ Read:
 
 ## Verification
 
-- `pnpm --filter @prompthub/desktop test:run tests/unit/components/create-skill-modal.test.tsx`
+- `pnpm --filter @agentshub/desktop test:run tests/unit/components/create-skill-modal.test.tsx`
   - Passed: 1 file, 7 tests.
-- `pnpm --filter @prompthub/desktop test:run tests/unit/services/skill-registry-builtins.test.ts tests/unit/components/create-skill-modal.test.tsx tests/unit/main/skill-installer.test.ts tests/unit/stores/skill.store.test.ts`
+- `pnpm --filter @agentshub/desktop test:run tests/unit/services/skill-registry-builtins.test.ts tests/unit/components/create-skill-modal.test.tsx tests/unit/main/skill-installer.test.ts tests/unit/stores/skill.store.test.ts`
   - Passed: 4 files, 195 tests.
-- `pnpm --filter @prompthub/desktop test:run tests/unit/main/skill-safety-scan.test.ts tests/unit/components/skill-file-editor.test.tsx`
+- `pnpm --filter @agentshub/desktop test:run tests/unit/main/skill-safety-scan.test.ts tests/unit/components/skill-file-editor.test.tsx`
   - Passed: 2 files, 10 tests.
-- After formatting: `pnpm --filter @prompthub/desktop test:run tests/unit/services/skill-registry-builtins.test.ts tests/unit/components/create-skill-modal.test.tsx tests/unit/main/skill-installer.test.ts tests/unit/stores/skill.store.test.ts tests/unit/main/skill-safety-scan.test.ts tests/unit/components/skill-file-editor.test.tsx`
+- After formatting: `pnpm --filter @agentshub/desktop test:run tests/unit/services/skill-registry-builtins.test.ts tests/unit/components/create-skill-modal.test.tsx tests/unit/main/skill-installer.test.ts tests/unit/stores/skill.store.test.ts tests/unit/main/skill-safety-scan.test.ts tests/unit/components/skill-file-editor.test.tsx`
   - Passed: 6 files, 205 tests.
 - Package and installed-state regression pass after the Claude Code installed-state fix:
-  - `pnpm --filter @prompthub/desktop test:run tests/unit/components/skill-store-installed-state.test.tsx tests/unit/stores/skill-registry-selectors.test.ts tests/unit/services/skill-store-update.test.ts tests/unit/main/skill-installer-remote-git-package.test.ts tests/unit/main/skill-local-repo-ipc.test.ts tests/unit/stores/skill.store.test.ts`
+  - `pnpm --filter @agentshub/desktop test:run tests/unit/components/skill-store-installed-state.test.tsx tests/unit/stores/skill-registry-selectors.test.ts tests/unit/services/skill-store-update.test.ts tests/unit/main/skill-installer-remote-git-package.test.ts tests/unit/main/skill-local-repo-ipc.test.ts tests/unit/stores/skill.store.test.ts`
   - Passed: 6 files, 60 tests.
 - Full-package safety scan prompt regression:
-  - `pnpm --filter @prompthub/desktop test:run tests/unit/main/skill-safety-scan.test.ts`
+  - `pnpm --filter @agentshub/desktop test:run tests/unit/main/skill-safety-scan.test.ts`
   - Passed: 1 file, 13 tests.
 - Installed batch safety scan regression:
-  - `pnpm --filter @prompthub/desktop test:run tests/unit/stores/skill.store.test.ts`
+  - `pnpm --filter @agentshub/desktop test:run tests/unit/stores/skill.store.test.ts`
   - Passed: 1 file, 42 tests.
 - Full desktop Vitest suite:
-  - `pnpm --filter @prompthub/desktop test:run`
+  - `pnpm --filter @agentshub/desktop test:run`
   - Failed: 11 files failed, 171 passed; 25 tests failed, 1528 passed.
   - Observed failures are outside the Skill UI consistency change area: integration tests whose `settings.store` mocks are missing `AI_SCENARIO_MODEL_ROUTE` or `SKILL_LIST_PAGE_SIZE_OPTIONS`, `skill-store-custom-sources.test.tsx` expecting the old official-store empty text, `skill-filter*.test.ts` / `skill-stats.test.ts` expecting deployed name matching instead of id matching, `skill-platform-sync.test.ts` expecting `skillName` payloads instead of `skillId`, and `skill-db-versioning.test.ts` hitting a duplicate `source_url` migration column.
 - Type and lint:
-  - `pnpm --filter @prompthub/desktop typecheck`
+  - `pnpm --filter @agentshub/desktop typecheck`
   - Passed.
-  - `pnpm --filter @prompthub/desktop lint`
+  - `pnpm --filter @agentshub/desktop lint`
   - Passed.
 - Skill UI regression suite:
-  - `pnpm --filter @prompthub/desktop test:run tests/unit/components/sidebar.test.tsx tests/unit/components/skill-view-tags.test.tsx tests/unit/components/skill-file-editor.test.tsx tests/unit/components/top-bar.test.tsx tests/unit/components/skill-store-installed-state.test.tsx`
+  - `pnpm --filter @agentshub/desktop test:run tests/unit/components/sidebar.test.tsx tests/unit/components/skill-view-tags.test.tsx tests/unit/components/skill-file-editor.test.tsx tests/unit/components/top-bar.test.tsx tests/unit/components/skill-store-installed-state.test.tsx`
   - Passed: 5 files, 44 tests.
   - Note: Vitest still prints a React `act` warning from the Skill list platform-status async effect in one test, but the asserted stale-status transition passes.
 - Private Gitea refresh regression:
-  - `pnpm --filter @prompthub/desktop test:run tests/unit/main/skill-installer-remote.test.ts tests/unit/main/skill-installer.test.ts tests/unit/main/skill-installer-utils.test.ts`
+  - `pnpm --filter @agentshub/desktop test:run tests/unit/main/skill-installer-remote.test.ts tests/unit/main/skill-installer.test.ts tests/unit/main/skill-installer-utils.test.ts`
   - Passed: 3 files, 240 tests.
 - Installed private Gitea update regression:
-  - `pnpm --filter @prompthub/desktop test:run tests/unit/main/skill-installer.test.ts`
+  - `pnpm --filter @agentshub/desktop test:run tests/unit/main/skill-installer.test.ts`
   - Passed: 1 file, 165 tests.
 - Installed private Gitea update white-box matrix:
-  - `pnpm --filter @prompthub/desktop test:run tests/unit/components/skill-code-highlight.test.ts tests/unit/components/skill-file-editor.test.tsx tests/unit/components/skill-file-icons.test.ts tests/unit/main/skill-installer.test.ts`
+  - `pnpm --filter @agentshub/desktop test:run tests/unit/components/skill-code-highlight.test.ts tests/unit/components/skill-file-editor.test.tsx tests/unit/components/skill-file-icons.test.ts tests/unit/main/skill-installer.test.ts`
   - Passed: 4 files, 177 tests.
 - Store install pending UI regression:
-  - `pnpm --filter @prompthub/desktop test:run tests/unit/components/skill-store-card.test.tsx tests/unit/components/skill-store-remote.test.tsx`
+  - `pnpm --filter @agentshub/desktop test:run tests/unit/components/skill-store-card.test.tsx tests/unit/components/skill-store-remote.test.tsx`
   - Passed: 2 files, 42 tests.
 - Store install pending concurrency/detail regression:
-  - `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-store-card.test.tsx tests/unit/components/skill-store-remote.test.tsx --testNamePattern "quick-install spinner|shared install pending|SkillStoreCard"`
+  - `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-store-card.test.tsx tests/unit/components/skill-store-remote.test.tsx --testNamePattern "quick-install spinner|shared install pending|SkillStoreCard"`
   - Passed: 2 files, 16 tests.
 - Type check:
-  - `pnpm --filter @prompthub/desktop typecheck`
+  - `pnpm --filter @agentshub/desktop typecheck`
   - Passed.
 - Public store package fidelity regression:
   - `pnpm test:run tests/unit/stores/skill.store.test.ts tests/unit/services/skills-sh-store.test.ts tests/unit/services/clawhub-store.test.ts tests/unit/main/skill-local-repo-ipc.test.ts tests/unit/main/skill-installer-remote-git-package.test.ts` from `apps/desktop`
   - Passed: 5 files, 88 tests.
 - Non-standard `skills.sh` repo regression:
-  - `pnpm --filter @prompthub/desktop test:run tests/unit/services/skills-sh-store.test.ts tests/unit/stores/skill.store.test.ts tests/unit/main/skill-installer-remote-git-package.test.ts tests/unit/components/skill-store-remote.test.tsx`
+  - `pnpm --filter @agentshub/desktop test:run tests/unit/services/skills-sh-store.test.ts tests/unit/stores/skill.store.test.ts tests/unit/main/skill-installer-remote-git-package.test.ts tests/unit/components/skill-store-remote.test.tsx`
   - Passed: 4 files, 122 tests.
 - Source update stale-baseline and detail layout regression:
-  - `pnpm --filter @prompthub/desktop test:run tests/unit/services/skill-store-update.test.ts tests/unit/components/skill-i18n-smoke.test.tsx`
+  - `pnpm --filter @agentshub/desktop test:run tests/unit/services/skill-store-update.test.ts tests/unit/components/skill-i18n-smoke.test.tsx`
   - Passed: 2 files, 31 tests.
 - Store update-check regression:
-  - `pnpm --filter @prompthub/desktop test:run tests/unit/stores/skill.store.test.ts`
+  - `pnpm --filter @agentshub/desktop test:run tests/unit/stores/skill.store.test.ts`
   - Passed: 1 file, 52 tests.
 
 Regression coverage added:
@@ -177,15 +177,15 @@ Regression coverage added:
 
 Additional verification:
 
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/main/skill-installer.test.ts --testNamePattern "temporary clone|post-create persistence fails"`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/main/skill-installer.test.ts --testNamePattern "temporary clone|post-create persistence fails"`
   - Passed: 1 file, 2 tests.
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-store-remote.test.tsx --testNamePattern "does not merge inflight skills.sh loads"`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-store-remote.test.tsx --testNamePattern "does not merge inflight skills.sh loads"`
   - Passed: 1 file, 1 test.
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/main/skill-installer.test.ts`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/main/skill-installer.test.ts`
   - Passed: 1 file, 174 tests.
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-store-remote.test.tsx`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-store-remote.test.tsx`
   - Passed: 1 file, 51 tests.
-- `pnpm --filter @prompthub/desktop exec tsc --noEmit --pretty false`
+- `pnpm --filter @agentshub/desktop exec tsc --noEmit --pretty false`
   - Passed.
 - `git diff --check`
   - Passed.
@@ -207,12 +207,12 @@ Additional verification:
   clickable source cards, while preserving the original SSH value in the
   displayed source text.
 - Verification:
-  - `pnpm --filter @prompthub/desktop test -- --run tests/unit/components/skill-detail-utils.test.ts -t "browser-safe repository URL"`:
+  - `pnpm --filter @agentshub/desktop test -- --run tests/unit/components/skill-detail-utils.test.ts -t "browser-safe repository URL"`:
     failed first with the SSH URL still exposed as `value`, then passed after
     the fix.
-  - `pnpm --filter @prompthub/desktop test -- --run tests/unit/components/skill-detail-utils.test.ts`:
+  - `pnpm --filter @agentshub/desktop test -- --run tests/unit/components/skill-detail-utils.test.ts`:
     **1 file / 15 tests**, passing.
-  - `pnpm --filter @prompthub/desktop typecheck`: passing.
+  - `pnpm --filter @agentshub/desktop typecheck`: passing.
   - `git diff --check` for the touched detail utility and regression test:
     clean.
 
@@ -225,12 +225,12 @@ Additional verification:
   `try/finally`, removing the temporary anchor when still attached and revoking
   the blob URL even when the browser blocks or throws during the click.
 - Verification:
-  - `pnpm --filter @prompthub/desktop test -- --run tests/unit/components/skill-detail-utils.test.ts -t "cleans up zip export"`:
+  - `pnpm --filter @agentshub/desktop test -- --run tests/unit/components/skill-detail-utils.test.ts -t "cleans up zip export"`:
     failed first because the anchor and object URL were not cleaned up on click
     failure, then passed after the fix.
-  - `pnpm --filter @prompthub/desktop test -- --run tests/unit/components/skill-detail-utils.test.ts`:
+  - `pnpm --filter @agentshub/desktop test -- --run tests/unit/components/skill-detail-utils.test.ts`:
     **1 file / 16 tests**, passing.
-  - `pnpm --filter @prompthub/desktop typecheck`: passing.
+  - `pnpm --filter @agentshub/desktop typecheck`: passing.
   - `git diff --check` for the touched detail utility and regression test:
     clean.
 
@@ -247,10 +247,10 @@ Additional verification:
 - Unsafe image URLs now render the image alt text when present, or nothing when
   there is no safe image source.
 - Verification:
-  - `pnpm --filter @prompthub/desktop test -- --run tests/unit/components/skill-markdown.test.tsx`:
+  - `pnpm --filter @agentshub/desktop test -- --run tests/unit/components/skill-markdown.test.tsx`:
     failed first because `javascript:` was still rendered inside an anchor,
     then passed after the fix.
-  - `pnpm --filter @prompthub/desktop typecheck`: passing.
+  - `pnpm --filter @agentshub/desktop typecheck`: passing.
 
 ## Manual Skill preview Markdown safety follow-up
 
@@ -263,14 +263,14 @@ Additional verification:
   and inline manual preview, keeping new-Skill authoring previews aligned with
   installed Skill rendering.
 - Verification:
-  - `pnpm --filter @prompthub/desktop test -- --run tests/unit/components/create-skill-modal.test.tsx -t "unsafe manual preview links"`:
+  - `pnpm --filter @agentshub/desktop test -- --run tests/unit/components/create-skill-modal.test.tsx -t "unsafe manual preview links"`:
     failed first because `javascript:` remained inside an anchor, then passed
     after `CreateSkillModal` reused `SkillMarkdown`.
-  - `pnpm --filter @prompthub/desktop test -- --run tests/unit/components/create-skill-modal.test.tsx`:
+  - `pnpm --filter @agentshub/desktop test -- --run tests/unit/components/create-skill-modal.test.tsx`:
     **1 file / 15 tests**, passing.
-  - `pnpm --filter @prompthub/desktop test -- --run tests/unit/components/skill-markdown.test.tsx`:
+  - `pnpm --filter @agentshub/desktop test -- --run tests/unit/components/skill-markdown.test.tsx`:
     **1 file / 2 tests**, passing.
-  - `pnpm --filter @prompthub/desktop typecheck`: passing.
+  - `pnpm --filter @agentshub/desktop typecheck`: passing.
 
 ## Docs Synced
 

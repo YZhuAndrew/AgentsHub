@@ -48,7 +48,7 @@ so failure of the second constructor still closes the first handle.
 - Existing database client leases, migration intent, busy timeout, integrity
   repair, and guarded orphan-lock recovery remain unchanged.
 - The upstream Windows VFS limit still constrains a user-selected data root that
-  is itself excessively long. This change removes PromptHub's avoidable path
+  is itself excessively long. This change removes AgentsHub's avoidable path
   amplification; it does not claim OS-level support for arbitrary roots.
 
 ## Verification

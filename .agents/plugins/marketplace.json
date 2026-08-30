@@ -1,7 +1,7 @@
 {
   "name": "prompthub-official",
   "interface": {
-    "displayName": "PromptHub Official"
+    "displayName": "AgentsHub Official"
   },
   "plugins": []
 }

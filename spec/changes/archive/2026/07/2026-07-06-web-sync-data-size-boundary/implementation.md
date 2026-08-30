@@ -11,11 +11,11 @@
 ## Verification
 
 - Failure-first check:
-  - `pnpm --filter @prompthub/web test -- --run src/routes/sync.test.ts -t "oversized sync data content-length"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/sync.test.ts -t "oversized sync data content-length"`
   - Failed before the fix because the route returned `200` and imported the payload.
 - Passing checks:
-  - `pnpm --filter @prompthub/web test -- --run src/routes/sync.test.ts -t "oversized sync data content-length"`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/sync.test.ts`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/sync.test.ts -t "oversized sync data content-length"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/sync.test.ts`
 
 ## Synced Docs
 

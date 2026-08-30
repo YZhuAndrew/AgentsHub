@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import type {
   ManagedAgentSummary,
   PluginLibraryFile,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { AgentPluginAssetPanel } from "../../../src/renderer/components/agent/AgentPluginAssetPanel";
 import { usePluginStore } from "../../../src/renderer/stores/plugin.store";
 import { renderWithI18n } from "../../helpers/i18n";

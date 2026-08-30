@@ -27,7 +27,7 @@ start hidden. The OS-level hidden signals (`--hidden` argv on Windows,
 
 ### Requirement: Users can choose which home view opens at startup
 
-PromptHub must provide a `startupModule` setting (default `"last"`) that
+AgentsHub must provide a `startupModule` setting (default `"last"`) that
 selects which home module is active when the app starts. Valid concrete values
 are the `DESKTOP_HOME_MODULES`: `prompt`, `agents`, `skill`, `mcp`, `plugin`,
 `rules`. The value `"last"` restores the module that was active when the app

@@ -4,7 +4,7 @@ This rule applies to bug fixes, new features, refactors with behavior impact, an
 
 ## Principle
 
-PromptHub changes must be design-aware and test-first. The agent should not "just finish the code" when it has not understood the current boundary, cannot prove the bug, or discovers a design conflict.
+AgentsHub changes must be design-aware and test-first. The agent should not "just finish the code" when it has not understood the current boundary, cannot prove the bug, or discovers a design conflict.
 
 ## Required Sequence
 

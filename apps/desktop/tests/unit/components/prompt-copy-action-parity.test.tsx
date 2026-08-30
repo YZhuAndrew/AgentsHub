@@ -1,6 +1,6 @@
 import { fireEvent, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import type { Prompt } from "@prompthub/shared/types";
+import type { Prompt } from "@agentshub/shared/types";
 
 import { PromptDetailActionBar } from "../../../src/renderer/components/layout/PromptDetailActionBar";
 import { PromptWorkspaceDetailProvider } from "../../../src/renderer/components/layout/PromptWorkspaceDetailContext";

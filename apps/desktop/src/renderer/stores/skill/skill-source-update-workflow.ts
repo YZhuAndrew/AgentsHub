@@ -3,13 +3,13 @@ import type {
   Skill,
   SkillPackageSnapshot,
   SkillSourceStaleTarget,
-} from "@prompthub/shared/types";
-import { buildSkillSourceId } from "@prompthub/shared/utils/skill-identity";
+} from "@agentshub/shared/types";
+import { buildSkillSourceId } from "@agentshub/shared/utils/skill-identity";
 import {
   getSkillSourceUpdateActionPolicy,
   SKILL_PACKAGE_FINGERPRINT_ALGORITHM,
-} from "@prompthub/shared/utils/skill-source-update";
-import { computeSkillPackageFingerprintV1Sync } from "@prompthub/shared/utils/skill-source-update";
+} from "@agentshub/shared/utils/skill-source-update";
+import { computeSkillPackageFingerprintV1Sync } from "@agentshub/shared/utils/skill-source-update";
 import {
   getClawHubSkillContentUrl,
   getClawHubSkillPackageUrl,
@@ -58,7 +58,7 @@ export {
 
 export async function loadBuiltinSkillRegistry(): Promise<RegistrySkill[]> {
   const { BUILTIN_SKILL_REGISTRY } =
-    await import("@prompthub/shared/constants/skill-registry");
+    await import("@agentshub/shared/constants/skill-registry");
   return BUILTIN_SKILL_REGISTRY.map(ensureRegistrySkillSourceId);
 }
 
@@ -192,17 +192,23 @@ function buildInstalledSkillSourceId(
   sourceUrl: string | undefined,
   canonicalSkillPath: string | undefined,
   contentUrl: string | undefined,
-): string {
-  return (
-    skill.source_id ||
-    buildSkillSourceId({
+): { sourceId: string; ephemeral: boolean } {
+  if (skill.source_id?.trim()) {
+    return { sourceId: skill.source_id.trim(), ephemeral: false };
+  }
+  // Computed identities can collapse to a repository-level key when every
+  // discriminating field is empty; several sibling rows then derive the same
+  // value. They are matching-only and must never be persisted.
+  return {
+    sourceId: buildSkillSourceId({
       sourceType: "installed-source",
       sourceUrl,
       branch: skill.source_branch,
       directory: skill.source_directory,
       skillPath: canonicalSkillPath || contentUrl,
-    })
-  );
+    }),
+    ephemeral: true,
+  };
 }
 
 function buildInstalledSkillSourceCandidate(
@@ -217,16 +223,18 @@ function buildInstalledSkillSourceCandidate(
   const sourceLabel =
     skill.source_label || (clawHubLocation ? "ClawHub" : undefined);
   if (!sourceUrl && !contentUrl) return null;
+  const sourceIdentity = buildInstalledSkillSourceId(
+    skill,
+    sourceUrl,
+    canonicalSkillPath,
+    contentUrl,
+  );
   return {
     slug: skill.registry_slug || skill.logical_name || skill.name,
     name: skill.name,
     install_name: skill.name,
-    source_id: buildInstalledSkillSourceId(
-      skill,
-      sourceUrl,
-      canonicalSkillPath,
-      contentUrl,
-    ),
+    source_id: sourceIdentity.sourceId,
+    ...(sourceIdentity.ephemeral ? { source_id_ephemeral: true } : {}),
     source_label: sourceLabel,
     source_branch: skill.source_branch,
     source_directory: skill.source_directory,
@@ -278,7 +286,7 @@ export function findInstalledSkillSourceCandidate(
 export function ensureRegistrySkillSourceId(
   skill: RegistrySkill,
 ): RegistrySkill {
-  if (skill.source_id) return skill;
+  if (skill.source_id && !skill.source_id_ephemeral) return skill;
   return {
     ...skill,
     source_id: buildSkillSourceId({
@@ -286,6 +294,7 @@ export function ensureRegistrySkillSourceId(
       sourceUrl: skill.source_url,
       skillPath: skill.content_url || skill.slug,
     }),
+    source_id_ephemeral: undefined,
   };
 }
 
@@ -491,11 +500,13 @@ export function getSkillSourceStaleTargets(
   return targets;
 }
 
-function buildRegistrySourceMetadata(
+export function buildRegistrySourceMetadata(
   registrySkill: RegistrySkill,
 ): Partial<Skill> {
   return {
-    ...(registrySkill.source_id ? { source_id: registrySkill.source_id } : {}),
+    ...(registrySkill.source_id && !registrySkill.source_id_ephemeral
+      ? { source_id: registrySkill.source_id }
+      : {}),
     ...(registrySkill.source_url
       ? { source_url: registrySkill.source_url }
       : {}),

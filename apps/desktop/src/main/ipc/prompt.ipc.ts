@@ -1,5 +1,5 @@
 import { ipcMain } from "electron";
-import { IPC_CHANNELS } from "@prompthub/shared/constants";
+import { IPC_CHANNELS } from "@agentshub/shared/constants";
 import { PromptDB } from "../database/prompt";
 import { PromptOutputFormatDB, PromptRelationDB } from "../database";
 import { FolderDB } from "../database/folder";
@@ -21,7 +21,7 @@ import type {
   UpdateOutputFormatItemDTO,
   UpdatePromptRelationDTO,
   UpdatePromptDTO,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import {
   syncPromptWorkspaceForPrompts,
   syncPromptWorkspaceFromDatabase,

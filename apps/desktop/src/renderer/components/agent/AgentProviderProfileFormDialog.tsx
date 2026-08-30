@@ -12,8 +12,8 @@ import type {
   AgentProviderProfilePublic,
   CreateAgentProviderProfileRequest,
   UpdateAgentProviderProfileRequest,
-} from "@prompthub/shared/types";
-import { normalizeAgentProviderEndpoint } from "@prompthub/shared/utils/agent-provider-config";
+} from "@agentshub/shared/types";
+import { normalizeAgentProviderEndpoint } from "@agentshub/shared/utils/agent-provider-config";
 import { Button, Input } from "../ui";
 import {
   AgentProviderCredentialField,

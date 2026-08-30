@@ -6,12 +6,12 @@ import {
   createAgentUserConfigFileService,
   createEncryptedConfigBackup,
   type AgentUserConfigFileService,
-} from "@prompthub/core";
-import { AgentProviderProfileDB, AgentSessionIndexDB } from "@prompthub/db";
+} from "@agentshub/core";
+import { AgentProviderProfileDB, AgentSessionIndexDB } from "@agentshub/db";
 import type {
   AgentInventoryItem,
   AgentServiceItem,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { getServerDatabase } from "../database.js";
 import { getBackupsDir, getConfigDir, getDataDir } from "../runtime-paths.js";
 import { readAgentAssetsSnapshot } from "./agent-assets-sync.js";

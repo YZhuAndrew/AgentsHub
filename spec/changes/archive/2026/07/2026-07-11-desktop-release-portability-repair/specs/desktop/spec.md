@@ -29,5 +29,5 @@ Skill backup restore MUST preserve portable Skill metadata and source-update bas
 - **GIVEN** a backup Skill has a `local_repo_path` from another machine or a deleted managed repo
 - **WHEN** the backup is restored
 - **THEN** `skill:create` does not receive that path
-- **AND** restored Skill files are written into a newly resolved PromptHub-managed repository
+- **AND** restored Skill files are written into a newly resolved AgentsHub-managed repository
 - **AND** source identifiers, source URLs, and package fingerprint/baseline fields remain available for source reconciliation.

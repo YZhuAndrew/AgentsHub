@@ -10,7 +10,7 @@ import {
   deriveProjectMcpTargetPresets,
   filterVisibleMcpTargetPresets,
 } from "../../services/mcp-target-presets";
-import { MCP_OFFICIAL_MARKET_SOURCE_ID } from "@prompthub/shared/constants/mcp-market";
+import { MCP_OFFICIAL_MARKET_SOURCE_ID } from "@agentshub/shared/constants/mcp-market";
 import type { PageType } from "./sidebar-controller-types";
 
 function collectUniqueTags(tagGroups: Array<readonly string[] | undefined>) {

@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import type {
   NetworkProxyMode,
   NetworkProxyProtocol,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { useSettingsStore } from "../../stores/settings.store";
 import {
   PasswordInput,

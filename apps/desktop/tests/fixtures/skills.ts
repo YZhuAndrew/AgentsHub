@@ -4,8 +4,8 @@ import type {
   SkillFileSnapshot,
   SkillLocalFileEntry,
   SkillVersion,
-} from "@prompthub/shared/types";
-import type { SkillPlatform } from "@prompthub/shared/constants/platforms";
+} from "@agentshub/shared/types";
+import type { SkillPlatform } from "@agentshub/shared/constants/platforms";
 
 export function createSkillFixture(overrides: Partial<Skill> = {}): Skill {
   return {

@@ -3,7 +3,7 @@ import os from "node:os";
 import path from "node:path";
 import { performance } from "node:perf_hooks";
 
-import { DatabaseAdapter, PromptDB, SCHEMA } from "@prompthub/db";
+import { DatabaseAdapter, PromptDB, SCHEMA } from "@agentshub/db";
 import { afterEach, describe, expect, it } from "vitest";
 
 import {

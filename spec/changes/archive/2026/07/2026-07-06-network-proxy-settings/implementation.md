@@ -23,7 +23,7 @@
   fetches, AI HTTP IPC, WebDAV main-process requests, and image downloads.
 - Wired S3 sync into the proxy service by passing the active HTTP(S)/SOCKS agent
   to the AWS SDK `NodeHttpHandler`.
-- Wired PromptHub-owned updater network calls into the proxy service for GitHub
+- Wired AgentsHub-owned updater network calls into the proxy service for GitHub
   preview release lookup and macOS direct DMG downloads.
 - Added a SOCKS5 fetch bridge so main-process fetch/streaming traffic does not
   silently fall back to direct fetch when the user selects SOCKS5.
@@ -33,14 +33,14 @@
 ## Limitations
 
 - `electron-updater` internals still own part of the packaged update transport.
-  PromptHub-owned updater HTTP paths now use explicit agents; library-internal
+  AgentsHub-owned updater HTTP paths now use explicit agents; library-internal
   requests remain best-effort through Electron session proxy and process
   environment variables.
 
 ## Verification
 
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/components/network-settings.test.tsx tests/unit/components/general-settings.test.tsx tests/unit/components/settings-page.test.tsx tests/unit/stores/settings-network-proxy.test.ts tests/unit/main/network-proxy.test.ts`
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/main/settings-ipc-ai-config.test.ts`
-- `pnpm --filter @prompthub/desktop test -- tests/unit/main/network-proxy.test.ts tests/unit/main/s3-proxy.test.ts tests/unit/main/updater.test.ts --run`
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/components/network-settings.test.tsx tests/unit/components/general-settings.test.tsx tests/unit/components/settings-page.test.tsx tests/unit/stores/settings-network-proxy.test.ts tests/unit/main/network-proxy.test.ts`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/main/settings-ipc-ai-config.test.ts`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/main/network-proxy.test.ts tests/unit/main/s3-proxy.test.ts tests/unit/main/updater.test.ts --run`
+- `pnpm --filter @agentshub/desktop typecheck`
 - `git diff --check`

@@ -6,7 +6,7 @@ import {
   waitFor,
 } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { ManagedAgentSummary } from "@prompthub/shared/types";
+import type { ManagedAgentSummary } from "@agentshub/shared/types";
 
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({

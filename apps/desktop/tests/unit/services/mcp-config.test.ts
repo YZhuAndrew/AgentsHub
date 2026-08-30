@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { McpServerConfig } from "@prompthub/shared/types/mcp";
+import type { McpServerConfig } from "@agentshub/shared/types/mcp";
 import {
   buildCodexMcpToml,
   computeMcpTargetEntryDigest,
@@ -27,7 +27,7 @@ import {
   removeCodexMcpTomlServers,
   removeMcpServersFromJson,
   toOpenCodeMcpEntry,
-} from "@prompthub/shared/utils/mcp-config";
+} from "@agentshub/shared/utils/mcp-config";
 
 const baseServer: McpServerConfig = {
   id: "mcp_1",

@@ -1,7 +1,7 @@
 blank_issues_enabled: false
 contact_links:
   - name: Documentation
-    url: https://github.com/legeling/PromptHub#readme
+    url: https://github.com/legeling/AgentsHub#readme
     about: Check the installation, sync, and self-hosted guides before opening a new issue.
   - name: Security report
     url: mailto:legeling567@gmail.com

@@ -6,16 +6,16 @@ import type {
   SkillPackageOperationSource,
   SkillSafetyReport,
   UpdateSkillParams,
-} from "@prompthub/shared/types";
-import { computeStableTextHash } from "@prompthub/shared/utils/skill-identity";
-import { SKILL_PACKAGE_FINGERPRINT_ALGORITHM } from "@prompthub/shared/utils/skill-source-update";
+} from "@agentshub/shared/types";
+import { computeStableTextHash } from "@agentshub/shared/utils/skill-identity";
+import { SKILL_PACKAGE_FINGERPRINT_ALGORITHM } from "@agentshub/shared/utils/skill-source-update";
 import { parseSkillMd } from "./skill-frontmatter";
 import {
   MAX_SKILL_PACKAGE_DEPTH,
   MAX_SKILL_PACKAGE_FILES,
   MAX_SKILL_PACKAGE_PATH_LENGTH,
   MAX_SKILL_PACKAGE_TEXT_BYTES,
-} from "@prompthub/shared/constants/skill-package";
+} from "@agentshub/shared/constants/skill-package";
 
 const MAX_METADATA_TEXT_LENGTH = 16_384;
 const MAX_METADATA_LIST_ITEMS = 500;

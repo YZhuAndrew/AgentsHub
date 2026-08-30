@@ -7,7 +7,7 @@ import {
   PlusIcon,
   TrashIcon,
 } from "lucide-react";
-import type { SkillProject } from "@prompthub/shared/types";
+import type { SkillProject } from "@agentshub/shared/types";
 import { Modal } from "../ui/Modal";
 import { Input } from "../ui/Input";
 import { normalizeProjectPathForComparison } from "../../services/project-skill-targets";

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import type { McpMarketSource } from "@prompthub/shared/types/mcp";
+import type { McpMarketSource } from "@agentshub/shared/types/mcp";
 import {
   buildMcpRemoteStoreUrl,
   loadMcpRemoteStore,

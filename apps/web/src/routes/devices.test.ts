@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { closeDatabase } from '@prompthub/db';
+import { closeDatabase } from '@agentshub/db';
 import { issueSolvedCaptcha } from '../test-helpers/auth-captcha';
 
 const ENV_KEYS = [
@@ -91,7 +91,7 @@ describe('web devices routes', () => {
           body: JSON.stringify({
             id: 'desktop-001',
             type: 'desktop',
-            name: 'PromptHub Desktop',
+            name: 'AgentsHub Desktop',
             platform: 'macOS',
             appVersion: '0.5.2',
             clientVersion: '0.5.2',
@@ -117,7 +117,7 @@ describe('web devices routes', () => {
         expect.objectContaining({
           id: 'desktop-001',
           type: 'desktop',
-          name: 'PromptHub Desktop',
+          name: 'AgentsHub Desktop',
           platform: 'macOS',
           appVersion: '0.5.2',
         }),
@@ -146,7 +146,7 @@ describe('web devices routes', () => {
         expect.objectContaining({
           id: 'desktop-001',
           type: 'desktop',
-          name: 'PromptHub Desktop',
+          name: 'AgentsHub Desktop',
           platform: 'macOS',
           appVersion: '0.5.2',
         }),
@@ -170,7 +170,7 @@ describe('web devices routes', () => {
           body: JSON.stringify({
             id: 'browser-oversized',
             type: 'browser',
-            name: 'PromptHub Web',
+            name: 'AgentsHub Web',
             platform: 'Browser',
             userAgent: 'A'.repeat(513),
           }),

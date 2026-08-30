@@ -2,7 +2,7 @@ import fs from "fs";
 import path from "path";
 import { expect, test } from "@playwright/test";
 
-import { closePromptHub, launchPromptHub, setAppLanguage } from "./helpers/electron";
+import { closeAgentsHub, launchAgentsHub, setAppLanguage } from "./helpers/electron";
 
 function createLocalSkillSource(baseDir: string, content: string): string {
   const sourceRoot = path.join(baseDir, "e2e-local-source");
@@ -14,7 +14,7 @@ function createLocalSkillSource(baseDir: string, content: string): string {
 
 test.describe("E2E: local store source", () => {
   test("imports and updates a local directory store skill from the latest SKILL.md", async () => {
-    const { app, page, userDataDir } = await launchPromptHub(null);
+    const { app, page, userDataDir } = await launchAgentsHub(null);
 
     try {
       await setAppLanguage(page, "en");
@@ -238,7 +238,7 @@ test.describe("E2E: local store source", () => {
           }),
         );
     } finally {
-      await closePromptHub(app, userDataDir);
+      await closeAgentsHub(app, userDataDir);
     }
   });
 });

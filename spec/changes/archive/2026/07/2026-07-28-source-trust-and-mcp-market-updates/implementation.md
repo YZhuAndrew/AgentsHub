@@ -11,7 +11,7 @@ Implemented and locally verified. The change remains active until submission and
 - Renderer/main custom source migration is additive and idempotent. Main-only sources are recovered into the renderer compatibility mirror; failed main-process persistence does not commit renderer source mutations.
 - MCP market installs persist template identity, version, and source-owned fingerprints. Detail pages check upstream state and distinguish safe updates, local changes, conflicts, legacy review, and source mismatch.
 - Applying an MCP update preserves record identity, user state, env/header values, notes, tags, cwd, bindings, and target files. Existing Agent target projections become visibly stale and require the existing explicit sync action.
-- The official MCP Registry adapter carries published versions into templates and version-pins supported npm/PyPI runtime commands. Unsupported runtime types are skipped instead of producing an invalid install command. The same template contract is ready for future PromptHub Official Store entries.
+- The official MCP Registry adapter carries published versions into templates and version-pins supported npm/PyPI runtime commands. Unsupported runtime types are skipped instead of producing an invalid install command. The same template contract is ready for future AgentsHub Official Store entries.
 - MCP library responsibilities were extracted into focused environment import, market reconciliation, source registry, and target sync policy modules so the legacy service remains below the hard line limit.
 
 ## Verification

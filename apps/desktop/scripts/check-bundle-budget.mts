@@ -8,7 +8,7 @@
  * size exceeds its budget.
  *
  * Usage:
- *   pnpm --filter @prompthub/desktop bundle:budget
+ *   pnpm --filter @agentshub/desktop bundle:budget
  *
  * The script intentionally has zero runtime dependencies beyond Node's built
  * ins so it can run in CI without an extra install step. Match patterns use
@@ -190,7 +190,7 @@ async function main(): Promise<void> {
   } catch {
     console.error(
       `[bundle-budget] renderer output not found at ${rendererRoot}. ` +
-        `Run "pnpm --filter @prompthub/desktop build" first.`,
+        `Run "pnpm --filter @agentshub/desktop build" first.`,
     );
     process.exit(2);
   }

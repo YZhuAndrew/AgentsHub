@@ -45,23 +45,23 @@ Implemented.
   - uninstall an agent-local skill
   - install a My Skills entry into the selected agent via copy or symlink
 - Agent scans now preserve symlink target metadata from `scanLocalPreview`.
-  - Symlink installs whose target is outside PromptHub-managed storage show an `External install` badge.
+  - Symlink installs whose target is outside AgentsHub-managed storage show an `External install` badge.
   - Agent Skill detail shows the current agent shortcut path and the resolved source Skill path as separate right-side source cards for symlink installs.
 - Cherry Studio Agent Skill scans now read platform metadata from `Data/agent.db` or `Data/agents.db`.
   - Rows with `source='builtin'`, `builtin`, or `is_builtin` are exposed as `isPlatformBuiltin`.
   - Built-in platform Skills show a `Built-in` badge in the list and detail header.
-  - Built-in platform Skills that are not matched to My Skills still show `External install`; built-in is a platform protection label, not a PromptHub installation source.
+  - Built-in platform Skills that are not matched to My Skills still show `External install`; built-in is a platform protection label, not a AgentsHub installation source.
   - Built-in platform Skills cannot be uninstalled from the Agent Skill UI; the existing Cherry Studio DB-backed uninstall guard remains the main-process safety net.
-- Agent Skill install-source labels now distinguish PromptHub-managed installs from external folders.
-  - PromptHub-managed copy/symlink installs keep the localized `Copy install` / `Symlink install` badges.
-  - Agent-local folders that cannot be matched to My Skills, plus symlinks whose target is not PromptHub-managed, show `External install`.
+- Agent Skill install-source labels now distinguish AgentsHub-managed installs from external folders.
+  - AgentsHub-managed copy/symlink installs keep the localized `Copy install` / `Symlink install` badges.
+  - Agent-local folders that cannot be matched to My Skills, plus symlinks whose target is not AgentsHub-managed, show `External install`.
 - Agent Skill status now uses the shared scan-status matrix helper also used by Project Skills.
   - Managed identity matches by scanned local path, symlink target path, or directory fingerprint.
   - Display name is no longer used as a managed identity fallback, so same-name Skills from different sources stay separate.
   - Unmatched copied Agent folders show `External install`; only copies matched to My Skills by stable path, symlink target, or directory fingerprint show `Copy install`.
 - Agent Skill header stat badges now act as list filters.
-  - Users can filter the selected Agent by all Skills, managed Skills, unmanaged Skills, PromptHub-managed copy installs, and PromptHub-managed symlink installs.
-  - External installs are not counted as PromptHub copy/symlink installs, so the header numbers match the list badges.
+  - Users can filter the selected Agent by all Skills, managed Skills, unmanaged Skills, AgentsHub-managed copy installs, and AgentsHub-managed symlink installs.
+  - External installs are not counted as AgentsHub copy/symlink installs, so the header numbers match the list badges.
   - Added `agentStatsUnmanaged` localization across all desktop locales.
 - Current-version persisted custom Agent settings are normalized during renderer settings hydration.
   - Empty custom Agent entries and duplicate root paths are filtered before Agent Skill scanning consumes them.
@@ -70,8 +70,8 @@ Implemented.
 - Added `TRAE Work` and `TRAE Work CN` as distinct built-in Agent platforms.
   - Existing `trae` is displayed as `TRAE IDE` and remains on `~/.trae`, preserving historical settings.
   - Existing `trae-cn` is displayed as `TRAE IDE CN` and remains on `~/.trae-cn`, preserving historical settings and migration behavior.
-  - New `trae-work` uses an isolated PromptHub-inferred default root of `~/.trae-work` and `skills/`.
-  - New `trae-work-cn` uses an isolated PromptHub-inferred default root of `~/.trae-work-cn` and `skills/`.
+  - New `trae-work` uses an isolated AgentsHub-inferred default root of `~/.trae-work` and `skills/`.
+  - New `trae-work-cn` uses an isolated AgentsHub-inferred default root of `~/.trae-work-cn` and `skills/`.
   - The renderer platform icon map reuses the existing Trae icon for both new platforms.
 - Added Tencent ecosystem platform updates:
   - `workbuddy` uses `~/.workbuddy`, `skills/`, and documented MCP config `mcp.json`.
@@ -81,88 +81,88 @@ Implemented.
 
 ## Verification
 
-- Passed: `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-agents-view.test.tsx tests/unit/components/sidebar.test.tsx tests/unit/main/skill-platform-ipc.test.ts tests/unit/main/skill-installer.test.ts`
+- Passed: `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-agents-view.test.tsx tests/unit/components/sidebar.test.tsx tests/unit/main/skill-platform-ipc.test.ts tests/unit/main/skill-installer.test.ts`
   - 4 files passed
   - 176 tests passed
-- Passed: `pnpm --filter @prompthub/desktop exec vitest run tests/unit/renderer/mcp-target-presets.test.ts tests/unit/renderer/agent-root-paths.test.ts tests/unit/services/mcp-config.test.ts tests/unit/main/mcp-library.test.ts tests/unit/components/use-skill-platform.test.ts tests/unit/main/skill-installer-utils.test.ts`
+- Passed: `pnpm --filter @agentshub/desktop exec vitest run tests/unit/renderer/mcp-target-presets.test.ts tests/unit/renderer/agent-root-paths.test.ts tests/unit/services/mcp-config.test.ts tests/unit/main/mcp-library.test.ts tests/unit/components/use-skill-platform.test.ts tests/unit/main/skill-installer-utils.test.ts`
   - 6 files passed
   - 133 tests passed
-- Passed: `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-agents-view.test.tsx tests/unit/components/sidebar.test.tsx`
+- Passed: `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-agents-view.test.tsx tests/unit/components/sidebar.test.tsx`
   - 2 files passed
   - 22 tests passed
-- Passed: `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-agents-view.test.tsx`
+- Passed: `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-agents-view.test.tsx`
   - 1 file passed
   - 6 tests passed
-- Passed: `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-agents-view.test.tsx tests/unit/services/skill-locale-regression.test.ts tests/unit/components/project-skill-preview-sidebar-i18n.test.tsx`
+- Passed: `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-agents-view.test.tsx tests/unit/services/skill-locale-regression.test.ts tests/unit/components/project-skill-preview-sidebar-i18n.test.tsx`
   - 3 files passed
   - 14 tests passed
   - Existing React `act(...)` warnings still appear in the Agent detail test path, but all assertions pass.
-- Passed: `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/top-bar-agent-search.test.tsx tests/unit/components/skill-agents-view.test.tsx tests/unit/services/skill-locale-regression.test.ts`
+- Passed: `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/top-bar-agent-search.test.tsx tests/unit/components/skill-agents-view.test.tsx tests/unit/services/skill-locale-regression.test.ts`
   - 3 files passed
   - 14 tests passed
   - Existing React `act(...)` warnings still appear in the Agent detail test path, but all assertions pass.
 - Passed: JSON parse validation for `en.json`, `zh.json`, and `zh-TW.json`.
 - Passed: JSON parse validation for all desktop locales (`en`, `zh`, `zh-TW`, `ja`, `fr`, `de`, `es`).
 - Passed: locale key scan for the Project Skill deployment keys across all desktop locales.
-- Passed: `pnpm --filter @prompthub/desktop typecheck`
-- Passed: `pnpm --filter @prompthub/desktop test:run tests/unit/components/skill-agents-view.test.tsx tests/unit/components/settings-page.test.tsx`
+- Passed: `pnpm --filter @agentshub/desktop typecheck`
+- Passed: `pnpm --filter @agentshub/desktop test:run tests/unit/components/skill-agents-view.test.tsx tests/unit/components/settings-page.test.tsx`
   - 2 files passed
   - 16 tests passed
   - Existing React `act(...)` warnings still appear in the Agent detail test path, but all assertions pass.
-- Passed: `pnpm --filter @prompthub/desktop test:run tests/unit/components/skill-agents-view.test.tsx tests/unit/components/skill-projects-view.test.tsx tests/unit/components/settings-page.test.tsx`
+- Passed: `pnpm --filter @agentshub/desktop test:run tests/unit/components/skill-agents-view.test.tsx tests/unit/components/skill-projects-view.test.tsx tests/unit/components/settings-page.test.tsx`
   - 3 files passed
   - 34 tests passed
   - Existing React `act(...)` warnings still appear in the Agent detail test path, but all assertions pass.
-- Passed: `pnpm --filter @prompthub/desktop typecheck`
-- Passed: `pnpm --filter @prompthub/desktop lint`
+- Passed: `pnpm --filter @agentshub/desktop typecheck`
+- Passed: `pnpm --filter @agentshub/desktop lint`
 - Latest typecheck attempt after the Agent search/i18n follow-up failed in pre-existing AI settings work outside this change path:
   - `src/renderer/components/settings/AISettingsPrototype.tsx(795,9)` passes `testingDefault` to a prop type that does not define it.
   - `src/renderer/components/settings/AISettingsPrototype.tsx(823,9)` has duplicate JSX attributes.
-- Latest lint attempt passed: `pnpm --filter @prompthub/desktop lint`.
+- Latest lint attempt passed: `pnpm --filter @agentshub/desktop lint`.
 - Verified touched component file sizes: `SkillFullDetailPage.tsx` 1975 lines, `SkillAgentsView.tsx` 554 lines, `AgentSkillPreviewSidebar.tsx` 71 lines, `TopBar.tsx` 1034 lines.
-- Full unit suite attempted again with `pnpm --filter @prompthub/desktop test:unit`.
+- Full unit suite attempted again with `pnpm --filter @agentshub/desktop test:unit`.
   - Result: failed with 14 failures outside the Agent Skills change path.
   - Failing areas observed: create-skill modal timeout, project distribution/detail timeouts, skill i18n smoke timeout, custom store empty state assertion, skill filter/stats deployed counts, platform sync expectation fields, and one skill DB versioning migration test.
   - The new Agent Skills tests passed during the full run.
-- Passed: `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-agents-view.test.tsx --testNamePattern "external symlink|agent skill browser"`
+- Passed: `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-agents-view.test.tsx --testNamePattern "external symlink|agent skill browser"`
   - Covers external symlink badges and opening the symlink source target from Agent Skill detail.
-- Passed: `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-agents-view.test.tsx tests/unit/components/skill-projects-view.test.tsx tests/unit/main/skill-installer.test.ts --testNamePattern "source-target action|distinguishes copy from symlink"`
+- Passed: `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-agents-view.test.tsx tests/unit/components/skill-projects-view.test.tsx tests/unit/main/skill-installer.test.ts --testNamePattern "source-target action|distinguishes copy from symlink"`
   - Covers separate shortcut/source cards for Agent and Project symlink details and confirms platform scans preserve `symlinkTargetPath`.
-- Passed: `pnpm --filter @prompthub/desktop typecheck`
-- Passed: `pnpm --filter @prompthub/desktop exec vitest run tests/unit/main/skill-installer.test.ts --testNamePattern "Cherry Studio built-in scanned|uninstalls Cherry Studio scanned"`
-- Passed: `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-agents-view.test.tsx --testNamePattern "Cherry Studio built-in"`
-- Passed: `pnpm --filter @prompthub/desktop exec vitest run tests/unit/main/cherry-studio-skill-platform.test.ts --testNamePattern "built-in|uninstalls current Cherry Studio"`
-- Passed: `pnpm --filter @prompthub/desktop typecheck`
-- Passed: `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-agents-view.test.tsx tests/unit/components/skill-projects-view.test.tsx`
+- Passed: `pnpm --filter @agentshub/desktop typecheck`
+- Passed: `pnpm --filter @agentshub/desktop exec vitest run tests/unit/main/skill-installer.test.ts --testNamePattern "Cherry Studio built-in scanned|uninstalls Cherry Studio scanned"`
+- Passed: `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-agents-view.test.tsx --testNamePattern "Cherry Studio built-in"`
+- Passed: `pnpm --filter @agentshub/desktop exec vitest run tests/unit/main/cherry-studio-skill-platform.test.ts --testNamePattern "built-in|uninstalls current Cherry Studio"`
+- Passed: `pnpm --filter @agentshub/desktop typecheck`
+- Passed: `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-agents-view.test.tsx tests/unit/components/skill-projects-view.test.tsx`
   - 2 files passed
   - 34 tests passed
   - Existing React `act(...)` warnings still appear in the Agent detail test path, but all assertions pass.
-- Passed: `pnpm --filter @prompthub/desktop typecheck`
+- Passed: `pnpm --filter @agentshub/desktop typecheck`
 - Passed: JSON parse validation for all desktop locales (`en`, `zh`, `zh-TW`, `ja`, `fr`, `de`, `es`).
-- Passed: `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-agents-view.test.tsx`
+- Passed: `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-agents-view.test.tsx`
   - 1 file passed
   - 13 tests passed
   - Covers clicking the managed, unmanaged, copy, and all stat filters.
-- Passed: `pnpm --filter @prompthub/desktop typecheck`
-- Passed: `pnpm --filter @prompthub/desktop exec vitest run tests/unit/services/skill-scan-status.test.ts tests/unit/components/skill-agents-view.test.tsx tests/unit/components/skill-projects-view.test.tsx`
+- Passed: `pnpm --filter @agentshub/desktop typecheck`
+- Passed: `pnpm --filter @agentshub/desktop exec vitest run tests/unit/services/skill-scan-status.test.ts tests/unit/components/skill-agents-view.test.tsx tests/unit/components/skill-projects-view.test.tsx`
   - 3 files passed
   - 46 tests passed
   - Covers the shared lifecycle matrix, same-name identity separation, Agent/Project unmanaged copy labels, Agent status labels, and Project status labels.
 - Custom Agent settings hydration follow-up:
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/stores/settings-agent-roots.test.ts -t "same-version persisted custom agents"`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/stores/settings-agent-roots.test.ts -t "same-version persisted custom agents"`
   - Result: first reproduced the current-version hydrate gap, then passed after shared normalization.
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/stores/settings-agent-roots.test.ts`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/stores/settings-agent-roots.test.ts`
   - Result: passed (8/8).
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop typecheck`
   - Result: passed.
-- `pnpm --filter @prompthub/desktop lint`
+- `pnpm --filter @agentshub/desktop lint`
   - Result: passed.
 - `git diff --check -- apps/desktop/src/renderer/stores/settings.store.ts apps/desktop/src/renderer/services/agent-root-paths.ts apps/desktop/tests/unit/stores/settings-agent-roots.test.ts spec/changes/archive/2026/07/2026-07-06-agent-skill-management spec/issues/active/quality.md`
   - Result: passed.
 - TRAE Work platform follow-up:
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/components/use-skill-platform.test.ts tests/unit/main/skill-installer-utils.test.ts`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/components/use-skill-platform.test.ts tests/unit/main/skill-installer-utils.test.ts`
   - Result: passed (2 files, 65 tests).
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop typecheck`
   - Result: passed.
 - `git diff --check`
   - Result: passed.

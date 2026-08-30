@@ -5,7 +5,7 @@ import type {
   CreateAgentProviderModelMappingInput,
   CreateAgentProviderProfileInput,
   UpdateAgentProviderProfileInput,
-} from "@prompthub/shared";
+} from "@agentshub/shared";
 
 import {
   AgentProviderProfileService,

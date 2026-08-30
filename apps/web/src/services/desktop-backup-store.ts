@@ -6,8 +6,8 @@ import type {
   SelfHostedBackupMetadata,
   SelfHostedBackupSnapshot,
   SyncOperationSummary,
-} from "@prompthub/shared";
-import { SELF_HOSTED_BACKUP_PROTOCOL_VERSION } from "@prompthub/shared";
+} from "@agentshub/shared";
+import { SELF_HOSTED_BACKUP_PROTOCOL_VERSION } from "@agentshub/shared";
 import { getBackupsDir } from "../runtime-paths.js";
 import { writeJsonFileAtomicExclusive } from "./atomic-json-file.js";
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { ScannedSkill, Skill } from "@prompthub/shared/types";
-import { computeDirectoryFingerprint } from "@prompthub/shared/utils/skill-identity";
+import type { ScannedSkill, Skill } from "@agentshub/shared/types";
+import { computeDirectoryFingerprint } from "@agentshub/shared/utils/skill-identity";
 import {
   getSkillScanStatus,
   matchScannedSkillToLibrary,
@@ -181,7 +181,7 @@ describe("skill scan status matrix", () => {
       name: "AgentsHub-managed symlink",
       scanned: scannedSkill({
         installMode: "symlink",
-        isPromptHubManagedLink: true,
+        isAgentsHubManagedLink: true,
       }),
       library: [],
       expected: {
@@ -208,7 +208,7 @@ describe("skill scan status matrix", () => {
       scanned: scannedSkill({
         installMode: "symlink",
         symlinkTargetPath: "/external/skills/writer",
-        isPromptHubManagedLink: false,
+        isAgentsHubManagedLink: false,
       }),
       library: [librarySkill()],
       expected: {

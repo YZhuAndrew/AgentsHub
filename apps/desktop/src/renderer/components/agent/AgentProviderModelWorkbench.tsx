@@ -1,4 +1,4 @@
-import type { ManagedAgentSummary } from "@prompthub/shared/types";
+import type { ManagedAgentSummary } from "@agentshub/shared/types";
 import { AgentPiModelCatalogPanel } from "./AgentPiModelCatalogPanel";
 import { AgentProviderProfileWorkbench } from "./AgentProviderProfileWorkbench";
 

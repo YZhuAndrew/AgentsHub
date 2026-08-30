@@ -23,7 +23,7 @@ import { parseSkillMd } from "../../../src/main/services/skill-validator";
 import { initDatabase } from "@/main/database";
 import { readGithubTokenSetting } from "@/main/settings/settings-readers";
 import { invalidateCustomPathsCache } from "../../../src/main/services/skill-installer-utils";
-import { SKILL_PLATFORMS } from "@prompthub/shared/constants/platforms";
+import { SKILL_PLATFORMS } from "@agentshub/shared/constants/platforms";
 import * as remoteInstaller from "../../../src/main/services/skill-installer-remote";
 import * as skillInstallerUtils from "../../../src/main/services/skill-installer-utils";
 // Direct imports for real DB tests (these are NOT mocked)

@@ -6,7 +6,7 @@
 - Created: 2026-08-06
 - Owner surface: MCP management and Agent platform compatibility
 - Related change: `spec/changes/archive/2026/08/2026-08-06-mcp-issues-200-202-implementation/`
-- Remote repository: `legeling/PromptHub`
+- Remote repository: `legeling/AgentsHub`
 
 ## Scope
 
@@ -19,7 +19,7 @@ issues remain open until a release containing the change is published.
 | Issue                                                    | Local state       | Current conclusion                                                                                                                                                                                               | Next implementation gate                                                                  |
 | -------------------------------------------------------- | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
 | [#202](https://github.com/legeling/PromptHub/issues/202) | `release_pending` | Implemented additive direct/reference value kinds, target-specific interpolation, reference-aware health warnings, UI separation, and redaction across renderer/IPC/preview/apply/remove/backup/sync boundaries. | Publish the containing release; a future encrypted-at-rest secret store remains separate. |
-| [#201](https://github.com/legeling/PromptHub/issues/201) | `release_pending` | Implemented independent Pi MCP compatibility targets for shared, `.agents`, native Pi, and project files. PromptHub is a config writer, not the `pi-mcp-adapter` runtime.                                        | Publish the containing release; runtime discovery and precedence remain adapter-owned.    |
+| [#201](https://github.com/legeling/PromptHub/issues/201) | `release_pending` | Implemented independent Pi MCP compatibility targets for shared, `.agents`, native Pi, and project files. AgentsHub is a config writer, not the `pi-mcp-adapter` runtime.                                        | Publish the containing release; runtime discovery and precedence remain adapter-owned.    |
 | [#200](https://github.com/legeling/PromptHub/issues/200) | `release_pending` | Implemented a merged global/project target projection for My MCP detail, counts, quick/batch deployment, and target dialogs without a second storage model.                                                      | Publish the containing release.                                                           |
 
 ## Related history
@@ -41,7 +41,7 @@ The implementation keeps literal `env`/`headers` values for compatibility and
 stores canonical templates in additive `envRefs`/`headerRefs` maps. It accepts
 legacy `${VAR}`, `${env:VAR}`, `$VAR`, and `$env:VAR` forms, renders the target
 syntax without resolving the process environment, warns when a required
-reference is absent from the current PromptHub process environment, and
+reference is absent from the current AgentsHub process environment, and
 redacts direct values at transport boundaries. Restore/update operations
 preserve a matching local literal value; explicit `.env` import can convert a
 selected reference back to a local literal.
@@ -49,7 +49,7 @@ selected reference back to a local literal.
 ### #201: Pi and `pi-mcp-adapter`
 
 Pi and Oh My Pi retain separate roots, executables, and configuration
-lifecycle. The adapter documents six MCP layers and their precedence. PromptHub
+lifecycle. The adapter documents six MCP layers and their precedence. AgentsHub
 now exposes those layers as explicit MCP-manager target presets and writes only
 the selected compatible JSON file. It does not install/execute the third-party
 adapter or report the writer as a native Pi Agent capability.

@@ -17,13 +17,13 @@ import type {
   AgentProviderSnapshot,
   AgentProviderVerification,
   CreateAgentProviderSnapshotInput,
-} from "@prompthub/shared";
+} from "@agentshub/shared";
 import {
   AgentAdapterRegistry,
   AgentProviderActivationService,
   type AgentProviderActivationRepository,
   type AgentProviderAdapter,
-} from "@prompthub/core";
+} from "@agentshub/core";
 
 const context: AgentProviderAdapterContext = {
   agentId: "codex",

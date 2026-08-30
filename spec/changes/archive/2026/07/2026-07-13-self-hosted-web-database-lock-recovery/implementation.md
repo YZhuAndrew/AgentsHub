@@ -10,7 +10,7 @@ passes.
 
 ## Verification
 
-- `pnpm --filter @prompthub/web exec vitest run --config vitest.config.ts src/database.test.ts`: passed (1 test).
+- `pnpm --filter @agentshub/web exec vitest run --config vitest.config.ts src/database.test.ts`: passed (1 test).
 - `pnpm verify:web`: passed (lint, typecheck, 56 files / 337 tests, client build, server build).
 - `pnpm spec:index`: passed.
 - `node scripts/check-file-line-limits.mjs --report`: passed.

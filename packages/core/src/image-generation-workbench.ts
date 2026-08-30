@@ -5,7 +5,7 @@ import type {
   GenerationModelSnapshot,
   GenerationSlotStatus,
   NormalizedGenerationRequest,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 const MAX_TARGET_COUNT = 100;
 const MAX_ERROR_LENGTH = 1_000;

@@ -2,15 +2,15 @@
 
 ## Why
 
-Users expect an MCP server configured in PromptHub to remain the source record after it has been distributed to multiple agent platforms. Today, when a token or environment value changes, users may need to manually reinstall or reapply the MCP config to every target agent. This is especially painful for authentication values such as `MINERU_TOKEN`, where a user reasonably expects one edit in PromptHub to propagate to Claude, Codex, Cursor, WorkBuddy, and other configured targets.
+Users expect an MCP server configured in AgentsHub to remain the source record after it has been distributed to multiple agent platforms. Today, when a token or environment value changes, users may need to manually reinstall or reapply the MCP config to every target agent. This is especially painful for authentication values such as `MINERU_TOKEN`, where a user reasonably expects one edit in AgentsHub to propagate to Claude, Codex, Cursor, WorkBuddy, and other configured targets.
 
-The common workaround of writing `${MINERU_TOKEN}` into MCP config is not reliable enough as the default behavior. Agent platforms differ in whether they expand shell variables from JSON/TOML config files, and macOS GUI applications often do not inherit the user's shell environment. PromptHub should therefore treat MCP env values as PromptHub-managed server configuration and provide a deliberate "sync/reapply" workflow for already distributed targets.
+The common workaround of writing `${MINERU_TOKEN}` into MCP config is not reliable enough as the default behavior. Agent platforms differ in whether they expand shell variables from JSON/TOML config files, and macOS GUI applications often do not inherit the user's shell environment. AgentsHub should therefore treat MCP env values as AgentsHub-managed server configuration and provide a deliberate "sync/reapply" workflow for already distributed targets.
 
 ## Scope
 
 In scope:
 
-- Define how PromptHub detects whether a distributed MCP server target is in sync with the current local MCP library record.
+- Define how AgentsHub detects whether a distributed MCP server target is in sync with the current local MCP library record.
 - Add a one-click workflow to reapply one MCP server to every previously distributed target.
 - Preserve the current safe apply boundary: only managed MCP server entries may be overwritten, unrelated target config must remain untouched, and backups/atomic writes are still required.
 - Define legacy binding behavior for target bindings that do not yet have per-server apply fingerprints.
@@ -27,9 +27,9 @@ Out of scope for v1:
 ## User Impact
 
 - A user edits a token once in the MCP detail page.
-- PromptHub shows which already distributed platforms are now stale or divergent.
+- AgentsHub shows which already distributed platforms are now stale or divergent.
 - The user can click "Sync distributed targets" to reapply the updated MCP server to all previously bound targets.
-- If an external agent config was manually changed, PromptHub warns before overwriting and can skip or require confirmation.
+- If an external agent config was manually changed, AgentsHub warns before overwriting and can skip or require confirmation.
 
 ## Current Boundary
 
@@ -41,7 +41,7 @@ Existing MCP management already has useful primitives:
 - `refreshTargetStatus()` scans target config files and reports present server names.
 - `importEnvForServer()` can fill server-level env values from `.env`.
 
-The missing piece is a reconciliation layer that compares the current PromptHub server record, the last applied target projection, and the actual target file entry.
+The missing piece is a reconciliation layer that compares the current AgentsHub server record, the last applied target projection, and the actual target file entry.
 
 ## Risks
 
@@ -66,7 +66,7 @@ The feature can be rolled back by hiding the sync/reapply UI and ignoring any ne
 
 ## Review Decisions
 
-- v1 MUST persist per-target projected entry digests. Without a baseline, PromptHub cannot reliably distinguish a local MCP edit from an external target edit.
+- v1 MUST persist per-target projected entry digests. Without a baseline, AgentsHub cannot reliably distinguish a local MCP edit from an external target edit.
 - Existing plaintext local MCP env storage is acceptable for v1 because it matches current MCP library semantics, but sync APIs, UI, logs, toast messages, and tests MUST NOT expose secret values.
 - `${ENV_NAME}` values are preserved exactly and treated as unresolved-reference warnings, not as validated authentication values.
 - Sync-all MUST skip disabled platforms by default. Advanced callers may pass an explicit override.

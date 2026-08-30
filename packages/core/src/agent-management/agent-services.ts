@@ -4,8 +4,8 @@ import type {
   AgentServiceItem,
   AgentServiceManifestEntry,
   AgentServiceResult,
-} from "@prompthub/shared/types";
-import { AGENT_SERVICE_DOMAINS } from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
+import { AGENT_SERVICE_DOMAINS } from "@agentshub/shared/types";
 
 const MAX_SERVICE_ITEMS = 200;
 const PARTIAL_SERVICE_DOMAINS = new Set<AgentServiceDomain>([

@@ -1,5 +1,5 @@
-import type { Settings } from "@prompthub/shared/types";
-import { normalizeNetworkProxySettings } from "@prompthub/shared/utils/network-proxy";
+import type { Settings } from "@agentshub/shared/types";
+import { normalizeNetworkProxySettings } from "@agentshub/shared/utils/network-proxy";
 import type { StoreApi } from "zustand";
 import {
   applyBackgroundImageVars,

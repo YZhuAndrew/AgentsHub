@@ -1,7 +1,7 @@
 {
-  "name": "@prompthub/web",
+  "name": "@agentshub/web",
   "version": "0.8.4",
-  "description": "PromptHub Web – self-hosted browser-based prompt management app",
+  "description": "AgentsHub Web – self-hosted browser-based prompt management app",
   "license": "AGPL-3.0",
   "private": true,
   "type": "module",
@@ -22,9 +22,9 @@
   },
   "dependencies": {
     "@hono/node-server": "^1.13.8",
-    "@prompthub/core": "workspace:*",
-    "@prompthub/db": "workspace:*",
-    "@prompthub/shared": "workspace:*",
+    "@agentshub/core": "workspace:*",
+    "@agentshub/db": "workspace:*",
+    "@agentshub/shared": "workspace:*",
     "bcryptjs": "^2.4.3",
     "dotenv": "^16.4.7",
     "fflate": "^0.8.2",

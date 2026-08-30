@@ -2,7 +2,7 @@ import path from "path";
 
 import { dialog, ipcMain, safeStorage } from "electron";
 
-import { IPC_CHANNELS } from "@prompthub/shared/constants/ipc-channels";
+import { IPC_CHANNELS } from "@agentshub/shared/constants/ipc-channels";
 
 import { closeDatabase } from "../database";
 import {

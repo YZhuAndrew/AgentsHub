@@ -4,9 +4,9 @@ import {
   AgentAdapterRegistry,
   CanonicalAgentProviderProfileDB,
   AgentProviderActivationService,
-} from "@prompthub/core";
-import { AgentConversationDB, AgentSessionIndexDB } from "@prompthub/db";
-import { getPlatformById } from "@prompthub/shared/constants/platforms";
+} from "@agentshub/core";
+import { AgentConversationDB, AgentSessionIndexDB } from "@agentshub/db";
+import { getPlatformById } from "@agentshub/shared/constants/platforms";
 import Database from "../database/sqlite";
 import { createAgentClaudeProviderAdapter } from "./agent-claude-provider-adapter";
 import {

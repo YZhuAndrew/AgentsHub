@@ -6,7 +6,7 @@ import type {
   PluginLibraryFile,
   PluginVersion,
   PluginVersionFile,
-} from "@prompthub/shared/types/plugin";
+} from "@agentshub/shared/types/plugin";
 
 import {
   publishCanonicalEntries,

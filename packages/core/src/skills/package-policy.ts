@@ -3,7 +3,7 @@ import {
   scanSkillPackageSecrets,
   type SkillPackageSecretFinding,
   type SkillPackageTextEntry,
-} from "@prompthub/shared/utils/skill-package-policy";
+} from "@agentshub/shared/utils/skill-package-policy";
 
 export const SKILL_SECRET_SCAN_MAX_FILE_BYTES = 2 * 1_048_576;
 export const SKILL_SECRET_SCAN_MAX_TOTAL_BYTES = 16 * 1_048_576;

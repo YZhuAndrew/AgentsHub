@@ -474,19 +474,19 @@ export function createWindowElectronMock(overrides?: DeepPartial<MockRecord>) {
           packageManagerVersion: "9.15.0",
           releaseTag: "v0.5.8-beta.2",
           installCommand:
-            "pnpm add -g https://github.com/legeling/AgentsHub/releases/download/v0.5.8-beta.2/prompthub-cli-0.5.8-beta.2.tgz",
+            "pnpm add -g https://github.com/YZhuAndrew/AgentsHub/releases/download/v0.5.8-beta.2/prompthub-cli-0.5.8-beta.2.tgz",
           manualInstallCommands: {
-            pnpm: "pnpm add -g https://github.com/legeling/AgentsHub/releases/download/v0.5.8-beta.2/prompthub-cli-0.5.8-beta.2.tgz",
-            npm: "npm install -g https://github.com/legeling/AgentsHub/releases/download/v0.5.8-beta.2/prompthub-cli-0.5.8-beta.2.tgz",
+            pnpm: "pnpm add -g https://github.com/YZhuAndrew/AgentsHub/releases/download/v0.5.8-beta.2/prompthub-cli-0.5.8-beta.2.tgz",
+            npm: "npm install -g https://github.com/YZhuAndrew/AgentsHub/releases/download/v0.5.8-beta.2/prompthub-cli-0.5.8-beta.2.tgz",
           },
           installSource:
-            "https://github.com/legeling/AgentsHub/releases/download/v0.5.8-beta.2/prompthub-cli-0.5.8-beta.2.tgz",
+            "https://github.com/YZhuAndrew/AgentsHub/releases/download/v0.5.8-beta.2/prompthub-cli-0.5.8-beta.2.tgz",
         }),
         install: vi.fn().mockResolvedValue({
           success: true,
           method: "pnpm",
           command:
-            "pnpm add -g https://github.com/legeling/AgentsHub/releases/download/v0.5.8-beta.2/prompthub-cli-0.5.8-beta.2.tgz",
+            "pnpm add -g https://github.com/YZhuAndrew/AgentsHub/releases/download/v0.5.8-beta.2/prompthub-cli-0.5.8-beta.2.tgz",
         }),
       },
       selectImage: vi.fn(),

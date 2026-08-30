@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { SKILL_PLATFORMS } from "@prompthub/shared/constants/platforms";
+import { SKILL_PLATFORMS } from "@agentshub/shared/constants/platforms";
 import {
   ALL_AGENT_EDIT_PATH_FIELDS,
   buildBuiltinAgentPathOverride,

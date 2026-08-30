@@ -2,7 +2,7 @@
 
 ## Why
 
-CLI 的 `rules` 集成测试当前只隔离了 PromptHub 的 `--data-dir`，但没有隔离平台全局规则文件所在的 Home 目录。运行这组测试时，`claude-global` 会直接写入真实的 `~/.claude/CLAUDE.md`，进而污染开发者本机环境，并让桌面端 Rules 在启动后把真实外部文件误判为“外部规则文件已变更”。
+CLI 的 `rules` 集成测试当前只隔离了 AgentsHub 的 `--data-dir`，但没有隔离平台全局规则文件所在的 Home 目录。运行这组测试时，`claude-global` 会直接写入真实的 `~/.claude/CLAUDE.md`，进而污染开发者本机环境，并让桌面端 Rules 在启动后把真实外部文件误判为“外部规则文件已变更”。
 
 ## Scope
 

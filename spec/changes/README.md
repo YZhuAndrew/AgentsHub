@@ -1,18 +1,18 @@
-# PromptHub Changes
+# AgentsHub Changes
 
-`spec/changes/` 是 PromptHub 的单次变更工作区总入口，对齐锁定的 `spec-init` 基线（`f83def1`）中的 `changes` 语义。
+`spec/changes/` 是 AgentsHub 的单次变更工作区总入口，对齐锁定的 `spec-init` 基线（`f83def1`）中的 `changes` 语义。
 
 ## Structure
 
 - `active/`：当前进行中的 change workspace
 - `completed/`：已完成或已发布的 change 兼容入口
-- `archive/`：PromptHub 当前实际使用的已完成 / 已放弃变更归档目录
+- `archive/`：AgentsHub 当前实际使用的已完成 / 已放弃变更归档目录
 - `legacy/`：旧流程遗留、仍可参考但不是当前真相源的历史文档
 - `_templates/`：新建 change 时使用的模板说明
 
-## PromptHub Current Rule
+## AgentsHub Current Rule
 
-PromptHub 当前仍以 `spec/changes/archive/` 作为已完成 change 的真实归档目录。
+AgentsHub 当前仍以 `spec/changes/archive/` 作为已完成 change 的真实归档目录。
 
 为了与该基线的 `changes.completed` 语义对齐，本仓库额外保留：
 

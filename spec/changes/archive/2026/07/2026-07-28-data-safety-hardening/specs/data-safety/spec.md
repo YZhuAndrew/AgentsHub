@@ -39,7 +39,7 @@ the named indexes in a transaction, and continue only after a fresh
 ### `FR-DSH-006` Data ownership is unambiguous
 
 SQLite MUST be documented as the durable source of truth for database-owned
-PromptHub records. Filesystem workspaces are interoperable projections or
+AgentsHub records. Filesystem workspaces are interoperable projections or
 package-owned content and MUST NOT be described as a complete replacement for
 SQLite unless an implemented round-trip rebuild contract exists.
 

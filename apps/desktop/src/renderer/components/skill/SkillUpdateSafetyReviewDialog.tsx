@@ -1,5 +1,5 @@
 import type { TFunction } from "i18next";
-import type { SkillUpdateSafetyReview } from "@prompthub/shared/types";
+import type { SkillUpdateSafetyReview } from "@agentshub/shared/types";
 import { ConfirmDialog } from "../ui/ConfirmDialog";
 import { getSkillSafetyFindingTitle } from "./safety-i18n";
 

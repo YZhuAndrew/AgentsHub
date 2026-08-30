@@ -2,7 +2,7 @@
 
 ## Purpose
 
-本文件记录 PromptHub `Rules` 模块的稳定逻辑语义，包括分组方式、文件选择模型、项目规则来源和路径派生约束。
+本文件记录 AgentsHub `Rules` 模块的稳定逻辑语义，包括分组方式、文件选择模型、项目规则来源和路径派生约束。
 
 ## Stable Logic
 
@@ -43,10 +43,10 @@
 ### 5. Global Rule Support Is Explicit, Not Automatic
 
 - 平台在 `spec/knowledge/reference/agent-platforms.md` 中“有官方文档”并不等于它会自动进入 `Rules` 运行时支持集合。
-- 当前 `Rules` 模块的全局规则区只建模“每个平台一个稳定、可直接编辑的用户级规则入口文件”。该入口可以是平台唯一的全局规则文件，也可以是官方规则目录明确接受的约定入口；后一种情况不得暗示 PromptHub 已管理同目录的全部文件。
+- 当前 `Rules` 模块的全局规则区只建模“每个平台一个稳定、可直接编辑的用户级规则入口文件”。该入口可以是平台唯一的全局规则文件，也可以是官方规则目录明确接受的约定入口；后一种情况不得暗示 AgentsHub 已管理同目录的全部文件。
 - 因此，新增全局规则支持需要同时满足：
   - 该平台存在稳定公开的用户级文件路径
-  - 平台明确读取该文件，而不是 PromptHub 自行猜测文件名
+  - 平台明确读取该文件，而不是 AgentsHub 自行猜测文件名
   - 该文件能被当前 `Rules` UI 以单文件模型清晰表达
   - 路径可由 `packages/shared/constants/platforms.ts` 稳定派生，不依赖额外探测
 - 对 Kiro、Cline、OpenClaw 等多文件规则或上下文目录，当前只投影一个已验证入口；其余 sibling files 继续由原平台管理，直到目录型 Rules 适配器单独实现。
@@ -70,7 +70,7 @@
 - `Cline CLI`: `~/.cline/data/settings/rules/AGENTS.md`
 - `Augment`: `~/.augment/user-guidelines.md`
 - `OpenClaw`: `~/.openclaw/workspace/SOUL.md`
-- `QClaw`: PromptHub 兼容入口 `~/.qclaw/workspace/SOUL.md`
+- `QClaw`: AgentsHub 兼容入口 `~/.qclaw/workspace/SOUL.md`
 - `Hermes Agent`: `~/.hermes/AGENTS.md`
 - `CodeBuddy`: `~/.codebuddy/CODEBUDDY.md`
 - `Amp`: `~/.config/amp/AGENTS.md`
@@ -95,7 +95,7 @@
   - 已确认平台会读取的用户级文件入口；若入口位于多文件目录，UI 和说明必须明确只管理该入口
   - 该文件位于稳定的用户级本地路径，且跨平台模板可由常量直接表达
   - 当前 `Rules` UI 不需要新增新的结构概念就能正确展示和编辑
-  - 不会让用户误以为 PromptHub 已完整支持该平台的全部上下文面
+  - 不会让用户误以为 AgentsHub 已完整支持该平台的全部上下文面
 
 ### 9. Persistence Model
 
@@ -141,7 +141,7 @@
   remains visible as `target-missing`; its managed body and versions remain
   recoverable until the user explicitly deploys or cleans it up.
 - Missing-project cleanup is confirmation-gated and accepts only selected safe
-  `project:` IDs whose targets are still absent. It deletes PromptHub-managed
+  `project:` IDs whose targets are still absent. It deletes AgentsHub-managed
   rule/version data and the matching RuleDB row, never the external project
   root or target path, and reports removed, skipped, and failed IDs.
 - legacy cached-list API 必须直接委托给一次有界文件扫描并重建 SQLite 投影，
@@ -184,15 +184,15 @@
 - 长规则发生同步冲突时，弹窗标题、比较模式和解决操作保持可见。
 - 差异视图与并排视图共享一个可聚焦的纵向滚动区，不在外层弹窗、比较卡片和代码正文之间制造嵌套纵向滚动。
 - 比较区必须具有可计算的剩余高度和 `min-height: 0`，确保鼠标滚轮与键盘滚动都能检查超出首屏的差异。
-- 比较工具行必须持续显示“PromptHub 托管版本 / 内部副本”和“外部文件版本 / 磁盘文件”两个来源；红色减项对应 PromptHub 托管版本，绿色增项对应外部文件版本。
+- 比较工具行必须持续显示“AgentsHub 托管版本 / 内部副本”和“外部文件版本 / 磁盘文件”两个来源；红色减项对应 AgentsHub 托管版本，绿色增项对应外部文件版本。
 - 来源状态块应按内容宽度紧凑排列并在窄屏自然换行，不得通过 `flex: 1` 或等分网格拉伸占满整行；固定工具栏与滚动正文之间必须保留稳定间距。
-- 冲突解决按钮必须使用完整版本名称，不能只写“保留 PromptHub”或“保留外部”让用户猜测覆盖方向。
+- 冲突解决按钮必须使用完整版本名称，不能只写“保留 AgentsHub”或“保留外部”让用户猜测覆盖方向。
 
 ### 15. Agent-Scoped Missing File Creation
 
 - Agent `Rules` 页必须从完整 descriptor inventory 解析目标；standalone
   Rules 侧栏展示 main 返回的已启用文件持有规则。`exists: false` 只表示外部
-  部署目标缺失，不得因此隐藏 PromptHub canonical 正文。
+  部署目标缺失，不得因此隐藏 AgentsHub canonical 正文。
 - descriptor 已知但 `exists: false` 时，页面必须居中显示创建确认、声明的
   canonical 文件名和精确目标路径；用户确认前不得读取、创建或打开空编辑器。
 - descriptor 的 `name`、`path`、`id` 和 `platformId` 是创建操作的唯一来源。

@@ -18,7 +18,7 @@ import {
   type SelfHostedSyncConfig,
   type SelfHostedSyncSummary,
 } from "./self-hosted-sync";
-import type { SelfHostedBackupCapabilities } from "@prompthub/shared/types";
+import type { SelfHostedBackupCapabilities } from "@agentshub/shared/types";
 import {
   autoSync as autoSyncS3,
   downloadFromS3,

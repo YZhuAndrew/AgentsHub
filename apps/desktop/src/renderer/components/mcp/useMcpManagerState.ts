@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { McpTargetPreset } from "@prompthub/core";
+import type { McpTargetPreset } from "@agentshub/core";
 import type { CustomStoreSourceType } from "../../services/custom-store-source";
 import type { McpServerViewMode } from "./McpServerList";
 import type { McpDeleteConfirmation } from "./McpManagerDialogs";

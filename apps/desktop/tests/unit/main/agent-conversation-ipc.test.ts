@@ -14,7 +14,7 @@ async function setup() {
   const [{ registerAgentConversationIPC }, { IPC_CHANNELS }] =
     await Promise.all([
       import("../../../src/main/ipc/agent-conversation.ipc"),
-      import("@prompthub/shared/constants/ipc-channels"),
+      import("@agentshub/shared/constants/ipc-channels"),
     ]);
   const service = {
     listMetadata: vi.fn(() => []),

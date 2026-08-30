@@ -8,7 +8,7 @@ import {
   type CoreAIModelRoute,
   type CoreAIModelType,
 } from "../ai-config";
-import type { AIProtocol } from "@prompthub/shared/types";
+import type { AIProtocol } from "@agentshub/shared/types";
 
 type OutputFormat = "json" | "table";
 

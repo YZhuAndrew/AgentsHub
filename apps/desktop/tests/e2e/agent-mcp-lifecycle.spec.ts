@@ -11,10 +11,10 @@ import path from "node:path";
 import {
   writeCanonicalStorageAuthority,
   writeRuntimeLayoutState,
-} from "@prompthub/core";
+} from "@agentshub/core";
 import {
-  closePromptHub,
-  launchPromptHub,
+  closeAgentsHub,
+  launchAgentsHub,
   sendAppCommand,
   setAppSettings,
 } from "./helpers/electron";
@@ -123,7 +123,7 @@ test("creates, reads, updates, distributes, reconciles, removes, restarts, and d
   let activeApp: ElectronApplication | null = null;
 
   try {
-    let launched = await launchPromptHub(null, launchOptions);
+    let launched = await launchAgentsHub(null, launchOptions);
     activeApp = launched.app;
     let { page } = launched;
     await page.setViewportSize({ width: 1440, height: 900 });
@@ -333,12 +333,12 @@ test("creates, reads, updates, distributes, reconciles, removes, restarts, and d
       }),
     ]);
 
-    await closePromptHub(activeApp, userDataDir, {
+    await closeAgentsHub(activeApp, userDataDir, {
       preserveUserDataDir: true,
     });
     activeApp = null;
 
-    launched = await launchPromptHub(null, launchOptions);
+    launched = await launchAgentsHub(null, launchOptions);
     activeApp = launched.app;
     page = launched.page;
     await page.setViewportSize({ width: 1440, height: 900 });
@@ -398,11 +398,11 @@ test("creates, reads, updates, distributes, reconciles, removes, restarts, and d
       [],
     );
 
-    await closePromptHub(activeApp, userDataDir, {
+    await closeAgentsHub(activeApp, userDataDir, {
       preserveUserDataDir: true,
     });
     activeApp = null;
-    launched = await launchPromptHub(null, launchOptions);
+    launched = await launchAgentsHub(null, launchOptions);
     activeApp = launched.app;
     page = launched.page;
     await expect
@@ -416,7 +416,7 @@ test("creates, reads, updates, distributes, reconciles, removes, restarts, and d
     expect(codexConfig).toContain("[mcp_servers.unrelated]");
     expect(codexConfig).not.toContain(`[mcp_servers.${SERVER_NAME}]`);
   } finally {
-    if (activeApp) await closePromptHub(activeApp, userDataDir);
+    if (activeApp) await closeAgentsHub(activeApp, userDataDir);
     else if (fs.existsSync(userDataDir))
       fs.rmSync(userDataDir, { recursive: true, force: true });
   }
@@ -454,7 +454,7 @@ test("rejects malformed config and keeps HTTP credentials outside renderer and c
   let activeApp: ElectronApplication | null = null;
 
   try {
-    const launched = await launchPromptHub(null, {
+    const launched = await launchAgentsHub(null, {
       userDataDir,
       env: { HOME: homeDir, USERPROFILE: homeDir },
     });
@@ -556,7 +556,7 @@ test("rejects malformed config and keeps HTTP credentials outside renderer and c
       (await readCapturedToasts(page)).filter(({ type }) => type === "error"),
     ).toEqual([]);
   } finally {
-    if (activeApp) await closePromptHub(activeApp, userDataDir);
+    if (activeApp) await closeAgentsHub(activeApp, userDataDir);
     else if (fs.existsSync(userDataDir))
       fs.rmSync(userDataDir, { recursive: true, force: true });
   }

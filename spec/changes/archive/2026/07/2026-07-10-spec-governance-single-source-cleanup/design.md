@@ -27,7 +27,7 @@ archive. Do not retrofit a fake delta spec into historical work.
 
 - User confirmation resolves the design conflict between the stale active
   change and current stable topology.
-- Generic `spec-init` scaffold assets are output templates, not PromptHub
+- Generic `spec-init` scaffold assets are output templates, not AgentsHub
   project constraints, and remain unchanged.
 - `CONTRIBUTING.md`, `docs/contributing.md`, and README references already
   route to the canonical spec hierarchy.

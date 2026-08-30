@@ -1,4 +1,4 @@
-import type { AIProtocol } from "@prompthub/shared/types";
+import type { AIProtocol } from "@agentshub/shared/types";
 import {
   buildChatEndpointFromBase,
   buildHeadersForProtocol,
@@ -6,7 +6,7 @@ import {
   getBaseUrl,
   resolveAIProtocol,
   resolveProtocolBase,
-} from "@prompthub/shared/utils/ai-protocol";
+} from "@agentshub/shared/utils/ai-protocol";
 import type { FetchModelsResult, ModelInfo } from "./ai-types";
 import { requestAIEndpoint } from "./ai-request";
 

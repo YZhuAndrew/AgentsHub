@@ -9,7 +9,7 @@ native transcript store. Requirements remain authoritative in
 
 ## Product Semantics
 
-PromptHub exposes two deliberately different continuation actions:
+AgentsHub exposes two deliberately different continuation actions:
 
 | Action                   | Product label             | Meaning                                                                                                                                           |
 | ------------------------ | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -28,7 +28,7 @@ filtered projection of the same catalog and MUST NOT own a second list, cache
 or annotation store.
 
 The first delivery reuses the existing local `SkillProject` registry as the
-canonical PromptHub project registry. Its internal legacy type name is not
+canonical AgentsHub project registry. Its internal legacy type name is not
 shown in conversation UI. No second project table is introduced in this
 change. A conversation is associated only when its canonicalized working
 directory exactly matches a registered project root or is a descendant of one.
@@ -37,7 +37,7 @@ Basename-only, substring and case-unsafe guesses are prohibited.
 An unmatched conversation enters `needs-project` and appears in a dedicated
 association queue. It remains readable and exportable, but native or
 cross-Agent continuation requires the user to choose a concrete project first.
-The selected `projectId` is PromptHub-owned metadata and survives rescans even
+The selected `projectId` is AgentsHub-owned metadata and survives rescans even
 when the source path disappears. Project root changes re-resolve against the
 same stable project id.
 
@@ -45,9 +45,9 @@ The catalog supports bounded pagination and filters for project, source Agent,
 date, status, tags, favorites and text search. A row shows project, source
 Agent, title, updated time, message count when known, and source availability.
 
-## `DES-AGENT-082`: Conversation Identity And PromptHub-Owned CRUD
+## `DES-AGENT-082`: Conversation Identity And AgentsHub-Owned CRUD
 
-Native transcript bodies remain platform-owned and read-only. PromptHub CRUD
+Native transcript bodies remain platform-owned and read-only. AgentsHub CRUD
 operates on a device-local conversation projection identified by source,
 adapter version and external session id:
 
@@ -56,19 +56,19 @@ adapter version and external session id:
   histories are not supported.
 - **Read**: list metadata and load the selected visible user/assistant
   transcript on demand through its live adapter.
-- **Update**: edit PromptHub-owned title override, project association, tags,
+- **Update**: edit AgentsHub-owned title override, project association, tags,
   note, favorite and archive state. Source transcript text is never edited.
 - **Delete**: after explicit confirmation, invoke only a verified adapter-owned
-  native delete, then hard-delete the matching PromptHub metadata row.
+  native delete, then hard-delete the matching AgentsHub metadata row.
 
 Native deletion is the only destructive action. It is available only when a
 platform adapter exposes a documented typed delete/cleanup plan with preview,
-explicit confirmation and post-action verification. PromptHub never implements
+explicit confirmation and post-action verification. AgentsHub never implements
 native deletion by unlinking an arbitrary transcript file. A failed update,
 archive or native delete leaves the previous metadata projection unchanged.
 
 The persistence change extends the existing device-local session index rather
-than introducing a transcript database. PromptHub-owned annotations include
+than introducing a transcript database. AgentsHub-owned annotations include
 `project_id`, `title_override`, `tags`, `note`, `favorite`, `archived_at` and
 timestamps. Transcript bodies, absolute source paths and handoff payloads are
 excluded from normal sync and backup unless a later explicit portability policy
@@ -142,7 +142,7 @@ transcript text.
 
 ## `DES-AGENT-085`: Conversation Lineage
 
-PromptHub records a device-local lineage edge for each applied handoff:
+AgentsHub records a device-local lineage edge for each applied handoff:
 
 ```ts
 interface AgentConversationHandoff {

@@ -8,7 +8,7 @@ import type {
   AgentProviderModelMapping,
   AgentProviderModelTestResult,
   AgentProviderProfile,
-} from "@prompthub/shared";
+} from "@agentshub/shared";
 
 import { createAgentCodexProviderAdapter } from "../../../src/main/services/agent-codex-provider-adapter";
 

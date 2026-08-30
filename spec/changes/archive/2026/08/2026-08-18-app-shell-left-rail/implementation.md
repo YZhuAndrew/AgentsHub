@@ -6,7 +6,7 @@ In progress.
 
 ## Goal
 
-把 PromptHub 的顶层信息架构从 `Prompt / Skill` 双模式切换，升级为可持续扩展的“最左侧一级功能栏 + 第二列模块导航 + 主内容区”应用壳。
+把 AgentsHub 的顶层信息架构从 `Prompt / Skill` 双模式切换，升级为可持续扩展的“最左侧一级功能栏 + 第二列模块导航 + 主内容区”应用壳。
 
 ## Current Decision
 
@@ -54,7 +54,7 @@ In progress.
   - 保留 `customSkillPlatformPaths` 作为兼容输入；desktop main 读取旧值时会自动按平台 `skillsRelativePath` 折算回 root，避免出现 `.../skills/skills`
 - `Agent管理` 中原先的“额外扫描目录”已升级为“自定义 Agent”管理：每个条目都包含 `name + rootPath`，并支持最基本的新增、编辑、删除
 - 自定义 Agent 现已支持协议字段覆写：`skillsRelativePath`、`rulesRelativePath`、`agentsRelativePath`、`commandsRelativePath`、`configRelativePaths`
-- PromptHub 会针对每个自定义 Agent 在 UI 中预览派生出的 skill scan paths、rule files、agent directories、command directories 和 config files
+- AgentsHub 会针对每个自定义 Agent 在 UI 中预览派生出的 skill scan paths、rule files、agent directories、command directories 和 config files
 - 自定义 Agent 现在会进入“平台显示顺序”列表，和内置平台共用启用/禁用与排序状态；设置页展示改为更清晰的卡片式编辑，基础字段始终可见，高级协议字段默认折叠
   - renderer settings store 新增 `customAgents`，并把旧的 `customSkillScanPaths` / `customAgentRootPaths` 自动迁移为新的自定义 Agent 配置；Skills 页的本地扫描入口现在会基于这些 custom agents 自动派生扫描候选路径，而不再要求用户手工维护零散 skill 目录
 - 内置平台现已显式拆分 `Trae` 与 `Trae CN`
@@ -98,13 +98,13 @@ In progress.
 
 ## Verification
 
-- `pnpm --filter @prompthub/desktop typecheck`
-- `pnpm --filter @prompthub/web typecheck`
-- `pnpm --filter @prompthub/desktop lint`
-- `pnpm --filter @prompthub/web lint`
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/components/skill-settings.test.tsx tests/unit/main/skill-installer-utils.test.ts tests/unit/services/self-hosted-sync.test.ts tests/unit/components/rules-manager.test.tsx tests/unit/stores/rules.store.test.ts`
+- `pnpm --filter @agentshub/desktop typecheck`
+- `pnpm --filter @agentshub/web typecheck`
+- `pnpm --filter @agentshub/desktop lint`
+- `pnpm --filter @agentshub/web lint`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/components/skill-settings.test.tsx tests/unit/main/skill-installer-utils.test.ts tests/unit/services/self-hosted-sync.test.ts tests/unit/components/rules-manager.test.tsx tests/unit/stores/rules.store.test.ts`
 - `pnpm exec vitest run tests/unit/components/skill-settings.test.tsx tests/unit/components/use-skill-platform.test.ts tests/unit/main/skill-installer-utils.test.ts tests/unit/stores/settings-agent-roots.test.ts`
-- `pnpm --filter @prompthub/web test -- src/routes/settings.test.ts src/routes/sync.test.ts src/routes/import-export.test.ts`
+- `pnpm --filter @agentshub/web test -- src/routes/settings.test.ts src/routes/sync.test.ts src/routes/import-export.test.ts`
 
 ### Phase 2
 

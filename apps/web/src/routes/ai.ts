@@ -1,7 +1,7 @@
 import { Hono } from 'hono';
 import { z } from 'zod';
 import type { Context } from 'hono';
-import type { AITransportRequest, AITransportResponse } from '@prompthub/shared';
+import type { AITransportRequest, AITransportResponse } from '@agentshub/shared';
 import { error, ErrorCode, success } from '../utils/response.js';
 import { parseJsonBody } from '../utils/validation.js';
 import { requestRemoteBuffered, requestRemoteStream } from '../utils/remote-http.js';

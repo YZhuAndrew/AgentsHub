@@ -145,7 +145,7 @@ describe('web Docker runtime dependencies', () => {
           'import { createRequire } from "node:module";',
           'import { pathToFileURL } from "node:url";',
           `const require = createRequire(pathToFileURL(${JSON.stringify(runtimeEntryPath)}));`,
-          'process.stdout.write(require.resolve("@prompthub/db"));',
+          'process.stdout.write(require.resolve("@agentshub/db"));',
         ].join(' '),
       ],
       { cwd: tempRoot, encoding: 'utf8' },

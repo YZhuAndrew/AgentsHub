@@ -1,4 +1,4 @@
-import type { Prompt } from "@prompthub/shared/types";
+import type { Prompt } from "@agentshub/shared/types";
 export { copyTextToClipboard } from "../../utils/clipboard";
 import { parsePromptVariables } from "./prompt-modal-utils";
 

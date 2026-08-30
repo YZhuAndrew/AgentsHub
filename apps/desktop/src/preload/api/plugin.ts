@@ -1,5 +1,5 @@
 import { ipcRenderer } from "electron";
-import { IPC_CHANNELS } from "@prompthub/shared/constants/ipc-channels";
+import { IPC_CHANNELS } from "@agentshub/shared/constants/ipc-channels";
 import type {
   PluginDistributeRequest,
   PluginDistributeResult,
@@ -22,8 +22,8 @@ import type {
   PluginUndistributeResult,
   PluginVersion,
   PluginVersionRollbackResult,
-} from "@prompthub/shared/types/plugin";
-import type { AgentAssetFileSnapshot } from "@prompthub/shared/types/sync";
+} from "@agentshub/shared/types/plugin";
+import type { AgentAssetFileSnapshot } from "@agentshub/shared/types/sync";
 
 export const pluginApi = {
   getLibrary: (): Promise<PluginLibraryFile> =>

@@ -1,8 +1,8 @@
 import fs from "fs";
 import path from "path";
 
-import type * as Db from "@prompthub/db";
-import type { Folder, Prompt, PromptVersion } from "@prompthub/shared/types";
+import type * as Db from "@agentshub/db";
+import type { Folder, Prompt, PromptVersion } from "@agentshub/shared/types";
 import { FolderDB } from "../database/folder";
 import { PromptDB } from "../database/prompt";
 import {

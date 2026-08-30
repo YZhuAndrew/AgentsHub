@@ -16,10 +16,10 @@ Implementation landed and targeted verification passed.
 
 ## Verification
 
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/main/skill-installer-platform.test.ts tests/unit/stores/skill.store.test.ts`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/main/skill-installer-platform.test.ts`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/main/skill-installer-platform.test.ts tests/unit/stores/skill.store.test.ts tests/unit/main/skill-installer.test.ts -t "installFromGithub|skill-installer-platform symlink install|syncs binary GitHub repo assets"`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/main/skill-installer-platform.test.ts tests/unit/services/skill-platform-sync.test.ts tests/unit/components/skill-i18n-smoke.test.tsx`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/main/skill-installer-platform.test.ts tests/unit/stores/skill.store.test.ts`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/main/skill-installer-platform.test.ts`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/main/skill-installer-platform.test.ts tests/unit/stores/skill.store.test.ts tests/unit/main/skill-installer.test.ts -t "installFromGithub|skill-installer-platform symlink install|syncs binary GitHub repo assets"`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/main/skill-installer-platform.test.ts tests/unit/services/skill-platform-sync.test.ts tests/unit/components/skill-i18n-smoke.test.tsx`
 - `pnpm --filter @prompthub/cli exec vitest run tests/run.test.ts -t "reports skill platform status and delegates install-md or uninstall-md|installs platform skills as full directories instead of only SKILL.md"`
 - `pnpm --filter @prompthub/cli exec vitest run tests/run.test.ts -t "installs a github skill with injected git clone|installs only the nested directory that contains SKILL.md from a github repo|rejects github repo install when multiple skill directories are found"`
 - `pnpm lint`

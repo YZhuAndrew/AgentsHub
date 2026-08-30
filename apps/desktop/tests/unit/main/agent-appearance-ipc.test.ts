@@ -50,7 +50,7 @@ async function setup() {
   };
   const [{ registerAgentAppearanceIPC }, { IPC_CHANNELS }] = await Promise.all([
     import("../../../src/main/ipc/agent-appearance.ipc"),
-    import("@prompthub/shared/constants/ipc-channels"),
+    import("@agentshub/shared/constants/ipc-channels"),
   ]);
   registerAgentAppearanceIPC({
     createService: () => service as never,

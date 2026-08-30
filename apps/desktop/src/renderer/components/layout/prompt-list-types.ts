@@ -4,7 +4,7 @@ import type {
   MouseEvent,
   SetStateAction,
 } from "react";
-import type { PromptSummary } from "@prompthub/shared/types";
+import type { PromptSummary } from "@agentshub/shared/types";
 import type { PromptDropPosition } from "../prompt/prompt-drag-utils";
 
 export interface PromptCardProps {

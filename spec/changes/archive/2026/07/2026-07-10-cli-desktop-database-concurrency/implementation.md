@@ -13,7 +13,7 @@ release containing this change is published.
 - `TEST-DBCON-004`: renderer service tests refresh/coalesce resume events.
 - `TEST-DBCON-005`: real prepared-statement writes, repeated reuse, and
   sequential reopen tests prove completed operations do not retain the lock.
-- Typecheck `@prompthub/db`, `@prompthub/core`, CLI, and Desktop.
+- Typecheck `@agentshub/db`, `@agentshub/core`, CLI, and Desktop.
 - Run focused suites, CLI suite, and the quick release harness.
 
 ## Results
@@ -41,7 +41,7 @@ release containing this change is published.
 - Desktop local refresh: 4/4 passed.
 - Data-layout migration regression: 14/14 passed.
 - Full CLI suite: 82/82 passed.
-- `@prompthub/db`, `@prompthub/core`, CLI, and Desktop typechecks passed.
+- `@agentshub/db`, `@agentshub/core`, CLI, and Desktop typechecks passed.
 - `pnpm verify:release:quick`: all 18 stages passed in 301.3 seconds.
 
 ## Converge

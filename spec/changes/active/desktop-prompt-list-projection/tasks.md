@@ -8,7 +8,7 @@
 - [x] `T-PROMPTLIST-004` 先补失败测试 `TEST-PROMPTLIST-001`：真实 SQLite 断言投影字段集、无大字段泄漏、与 `getAll` 数量一致、`\x00` 处理
 - [x] `T-PROMPTLIST-005` 主进程 `ipc/prompt.ipc.ts` 注册 `PROMPT_GET_ALL_META` handler
 - [x] `T-PROMPTLIST-006` preload `api/prompt.ts` 暴露 `getAllMeta`
-- [x] `T-PROMPTLIST-007` 跑 `pnpm test -- packages/db --run` + `pnpm --filter @prompthub/desktop lint && typecheck`
+- [x] `T-PROMPTLIST-007` 跑 `pnpm test -- packages/db --run` + `pnpm --filter @agentshub/desktop lint && typecheck`
 
 ## Stage 2 — store 双轨 + 按需 hook
 

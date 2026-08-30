@@ -5,7 +5,7 @@ import {
   readPortableSnapshot,
   type PortableSnapshotLimits,
   type PortableSnapshotResult,
-} from "@prompthub/core";
+} from "@agentshub/core";
 import { Unzip, UnzipInflate, type UnzipFile } from "fflate";
 
 const ZIP_READ_BUFFER_BYTES = 1024 * 1024;

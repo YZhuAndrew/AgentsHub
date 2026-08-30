@@ -23,12 +23,12 @@ Implemented and verified locally; not yet submitted or released.
 
 - Targeted database, lifecycle, IPC, remote package, skills.sh parser, store
   install, and renderer operation suites: 8 files, 148 tests passed.
-- `pnpm --filter @prompthub/db typecheck`: passed.
+- `pnpm --filter @agentshub/db typecheck`: passed.
 - `pnpm --filter @prompthub/cli test -- database-concurrency.test.ts`: passed
   after reproducing the release-harness failure with a real overlapping writer.
-- `pnpm --filter @prompthub/desktop lint`: passed.
-- `pnpm --filter @prompthub/desktop typecheck`: passed.
-- `pnpm --filter @prompthub/desktop build`: passed with existing bundle-size
+- `pnpm --filter @agentshub/desktop lint`: passed.
+- `pnpm --filter @agentshub/desktop typecheck`: passed.
+- `pnpm --filter @agentshub/desktop build`: passed with existing bundle-size
   warnings only.
 - A snapshot of the affected user database retained identical Skill, Prompt,
   and Skill-version row counts after `VACUUM`, and its quick check changed from

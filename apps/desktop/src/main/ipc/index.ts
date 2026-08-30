@@ -44,7 +44,7 @@ import { registerBackupIPC } from "./backup.ipc";
 import { registerCliIPC } from "./cli.ipc";
 import { registerMcpIPC } from "./mcp.ipc";
 import { registerPluginIPC } from "./plugin.ipc";
-import { IPC_CHANNELS } from "@prompthub/shared/constants/ipc-channels";
+import { IPC_CHANNELS } from "@agentshub/shared/constants/ipc-channels";
 import { registerCloudIPC } from "./cloud.ipc";
 import { registerGenerationIPC } from "./generation.ipc";
 import { SkillInstaller } from "../services/skill-installer";
@@ -56,7 +56,7 @@ import {
   createRendererPersistenceStore,
   type CoreAIConfigFile,
   type RendererPersistenceMigrationResult,
-} from "@prompthub/core";
+} from "@agentshub/core";
 import { getUserDataPath } from "../runtime-paths";
 import { configureCanonicalGithubTokenReader } from "../settings/settings-readers";
 

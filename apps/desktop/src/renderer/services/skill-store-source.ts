@@ -1,12 +1,12 @@
 import type {
   MarketplaceRegistryDocument,
   SkillStoreSource,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 import {
   parseGitHubTreeLocation,
   parseGitRepo,
-} from "@prompthub/shared/utils/git-repo";
+} from "@agentshub/shared/utils/git-repo";
 
 export type CustomStoreSourceType = Extract<
   SkillStoreSource["type"],

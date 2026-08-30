@@ -8,7 +8,7 @@ import {
   normalizeApiUrlInput,
   resolveAIProtocol,
   resolveProtocolBase,
-} from "@prompthub/shared/utils/ai-protocol";
+} from "@agentshub/shared/utils/ai-protocol";
 import { chatCompletion } from "../src/ai-client";
 
 afterEach(() => {

@@ -7,7 +7,7 @@ import type {
   AgentSessionEntry,
   AgentSessionListResult,
   AgentSessionMetadata,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import Database from "../database/sqlite";
 import {
   boundedSessionText,

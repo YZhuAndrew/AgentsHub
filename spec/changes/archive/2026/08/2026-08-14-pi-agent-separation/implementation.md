@@ -43,7 +43,7 @@ The change remains active until it is included in a published release.
 
 - TDD red phase: the Pi registry, capability, model and session tests failed
   before the implementation because `pi` was absent.
-- `pnpm --filter @prompthub/desktop test -- --run
+- `pnpm --filter @agentshub/desktop test -- --run
 tests/unit/services/pi-platform.test.ts
 tests/unit/services/oh-my-pi-platform.test.ts
 tests/unit/services/agent-platform-capabilities.test.ts
@@ -54,10 +54,10 @@ tests/unit/main/agent-model-provider-adapter.test.ts
 tests/unit/main/agent-session-pi.test.ts
 tests/unit/main/agent-session-oh-my-pi.test.ts
 tests/unit/main/agent-session-index-operations.test.ts` — passed, 86 tests.
-- `pnpm --filter @prompthub/shared typecheck` — passed.
-- `pnpm --filter @prompthub/core typecheck` — passed.
-- `pnpm --filter @prompthub/desktop typecheck` — passed.
-- `pnpm --filter @prompthub/desktop test -- --run
+- `pnpm --filter @agentshub/shared typecheck` — passed.
+- `pnpm --filter @agentshub/core typecheck` — passed.
+- `pnpm --filter @agentshub/desktop typecheck` — passed.
+- `pnpm --filter @agentshub/desktop test -- --run
 tests/unit/components/platform-icon.test.tsx` — passed, 16 tests; the
   regression tests verify the rendered `pi.svg` and `oh-my-pi.svg` paths,
   official geometry and light-theme backing.
@@ -73,6 +73,6 @@ tests/unit/components/platform-icon.test.tsx` — passed, 16 tests; the
 Scoped review found no blocking correctness, security or resource-lifecycle
 issue. Pi and Oh My Pi keep independent default roots and storage. Both
 upstreams expose `PI_CODING_AGENT_DIR`; when a process-level override is set,
-per-Agent PromptHub root overrides remain necessary to disambiguate two
+per-Agent AgentsHub root overrides remain necessary to disambiguate two
 simultaneous installations. No process, port, lock or temporary test directory
 is retained.

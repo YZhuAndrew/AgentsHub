@@ -1,7 +1,7 @@
 import type { FormEvent } from "react";
 import { fireEvent, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import type { Prompt } from "@prompthub/shared/types";
+import type { Prompt } from "@agentshub/shared/types";
 import { EditPromptModal } from "../../../src/renderer/components/prompt/EditPromptModal";
 import { ToastProvider } from "../../../src/renderer/components/ui/Toast";
 import { useFolderStore } from "../../../src/renderer/stores/folder.store";
@@ -153,6 +153,47 @@ describe("EditPromptModal", () => {
       expect.objectContaining({
         systemPrompt: "",
       }),
+    );
+  });
+
+  it("keeps user edits when the parent re-renders with equal import data", async () => {
+    resetStores();
+    const importedData = {
+      title: "Imported prompt",
+      userPrompt: "Imported body",
+      tags: ["clip"],
+    };
+
+    const { rerender } = await renderWithI18n(
+      <ToastProvider>
+        <EditPromptModal
+          isOpen
+          onClose={vi.fn()}
+          initialData={{ ...importedData }}
+        />
+      </ToastProvider>,
+      { language: "en" },
+    );
+
+    const titleInput = screen.getByLabelText(/Title/) as HTMLInputElement;
+    expect(titleInput.value).toBe("Imported prompt");
+    fireEvent.change(titleInput, { target: { value: "User edited" } });
+    expect(titleInput.value).toBe("User edited");
+
+    // 父组件每次渲染都会用内联字面量重建 initialData；内容不变时不得
+    // 把用户正在编辑的表单重置回导入内容。
+    await rerender(
+      <ToastProvider>
+        <EditPromptModal
+          isOpen
+          onClose={vi.fn()}
+          initialData={{ ...importedData }}
+        />
+      </ToastProvider>,
+    );
+
+    expect((screen.getByLabelText(/Title/) as HTMLInputElement).value).toBe(
+      "User edited",
     );
   });
 });

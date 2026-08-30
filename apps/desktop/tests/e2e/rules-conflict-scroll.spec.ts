@@ -3,8 +3,8 @@ import path from "path";
 import { expect, test } from "@playwright/test";
 
 import {
-  closePromptHub,
-  launchPromptHub,
+  closeAgentsHub,
+  launchAgentsHub,
   setAppLanguage,
 } from "./helpers/electron";
 
@@ -16,14 +16,14 @@ function createLongRule(prefix: string): string {
 }
 
 test("scrolls long rule conflicts in one comparison region", async () => {
-  const { app, page, userDataDir } = await launchPromptHub(null);
+  const { app, page, userDataDir } = await launchAgentsHub(null);
   const projectRoot = path.join(userDataDir, "rule-scroll-project");
   const targetPath = path.join(projectRoot, "AGENTS.md");
 
   try {
     await setAppLanguage(page, "en");
     fs.mkdirSync(projectRoot, { recursive: true });
-    fs.writeFileSync(targetPath, createLongRule("PromptHub"), "utf8");
+    fs.writeFileSync(targetPath, createLongRule("AgentsHub"), "utf8");
 
     await page.evaluate(async (rootPath) => {
       await window.api.rules.addProject({
@@ -47,7 +47,7 @@ test("scrolls long rule conflicts in one comparison region", async () => {
 
     await expect(dialog).toBeVisible();
     await expect(
-      sourceKey.getByText("PromptHub managed version"),
+      sourceKey.getByText("AgentsHub managed version"),
     ).toBeVisible();
     await expect(sourceKey.getByText("External file version")).toBeVisible();
     await expect(comparisonRegion).toBeVisible();
@@ -91,12 +91,12 @@ test("scrolls long rule conflicts in one comparison region", async () => {
 
     await expect(dialog.getByRole("button", { name: "Cancel" })).toBeVisible();
     await expect(
-      dialog.getByRole("button", { name: "Keep PromptHub version" }),
+      dialog.getByRole("button", { name: "Keep AgentsHub version" }),
     ).toBeVisible();
     await expect(
       dialog.getByRole("button", { name: "Keep external file version" }),
     ).toBeVisible();
   } finally {
-    await closePromptHub(app, userDataDir);
+    await closeAgentsHub(app, userDataDir);
   }
 });

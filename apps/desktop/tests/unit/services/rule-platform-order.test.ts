@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { getAgentPlatformFamily } from "@prompthub/shared/constants/platforms";
-import type { RuleFileDescriptor } from "@prompthub/shared/types";
+import { getAgentPlatformFamily } from "@agentshub/shared/constants/platforms";
+import type { RuleFileDescriptor } from "@agentshub/shared/types";
 import {
   getOrderedGlobalRuleFiles,
   partitionGlobalRuleFilesByFamily,

@@ -28,58 +28,58 @@
 ## Verification
 
 - Failure-first check:
-  - `pnpm --filter @prompthub/web test -- --run src/routes/prompts.test.ts -t "oversized prompt list query"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/prompts.test.ts -t "oversized prompt list query"`
   - Failed because a 501-character `keyword` returned `200`.
 - Passing checks:
-  - `pnpm --filter @prompthub/web test -- --run src/routes/prompts.test.ts -t "oversized prompt list query"`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/prompts.test.ts`
-  - `pnpm --filter @prompthub/web typecheck`
-  - `pnpm --filter @prompthub/web lint`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/prompts.test.ts -t "oversized prompt list query"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/prompts.test.ts`
+  - `pnpm --filter @agentshub/web typecheck`
+  - `pnpm --filter @agentshub/web lint`
   - `git diff --check -- apps/web/src/routes/prompts.ts apps/web/src/routes/prompts.test.ts spec/changes/archive/2026/07/2026-07-06-web-prompt-list-query-boundary`
 - Prompt list query-efficiency failure-first check:
-  - `pnpm --filter @prompthub/web test -- --run src/services/prompt.service.test.ts -t "lists visible prompts without per-prompt detail queries"`
+  - `pnpm --filter @agentshub/web test -- --run src/services/prompt.service.test.ts -t "lists visible prompts without per-prompt detail queries"`
   - Failed before implementation because listing two visible prompts called
     `prepare()` five times.
 - Prompt list query-efficiency passing checks:
-  - `pnpm --filter @prompthub/web test -- --run src/services/prompt.service.test.ts -t "lists visible prompts without per-prompt detail queries"`
-  - `pnpm --filter @prompthub/web test -- --run src/services/prompt.service.test.ts`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/prompts.test.ts`
-  - `pnpm --filter @prompthub/web typecheck`
-  - `pnpm --filter @prompthub/web lint`
+  - `pnpm --filter @agentshub/web test -- --run src/services/prompt.service.test.ts -t "lists visible prompts without per-prompt detail queries"`
+  - `pnpm --filter @agentshub/web test -- --run src/services/prompt.service.test.ts`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/prompts.test.ts`
+  - `pnpm --filter @agentshub/web typecheck`
+  - `pnpm --filter @agentshub/web lint`
   - `git diff --check -- apps/web/src/services/prompt.service.ts apps/web/src/services/prompt.service.test.ts spec/changes/archive/2026/07/2026-07-06-web-prompt-list-query-boundary`
 - Prompt list SQL pagination failure-first check:
-  - `pnpm --filter @prompthub/web test -- --run src/services/prompt.service.test.ts -t "applies prompt list pagination in SQL"`
+  - `pnpm --filter @agentshub/web test -- --run src/services/prompt.service.test.ts -t "applies prompt list pagination in SQL"`
   - Failed before implementation because the service did not prepare a
     `COUNT(*)` query or a data query with `LIMIT ? OFFSET ?`.
 - Prompt list SQL pagination passing checks:
-  - `pnpm --filter @prompthub/web test -- --run src/services/prompt.service.test.ts -t "applies prompt list pagination in SQL"`
-  - `pnpm --filter @prompthub/web test -- --run src/services/prompt.service.test.ts`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/prompts.test.ts`
-  - `pnpm --filter @prompthub/web typecheck`
-  - `pnpm --filter @prompthub/web lint`
+  - `pnpm --filter @agentshub/web test -- --run src/services/prompt.service.test.ts -t "applies prompt list pagination in SQL"`
+  - `pnpm --filter @agentshub/web test -- --run src/services/prompt.service.test.ts`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/prompts.test.ts`
+  - `pnpm --filter @agentshub/web typecheck`
+  - `pnpm --filter @agentshub/web lint`
   - `git diff --check -- apps/web/src/services/prompt.service.ts apps/web/src/services/prompt.service.test.ts spec/changes/archive/2026/07/2026-07-06-web-prompt-list-query-boundary`
 - Web client prompt list query forwarding failure-first check:
-  - `pnpm --filter @prompthub/web test -- --run src/client/api/prompts.test.ts -t "query strings"`
+  - `pnpm --filter @agentshub/web test -- --run src/client/api/prompts.test.ts -t "query strings"`
   - Failed before implementation because `tags`, `folderId`, `limit`, and
     `offset` were absent from the requested URL.
 - Web client prompt list query forwarding passing checks:
-  - `pnpm --filter @prompthub/web test -- --run src/client/api/prompts.test.ts -t "query strings"`
+  - `pnpm --filter @agentshub/web test -- --run src/client/api/prompts.test.ts -t "query strings"`
 - Literal tag filter failure-first checks:
-  - `pnpm --filter @prompthub/web test -- --run src/client/api/prompts.test.ts -t "literal tag"`
+  - `pnpm --filter @agentshub/web test -- --run src/client/api/prompts.test.ts -t "literal tag"`
   - Failed before implementation because the client sent
     `tags=legal%2Creview%2Clanding+page`.
-  - `pnpm --filter @prompthub/web test -- --run src/client/desktop/install-bridge.test.ts -t "encodes entity ids"`
+  - `pnpm --filter @agentshub/web test -- --run src/client/desktop/install-bridge.test.ts -t "encodes entity ids"`
   - Failed before implementation because the desktop bridge prompt search sent
     `tags=legal%2Creview%2Clanding+page`.
-  - `pnpm --filter @prompthub/web test -- --run src/routes/prompts.test.ts -t "literal repeated tag"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/prompts.test.ts -t "literal repeated tag"`
   - Failed before implementation because `tag=legal%2Creview` was ignored and
     the unfiltered prompt list was returned.
 - Literal tag filter passing checks:
-  - `pnpm --filter @prompthub/web test -- --run src/client/api/prompts.test.ts`
-  - `pnpm --filter @prompthub/web test -- --run src/client/desktop/install-bridge.test.ts`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/prompts.test.ts`
-  - `pnpm --filter @prompthub/web typecheck`
-  - `pnpm --filter @prompthub/web lint`
+  - `pnpm --filter @agentshub/web test -- --run src/client/api/prompts.test.ts`
+  - `pnpm --filter @agentshub/web test -- --run src/client/desktop/install-bridge.test.ts`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/prompts.test.ts`
+  - `pnpm --filter @agentshub/web typecheck`
+  - `pnpm --filter @agentshub/web lint`
   - `git diff --check -- apps/web/src/client/api/prompts.ts apps/web/src/client/api/prompts.test.ts apps/web/src/client/desktop/install-bridge.ts apps/web/src/client/desktop/install-bridge.test.ts apps/web/src/routes/prompts.ts apps/web/src/routes/prompts.test.ts spec/changes/archive/2026/07/2026-07-06-web-prompt-list-query-boundary spec/issues/active/quality.md`
 
 ## Synced Docs

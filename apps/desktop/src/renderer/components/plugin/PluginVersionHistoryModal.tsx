@@ -12,7 +12,7 @@ import type {
   PluginFileSnapshot,
   PluginLibraryEntry,
   PluginVersion,
-} from "@prompthub/shared/types/plugin";
+} from "@agentshub/shared/types/plugin";
 import { usePluginStore } from "../../stores/plugin.store";
 import { Modal } from "../ui";
 import { ConfirmDialog } from "../ui/ConfirmDialog";

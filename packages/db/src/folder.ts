@@ -5,7 +5,7 @@ import type {
   FolderVisibility,
   CreateFolderDTO,
   UpdateFolderDTO,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 interface FolderRow {
   id: string;

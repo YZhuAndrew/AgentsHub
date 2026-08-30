@@ -2,7 +2,7 @@
 
 ## Overview
 
-This change updates PromptHub's verification contract without changing product code. The stable docs define the long-lived standard, while this active change records why the standard changed and how it was synchronized.
+This change updates AgentsHub's verification contract without changing product code. The stable docs define the long-lived standard, while this active change records why the standard changed and how it was synchronized.
 
 ## Affected Areas
 
@@ -24,7 +24,7 @@ UI work requires manual operation or browser/app automation of the changed contr
 
 ### DES-VAH-003: Reuse audit becomes part of UI acceptance
 
-Before adding new UI or workflow logic, contributors must check existing PromptHub components and patterns. If they diverge, the active change records why.
+Before adding new UI or workflow logic, contributors must check existing AgentsHub components and patterns. If they diverge, the active change records why.
 
 ### DES-VAH-004: Logic tests stay below UI when possible
 

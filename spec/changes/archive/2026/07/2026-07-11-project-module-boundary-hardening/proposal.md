@@ -2,7 +2,7 @@
 
 ## Why
 
-PromptHub has accumulated production and test files above the 2,000-line hard limit, plus several modules approaching the preferred 1,500-line ceiling. These files mix policy, orchestration, adapters, state, rendering, and fixtures, increasing regression risk and making otherwise small feature work expand legacy god modules.
+AgentsHub has accumulated production and test files above the 2,000-line hard limit, plus several modules approaching the preferred 1,500-line ceiling. These files mix policy, orchestration, adapters, state, rendering, and fixtures, increasing regression risk and making otherwise small feature work expand legacy god modules.
 
 ## Scope
 

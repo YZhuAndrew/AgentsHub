@@ -10,7 +10,7 @@ import type {
   SkillSafetyReport,
   SkillVersion,
   UpdateSkillParams,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import {
   SkillPackageLifecycleService,
   type SkillPackageLifecycleDependencies,

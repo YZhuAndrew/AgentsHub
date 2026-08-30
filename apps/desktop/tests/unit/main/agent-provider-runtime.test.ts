@@ -6,7 +6,7 @@ import os from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
-import { closeDatabase } from "@prompthub/db";
+import { closeDatabase } from "@agentshub/db";
 import Database from "../../../src/main/database/sqlite";
 import { SCHEMA } from "../../../src/main/database/schema";
 import { createAgentProviderRuntime } from "../../../src/main/services/agent-provider-runtime";

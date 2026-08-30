@@ -24,20 +24,20 @@
 
 ## Verification
 
-- Passed: `pnpm --filter @prompthub/desktop exec vitest run tests/unit/services/skill-store-source.test.ts`
-- Passed: `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-store-remote.test.tsx`
-- Passed: `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-store-custom-sources.test.tsx`
-- Passed: `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-store-custom-sources.test.tsx`
-- Passed: `pnpm --filter @prompthub/desktop exec vitest run tests/unit/stores/skill.store.test.ts`
-- Passed: `pnpm --filter @prompthub/desktop exec vitest run tests/unit/main/skill-installer-utils.test.ts tests/unit/components/skill-store-custom-sources.test.tsx tests/unit/components/skill-store-remote.test.tsx tests/unit/services/skill-store-source.test.ts tests/unit/stores/skill.store.test.ts`
-- Passed: `pnpm --filter @prompthub/desktop exec vitest run tests/unit/main/skill-installer-utils.test.ts tests/unit/components/skill-store-custom-sources.test.tsx`
-- Passed: `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-store-custom-sources.test.tsx`
-- Passed: `pnpm --filter @prompthub/desktop exec eslint src/renderer/components/skill/SkillStore.tsx src/renderer/components/skill/SkillStoreSourceForm.tsx src/renderer/components/skill/SkillStoreSourceEditModal.tsx src/renderer/components/skill/SkillStoreCustomSources.tsx src/renderer/components/skill/store-remote-sync.ts src/renderer/services/github-skill-store.ts src/renderer/services/skill-store-source.ts src/renderer/stores/skill.store.ts tests/unit/services/skill-store-source.test.ts tests/unit/components/skill-store-remote.test.tsx tests/unit/components/skill-store-custom-sources.test.tsx`
-- Passed: `pnpm --filter @prompthub/desktop exec eslint src/main/services/skill-installer-utils.ts src/main/services/skill-installer.ts src/main/ipc/skill/platform-handlers.ts src/preload/api/skill.ts src/renderer/components/skill/SkillStore.tsx src/renderer/components/skill/SkillStoreSourceForm.tsx src/renderer/components/skill/SkillStoreSourceEditModal.tsx src/renderer/components/skill/SkillStoreCustomSources.tsx src/renderer/components/skill/store-remote-sync.ts src/renderer/services/github-skill-store.ts src/renderer/services/skill-store-source.ts src/renderer/stores/skill.store.ts tests/unit/main/skill-installer-utils.test.ts tests/unit/components/skill-store-custom-sources.test.tsx tests/unit/components/skill-store-remote.test.tsx tests/unit/services/skill-store-source.test.ts tests/unit/stores/skill.store.test.ts`
+- Passed: `pnpm --filter @agentshub/desktop exec vitest run tests/unit/services/skill-store-source.test.ts`
+- Passed: `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-store-remote.test.tsx`
+- Passed: `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-store-custom-sources.test.tsx`
+- Passed: `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-store-custom-sources.test.tsx`
+- Passed: `pnpm --filter @agentshub/desktop exec vitest run tests/unit/stores/skill.store.test.ts`
+- Passed: `pnpm --filter @agentshub/desktop exec vitest run tests/unit/main/skill-installer-utils.test.ts tests/unit/components/skill-store-custom-sources.test.tsx tests/unit/components/skill-store-remote.test.tsx tests/unit/services/skill-store-source.test.ts tests/unit/stores/skill.store.test.ts`
+- Passed: `pnpm --filter @agentshub/desktop exec vitest run tests/unit/main/skill-installer-utils.test.ts tests/unit/components/skill-store-custom-sources.test.tsx`
+- Passed: `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-store-custom-sources.test.tsx`
+- Passed: `pnpm --filter @agentshub/desktop exec eslint src/renderer/components/skill/SkillStore.tsx src/renderer/components/skill/SkillStoreSourceForm.tsx src/renderer/components/skill/SkillStoreSourceEditModal.tsx src/renderer/components/skill/SkillStoreCustomSources.tsx src/renderer/components/skill/store-remote-sync.ts src/renderer/services/github-skill-store.ts src/renderer/services/skill-store-source.ts src/renderer/stores/skill.store.ts tests/unit/services/skill-store-source.test.ts tests/unit/components/skill-store-remote.test.tsx tests/unit/components/skill-store-custom-sources.test.tsx`
+- Passed: `pnpm --filter @agentshub/desktop exec eslint src/main/services/skill-installer-utils.ts src/main/services/skill-installer.ts src/main/ipc/skill/platform-handlers.ts src/preload/api/skill.ts src/renderer/components/skill/SkillStore.tsx src/renderer/components/skill/SkillStoreSourceForm.tsx src/renderer/components/skill/SkillStoreSourceEditModal.tsx src/renderer/components/skill/SkillStoreCustomSources.tsx src/renderer/components/skill/store-remote-sync.ts src/renderer/services/github-skill-store.ts src/renderer/services/skill-store-source.ts src/renderer/stores/skill.store.ts tests/unit/main/skill-installer-utils.test.ts tests/unit/components/skill-store-custom-sources.test.tsx tests/unit/components/skill-store-remote.test.tsx tests/unit/services/skill-store-source.test.ts tests/unit/stores/skill.store.test.ts`
 - 2026-06-10 re-verification passed:
-  - `pnpm --filter @prompthub/desktop test -- --run tests/unit/services/skill-store-source.test.ts tests/unit/services/github-skill-store.test.ts tests/unit/components/skill-store-custom-sources.test.tsx tests/unit/components/skill-store-remote.test.tsx tests/unit/main/skill-installer-utils.test.ts`
-  - `pnpm --filter @prompthub/desktop typecheck`
-  - `pnpm --filter @prompthub/desktop lint`
+  - `pnpm --filter @agentshub/desktop test -- --run tests/unit/services/skill-store-source.test.ts tests/unit/services/github-skill-store.test.ts tests/unit/components/skill-store-custom-sources.test.tsx tests/unit/components/skill-store-remote.test.tsx tests/unit/main/skill-installer-utils.test.ts`
+  - `pnpm --filter @agentshub/desktop typecheck`
+  - `pnpm --filter @agentshub/desktop lint`
 
 ## Notes
 

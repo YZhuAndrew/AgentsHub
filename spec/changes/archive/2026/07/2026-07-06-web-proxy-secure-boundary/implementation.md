@@ -16,12 +16,12 @@
 ## Verification
 
 - Failure-first checks:
-  - `pnpm --filter @prompthub/web test -- --run src/middleware/security-headers.test.ts` failed because untrusted `x-forwarded-proto: https` still emitted HSTS.
-  - `pnpm --filter @prompthub/web test -- --run src/routes/auth.test.ts -t "trusted proxy HTTPS"` failed because proxy HTTPS auth cookies lacked `Secure`.
+  - `pnpm --filter @agentshub/web test -- --run src/middleware/security-headers.test.ts` failed because untrusted `x-forwarded-proto: https` still emitted HSTS.
+  - `pnpm --filter @agentshub/web test -- --run src/routes/auth.test.ts -t "trusted proxy HTTPS"` failed because proxy HTTPS auth cookies lacked `Secure`.
 - Passing checks:
-  - `pnpm --filter @prompthub/web test -- --run src/middleware/security-headers.test.ts`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/auth.test.ts -t "trusted proxy HTTPS"`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/auth.test.ts src/middleware/security-headers.test.ts`
-  - `pnpm --filter @prompthub/web typecheck`
-  - `pnpm --filter @prompthub/web lint`
+  - `pnpm --filter @agentshub/web test -- --run src/middleware/security-headers.test.ts`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/auth.test.ts -t "trusted proxy HTTPS"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/auth.test.ts src/middleware/security-headers.test.ts`
+  - `pnpm --filter @agentshub/web typecheck`
+  - `pnpm --filter @agentshub/web lint`
   - `git diff --check -- apps/web/src/utils/secure-request.ts apps/web/src/utils/auth-cookies.ts apps/web/src/middleware/security-headers.ts apps/web/src/middleware/security-headers.test.ts apps/web/src/routes/auth.test.ts spec/changes/archive/2026/07/2026-07-06-web-proxy-secure-boundary`

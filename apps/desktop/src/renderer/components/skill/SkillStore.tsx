@@ -20,7 +20,7 @@ import { normalizeSkillsShFilterKey } from "../../services/skills-sh-store";
 import { useSkillStore } from "../../stores/skill.store";
 import { useSettingsStore } from "../../stores/settings.store";
 import { useToast } from "../ui/Toast";
-import type { RegistrySkill, SkillStoreSource } from "@prompthub/shared/types";
+import type { RegistrySkill, SkillStoreSource } from "@agentshub/shared/types";
 import {
   formatSkillInstallError,
   formatSkillPackageOperationError,
@@ -1207,7 +1207,7 @@ export function SkillStore() {
                       )
                     : selectedStoreSourceId === "prompthub-cloud"
                       ? t(
-                          "skill.loadingPromptHubCloudStore",
+                          "skill.loadingAgentsHubCloudStore",
                           "Loading AgentsHub Cloud Store releases...",
                         )
                       : t(

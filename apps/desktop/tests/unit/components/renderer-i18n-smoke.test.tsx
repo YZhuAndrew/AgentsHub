@@ -5,7 +5,7 @@ import { PasswordModal } from "../../../src/renderer/components/folder/PasswordM
 import { PromptGalleryView } from "../../../src/renderer/components/prompt/PromptGalleryView";
 import { ResourcesModal } from "../../../src/renderer/components/resources/ResourcesModal";
 import { ImagePreviewModal } from "../../../src/renderer/components/ui/ImagePreviewModal";
-import type { Prompt } from "@prompthub/shared/types";
+import type { Prompt } from "@agentshub/shared/types";
 import { renderWithI18n } from "../../helpers/i18n";
 
 const useFolderStoreMock = vi.fn();

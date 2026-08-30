@@ -8,7 +8,7 @@
 
 - 左侧 Skill 导航新增一级入口：`Projects`
 - 在 `Projects` 入口内管理“项目列表 -> 项目详情 -> 项目 Skill 列表`
-- 项目 Skill 默认不自动进入 PromptHub Skill 库
+- 项目 Skill 默认不自动进入 AgentsHub Skill 库
 - 用户显式选择“纳入库”后，才转换为现有库内 Skill 生命周期
 
 ## Why Left Nav Is The Right Entry
@@ -53,7 +53,7 @@
 其中：
 
 - `Projects` 进入一个新的项目级 Skill 页面
-- `My Skills` 仍只代表 PromptHub 库内 Skill
+- `My Skills` 仍只代表 AgentsHub 库内 Skill
 - `Projects` 与 `My Skills` 明确分开，避免把“项目直接管理”与“库内分发”混淆
 
 ### Projects Page Layout
@@ -219,7 +219,7 @@
 
 ## Unified Agent Config Direction
 
-当前 PromptHub 已经把 custom agents 建模成“根目录 + 相对路径资产”的完整配置对象，但 built-in platforms 仍主要停留在“固定协议 + 仅 root override”的半统一状态。
+当前 AgentsHub 已经把 custom agents 建模成“根目录 + 相对路径资产”的完整配置对象，但 built-in platforms 仍主要停留在“固定协议 + 仅 root override”的半统一状态。
 
 这会造成两个问题：
 

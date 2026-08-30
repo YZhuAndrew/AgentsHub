@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import type { RegistrySkill } from "@prompthub/shared/types";
+import type { RegistrySkill } from "@agentshub/shared/types";
 import { syncRemoteRegistrySkillRepo } from "../../../src/renderer/stores/skill/skill-source-update-remote";
 import { installWindowMocks } from "../../helpers/window";
 

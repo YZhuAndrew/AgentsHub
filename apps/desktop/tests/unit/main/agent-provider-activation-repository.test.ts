@@ -7,7 +7,7 @@ import type {
   AgentProviderProfile,
   AgentProviderSnapshot,
   CreateAgentProviderSnapshotInput,
-} from "@prompthub/shared";
+} from "@agentshub/shared";
 import { createAgentProviderActivationRepository } from "../../../src/main/services/agent-provider-activation-repository";
 
 const profile: AgentProviderProfile = {

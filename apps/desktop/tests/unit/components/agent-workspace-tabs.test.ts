@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { ManagedAgentSummary } from "@prompthub/shared/types";
+import type { ManagedAgentSummary } from "@agentshub/shared/types";
 import {
   AGENT_WORKSPACE_TABS,
   getAgentCapabilityGuidance,

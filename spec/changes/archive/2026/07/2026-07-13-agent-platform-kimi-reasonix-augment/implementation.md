@@ -57,7 +57,7 @@
   shared/core/DB/Desktop typechecks passed on the final release head.
 - Repository lint passed: `pnpm lint` (including file-size and desktop ESLint
   gates).
-- Desktop production build passed: `pnpm --filter @prompthub/desktop build`.
+- Desktop production build passed: `pnpm --filter @agentshub/desktop build`.
 - Spec index generation and consistency checks passed: `pnpm spec:index` and
   `pnpm spec:index:check`.
 - The complete Desktop suite later passed 359 files and 3,115 tests, including

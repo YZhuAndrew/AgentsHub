@@ -1,10 +1,10 @@
-# PromptHub ADR
+# AgentsHub ADR
 
 `spec/adr/` 对齐 `spec-init` 的 ADR 边界，用来记录关键架构和工程决策。
 
 在锁定的 `spec-init` 基线（`f83def1`）中，这一层属于 `records.decisions`。
 
-PromptHub 当前稳定架构事实主要保存在：
+AgentsHub 当前稳定架构事实主要保存在：
 
 - `spec/knowledge/structure/`
 

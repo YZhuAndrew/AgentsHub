@@ -15,21 +15,21 @@
 
 ## Verification
 
-- `pnpm --filter @prompthub/web test -- --run src/client/api/prompts.test.ts -t "encodes prompt ids"`
+- `pnpm --filter @agentshub/web test -- --run src/client/api/prompts.test.ts -t "encodes prompt ids"`
   - Result: failed before implementation, passing after implementation.
-- `pnpm --filter @prompthub/web test -- --run src/client/api/endpoints.test.ts -t "encodes skill ids"`
+- `pnpm --filter @agentshub/web test -- --run src/client/api/endpoints.test.ts -t "encodes skill ids"`
   - Result: failed before implementation, passing after implementation.
-- `pnpm --filter @prompthub/web test -- --run src/client/api/prompts.test.ts src/client/api/endpoints.test.ts`
+- `pnpm --filter @agentshub/web test -- --run src/client/api/prompts.test.ts src/client/api/endpoints.test.ts`
   - Result: passing.
-- `pnpm --filter @prompthub/web test -- --run src/client/desktop/install-bridge.test.ts -t "encodes entity ids"`
+- `pnpm --filter @agentshub/web test -- --run src/client/desktop/install-bridge.test.ts -t "encodes entity ids"`
   - Result: failed before implementation, passing after implementation.
-- `pnpm --filter @prompthub/web test -- --run src/client/desktop/install-bridge.test.ts`
+- `pnpm --filter @agentshub/web test -- --run src/client/desktop/install-bridge.test.ts`
   - Result: passing.
-- `pnpm --filter @prompthub/web test -- --run src/client/api/prompts.test.ts src/client/api/endpoints.test.ts src/client/desktop/install-bridge.test.ts`
+- `pnpm --filter @agentshub/web test -- --run src/client/api/prompts.test.ts src/client/api/endpoints.test.ts src/client/desktop/install-bridge.test.ts`
   - Result: passing.
-- `pnpm --filter @prompthub/web typecheck`
+- `pnpm --filter @agentshub/web typecheck`
   - Result: passing.
-- `pnpm --filter @prompthub/web lint`
+- `pnpm --filter @agentshub/web lint`
   - Result: passing.
 - `git diff --check -- apps/web/src/client/api/prompts.ts apps/web/src/client/api/prompts.test.ts apps/web/src/client/api/endpoints.ts apps/web/src/client/api/endpoints.test.ts spec/changes/archive/2026/07/2026-07-06-web-client-path-segment-encoding spec/issues/active/quality.md`
   - Result: passing.

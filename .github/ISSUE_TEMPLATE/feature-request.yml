@@ -30,7 +30,7 @@ body:
     id: version
     attributes:
       label: "Target version"
-      description: "Planned version, current version you are blocked on, or the build where this request was observed. PromptHub will turn this into a version label automatically."
+      description: "Planned version, current version you are blocked on, or the build where this request was observed. AgentsHub will turn this into a version label automatically."
       placeholder: "e.g. 0.5.5, 0.5.6-beta.1, main@abc1234"
     validations:
       required: true

@@ -14,7 +14,7 @@
 - [x] Fix package update checks so remote directory fingerprint changes report updates even when `SKILL.md` content is unchanged.
 - [x] Fix package update checks so local and remote package freshness use the same directory fingerprint algorithm instead of comparing Git provider tree/blob SHAs with local file fingerprints.
 - [x] Add regression coverage that a synced package reports `up-to-date` once its local directory fingerprint matches the freshly computed remote package fingerprint.
-- [x] Extend package fingerprint ignore coverage for PromptHub-owned metadata, local environment secrets, virtual environments, and runtime state while preserving distributable template files.
+- [x] Extend package fingerprint ignore coverage for AgentsHub-owned metadata, local environment secrets, virtual environments, and runtime state while preserving distributable template files.
 - [x] Add regression coverage that package version label changes do not show `update-available` when local and remote package fingerprints match.
 - [x] Add My Skills detail overwrite action for explicit source updates after a real local-modified/conflict check.
 - [x] Run focused store/component/type/lint verification.

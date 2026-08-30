@@ -1,7 +1,7 @@
 import type {
   RemoteSkillPackageSaveResult,
   SkillUpdateSafetyReview,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 type CompatibleRemoteSaveResult = RemoteSkillPackageSaveResult | string | void;
 

@@ -6,8 +6,8 @@ vi.mock("electron", () => ({
   },
 }));
 
-vi.mock("@prompthub/core", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@prompthub/core")>();
+vi.mock("@agentshub/core", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@agentshub/core")>();
   return {
     ...actual,
     coreAIConfigService: {

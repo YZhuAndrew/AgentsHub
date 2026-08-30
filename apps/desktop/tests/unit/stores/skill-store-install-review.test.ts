@@ -7,7 +7,7 @@ vi.mock("../../../src/renderer/services/webdav-save-sync", () => ({
 import type {
   RegistrySkill,
   SkillUpdateSafetyReview,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { useSkillStore } from "../../../src/renderer/stores/skill.store";
 import { useSettingsStore } from "../../../src/renderer/stores/settings.store";
 import { createSkillFixture } from "../../fixtures/skills";

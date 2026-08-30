@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { ICON_DOCUMENT } from "@prompthub/shared/constants/skill-icons";
+import { ICON_DOCUMENT } from "@agentshub/shared/constants/skill-icons";
 
 import {
   resolveSkillIconUrl,

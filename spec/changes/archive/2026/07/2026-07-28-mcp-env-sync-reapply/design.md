@@ -2,10 +2,10 @@
 
 ## Summary
 
-This change adds a reconciliation and reapply layer on top of the existing MCP management service. PromptHub remains the source record for each MCP server, including env values. Target agent config files remain external projections. The new layer compares:
+This change adds a reconciliation and reapply layer on top of the existing MCP management service. AgentsHub remains the source record for each MCP server, including env values. Target agent config files remain external projections. The new layer compares:
 
-- **B: Baseline** — the last PromptHub-applied target entry digest recorded in `McpTargetBinding`
-- **L: Local** — the current PromptHub MCP server projected into the selected target format
+- **B: Baseline** — the last AgentsHub-applied target entry digest recorded in `McpTargetBinding`
+- **L: Local** — the current AgentsHub MCP server projected into the selected target format
 - **T: Target** — the current entry read from the external target config file
 
 This is intentionally similar to the Skill source update reconciliation model, but scoped to MCP target projections rather than package directories.
@@ -57,7 +57,7 @@ Target-specific notes:
 
 - Codex TOML target entries are digested as the root server entry object, not raw TOML text. TOML whitespace, quoting style, and line endings must not affect the digest.
 - OpenCode and Kilo use their target-specific entry shape, including `type`, command array, `environment`, remote `url`, `headers`, and `enabled` fields.
-- Extra target-side fields that PromptHub does not project are treated as external modification for v1. They are not silently ignored.
+- Extra target-side fields that AgentsHub does not project are treated as external modification for v1. They are not silently ignored.
 
 ## DES-MCP-SYNC-002: Binding Baseline Metadata
 
@@ -70,7 +70,7 @@ interface McpTargetBinding {
 }
 ```
 
-Keyed by `serverId`, the digest records the last PromptHub-applied projected entry for that server on that specific target. This field is optional for backward compatibility. Older bindings without this metadata are treated as legacy bindings.
+Keyed by `serverId`, the digest records the last AgentsHub-applied projected entry for that server on that specific target. This field is optional for backward compatibility. Older bindings without this metadata are treated as legacy bindings.
 
 Apply updates:
 
@@ -129,7 +129,7 @@ Status matrix:
 | no `B`, `L != T` | `legacy-needs-review` | Skip / ask |
 | platform disabled | `skipped-disabled-platform` | Skip |
 
-If `L == T` but `B` differs or is missing, PromptHub MUST update the binding baseline without rewriting the target file because the target already matches the current projection.
+If `L == T` but `B` differs or is missing, AgentsHub MUST update the binding baseline without rewriting the target file because the target already matches the current projection.
 
 Disabled MCP servers are not projected by existing target builders. v1 treats disabled servers with existing bindings as skipped, not as a removal operation. Users must use the existing remove-from-target workflow when they want to uninstall an MCP entry from a target file.
 
@@ -192,14 +192,14 @@ If v1 uses strategy 2, the sync service must classify every still-managed enable
 
 ## DES-MCP-SYNC-005: Env Value Policy
 
-PromptHub v1 uses MCP server `env` as literal server-level configuration. The UI should encourage users to paste actual token values into PromptHub when they expect PromptHub to distribute working target configs.
+AgentsHub v1 uses MCP server `env` as literal server-level configuration. The UI should encourage users to paste actual token values into AgentsHub when they expect AgentsHub to distribute working target configs.
 
 Variable references such as `${MINERU_TOKEN}` are preserved, but treated as an advanced/manual compatibility mode:
 
 - In `args`, `url`, and `headers`, `${NAME}` continues to be inferred as an env requirement.
 - In `env` values, `${NAME}` produces a static `UNRESOLVED_ENV_REFERENCE` warning because many targets will not expand it.
 - Health checks should distinguish "literal value present" from "reference string present".
-- PromptHub must not write to OS environment variables or shell profiles.
+- AgentsHub must not write to OS environment variables or shell profiles.
 
 Security note: the existing local MCP library stores env values as user-data JSON. This proposal does not change storage-at-rest semantics. If reviewers require encrypted secret storage, that should become a separate blocking design change because it affects import/export, sync, backup, and migration.
 
@@ -215,9 +215,9 @@ MCP detail page:
 Suggested copy:
 
 - Button: `Sync distributed targets`
-- Safe stale description: `This MCP changed in PromptHub after it was distributed. Sync will reapply the current config to the selected targets.`
-- Env reference warning: `Many agents do not expand ${ENV_NAME} inside MCP config files. For reliable sync, save the actual value in PromptHub or confirm the target supports env expansion.`
-- Conflict description: `This target was changed outside PromptHub. Review before overwriting.`
+- Safe stale description: `This MCP changed in AgentsHub after it was distributed. Sync will reapply the current config to the selected targets.`
+- Env reference warning: `Many agents do not expand ${ENV_NAME} inside MCP config files. For reliable sync, save the actual value in AgentsHub or confirm the target supports env expansion.`
+- Conflict description: `This target was changed outside AgentsHub. Review before overwriting.`
 
 The UI should not expose full secret values in status chips, logs, or toast messages.
 

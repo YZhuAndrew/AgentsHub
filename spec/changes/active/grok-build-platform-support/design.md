@@ -15,8 +15,8 @@ distribution, and configuration override consume one shared definition.
 
 ## Tradeoffs
 
-- Grok Build can discover project `.grok/skills` and `.grok/config.toml`, but PromptHub's existing built-in platform distribution is user-root based. Project-scoped Grok distribution remains out of scope instead of silently writing repo configuration.
-- The documented Grok MCP table is structurally close to Codex but uses `headers` for remote transport while PromptHub's Codex writer uses `http_headers`. The platform exposes `config.toml` as its MCP discovery path, while the separate MCP target preset registry intentionally omits Grok until a dedicated `grok` writer exists.
+- Grok Build can discover project `.grok/skills` and `.grok/config.toml`, but AgentsHub's existing built-in platform distribution is user-root based. Project-scoped Grok distribution remains out of scope instead of silently writing repo configuration.
+- The documented Grok MCP table is structurally close to Codex but uses `headers` for remote transport while AgentsHub's Codex writer uses `http_headers`. The platform exposes `config.toml` as its MCP discovery path, while the separate MCP target preset registry intentionally omits Grok until a dedicated `grok` writer exists.
 
 ## Failure And Rollback
 

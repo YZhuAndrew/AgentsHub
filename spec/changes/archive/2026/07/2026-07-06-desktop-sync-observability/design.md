@@ -11,7 +11,7 @@ workspace log file:
 
 - `logs/auto-sync.jsonl`
 
-The file is newline-delimited JSON, one sync attempt per line. PromptHub does
+The file is newline-delimited JSON, one sync attempt per line. AgentsHub does
 not create one file per attempt.
 
 ## Data Shape

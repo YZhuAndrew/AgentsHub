@@ -1,5 +1,5 @@
 import { ipcRenderer } from "electron";
-import { IPC_CHANNELS } from "@prompthub/shared/constants/ipc-channels";
+import { IPC_CHANNELS } from "@agentshub/shared/constants/ipc-channels";
 import type {
   AgentAppearanceActionResult,
   AgentHarnessOverview,
@@ -75,7 +75,7 @@ import type {
   AgentProviderSourceCandidate,
   ImportAgentProviderSourceRequest,
   UpdateAgentProviderProfileRequest,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 export const agentApi = {
   listHarnessProfiles: (): Promise<AgentHarnessOverview> =>

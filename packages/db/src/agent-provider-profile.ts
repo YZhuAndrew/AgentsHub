@@ -12,12 +12,12 @@ import type {
   CreateAgentProviderSnapshotInput,
   UpdateAgentProviderProfileInput,
   UpsertAgentProviderModelMappingInput,
-} from "@prompthub/shared";
-import { parseAgentManagementBackup } from "@prompthub/shared/utils/agent-management-backup";
+} from "@agentshub/shared";
+import { parseAgentManagementBackup } from "@agentshub/shared/utils/agent-management-backup";
 import {
   assertAgentProviderPublicConfig,
   normalizeAgentProviderEndpoint,
-} from "@prompthub/shared/utils/agent-provider-config";
+} from "@agentshub/shared/utils/agent-provider-config";
 import Database from "./adapter";
 
 interface AgentProviderProfileRow {

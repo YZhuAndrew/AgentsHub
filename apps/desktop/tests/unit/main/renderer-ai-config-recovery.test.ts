@@ -8,7 +8,7 @@ import path from "node:path";
 import {
   createRendererPersistenceStore,
   type RendererPersistenceEncryption,
-} from "@prompthub/core";
+} from "@agentshub/core";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {

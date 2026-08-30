@@ -12,14 +12,14 @@
 ## Why
 
 GitHub issue #193 reports that deleting a project `AGENTS.md` from disk and
-rescanning leaves a normal-looking project rule in PromptHub.
+rescanning leaves a normal-looking project rule in AgentsHub.
 
 The scanner computes the current filesystem state but does not persist the
 changed project sync status. The cached database record can therefore remain
 `synced`, while the renderer intentionally retains all project entries and does
 not explain that the target disappeared.
 
-PromptHub's managed Rule copy and versions are durable user data. Rescan must
+AgentsHub's managed Rule copy and versions are durable user data. Rescan must
 not silently destroy them merely because an external target file is absent.
 
 ## Scope
@@ -27,7 +27,7 @@ not silently destroy them merely because an external target file is absent.
 - In scope:
   - reconcile project target existence during scan and persist changed sync
     status to metadata plus the Rules DB index;
-  - keep the PromptHub-managed body and version history recoverable;
+  - keep the AgentsHub-managed body and version history recoverable;
   - render an explicit missing/invalid state with its target path;
   - add confirmation-gated cleanup for selected missing project records;
   - keep existing global and present project rules unchanged;

@@ -12,16 +12,16 @@ import type {
   SkillLocalFileEntry,
   SkillLocalFileTreeEntry,
   SkillLocalPathStatus,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import {
   MAX_SKILL_PACKAGE_DEPTH,
   MAX_SKILL_PACKAGE_ENTRIES,
   MAX_SKILL_PACKAGE_FILES,
-} from "@prompthub/shared/constants/skill-package";
+} from "@agentshub/shared/constants/skill-package";
 import {
   computeStableTextHash,
   shouldIgnoreSkillDirectoryEntry,
-} from "@prompthub/shared/utils/skill-identity";
+} from "@agentshub/shared/utils/skill-identity";
 import {
   fileExists,
   getErrorCode,

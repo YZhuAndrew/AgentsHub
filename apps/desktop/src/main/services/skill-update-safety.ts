@@ -5,7 +5,7 @@ import type {
   Skill,
   SkillSafetyScanMode,
   SkillSafetyReport,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { scanSkillSafety, scanSkillSafetyPreflight } from "./skill-safety-scan";
 
 export interface RemoteSkillPackageSafetyScanOptions {

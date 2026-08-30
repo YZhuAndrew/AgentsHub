@@ -12,7 +12,7 @@ import type {
   AgentProviderAdapterContext,
   AgentProviderModelMapping,
   AgentProviderProfile,
-} from "@prompthub/shared";
+} from "@agentshub/shared";
 import { createAgentGrokProviderAdapter } from "../../../src/main/services/agent-grok-provider-adapter";
 
 const temporaryRoots: string[] = [];

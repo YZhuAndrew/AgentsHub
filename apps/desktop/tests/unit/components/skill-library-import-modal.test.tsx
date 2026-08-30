@@ -3,7 +3,7 @@ import { act, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { Skill, SkillProject } from "@prompthub/shared/types";
+import type { Skill, SkillProject } from "@agentshub/shared/types";
 import { SkillLibraryImportModal } from "../../../src/renderer/components/skill/SkillLibraryImportModal";
 import { useSettingsStore } from "../../../src/renderer/stores/settings.store";
 import { renderWithI18n } from "../../helpers/i18n";

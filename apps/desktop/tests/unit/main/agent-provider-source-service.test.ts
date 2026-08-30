@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from "vitest";
 
-import type { CoreAIConfigFile } from "@prompthub/core";
+import type { CoreAIConfigFile } from "@agentshub/core";
 import type {
   AgentPiWriteResult,
   AgentProviderProfilePublic,
-} from "@prompthub/shared";
+} from "@agentshub/shared";
 import { createAgentProviderSourceService } from "../../../src/main/services/agent-provider-source-service";
 
 const CREATED_PROFILE: AgentProviderProfilePublic = {
@@ -419,7 +419,7 @@ describe("Agent Provider source service", () => {
     ]);
   });
 
-  it("projects PromptHub providers into Pi native catalog inputs", async () => {
+  it("projects AgentsHub providers into Pi native catalog inputs", async () => {
     const source = config();
     source.models[0].capabilities = { reasoning: true };
     const { service, importPiProvider } = harness(vi.fn(() => source));
@@ -468,7 +468,7 @@ describe("Agent Provider source service", () => {
     );
   });
 
-  it("normalizes a PromptHub source id into a safe Pi provider id", async () => {
+  it("normalizes a AgentsHub source id into a safe Pi provider id", async () => {
     const source = config();
     source.providers[0].id = "My Provider!";
     source.models[0].providerId = "My Provider!";
@@ -510,7 +510,7 @@ describe("Agent Provider source service", () => {
     );
   });
 
-  it("maps every supported PromptHub protocol to the Pi native API", () => {
+  it("maps every supported AgentsHub protocol to the Pi native API", () => {
     const source = config();
     source.providers.push({
       id: "provider-gemini",

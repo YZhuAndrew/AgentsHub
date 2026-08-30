@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { LoaderIcon, SparklesIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
-import type { Prompt, UpdatePromptDTO } from "@prompthub/shared/types";
+import type { Prompt, UpdatePromptDTO } from "@agentshub/shared/types";
 
 import { rewritePromptDraft } from "../../services/ai";
 import { resolveScenarioModel } from "../../services/ai-defaults";

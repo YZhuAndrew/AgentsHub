@@ -17,7 +17,7 @@ import type {
   McpMarketUpdateCheck,
   McpMarketUpdateResult,
   McpServerConfig,
-} from "@prompthub/shared/types/mcp";
+} from "@agentshub/shared/types/mcp";
 import { copyTextToClipboard } from "../../utils/clipboard";
 import { getMcpTemplateSourceLabel } from "./mcp-market-labels";
 

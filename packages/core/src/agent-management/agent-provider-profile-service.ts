@@ -8,7 +8,7 @@ import type {
   CreateAgentProviderProfileRequest,
   UpdateAgentProviderProfileInput,
   UpdateAgentProviderProfileRequest,
-} from "@prompthub/shared";
+} from "@agentshub/shared";
 
 export interface AgentProviderProfileServiceStorage {
   createProfileWithMappings(

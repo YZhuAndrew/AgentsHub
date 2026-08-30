@@ -7,7 +7,7 @@ import type {
   AgentPetStorePage,
   AgentPetStoreQuery,
   AgentPetSummary,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 import type { AgentAppearanceService } from "./agent-appearance-service";
 

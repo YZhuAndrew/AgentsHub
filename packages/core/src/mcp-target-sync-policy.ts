@@ -3,7 +3,7 @@ import type {
   McpTargetSyncCheck,
   McpTargetSyncOptions,
   McpTargetSyncStatus,
-} from "@prompthub/shared/types/mcp";
+} from "@agentshub/shared/types/mcp";
 
 const SYNC_REASONS: Record<McpTargetSyncStatus, string> = {
   synced: "target matches current AgentsHub MCP projection",

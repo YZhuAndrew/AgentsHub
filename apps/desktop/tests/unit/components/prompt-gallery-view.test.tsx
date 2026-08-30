@@ -1,7 +1,7 @@
 import { act, fireEvent, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { Prompt } from "@prompthub/shared/types";
+import type { Prompt } from "@agentshub/shared/types";
 
 import { PromptGalleryView } from "../../../src/renderer/components/prompt/PromptGalleryView";
 import { useFolderStore } from "../../../src/renderer/stores/folder.store";

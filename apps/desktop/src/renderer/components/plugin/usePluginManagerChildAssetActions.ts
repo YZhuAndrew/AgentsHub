@@ -1,5 +1,5 @@
-import type { ScannedSkill } from "@prompthub/shared/types";
-import type { PluginLibraryEntry } from "@prompthub/shared/types/plugin";
+import type { ScannedSkill } from "@agentshub/shared/types";
+import type { PluginLibraryEntry } from "@agentshub/shared/types/plugin";
 import { useTranslation } from "react-i18next";
 import { useToast } from "../ui/Toast";
 import type { PluginManagerBindings } from "./usePluginManagerBindings";

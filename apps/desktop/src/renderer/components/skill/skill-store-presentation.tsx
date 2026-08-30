@@ -13,8 +13,8 @@ import {
   SparklesIcon,
   WandIcon,
 } from "lucide-react";
-import type { RegistrySkill, SkillStoreSource } from "@prompthub/shared/types";
-import { SKILL_CATEGORIES } from "@prompthub/shared/constants/skill-registry";
+import type { RegistrySkill, SkillStoreSource } from "@agentshub/shared/types";
+import { SKILL_CATEGORIES } from "@agentshub/shared/constants/skill-registry";
 
 export const CATEGORY_ICONS: Record<string, React.ReactNode> = {
   all: <LayoutGridIcon aria-hidden="true" className="w-3.5 h-3.5" />,

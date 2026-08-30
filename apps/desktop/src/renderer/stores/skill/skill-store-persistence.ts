@@ -1,5 +1,5 @@
-import type { RegistrySkill, SkillStoreSource } from "@prompthub/shared/types";
-import { buildSkillSourceId } from "@prompthub/shared/utils/skill-identity";
+import type { RegistrySkill, SkillStoreSource } from "@agentshub/shared/types";
+import { buildSkillSourceId } from "@agentshub/shared/utils/skill-identity";
 import { normalizeGitStoreSourceInput } from "../../services/skill-store-source";
 import { isLocalRegistrySkill } from "../../services/skill-source-resolver";
 import { normalizeSkillStoreSourceIdForRuntime } from "../../services/cloud-store";
@@ -71,6 +71,8 @@ function normalizeGitRemoteRegistrySkill(
       directory: normalizedSource.directory,
       skillPath,
     }),
+    // The replacement identity is per-skill exact and persistable.
+    source_id_ephemeral: undefined,
     source_branch: normalizedSource.branch,
     source_directory: normalizedSource.directory,
     canonical_skill_path: skillPath,
@@ -89,6 +91,7 @@ function normalizeLocalRemoteRegistrySkill(
       sourceUrl: skill.source_url || source?.url,
       skillPath,
     }),
+    source_id_ephemeral: undefined,
     source_branch: undefined,
     source_directory: undefined,
     canonical_skill_path: skillPath,
@@ -107,6 +110,7 @@ function normalizeMarketplaceRemoteRegistrySkill(
       sourceUrl: skill.source_url || source.url,
       skillPath,
     }),
+    source_id_ephemeral: undefined,
     canonical_skill_path: skillPath,
   };
 }

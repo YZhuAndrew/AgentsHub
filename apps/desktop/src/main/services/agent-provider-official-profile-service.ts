@@ -3,7 +3,7 @@ import type {
   AgentProviderImportPreview,
   AgentProviderProfilePublic,
   CreateAgentProviderProfileRequest,
-} from "@prompthub/shared";
+} from "@agentshub/shared";
 
 interface OfficialProfileServiceOptions {
   createProfile(

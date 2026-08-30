@@ -63,7 +63,7 @@ describe("app runtime IPC", () => {
   it("returns cache results and clears the Electron session cache", async () => {
     const handlers = await setupHandlers();
     const { IPC_CHANNELS } =
-      await import("@prompthub/shared/constants/ipc-channels");
+      await import("@agentshub/shared/constants/ipc-channels");
 
     await expect(
       handlers[IPC_CHANNELS.APP_GET_CACHE_SIZE](null),
@@ -77,7 +77,7 @@ describe("app runtime IPC", () => {
   it("reports runtime paths from the configured user data root", async () => {
     const handlers = await setupHandlers();
     const { IPC_CHANNELS } =
-      await import("@prompthub/shared/constants/ipc-channels");
+      await import("@agentshub/shared/constants/ipc-channels");
 
     await expect(
       handlers[IPC_CHANNELS.APP_GET_RUNTIME_PATHS](null),
@@ -94,7 +94,7 @@ describe("app runtime IPC", () => {
   it("rejects malformed sync log entries without writing a file", async () => {
     const handlers = await setupHandlers();
     const { IPC_CHANNELS } =
-      await import("@prompthub/shared/constants/ipc-channels");
+      await import("@agentshub/shared/constants/ipc-channels");
 
     await expect(
       handlers[IPC_CHANNELS.APP_APPEND_AUTO_SYNC_LOG](null, {
@@ -110,7 +110,7 @@ describe("app runtime IPC", () => {
   it("writes a validated entry while scrubbing URLs and email addresses", async () => {
     const handlers = await setupHandlers();
     const { IPC_CHANNELS } =
-      await import("@prompthub/shared/constants/ipc-channels");
+      await import("@agentshub/shared/constants/ipc-channels");
 
     const result = await handlers[IPC_CHANNELS.APP_APPEND_AUTO_SYNC_LOG](null, {
       id: "sync-1",

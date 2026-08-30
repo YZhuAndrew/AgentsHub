@@ -75,13 +75,13 @@ Completed 2026-07-29 for `FR-AGENT-015`, `FR-AGENT-023`,
 
 - Provider connection probes perform a bounded live model-list request where
   the verified protocol exposes one. Only model count and requested-model
-  availability cross IPC; PromptHub does not persist another model catalog.
+  availability cross IPC; AgentsHub does not persist another model catalog.
 - Claude, Codex, Kimi, Antigravity, Gemini and Copilot quota adapters retain
   their main-only credentials, carry a provider evidence label and `fetchedAt`,
   cache for 60 seconds, and support an explicit force refresh. Unsupported or
   custom-provider states do not issue a misleading quota request.
 - Verified session sources expose messages and metadata but no trustworthy
-  token count or price. PromptHub therefore does not derive usage from message
+  token count or price. AgentsHub therefore does not derive usage from message
   count, text length or guessed tokenizer output. The current public usage
   source remains `provider`; proxy-observed evidence stays outside this change.
 - The focused service and renderer gate passes 6 files / 155 tests. The two UI

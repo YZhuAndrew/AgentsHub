@@ -34,10 +34,10 @@ Completed.
 
 ## Verification
 
-- `pnpm --filter @prompthub/desktop test:run tests/unit/components/ai-test-workbench.test.tsx`
-- `pnpm --filter @prompthub/desktop test:run tests/unit/components/prompt-modal-structure.test.tsx`
-- `pnpm --filter @prompthub/desktop lint`
-- `pnpm --filter @prompthub/desktop build`
+- `pnpm --filter @agentshub/desktop test:run tests/unit/components/ai-test-workbench.test.tsx`
+- `pnpm --filter @agentshub/desktop test:run tests/unit/components/prompt-modal-structure.test.tsx`
+- `pnpm --filter @agentshub/desktop lint`
+- `pnpm --filter @agentshub/desktop build`
 
 ## Remaining
 

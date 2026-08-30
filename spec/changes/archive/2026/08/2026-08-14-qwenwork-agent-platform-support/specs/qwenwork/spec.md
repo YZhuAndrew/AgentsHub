@@ -2,9 +2,9 @@
 
 ## Added Requirements
 
-### Requirement: PromptHub must recognize QwenWork as a built-in platform
+### Requirement: AgentsHub must recognize QwenWork as a built-in platform
 
-PromptHub must provide a built-in `qwenwork` platform representing QwenWork
+AgentsHub must provide a built-in `qwenwork` platform representing QwenWork
 (千问办公). It must use the user-specified `~/.qwenwork` root on macOS/Linux
 and `%USERPROFILE%\.qwenwork` on Windows, with `skills/` as the user-level
 Skill directory convention. It must appear in the platform catalog and the
@@ -12,9 +12,9 @@ default platform ordering so existing Agent and Skill discovery surfaces it.
 
 #### Scenario: User distributes a Skill to QwenWork
 
-- Given QwenWork is enabled as a PromptHub platform
+- Given QwenWork is enabled as a AgentsHub platform
 - When the user installs a Skill to QwenWork
-- Then PromptHub writes the package under the resolved `~/.qwenwork/skills/<skill-name>` directory
+- Then AgentsHub writes the package under the resolved `~/.qwenwork/skills/<skill-name>` directory
 - And the platform remains visible even before QwenWork has created its root directory.
 
 #### Scenario: User selects QwenWork in the platform list
@@ -24,9 +24,9 @@ default platform ordering so existing Agent and Skill discovery surfaces it.
 - Then QwenWork appears in its declared default-sorted position after QoderWorker
 - And it renders the official QwenWork brand mark (`qwenwork.png`).
 
-### Requirement: PromptHub must not advertise unverified QwenWork depth capabilities
+### Requirement: AgentsHub must not advertise unverified QwenWork depth capabilities
 
-PromptHub must record QwenWork with empty placeholder depth capabilities, so
+AgentsHub must record QwenWork with empty placeholder depth capabilities, so
 provider/model, sessions, and usage are reported as `planned` and appearance as
 `unsupported`. It must not expose MCP, session, or provider/model management
 until QwenWork-specific adapters exist.

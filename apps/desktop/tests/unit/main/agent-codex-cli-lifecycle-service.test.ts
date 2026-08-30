@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { getPlatformById } from "@prompthub/shared/constants/platforms";
+import { getPlatformById } from "@agentshub/shared/constants/platforms";
 import {
   AgentCliLifecycleService,
   type AgentCliLifecycleDependencies,

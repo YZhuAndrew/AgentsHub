@@ -8,11 +8,11 @@ import {
 } from "lucide-react";
 import type { TFunction } from "i18next";
 
-import type { SkillPlatform } from "@prompthub/shared/constants/platforms";
+import type { SkillPlatform } from "@agentshub/shared/constants/platforms";
 import type {
   Skill,
   SkillPlatformInstallStatusMap,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 import { isLinkedLocalSkill } from "../../services/skill-source-resolver";
 import { getSkillSourceMeta } from "./detail-utils";

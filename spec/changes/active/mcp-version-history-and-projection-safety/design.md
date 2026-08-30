@@ -8,8 +8,8 @@ The change separates four concepts that currently overlap:
 
 | Concept                   | Owner                         | Durable             | Meaning                                          |
 | ------------------------- | ----------------------------- | ------------------- | ------------------------------------------------ |
-| My MCP current record     | PromptHub `data/mcp`          | Yes                 | Current normalized server definition             |
-| My MCP version            | PromptHub `data/mcp/versions` | Yes                 | Immutable history of one server definition       |
+| My MCP current record     | AgentsHub `data/mcp`          | Yes                 | Current normalized server definition             |
+| My MCP version            | AgentsHub `data/mcp/versions` | Yes                 | Immutable history of one server definition       |
 | Agent/project target file | Agent or project              | Yes                 | Native projection plus unrelated native settings |
 | Write recovery state      | Core mutation coordinator     | No after completion | Temporary atomic-write and reconciliation state  |
 
@@ -139,7 +139,7 @@ The user can choose:
 - Keep current My MCP version and overwrite only the target entry.
 - Cancel and leave both sides untouched.
 
-The diff and import operate on the selected MCP entry only. PromptHub never
+The diff and import operate on the selected MCP entry only. AgentsHub never
 copies unrelated Agent configuration keys into My MCP history.
 
 ## `DES-MCPVER-006`: Legacy Cleanup
@@ -148,13 +148,13 @@ Legacy cleanup is a separate maintenance workflow, not migration into version
 history.
 
 - Discovery visits only built-in MCP target files, registered project MCP
-  targets, and explicit custom targets already known to PromptHub.
-- It matches the exact PromptHub legacy suffix and accepts regular files only.
+  targets, and explicit custom targets already known to AgentsHub.
+- It matches the exact AgentsHub legacy suffix and accepts regular files only.
 - Preview records path, target path, size, mtime, and a content digest; content
   is not rendered unless explicitly opened through the existing secret-safe
   config viewer.
 - Confirmation revalidates realpath, file type, size, mtime, and digest before
-  moving a candidate to the platform trash or PromptHub's approved recovery
+  moving a candidate to the platform trash or AgentsHub's approved recovery
   boundary.
 - No recursive home-directory scan, unbounded concurrency, network call, or
   automatic deletion is allowed.
@@ -239,7 +239,7 @@ desktop interaction or Playwright evidence, not only component callbacks.
 - Current design conflict: archived MCP management requires adjacent pre-write
   backups. The clarified product decision rejects that rule.
 - Source of truth after implementation: My MCP current record plus formal My MCP
-  versions under PromptHub data; Agent files remain derived external state.
+  versions under AgentsHub data; Agent files remain derived external state.
 - Compatibility decision: retain and deprecate `backupPath`, omit it from new
   results, remove only in a later breaking change.
 - Unresolved `[待确认]`: none for the design boundary. Implementation may expose

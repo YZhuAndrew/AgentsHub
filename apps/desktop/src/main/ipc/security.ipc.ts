@@ -1,6 +1,6 @@
 import { ipcMain } from 'electron';
 import Database from '../database/sqlite';
-import { IPC_CHANNELS } from '@prompthub/shared/constants/ipc-channels';
+import { IPC_CHANNELS } from '@agentshub/shared/constants/ipc-channels';
 import {
   changeMasterPassword,
   hasMasterPasswordConfigured,

@@ -4,22 +4,22 @@
 
 ### Requirement FR-001: Sync Missing Rule Categories
 
-PromptHub MUST expose project-adapted entries for the missing `spec-init` rule categories that are already relevant to this repository.
+AgentsHub MUST expose project-adapted entries for the missing `spec-init` rule categories that are already relevant to this repository.
 
 #### Scenario: Contributor looks for bug-fix rules
 
 - Given a contributor starts from `spec/rules/README.md`
 - When they need bug-fix discipline, clarification rules, coding standards, or issue management
-- Then the index links to PromptHub-owned rule files under `spec/rules/`
+- Then the index links to AgentsHub-owned rule files under `spec/rules/`
 
-### Requirement FR-002: Preserve PromptHub Routing
+### Requirement FR-002: Preserve AgentsHub Routing
 
-PromptHub MUST adapt generic `spec-init` paths to the existing `spec/*` topology instead of introducing duplicate internal `docs/*` truth sources.
+AgentsHub MUST adapt generic `spec-init` paths to the existing `spec/*` topology instead of introducing duplicate internal `docs/*` truth sources.
 
 #### Scenario: Agent syncs rules from spec-init
 
 - Given a generic rule template references `docs/rules/*` or `docs/issues/*`
-- When it is applied to PromptHub
+- When it is applied to AgentsHub
 - Then the route is rewritten to the corresponding `spec/rules/*`, `spec/issues/*`, `spec/knowledge/*`, or `spec/workflow/*` path
 
 ### Requirement FR-003: Avoid Historical Backfill Noise
@@ -34,7 +34,7 @@ This change MUST NOT mass-rewrite historical active changes, add synthetic numbe
 
 ### Requirement FR-004: Define Folder Naming And Numbering Rules
 
-PromptHub MUST distinguish ordered workflow folders, semantic change keys, archive date prefixes, and in-file traceability IDs.
+AgentsHub MUST distinguish ordered workflow folders, semantic change keys, archive date prefixes, and in-file traceability IDs.
 
 #### Scenario: Contributor creates a new active change
 
@@ -44,7 +44,7 @@ PromptHub MUST distinguish ordered workflow folders, semantic change keys, archi
 
 ### Requirement FR-005: Keep Active Changes Current
 
-PromptHub MUST keep `spec/changes/active/` limited to changes that are still being worked, blocked, under review, or currently dirty in the working tree.
+AgentsHub MUST keep `spec/changes/active/` limited to changes that are still being worked, blocked, under review, or currently dirty in the working tree.
 
 #### Scenario: Historical change is completed
 
@@ -60,7 +60,7 @@ PromptHub MUST keep `spec/changes/active/` limited to changes that are still bei
 
 ### Requirement FR-006: Group Archive By Year And Month
 
-PromptHub MUST keep archived change folders under year/month directories instead of flat date-prefixed folders at the archive root.
+AgentsHub MUST keep archived change folders under year/month directories instead of flat date-prefixed folders at the archive root.
 
 #### Scenario: Contributor browses archived changes
 

@@ -12,8 +12,8 @@ import type {
   McpHealthCheckResult,
   McpServerConfig,
   McpTargetStatusEntry,
-} from "@prompthub/shared/types/mcp";
-import type { McpTargetPreset } from "@prompthub/core";
+} from "@agentshub/shared/types/mcp";
+import type { McpTargetPreset } from "@agentshub/core";
 import { PlatformIcon } from "../ui/PlatformIcon";
 import { getDistributedPresets } from "./mcp-form-utils";
 

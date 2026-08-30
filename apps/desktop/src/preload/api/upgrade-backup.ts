@@ -1,10 +1,10 @@
 import { ipcRenderer } from "electron";
-import { IPC_CHANNELS } from "@prompthub/shared/constants/ipc-channels";
+import { IPC_CHANNELS } from "@agentshub/shared/constants/ipc-channels";
 import type {
   UpgradeBackupCreateResult,
   UpgradeBackupEntry,
   UpgradeBackupRestoreResult,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 export const upgradeBackupApi = {
   list: (): Promise<UpgradeBackupEntry[]> =>

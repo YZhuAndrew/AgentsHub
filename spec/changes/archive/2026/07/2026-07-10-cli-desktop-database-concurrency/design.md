@@ -12,7 +12,7 @@ could remove a live Desktop transaction lock to admit a second writer.
 ## Decisions
 
 - `DES-DBCON-001`: `packages/db` owns a sibling `${dbPath}.clients` lease
-  directory. Each initialized PromptHub process registers its PID before lock
+  directory. Each initialized AgentsHub process registers its PID before lock
   recovery and removes the lease on close or normal process exit.
 - `DES-DBCON-002`: lock recovery preserves the lock when another registered PID
   is alive. Dead and malformed leases are pruned; an orphan lock is removed only
@@ -37,7 +37,7 @@ could remove a live Desktop transaction lock to admit a second writer.
 
 - WAL was not enabled as the primary fix. The current `node-sqlite3-wasm` VFS
   coordinates writes through an exclusive directory lock and does not provide
-  the native shared-memory locking contract that PromptHub could safely assume
+  the native shared-memory locking contract that AgentsHub could safely assume
   for multi-process WAL behavior.
 - Continuous `fs.watch` refresh was not added. Focus/visibility refresh covers
   the user-visible return path without platform-specific duplicate events,
@@ -49,7 +49,7 @@ could remove a live Desktop transaction lock to admit a second writer.
   prunes the dead lease, and may remove the orphan lock.
 - A PID reused by an unrelated live process causes a conservative busy failure,
   not unsafe lock deletion.
-- An ownerless lock from a pre-lease PromptHub version is preserved rather than
+- An ownerless lock from a pre-lease AgentsHub version is preserved rather than
   guessed stale; closing the older process or restarting on a clean lock resolves
   the mixed-version transition without admitting concurrent writers.
 - Lease cleanup failure does not hide database close errors and is retried by a

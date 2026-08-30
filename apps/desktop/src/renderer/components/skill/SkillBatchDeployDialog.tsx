@@ -9,8 +9,8 @@ import {
   SquareIcon,
   XIcon,
 } from "lucide-react";
-import type { Skill } from "@prompthub/shared/types";
-import type { SkillPlatform } from "@prompthub/shared/constants/platforms";
+import type { Skill } from "@agentshub/shared/types";
+import type { SkillPlatform } from "@agentshub/shared/constants/platforms";
 import { useToast } from "../ui/Toast";
 import { PlatformIcon } from "../ui/PlatformIcon";
 import { useSettingsStore } from "../../stores/settings.store";

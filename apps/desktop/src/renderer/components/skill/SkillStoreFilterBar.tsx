@@ -1,7 +1,7 @@
 import type { FormEvent, ReactNode } from "react";
 import type { TFunction } from "i18next";
 import { SearchIcon, XIcon } from "lucide-react";
-import type { SkillCategory, SkillStoreSource } from "@prompthub/shared/types";
+import type { SkillCategory, SkillStoreSource } from "@agentshub/shared/types";
 import {
   SKILLS_SH_FILTERS,
   normalizeSkillsShFilterKey,
@@ -134,7 +134,7 @@ function SkillsShFilters(props: SkillStoreFilterBarProps) {
           active={
             normalizeSkillsShFilterKey(String(props.category)) === filter.key
           }
-          label={filter.label}
+          label={props.t(filter.labelKey)}
           onClick={() =>
             props.onCategoryChange(filter.key as SkillCategory | "all")
           }

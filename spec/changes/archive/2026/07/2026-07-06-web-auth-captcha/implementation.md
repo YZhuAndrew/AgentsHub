@@ -25,69 +25,69 @@
 
 ## Verification
 
-- `pnpm --filter @prompthub/web exec vitest run src/client/pages/Login.test.tsx src/client/pages/Setup.test.tsx src/client/api/auth.test.ts src/client/contexts/AuthContext.test.tsx src/routes/auth.test.ts`
+- `pnpm --filter @agentshub/web exec vitest run src/client/pages/Login.test.tsx src/client/pages/Setup.test.tsx src/client/api/auth.test.ts src/client/contexts/AuthContext.test.tsx src/routes/auth.test.ts`
   - 结果：通过（38/38）
 - `pnpm lint:web`
   - 结果：通过
-- `pnpm --filter @prompthub/web typecheck`
+- `pnpm --filter @agentshub/web typecheck`
   - 结果：通过
-- `pnpm --filter @prompthub/web exec vitest run src/routes/auth.test.ts`
+- `pnpm --filter @agentshub/web exec vitest run src/routes/auth.test.ts`
   - 结果：通过（16/16）
-- `pnpm --filter @prompthub/web exec vitest run src/build.test.ts`
+- `pnpm --filter @agentshub/web exec vitest run src/build.test.ts`
   - 结果：通过（1/1）
-- `pnpm --filter @prompthub/web build`
+- `pnpm --filter @agentshub/web build`
   - 结果：通过
-- `pnpm --filter @prompthub/web lint`
+- `pnpm --filter @agentshub/web lint`
   - 结果：通过
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/services/self-hosted-auth.test.ts tests/unit/services/self-hosted-sync.test.ts`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/services/self-hosted-auth.test.ts tests/unit/services/self-hosted-sync.test.ts`
   - 结果：通过（17/17）
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/services/database-backup.test.ts`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/services/database-backup.test.ts`
   - 结果：通过（19/19）
-- `pnpm --filter @prompthub/web exec vitest run src/routes/auth.test.ts`
+- `pnpm --filter @agentshub/web exec vitest run src/routes/auth.test.ts`
   - 结果：通过（17/17）
-- `pnpm --filter @prompthub/web exec vitest run src/client/desktop/install-bridge.test.ts src/routes/auth.test.ts`
+- `pnpm --filter @agentshub/web exec vitest run src/client/desktop/install-bridge.test.ts src/routes/auth.test.ts`
   - 结果：通过（20/20）
-- `pnpm --filter @prompthub/web-cloudflare test -- tests/worker.test.ts tests/auth.test.ts`
+- `pnpm --filter @agentshub/web-cloudflare test -- tests/worker.test.ts tests/auth.test.ts`
   - 结果：通过（3/3）
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop typecheck`
   - 结果：通过
-- `pnpm --filter @prompthub/desktop lint`
+- `pnpm --filter @agentshub/desktop lint`
   - 结果：通过
-- `pnpm --filter @prompthub/web typecheck`
+- `pnpm --filter @agentshub/web typecheck`
   - 结果：通过
-- `pnpm --filter @prompthub/web lint`
+- `pnpm --filter @agentshub/web lint`
   - 结果：通过
-- `pnpm --filter @prompthub/web-cloudflare typecheck`
+- `pnpm --filter @agentshub/web-cloudflare typecheck`
   - 结果：通过
-- `pnpm --filter @prompthub/web-cloudflare lint`
+- `pnpm --filter @agentshub/web-cloudflare lint`
   - 结果：通过
-- `pnpm --filter @prompthub/web test -- --run src/client/contexts/AuthContext.test.tsx -t "unsafe image data"`
+- `pnpm --filter @agentshub/web test -- --run src/client/contexts/AuthContext.test.tsx -t "unsafe image data"`
   - 结果：先失败后通过
-- `pnpm --filter @prompthub/web test -- --run src/client/contexts/AuthContext.test.tsx`
+- `pnpm --filter @agentshub/web test -- --run src/client/contexts/AuthContext.test.tsx`
   - 结果：通过（9/9）
-- `pnpm --filter @prompthub/web test -- --run src/client/contexts/AuthContext.test.tsx src/client/pages/Login.test.tsx src/client/pages/Setup.test.tsx`
+- `pnpm --filter @agentshub/web test -- --run src/client/contexts/AuthContext.test.tsx src/client/pages/Login.test.tsx src/client/pages/Setup.test.tsx`
   - 结果：通过（18/18）
-- `pnpm --filter @prompthub/web typecheck`
+- `pnpm --filter @agentshub/web typecheck`
   - 结果：通过
-- `pnpm --filter @prompthub/web lint`
+- `pnpm --filter @agentshub/web lint`
   - 结果：通过
 - `git diff --check -- apps/web/src/client/contexts/AuthContext.tsx apps/web/src/client/contexts/AuthContext.test.tsx spec/changes/archive/2026/07/2026-07-06-web-auth-captcha spec/issues/active/quality.md`
   - 结果：通过
-- `pnpm --filter @prompthub/web test -- --run src/client/pages/Login.test.tsx -t "captcha loading fails"`
+- `pnpm --filter @agentshub/web test -- --run src/client/pages/Login.test.tsx -t "captcha loading fails"`
   - 结果：先失败后通过
-- `pnpm --filter @prompthub/web test -- --run src/client/pages/Setup.test.tsx -t "captcha loading fails"`
+- `pnpm --filter @agentshub/web test -- --run src/client/pages/Setup.test.tsx -t "captcha loading fails"`
   - 结果：先失败后通过
-- `pnpm --filter @prompthub/web test -- --run src/client/pages/Login.test.tsx src/client/pages/Setup.test.tsx`
+- `pnpm --filter @agentshub/web test -- --run src/client/pages/Login.test.tsx src/client/pages/Setup.test.tsx`
   - 结果：通过（11/11）
-- `pnpm --filter @prompthub/web test -- --run src/client/pages/Login.test.tsx -t "duplicate submits"`
+- `pnpm --filter @agentshub/web test -- --run src/client/pages/Login.test.tsx -t "duplicate submits"`
   - 结果：先失败后通过
-- `pnpm --filter @prompthub/web test -- --run src/client/pages/Setup.test.tsx -t "duplicate submits"`
+- `pnpm --filter @agentshub/web test -- --run src/client/pages/Setup.test.tsx -t "duplicate submits"`
   - 结果：先失败后通过
-- `pnpm --filter @prompthub/web test -- --run src/client/contexts/AuthContext.test.tsx src/client/pages/Login.test.tsx src/client/pages/Setup.test.tsx`
+- `pnpm --filter @agentshub/web test -- --run src/client/contexts/AuthContext.test.tsx src/client/pages/Login.test.tsx src/client/pages/Setup.test.tsx`
   - 结果：通过（22/22）
 
 ## Notes
 
-- 额外执行了 `pnpm --filter @prompthub/web exec vitest run src/routes/import-export.test.ts` 以抽查受当前脏工作树影响的其它 Web 路由测试。
+- 额外执行了 `pnpm --filter @agentshub/web exec vitest run src/routes/import-export.test.ts` 以抽查受当前脏工作树影响的其它 Web 路由测试。
 - 该测试当前失败，表现为 `GET /api/export` 返回 `400`、import summary 中 `settingsUpdated` 为 `false`、invalid import 返回 `400` 而非 `422`。
 - 这些失败点位于现有的 import/export 与 sync 契约改动范围内，不是本次验证码链路新增逻辑引入的回归；本次变更未修改 `apps/web/src/routes/import-export.ts` 的运行时行为。

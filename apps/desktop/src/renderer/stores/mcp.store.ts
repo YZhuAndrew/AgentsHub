@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import type { McpTargetPreset } from "@prompthub/core";
+import type { McpTargetPreset } from "@agentshub/core";
 import type {
   McpCreateFromSourceRequest,
   McpCreateFromSourceResult,
@@ -22,11 +22,11 @@ import type {
   McpTargetSyncCheck,
   McpTargetSyncOptions,
   McpTargetStatusEntry,
-} from "@prompthub/shared/types/mcp";
+} from "@agentshub/shared/types/mcp";
 import {
   BUILTIN_MCP_MARKET_SOURCES,
   MCP_OFFICIAL_MARKET_SOURCE_ID,
-} from "@prompthub/shared/constants/mcp-market";
+} from "@agentshub/shared/constants/mcp-market";
 import {
   loadMcpRemoteStore,
   type McpRemoteStoreResult,

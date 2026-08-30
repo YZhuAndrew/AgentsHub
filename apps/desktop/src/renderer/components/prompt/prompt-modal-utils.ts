@@ -4,7 +4,7 @@ import type {
   PromptSummary,
   PromptType,
   UpdatePromptDTO,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 export interface PromptFormData {
   title: string;

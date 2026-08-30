@@ -3,7 +3,7 @@ import type {
   AIProviderConfig,
 } from "../../stores/settings.store";
 import type { ChatImageAttachment } from "../../services/ai";
-import type { Prompt } from "@prompthub/shared/types";
+import type { Prompt } from "@agentshub/shared/types";
 
 export interface AiTestModalProps {
   isOpen: boolean;

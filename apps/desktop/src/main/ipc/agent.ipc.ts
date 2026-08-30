@@ -1,7 +1,7 @@
 import path from "node:path";
 import { access } from "node:fs/promises";
 import { app, ipcMain, safeStorage, shell } from "electron";
-import { IPC_CHANNELS } from "@prompthub/shared/constants/ipc-channels";
+import { IPC_CHANNELS } from "@agentshub/shared/constants/ipc-channels";
 import type {
   AgentPiCustomModelInput,
   AgentPiCustomModelUpdateInput,
@@ -9,7 +9,7 @@ import type {
   AgentPiCustomProviderUpdateInput,
   AgentUsageQueryOptions,
   AgentUsageQuota,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { SkillInstaller } from "../services/skill-installer";
 import {
   getAgentConfigContext,

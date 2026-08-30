@@ -1,7 +1,7 @@
 import { useMemo, type ReactNode } from "react";
 import { Clock3Icon, SendIcon, ServerIcon, StarIcon } from "lucide-react";
-import { MCP_OFFICIAL_MARKET_SOURCE_ID } from "@prompthub/shared/constants/mcp-market";
-import type { McpServerConfig } from "@prompthub/shared/types/mcp";
+import { MCP_OFFICIAL_MARKET_SOURCE_ID } from "@agentshub/shared/constants/mcp-market";
+import type { McpServerConfig } from "@agentshub/shared/types/mcp";
 import type { SelectOption } from "../ui/Select";
 import type { McpLibraryFilterOption } from "./McpLibraryWorkspace";
 import type { McpManagerBindings } from "./useMcpManagerBindings";

@@ -46,7 +46,7 @@ export interface DataPathChangePreview {
   error?: string;
   targetPath?: string;
   exists?: boolean;
-  hasPromptHubData?: boolean;
+  hasAgentsHubData?: boolean;
   isCurrentPath?: boolean;
   markers?: Array<{ name: string }>;
   targetSummary?: {

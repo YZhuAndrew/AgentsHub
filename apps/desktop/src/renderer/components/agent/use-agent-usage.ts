@@ -6,7 +6,7 @@ import type {
   AgentQuotaValue,
   AgentUsageMetric,
   AgentUsageQuota,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { MAX_AGENT_USAGE_METRICS } from "./agent-usage-presentation";
 
 export interface AgentUsageState {

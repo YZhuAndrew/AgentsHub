@@ -6,7 +6,7 @@ import type {
   Folder,
   OutputFormatItem,
   PromptRelation,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 import {
   PROMPT_CANONICAL_GRAPH_KIND,

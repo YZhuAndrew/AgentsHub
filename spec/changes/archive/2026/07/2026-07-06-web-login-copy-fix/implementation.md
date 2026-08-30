@@ -8,5 +8,5 @@
 
 ## Verification
 
-- `pnpm --filter @prompthub/web exec vitest run src/client/pages/Login.test.tsx src/client/pages/Setup.test.tsx src/client/App.test.tsx`
+- `pnpm --filter @agentshub/web exec vitest run src/client/pages/Login.test.tsx src/client/pages/Setup.test.tsx src/client/App.test.tsx`
 - `pnpm lint:web`

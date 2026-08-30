@@ -46,7 +46,7 @@ accepted the scoped verification limits as recorded follow-up harness debt.
 - Direct local Vitest `apps/cli/tests/agent.test.ts` — 7 tests passed, including redaction, unchanged source content, disabled inclusion, missing files, traversal, excluded paths, symlink rejection, invalid roots/files, unsupported writes, and table/JSON output.
 - Direct local Vitest CLI suite — 14 files / 123 tests passed.
 - Direct local Vitest Core suite — 14 files / 122 tests passed.
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/renderer/agent-root-paths.test.ts` — 16 tests passed.
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/renderer/agent-root-paths.test.ts` — 16 tests passed.
 - Core and CLI typechecks passed for this extension.
 - The CLI Vite build passed; the built `out/prompthub.cjs agent --help` entry was executed and showed both native configuration commands.
 - Desktop ESLint passed with zero warnings.

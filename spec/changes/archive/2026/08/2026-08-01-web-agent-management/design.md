@@ -10,7 +10,7 @@ The user approved synchronization after the ownership choices were presented. Th
 
 ### Option A — Manage The Self-Hosted Server Host
 
-Agent roots and native state refer to the operating-system account running the PromptHub Web server. This most closely resembles Desktop and can reuse core filesystem adapters, but server-host state is machine-wide while settings are currently per-user. The design must define admin-only or single-user authority, user-scoped Provider records, secret custody, audit logging, filesystem allowlists, and disabled process-launch/update operations unless separately approved.
+Agent roots and native state refer to the operating-system account running the AgentsHub Web server. This most closely resembles Desktop and can reuse core filesystem adapters, but server-host state is machine-wide while settings are currently per-user. The design must define admin-only or single-user authority, user-scoped Provider records, secret custody, audit logging, filesystem allowlists, and disabled process-launch/update operations unless separately approved.
 
 ### Option B — Manage A Connected Desktop Device
 

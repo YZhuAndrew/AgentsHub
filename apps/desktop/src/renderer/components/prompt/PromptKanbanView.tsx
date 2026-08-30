@@ -1,6 +1,6 @@
 import { useState, useCallback, memo, useEffect, useMemo, useRef, useId } from 'react';
 import { useTranslation } from 'react-i18next';
-import { PromptSummary } from '@prompthub/shared/types';
+import { PromptSummary } from '@agentshub/shared/types';
 import {
   XIcon,
   StarIcon,
@@ -317,15 +317,26 @@ export function PromptKanbanView({
   const uncategorizedLabel = t('folder.uncategorized', '未分类');
 
   // Prefetch full content for the kanban cards so the previews render.
-  // Only loads ids not already cached; repeat visits hit the cache.
-  // 预取看板卡片完整内容供预览渲染，缓存命中后不再发 IPC。
+  // Only loads ids not already cached; repeat visits hit the cache. A detail
+  // lookup that resolves without populating the cache (e.g. a prompt deleted
+  // mid-flight) is remembered per mount so parent re-renders with rebuilt
+  // `prompts` identities cannot turn into a repeating getPromptDetail IPC
+  // loop.
+  // 预取看板卡片完整内容供预览渲染，缓存命中后不再发 IPC。查询结果未进缓存
+  // 的 id（如 prompt 已被删除）在本次挂载内记录，避免父组件以新建数组身份
+  // 重渲染时反复发起 getPromptDetail IPC。
+  const requestedDetailIdsRef = useRef<Set<string>>(new Set());
   const promptDetailCache = usePromptStore((state) => state.promptDetailCache);
   const getPromptDetail = usePromptStore((state) => state.getPromptDetail);
   useEffect(() => {
     const missing = prompts
       .map((prompt) => prompt.id)
-      .filter((id) => !promptDetailCache[id]);
+      .filter(
+        (id) =>
+          !promptDetailCache[id] && !requestedDetailIdsRef.current.has(id),
+      );
     if (missing.length === 0) return;
+    for (const id of missing) requestedDetailIdsRef.current.add(id);
     void Promise.all(missing.map((id) => getPromptDetail(id)));
   }, [prompts, getPromptDetail, promptDetailCache]);
 

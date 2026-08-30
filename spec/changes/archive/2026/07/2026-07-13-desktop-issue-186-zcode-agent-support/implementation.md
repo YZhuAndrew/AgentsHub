@@ -7,7 +7,7 @@ Complete locally; GitHub issue #186 remains open pending a release.
 ## Source of Truth
 
 - Agent platform metadata: `packages/shared/constants/platforms.ts`
-- MCP library and target files: normalized PromptHub MCP library plus the
+- MCP library and target files: normalized AgentsHub MCP library plus the
   target JSON file selected by each preset
 - Rules index: `packages/shared/constants/rules.ts` and managed Rules files
 - External evidence: ZCODE documentation for Skills, Agents, MCP, and Plugin
@@ -31,16 +31,16 @@ Complete locally; GitHub issue #186 remains open pending a release.
 
 - TDD red run reproduced the missing-platform, flat-MCP-shape, missing-preset,
   and disabled-import failures before implementation.
-- `pnpm --filter @prompthub/shared typecheck`
-- `pnpm --filter @prompthub/core exec tsc --noEmit`
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/shared typecheck`
+- `pnpm --filter @agentshub/core exec tsc --noEmit`
+- `pnpm --filter @agentshub/desktop typecheck`
 - `pnpm --filter @prompthub/cli typecheck`
 - Focused Desktop Vitest: 10 files, 106 tests passed (including Rules,
   platform, MCP, import, and icon coverage).
-- `pnpm --filter @prompthub/core test`: 2 files, 16 tests passed.
+- `pnpm --filter @agentshub/core test`: 2 files, 16 tests passed.
 - `pnpm --filter @prompthub/cli test -- --run`: 9 files, 86 tests passed.
 - Focused Desktop ESLint passed with `--max-warnings 0`.
-- `pnpm --filter @prompthub/desktop build`
+- `pnpm --filter @agentshub/desktop build`
 - `git diff --check` passed for the change files.
 
 ## Known Boundary

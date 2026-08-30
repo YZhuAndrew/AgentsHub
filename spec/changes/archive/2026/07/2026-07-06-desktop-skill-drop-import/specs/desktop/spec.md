@@ -10,10 +10,10 @@ Desktop users MUST be able to drag a skill folder or supported markdown file int
 
 - Given the desktop user is viewing the skills screen
 - When they drop a folder that contains an importable skill
-- Then PromptHub scans that path and opens the existing skill scan preview flow
+- Then AgentsHub scans that path and opens the existing skill scan preview flow
 
 #### Scenario: Drop SKILL.md on the skills screen
 
 - Given the desktop user is viewing the skills screen
 - When they drop a `SKILL.md` or `README.md` file
-- Then PromptHub scans the parent directory and opens the existing skill scan preview flow when an importable skill is found
+- Then AgentsHub scans the parent directory and opens the existing skill scan preview flow when an importable skill is found

@@ -67,7 +67,7 @@ jobs:
                 repo: context.repo.repo,
                 name: versionLabel,
                 color: "5319e7",
-                description: "Issues reported against a specific PromptHub version",
+                description: "Issues reported against a specific AgentsHub version",
               });
             }
 

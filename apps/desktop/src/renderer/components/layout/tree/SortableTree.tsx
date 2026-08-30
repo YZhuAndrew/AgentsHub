@@ -27,7 +27,7 @@ import {
 
 import { SortableTreeItem } from './SortableTreeItem';
 import { getFlattenedTree, getProjection, removeChildrenOf, indentationWidth, FlattenedItem } from './utilities';
-import type { Folder } from '@prompthub/shared/types';
+import type { Folder } from '@agentshub/shared/types';
 
 const dropAnimationConfig: DropAnimation = {
   sideEffects: defaultDropAnimationSideEffects({

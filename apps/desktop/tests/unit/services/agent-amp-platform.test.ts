@@ -10,18 +10,18 @@ import {
   CoreMcpLibraryService,
   getMcpTargetPresets,
   resetRuntimePaths,
-} from "@prompthub/core";
-import { getAgentPlatformCapabilityInventory } from "@prompthub/shared/constants/agent-platform-capabilities";
+} from "@agentshub/core";
+import { getAgentPlatformCapabilityInventory } from "@agentshub/shared/constants/agent-platform-capabilities";
 import {
   getPlatformById,
   getPlatformRootTemplate,
-} from "@prompthub/shared/constants/platforms";
-import type { McpTargetKind } from "@prompthub/shared/types/mcp";
+} from "@agentshub/shared/constants/platforms";
+import type { McpTargetKind } from "@agentshub/shared/types/mcp";
 import {
   getMcpJsonServerEntries,
   getMcpServersJsonKey,
   setMcpJsonServerEntries,
-} from "@prompthub/shared/utils/mcp-config";
+} from "@agentshub/shared/utils/mcp-config";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { deriveProjectMcpTargetPresets } from "../../../src/renderer/services/mcp-target-presets";

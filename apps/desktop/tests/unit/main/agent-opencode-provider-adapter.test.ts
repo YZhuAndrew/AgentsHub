@@ -12,7 +12,7 @@ import type {
   AgentProviderAdapterContext,
   AgentProviderModelMapping,
   AgentProviderProfile,
-} from "@prompthub/shared";
+} from "@agentshub/shared";
 import {
   createAgentOpenCodeProviderAdapter,
   resolveOpenCodeAuthPath,

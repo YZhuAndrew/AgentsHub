@@ -26,7 +26,7 @@
 - 初始化不得无条件删除 `node-sqlite3-wasm` 使用的 `${dbPath}.lock` 目录。
 - adapter 的 `run`、`get`、`all` 每次完成后必须 finalize 底层 WASM statement；
   可复用 statement wrapper 在下一次调用时重新 prepare，不能让已完成操作长期持锁。
-- 当其它已登记 PromptHub 进程仍存活时，必须保留锁并由 SQLite 等待或返回 busy。
+- 当其它已登记 AgentsHub 进程仍存活时，必须保留锁并由 SQLite 等待或返回 busy。
 - 当锁没有可验证的租约来源时，共享数据库调用方必须默认保守保留，避免在
   新旧版本并行时放行第二个 writer。只有已经通过外部单实例机制确认进程互斥的
   host，才可显式启用未登记 legacy lock 恢复。
@@ -89,7 +89,7 @@
 
 ### 7. Task-Owned Databases And External Stores
 
-- PromptHub 自有临时 SQLite 必须使用 `packages/db` 的有界 label + full UUID
+- AgentsHub 自有临时 SQLite 必须使用 `packages/db` 的有界 label + full UUID
   sibling 路径；不得把任意目标 basename、PID 和另一组 UUID 逐层重复到临时库路径。
 - 自动启动与用户选择数据库恢复所创建的 canonical checkpoint 祖先目录必须使用同一
   固定有界 UUID 形式；恢复场景不得额外叠加操作名或 PID 消耗 SQLite 路径预算。

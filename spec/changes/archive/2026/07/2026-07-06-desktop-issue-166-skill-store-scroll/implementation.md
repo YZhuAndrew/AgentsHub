@@ -15,9 +15,9 @@ Implemented.
 
 ## Verification
 
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/sidebar.test.tsx` passed after the fix: 27 tests passed.
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-store-custom-sources.test.tsx` passed after the duplicate empty-state fix: 8 tests passed.
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/sidebar.test.tsx` passed after the fix: 27 tests passed.
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-store-custom-sources.test.tsx` passed after the duplicate empty-state fix: 8 tests passed.
 - `git diff --check -- apps/desktop/src/renderer/components/layout/Sidebar.tsx apps/desktop/tests/unit/components/sidebar.test.tsx spec/changes/archive/2026/07/2026-07-06-desktop-issue-166-skill-store-scroll` passed.
 - File size guard checked: `Sidebar.tsx` remains below the 2,000-line source-file limit at 1,998 lines.
 - Existing test-suite warning remains: one legacy React `act(...)` warning in the classic sidebar layout test; it did not fail the suite and was not introduced by this regression test.
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-store-remote.test.tsx` was also checked and currently has an unrelated existing pagination expectation failure: the test still searches for `Load more`, while the rendered UI exposes page navigation (`Previous page` / `Next page`).
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-store-remote.test.tsx` was also checked and currently has an unrelated existing pagination expectation failure: the test still searches for `Load more`, while the rendered UI exposes page navigation (`Previous page` / `Next page`).

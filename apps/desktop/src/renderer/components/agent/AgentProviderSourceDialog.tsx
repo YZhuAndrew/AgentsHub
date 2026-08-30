@@ -10,7 +10,7 @@ import { useTranslation } from "react-i18next";
 import type {
   AgentProviderSourceCandidate,
   ImportAgentProviderSourceRequest,
-} from "@prompthub/shared";
+} from "@agentshub/shared";
 import { Button, Modal, Select, getCategoryIcon } from "../ui";
 import {
   getModelCategory,

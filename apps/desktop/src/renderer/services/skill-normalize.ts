@@ -1,8 +1,8 @@
-import type { Skill } from "@prompthub/shared/types";
+import type { Skill } from "@agentshub/shared/types";
 import {
   LEGACY_STABLE_TEXT_FINGERPRINT_ALGORITHM,
   SKILL_PACKAGE_FINGERPRINT_ALGORITHM,
-} from "@prompthub/shared/utils/skill-source-update";
+} from "@agentshub/shared/utils/skill-source-update";
 
 const SKILL_CATEGORIES = new Set<NonNullable<Skill["category"]>>([
   "general",

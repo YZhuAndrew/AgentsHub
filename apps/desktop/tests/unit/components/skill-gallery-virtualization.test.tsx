@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import type { TFunction } from "i18next";
 
-import type { Skill } from "@prompthub/shared/types";
+import type { Skill } from "@agentshub/shared/types";
 import { render, screen } from "@testing-library/react";
 
 import { SkillManagerLibraryContent } from "../../../src/renderer/components/skill/SkillManagerLibraryContent";

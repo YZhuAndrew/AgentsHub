@@ -27,7 +27,7 @@ import type {
   Prompt,
   PromptRelation,
   PromptSummary,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import {
   useEffect,
   useMemo,

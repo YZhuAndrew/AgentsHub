@@ -6,8 +6,8 @@ import type {
   McpServerConfig,
   McpTargetBinding,
   McpTargetEntryDigest,
-} from "@prompthub/shared/types/mcp";
-import { isMcpTargetKind, MCP_TARGET_KINDS } from "@prompthub/shared/types/mcp";
+} from "@agentshub/shared/types/mcp";
+import { isMcpTargetKind, MCP_TARGET_KINDS } from "@agentshub/shared/types/mcp";
 
 import {
   readResourceBundle,

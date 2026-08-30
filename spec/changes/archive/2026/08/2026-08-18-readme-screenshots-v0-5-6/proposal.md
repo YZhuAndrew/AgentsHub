@@ -20,7 +20,7 @@ screenshots that match the shipped product.
 
 In scope:
 
-- A repeatable Playwright script that boots PromptHub against a rich seed and
+- A repeatable Playwright script that boots AgentsHub against a rich seed and
   captures PNGs for the documented surfaces above plus refreshed versions of:
   - Main two-column home (`docs/imgs/1-index.png`)
   - Skill store (`docs/imgs/10-skill-store.png`)

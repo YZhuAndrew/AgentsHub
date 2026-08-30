@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { KNOWN_RULE_FILE_TEMPLATES, RULE_PLATFORM_ORDER } from "@prompthub/shared/constants/rules";
-import { getPlatformById } from "@prompthub/shared/constants/platforms";
+import { KNOWN_RULE_FILE_TEMPLATES, RULE_PLATFORM_ORDER } from "@agentshub/shared/constants/rules";
+import { getPlatformById } from "@agentshub/shared/constants/platforms";
 
 describe("Kimi Code platform support", () => {
   it("uses Kimi Code display name without CLI suffix", () => {

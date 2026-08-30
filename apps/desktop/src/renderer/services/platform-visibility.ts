@@ -1,5 +1,5 @@
-import type { SkillPlatform } from "@prompthub/shared/constants/platforms";
-import { SHARED_AGENT_SKILLS_TARGET_ID } from "@prompthub/shared/constants/skill-distribution-targets";
+import type { SkillPlatform } from "@agentshub/shared/constants/platforms";
+import { SHARED_AGENT_SKILLS_TARGET_ID } from "@agentshub/shared/constants/skill-distribution-targets";
 
 /**
  * Low-level disabled-only filter. Keeps every platform whose id is not in the

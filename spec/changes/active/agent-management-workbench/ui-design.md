@@ -29,7 +29,7 @@ The following details are illustrative and may change during implementation:
 - Example versions, providers, model names, counts, paths, warnings, and session totals.
 - Exact third-party icons when the repository has a different canonical asset.
 - Exact pane widths and spacing when screenshot verification finds a better fit at supported window sizes.
-- Example rail labels that differ from the current PromptHub navigation taxonomy.
+- Example rail labels that differ from the current AgentsHub navigation taxonomy.
 
 Production implementation must preserve the normative interaction and hierarchy even when mock data and visual details are replaced with real application state.
 
@@ -41,7 +41,7 @@ Production implementation must preserve the normative interaction and hierarchy 
   Agents affect ordering within that installed set; registry-only platforms
   remain outside the workspace until detection succeeds.
 - Dense operational information is preferred over decorative cards and oversized headings.
-- Existing PromptHub tokens, wallpaper panels, Lucide icons, typography, and interaction patterns remain authoritative.
+- Existing AgentsHub tokens, wallpaper panels, Lucide icons, typography, and interaction patterns remain authoritative.
 - Skill, MCP, Rules, and Plugin editing remains in each owning workspace; Agents provides context and orchestration.
 - Unsupported capabilities remain visible and disabled so users can understand the platform boundary.
 
@@ -60,7 +60,7 @@ Add an `Agents` item to the primary rail alongside the existing asset modules.
 The desktop workspace uses two persistent panes inside the existing application shell:
 
 ```text
-┌─────────────────────────────── PromptHub shell ───────────────────────────────┐
+┌─────────────────────────────── AgentsHub shell ───────────────────────────────┐
 │ rail │ Agent list pane │ selected Agent detail shell                         │
 │      │                 │ header                                               │
 │      │ search/filter   │ tabs                                                 │
@@ -280,7 +280,7 @@ Each asset-domain page contains:
 - Managed/external or platform-specific status where real state is available.
 - A compact inline inventory or a scoped empty state.
 - A scoped refresh action that reloads the owning store and selected Agent aggregate.
-- A domain-specific semantic accent: cyan for Skills, blue for MCP, amber for Rules, and violet for Plugins. The accent identifies the active domain without replacing standard PromptHub tokens.
+- A domain-specific semantic accent: cyan for Skills, blue for MCP, amber for Rules, and violet for Plugins. The accent identifies the active domain without replacing standard AgentsHub tokens.
 
 Skills, MCP and Plugins use one shared card anatomy derived from the accepted
 Plugins presentation: a fixed 40px identity slot, title/status row, bounded
@@ -383,7 +383,7 @@ or ellipsis rather than a misleading zero. A cached successful result remains
 visible when a refresh fails and is marked as cached.
 
 The popover follows the current light, dark or system theme and uses existing
-PromptHub tokens and platform artwork. It must remain readable at its fixed
+AgentsHub tokens and platform artwork. It must remain readable at its fixed
 size without text overlap, horizontal scrolling or detached native submenus.
 
 ## Usage Tab
@@ -733,9 +733,9 @@ inside the owning store/service boundary. A missing target renders the
 owning view's scoped empty state, while store failures render a retryable
 diagnostic and never fall back to unrelated global targets.
 
-A target Plugin card resolves its PromptHub-managed package by normalized name
+A target Plugin card resolves its AgentsHub-managed package by normalized name
 and the selected target's `distributedTargetIds`. A confirmed remove action is
-shown only when PromptHub owns that distribution. My Plugins deletion remains
+shown only when AgentsHub owns that distribution. My Plugins deletion remains
 a separate confirmed action and removes its managed package through the Plugin
 store. Externally installed packages do not receive an inferred filesystem
 delete action because their owning Agent may manage the package lifecycle.

@@ -1,14 +1,14 @@
 import fs from "node:fs";
 import path from "node:path";
 
-import { RuleDB as BaseRuleDB, type DatabaseAdapter } from "@prompthub/db";
+import { RuleDB as BaseRuleDB, type DatabaseAdapter } from "@agentshub/db";
 import type {
   RuleFileContent,
   RuleFileId,
   RuleRecord,
   RuleVersionRecord,
   RuleVersionSnapshot,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 import {
   publishCanonicalEntries,

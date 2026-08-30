@@ -8,7 +8,7 @@ import {
   readPromptCanonicalGraph,
   readRendererPersistenceMigrationMarker,
   refreshRuntimeStorageContext,
-} from "@prompthub/core";
+} from "@agentshub/core";
 
 import {
   publishCanonicalStorageAuthority,

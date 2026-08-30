@@ -2,13 +2,13 @@
 
 ## Purpose
 
-本规范定义 PromptHub 桌面端的稳定产品与工程边界。
+本规范定义 AgentsHub 桌面端的稳定产品与工程边界。
 
 ## Stable Requirements
 
 ### 1. Product Role
 
-- `apps/desktop` 是 PromptHub 的本地优先桌面应用主入口。
+- `apps/desktop` 是 AgentsHub 的本地优先桌面应用主入口。
 - 桌面端负责本地数据管理、原生 OS 集成、加密/主密码能力、数据库索引、文件系统工作区与 IPC 能力。
 
 ### 2. Process Boundary
@@ -18,7 +18,7 @@
 
 ### 2.1 Standalone CLI Boundary
 
-- 桌面应用不再把 Electron 主进程作为 CLI runtime；旧 `PromptHub ... --cli` 调用必须在
+- 桌面应用不再把 Electron 主进程作为 CLI runtime；旧 `AgentsHub ... --cli` 调用必须在
   updater、数据库初始化、workspace migration 和窗口创建之前退出，并提示安装独立 CLI。
 - CLI 设置页检测到 userData `bin/` 下旧版 Desktop wrapper 时，只能有界读取并识别该
   普通文件，不能执行它做版本探测。只有 pnpm/npm 安装独立 CLI 成功后，才可再次确认并
@@ -56,8 +56,8 @@
 
 - Agent 的 Provider & Model 页面必须复用同一套供应商 workbench 布局和 normalized model contract；平台差异只能存在于 main-process native adapter，不得为每个 Agent 复制 renderer 页面。
 - 用户侧统一使用“供应商”术语；内部 `ProviderProfile` 类型、存储和 IPC 名称仅作为兼容合同保留，不得直接成为界面文案。
-- Agent 当前原生配置是只读投影，不得提供“导入当前配置”或“转为可编辑配置”入口。供应商侧栏保留“从 PromptHub 导入”和新增供应商操作；两者必须显示图标与本地化文字，固定宽度侧栏允许纵向滚动，但列表行、内边距和 focus state 不得制造横向滚动条。
-- 从 PromptHub 导入供应商时必须复用 Model Services 的供应商图标，并按模型标识推断模型家族图标；协议选项由 main process 计算 PromptHub 上游协议与目标 Agent 可写协议的直接交集。界面必须显示并提交所选协议，main 必须重新验证；官方 OpenAI 直连优先 Responses，第三方兼容端点优先 Chat/Completions，不得通过本地代理伪装协议转换。
+- Agent 当前原生配置是只读投影，不得提供“导入当前配置”或“转为可编辑配置”入口。供应商侧栏保留“从 AgentsHub 导入”和新增供应商操作；两者必须显示图标与本地化文字，固定宽度侧栏允许纵向滚动，但列表行、内边距和 focus state 不得制造横向滚动条。
+- 从 AgentsHub 导入供应商时必须复用 Model Services 的供应商图标，并按模型标识推断模型家族图标；协议选项由 main process 计算 AgentsHub 上游协议与目标 Agent 可写协议的直接交集。界面必须显示并提交所选协议，main 必须重新验证；官方 OpenAI 直连优先 Responses，第三方兼容端点优先 Chat/Completions，不得通过本地代理伪装协议转换。
 - 当前平台级 native model adapter 覆盖 Claude Code、Codex、Gemini、Antigravity、Grok、Kimi Code、OpenCode、Pi、Oh My Pi、Qwen Code、GitHub Copilot、Kiro、OpenClaw、CoPaw、AutoClaw、QClaw、Qoder 与 Hermes。`supported` 表示完整 Provider adapter，`partial` 表示只投影原生模型字段；两者都必须明确声明 capability evidence。
 - Antigravity 的 Skills/MCP root 仍是 `~/.gemini/config`，模型设置单独解析到 `~/.gemini/antigravity-cli/settings.json`。Claw family 只用于展示分组，各成员继续使用自己的 root、文件格式和安全边界，不得继承 OpenClaw adapter。
 - native model adapter 只能向 renderer 返回 model、provider、脱敏 endpoint、可用模型与 credential status；API key、token 和独立 secret store 不得进入 IPC。写入只更新模型选择字段，并使用 2 MiB 有界读取、symlink/路径 containment 校验、私有备份、并发修改检测、原子替换、语义重读和失败回滚。
@@ -88,7 +88,7 @@
 - 桌面端编辑 Prompt 弹窗必须保留更强的已有内容上下文：`Basic Info` 中继续展示描述、Prompt 类型，以及 image Prompt 的参考媒体。
 - 文本 Prompt 的参考媒体在编辑场景中仍应收纳在 `More Settings` 中，不挤占基础编辑区。
 - Prompt 参考媒体的原始字节必须由 runtime path helper 管理在 `userData/data/assets/images/` 与 `userData/data/assets/videos/`；SQLite `prompts.images` / `prompts.videos` 只保存托管文件名数组，renderer 通过本地媒体协议读取，不能把任意来源绝对路径持久化到 Prompt。
-- 桌面端参考媒体选择器必须绑定发起 IPC 的 PromptHub 窗口，避免原生对话框被其他窗口遮挡；用户取消选择保持静默，picker/bridge/托管复制失败必须显示本地化错误提示，不能只写控制台。
+- 桌面端参考媒体选择器必须绑定发起 IPC 的 AgentsHub 窗口，避免原生对话框被其他窗口遮挡；用户取消选择保持静默，picker/bridge/托管复制失败必须显示本地化错误提示，不能只写控制台。
 
 ### 8. Quick Add Prompt Creation
 
@@ -104,19 +104,19 @@
 
 ### 9.1 Direct macOS In-App Updates
 
-- 从 PromptHub 官方 DMG 安装、且后续 release ZIP 已完成 Developer ID 签名与 Apple 公证的 macOS 用户，必须可以在应用内下载并重启完成升级；更新流程使用 `electron-updater` 的已验证 ZIP payload，不要求用户手动挂载 DMG 或复制应用。
+- 从 AgentsHub 官方 DMG 安装、且后续 release ZIP 已完成 Developer ID 签名与 Apple 公证的 macOS 用户，必须可以在应用内下载并重启完成升级；更新流程使用 `electron-updater` 的已验证 ZIP payload，不要求用户手动挂载 DMG 或复制应用。
 - Homebrew Cask 安装仍由 Homebrew 负责升级；应用内更新不得下载或替换 Caskroom 中的应用。
 
 ### 9.2 macOS Menu Bar Icon
 
-- macOS 菜单栏必须使用独立的 PromptHub 单色 Template Image，不得缩小带蓝色圆角底板、阴影和高光的完整应用图标。
+- macOS 菜单栏必须使用独立的 AgentsHub 单色 Template Image，不得缩小带蓝色圆角底板、阴影和高光的完整应用图标。
 - 菜单栏资源以透明 `16x16` 72-dpi PNG 和同名 `32x32@2x` 144-dpi PNG 成对提供，文件名保留 `Template` 后缀；主进程不得对首选资源再次做运行时位图缩放。
 
 ### 9.3 Background Work After Window Reveal
 
 - 主进程通过菜单栏、全局或本地快捷键、托盘命令、第二实例或既有窗口恢复路径显式显示主窗口时，必须主动向 renderer 发送最终可见状态，不得只依赖平台相关的 `show` / `restore` 事件。
 - renderer 收到可见状态后必须先更新窗口状态，再恢复隐藏期间挂起的 WebDAV/S3 在线同步、自部署上传备份和本地数据刷新；重复的可见通知不得启动重复操作。
-- 图形沿用 PromptHub 层叠卡片识别，但必须接近占满画布，并让顶层方片成为主要轮廓；系统负责深浅色、选中态和辅助显示环境下的着色。
+- 图形沿用 AgentsHub 层叠卡片识别，但必须接近占满画布，并让顶层方片成为主要轮廓；系统负责深浅色、选中态和辅助显示环境下的着色。
 
 ### 9.3 Desktop Tray Agent Asset Actions
 
@@ -149,10 +149,10 @@
 
 ### 9.5 Agent Conversation Storage Actions
 
-- Agent 会话历史的项目筛选必须合并 PromptHub 已登记项目与当前原生会话报告的精确项目路径；同名不同路径必须保持为可区分的独立筛选项，不得只按目录 basename 合并。
+- Agent 会话历史的项目筛选必须合并 AgentsHub 已登记项目与当前原生会话报告的精确项目路径；同名不同路径必须保持为可区分的独立筛选项，不得只按目录 basename 合并。
 - 每个已支持历史适配器返回的会话都必须显示与永久删除目标一致的非负占用：单文件使用精确字节，多文件求和，目录进行不跟随软链接的有界遍历，共享数据库计算该会话及子行的逻辑字节；不得把整个共享数据库大小重复算到每个会话。
 - 永久删除只允许通过已验证的适配器操作，并在 renderer 中二次确认、在 main 中按 `agentId + sessionId` 重新解析当前会话。文件、多文件、目录、共享 SQLite 行和提供官方删除命令的 CLI 分别使用自己的 adapter-owned 策略；不得删除 renderer 提供的 `sourcePath`，也不得把软链接、越界或已变化目标当作原会话。
-- 永久删除先执行适配器拥有的原生删除；原生删除失败不得修改 PromptHub 元数据。原生删除成功后应硬删除对应 PromptHub 元数据并由 renderer 立即移除会话；元数据清理失败不得把已删除的原生会话重新显示为可恢复状态。该操作不可撤销，且不得自动重试。
+- 永久删除先执行适配器拥有的原生删除；原生删除失败不得修改 AgentsHub 元数据。原生删除成功后应硬删除对应 AgentsHub 元数据并由 renderer 立即移除会话；元数据清理失败不得把已删除的原生会话重新显示为可恢复状态。该操作不可撤销，且不得自动重试。
 
 ### 9.6 Agent Conversation Search Submission
 
@@ -162,10 +162,10 @@
 
 ### 9.7 Agent Conversation Ordering And Titles
 
-- 会话历史的第二个选择器是已加载清单排序，不是 PromptHub 元数据状态筛选；必须提供最近更新、最早更新、占用最大和占用最小，未知时间或大小在两个方向中都排在已知值之后，后续加载的分页按当前模式重新合并。
-- 会话显示标题的优先级固定为 PromptHub 非空改名、Agent 原生非空标题、适配器第一条可见用户消息回退、会话 id。列表、删除确认和跨 Agent 交接必须使用同一有效标题投影。
-- Codex 原生标题来自只读、至多 8 MiB 的 `session_index.jsonl` tail；同一安全 session id 取最后一条合法 `thread_name`，控制字符被清理，畸形、超限、软链接或缺失索引回退到 rollout 的第一条可见用户消息。PromptHub 不写入或迁移该索引。
-- 移除状态筛选后，PromptHub 归档元数据不得让仍存在的原生会话不可达；列表以紧凑归档图标表示该状态。会话域不存在软删除、已移除筛选或恢复动作。归档不修改原生 transcript，永久删除继续遵守适配器所有权和二次确认边界。
+- 会话历史的第二个选择器是已加载清单排序，不是 AgentsHub 元数据状态筛选；必须提供最近更新、最早更新、占用最大和占用最小，未知时间或大小在两个方向中都排在已知值之后，后续加载的分页按当前模式重新合并。
+- 会话显示标题的优先级固定为 AgentsHub 非空改名、Agent 原生非空标题、适配器第一条可见用户消息回退、会话 id。列表、删除确认和跨 Agent 交接必须使用同一有效标题投影。
+- Codex 原生标题来自只读、至多 8 MiB 的 `session_index.jsonl` tail；同一安全 session id 取最后一条合法 `thread_name`，控制字符被清理，畸形、超限、软链接或缺失索引回退到 rollout 的第一条可见用户消息。AgentsHub 不写入或迁移该索引。
+- 移除状态筛选后，AgentsHub 归档元数据不得让仍存在的原生会话不可达；列表以紧凑归档图标表示该状态。会话域不存在软删除、已移除筛选或恢复动作。归档不修改原生 transcript，永久删除继续遵守适配器所有权和二次确认边界。
 
 ### 9.8 Agent Conversation Latest Navigation And Context Actions
 
@@ -183,13 +183,13 @@
 
 - 会话工具栏“更多”和会话行右键菜单必须区分“在文件夹中显示”与“打开项目目录”。前者只使用适配器提供的原生会话 `sourcePath`，令 Finder/资源管理器定位该文件；后者只打开已解析的登记项目或原生 `projectPath`。
 - 缺少某条路径时仅禁用对应菜单项，不得猜测父目录、Agent 根目录或其他项目。更多菜单的可见性不得由永久删除能力控制。
-- 两个操作复用主进程既有安全 shell 路径处理器；renderer 不直接打开编辑原生会话文件、不拼接路径、不写 transcript 或 PromptHub 元数据。
+- 两个操作复用主进程既有安全 shell 路径处理器；renderer 不直接打开编辑原生会话文件、不拼接路径、不写 transcript 或 AgentsHub 元数据。
 
 ### 9.11 Claude Conversation Projection
 
 - Claude 会话正文只投影原生可见的 User、Assistant 与 `tool_result` 内容；`isMeta`、`system`、`mode`、`file-history-snapshot`、`attachment`、`last-prompt`、`ai-title`、空内容及已知本地命令 wrapper 不得显示为“事件”、用户消息或标题来源。合法但隐藏的记录不计为 parse error，畸形 JSON 或非对象记录仍计错。
 - Claude `projects/<encoded-key>/` 目录名只是原生存储键。只要有界 JSONL 元数据提供安全绝对 `cwd`，项目 identity 必须保留该精确路径，界面 label 使用其 basename，项目筛选与原生 resume cwd 使用同一值；只有缺少有效 cwd 时才回退显示 encoded key。
-- live reader 与本地索引必须使用同一 Claude 项目和标题投影。本地索引由“设置 → 应用设置 → 加速 Agent 历史搜索”统一控制并默认开启，Agent 历史页不再暴露单独开关。本地索引只存有界、可重建的脱敏元数据；投影规则升级通过 adapter version 重扫，不迁移或修改 Claude transcript，也不新增 PromptHub schema。
+- live reader 与本地索引必须使用同一 Claude 项目和标题投影。本地索引由“设置 → 应用设置 → 加速 Agent 历史搜索”统一控制并默认开启，Agent 历史页不再暴露单独开关。本地索引只存有界、可重建的脱敏元数据；投影规则升级通过 adapter version 重扫，不迁移或修改 Claude transcript，也不新增 AgentsHub schema。
 
 ### 9.12 Gemini And Cursor Conversation Projection
 
@@ -206,12 +206,12 @@
 
 ### 9.14 Agent Provider Sidebar Actions
 
-- Provider & Model 的 PromptHub 导入与新增自定义供应商必须共同位于供应商侧栏顶部，均使用加号图标；侧栏底部不得保留重复新增入口。
-- 供应商列表行和空白区域的右键菜单必须复用相同的导入与新增流程，不得复制 IPC 或持久化逻辑。Web 等不支持本地 PromptHub 导入的运行时只显示新增自定义供应商。
+- Provider & Model 的 AgentsHub 导入与新增自定义供应商必须共同位于供应商侧栏顶部，均使用加号图标；侧栏底部不得保留重复新增入口。
+- 供应商列表行和空白区域的右键菜单必须复用相同的导入与新增流程，不得复制 IPC 或持久化逻辑。Web 等不支持本地 AgentsHub 导入的运行时只显示新增自定义供应商。
 
 ### 9.15 Codex Official Account Switching
 
-- Codex 官方供应商继续只有一个原生 `auth.json`。PromptHub 可以在应用数据目录保存多份 main-process-only 的系统加密快照，但不得把账号数组写回 Codex 文件或改变 Codex 认证 schema。
+- Codex 官方供应商继续只有一个原生 `auth.json`。AgentsHub 可以在应用数据目录保存多份 main-process-only 的系统加密快照，但不得把账号数组写回 Codex 文件或改变 Codex 认证 schema。
 - 用户可保存当前登录、以 write-only 方式新增完整 `auth.json`、查看脱敏账号摘要并切换账号。切换只允许原子替换 `auth.json`，必须在成功前重读校验，失败时恢复此前原始字节；当前登录被 Codex 刷新或尚未保存时必须先更新或保留对应快照。
 - 账号管理不得返回或记录 token，不得修改 `config.toml`、供应商档案、模型、MCP、会话或其他 Codex 文件，也不得隐式联网验证。当前账号不可删除。
 
@@ -267,7 +267,7 @@
   错误也不得被密钥降级掩盖。
 - MCP 自定义商店源的网络授权真相源位于主进程管理的数据文件中；renderer 只保留兼容展示镜像。新增、编辑、启停和删除来源必须先由主进程原子持久化成功，renderer 才能提交状态。
 - MCP 商店抓取 IPC 必须同时携带 `sourceId` 与目标 URL。主进程只允许已注册来源的相同 origin 和受限 pathname；只有用户显式注册的自定义来源可获得私网和私网 HTTP 权限，内置来源不得继承该权限，重定向仍需逐跳复验。
-- 从内置、MCP Registry、自定义来源或未来 PromptHub Official Store 安装的 MCP 必须保存稳定模板身份、版本和来源字段 fingerprint。更新检查使用安装基线、本地配置和当前模板三方对账，不得把 Agent 目标文件同步冒充为上游版本更新。
+- 从内置、MCP Registry、自定义来源或未来 AgentsHub Official Store 安装的 MCP 必须保存稳定模板身份、版本和来源字段 fingerprint。更新检查使用安装基线、本地配置和当前模板三方对账，不得把 Agent 目标文件同步冒充为上游版本更新。
 - MCP 上游更新只能由用户显式应用。安全更新可直接执行；本地修改、双向冲突和无基线旧记录必须要求明确复核。应用更新必须保留密钥值、用户状态、记录身份、绑定和目标文件；目标文件只由既有显式分发/同步流程写入。
 - MCP Registry 的 npm/PyPI 模板必须固定已发布版本；无法正确映射为受支持运行时的 package 类型必须跳过，不得生成猜测命令。未来官方商店条目复用同一版本与 fingerprint 合同。
 
@@ -276,7 +276,7 @@
 - 桌面开发服务器必须绑定明确的 IPv4 loopback 地址，不得使用可能在 IPv4 与 IPv6 之间分流的 `localhost`。
 - `5173` 只是首选端口；端口已被其他应用占用时，Vite 必须选择下一个可用端口，并通过 `VITE_DEV_SERVER_URL` 把实际 origin 交给 Electron。依赖把 loopback 重写为 `localhost` 时，Electron 启动前必须恢复为明确的 IPv4 地址，同时保留动态端口。
 - 开发启动流程不得为了抢占首选端口而终止、覆盖或干扰其他项目的进程。Electron 的无插件回退地址必须与 Vite 使用相同的地址族。
-- main-process rebuild 必须串行停止并等待当前 PromptHub Electron 子进程退出后再启动替代实例；同一保存批次的并发 build callback 必须合并到最新 generation，且 coordinator 必须跨 Vite config reload 保持唯一。重启失败可以记录错误并等待下一次 rebuild 恢复，但不得通过未处理的 child-exit 或 Promise rejection 关闭 Vite。
+- main-process rebuild 必须串行停止并等待当前 AgentsHub Electron 子进程退出后再启动替代实例；同一保存批次的并发 build callback 必须合并到最新 generation，且 coordinator 必须跨 Vite config reload 保持唯一。重启失败可以记录错误并等待下一次 rebuild 恢复，但不得通过未处理的 child-exit 或 Promise rejection 关闭 Vite。
 - 应用进入退出阶段后，迟到的窗口可见性事件不得再刷新 tray、发送 renderer 消息或读取已关闭的应用数据库。
 
 ## Stable Scenarios

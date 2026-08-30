@@ -24,9 +24,9 @@ Completed and converged on 2026-07-28.
 - `pnpm spec:test`: passed.
 - `pnpm lint:file-size`: passed.
 - Ruby YAML parsing for all three workflows and the composite action: passed.
-- `pnpm --filter @prompthub/web-cloudflare lint`: passed.
-- `pnpm --filter @prompthub/web-cloudflare typecheck`: passed.
-- `pnpm --filter @prompthub/web-cloudflare test`: passed, 10 tests.
+- `pnpm --filter @agentshub/web-cloudflare lint`: passed.
+- `pnpm --filter @agentshub/web-cloudflare typecheck`: passed.
+- `pnpm --filter @agentshub/web-cloudflare test`: passed, 10 tests.
 - CLI lint, typecheck, test, and build: passed, 114 tests.
 - Mobile typecheck and test: passed, 20 tests.
 - Shared typecheck and test: passed, 3 tests with 100% focused coverage.

@@ -9,7 +9,7 @@ import type {
   AgentProviderImportPreview,
   AgentProviderProfilePublic,
   AgentProviderSnapshot,
-} from "@prompthub/shared";
+} from "@agentshub/shared";
 import { createAgentProviderTrayService } from "../../../src/main/services/agent-provider-tray-service";
 
 function profile(

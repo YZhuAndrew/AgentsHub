@@ -988,7 +988,8 @@
       "cachedStale": "缓存额度 · 刷新失败",
       "cachedUpdating": "缓存额度 · 正在更新",
       "showAllMetrics": "再显示 {{count}} 项",
-      "showFewerMetrics": "收起"    },
+      "showFewerMetrics": "收起"
+    },
     "overview": "概览",
     "providerAndModel": "供应商与模型",
     "appearanceTab": "外观",
@@ -1312,7 +1313,7 @@
         "apiKey": "API Key",
         "envKey": "环境变量名",
         "envKeyInvalid": "环境变量名不合法",
-        "secretWriteOnly": "将以仅所有者可读权限保存到 Pi 的 auth.json，PromptHub 不会读回。",
+        "secretWriteOnly": "将以仅所有者可读权限保存到 Pi 的 auth.json，AgentsHub 不会读回。",
         "required": "必填",
         "create": "创建",
         "saveCredential": "保存凭据"
@@ -1438,7 +1439,7 @@
     "conflictDiffCount": "+{{added}} · -{{removed}}",
     "conflictNoDiff": "无行级差异",
     "conflictLines": "行",
-    "conflictAgentsHubVersion": "AgentsHub",
+    "conflictAgentsHubVersion": "AgentsHub 托管版本",
     "conflictExternalVersion": "外部文件",
     "conflictUseManaged": "保留 AgentsHub",
     "conflictUseTarget": "保留外部文件",
@@ -1464,8 +1465,7 @@
     "versionShowLess": "收起",
     "versionSelectToCompare": "选择一个快照，与当前草稿进行对比。",
     "loadingSidebar": "正在加载规则侧边栏",
-    "conflictPromptHubVersion": "PromptHub 托管版本",
-    "conflictManagedSourceHint": "PromptHub 内部副本",
+    "conflictManagedSourceHint": "AgentsHub 内部副本",
     "conflictExternalSourceHint": "磁盘上的文件"
   },
   "folder": {
@@ -2684,8 +2684,7 @@
     "disabled": "已停用",
     "enable": "启用",
     "disable": "停用",
-    "continueEditing": "继续编辑",
-    "reloadPromptHub": "重新加载 AgentsHub"
+    "continueEditing": "继续编辑"
   },
   "skill": {
     "title": "Skill",
@@ -3421,7 +3420,8 @@
     "confirmDeleteMultiple": "确定要删除选中的 {{count}} 个 Skill 吗？",
     "deleteHint": "会删除此 Skill 的 AgentsHub 记录、托管包和版本历史。外部链接的源文件夹会保留。平台中的复制安装会删除对应副本；软链接安装只会删除链接本身。",
     "deleteSourceOnlyHint": "会删除此 Skill 的 AgentsHub 记录、托管包和版本历史。外部链接的源文件夹会保留。",
-    "deleteDistributedHint": "会删除此 Skill 的 AgentsHub 记录、托管包和版本历史。外部链接的源文件夹会保留。因为分发的软链接指向 AgentsHub，相关软链接会一并删除。",    "deleteSymlinkInstallationsHint": "软链接分发会被直接删除。",
+    "deleteDistributedHint": "会删除此 Skill 的 AgentsHub 记录、托管包和版本历史。外部链接的源文件夹会保留。因为分发的软链接指向 AgentsHub，相关软链接会一并删除。",
+    "deleteSymlinkInstallationsHint": "软链接分发会被直接删除。",
     "deleteCopyInstallationsLabel": "同时删除已复制的分发",
     "deleteCopyInstallationsHelp": "不勾选时，会保留已复制到 Agent 或项目中的文件夹，作为脱离 AgentsHub 的副本。",
     "refreshTranslation": "刷新翻译",
@@ -3563,8 +3563,21 @@
     "selectSkill": "选择 {{name}}",
     "noDeployablePlatforms": "当前没有可用的 Skill 分发目标。",
     "addSkillToAgent": "添加 Skill",
-    "loadingPromptHubCloudStore": "正在加载 PromptHub Cloud 商店版本...",
-    "formatPromptHubCloudPackage": "PromptHub 商店 package v1"
+    "skillsShFilter": {
+      "all": "全部",
+      "trending": "热门趋势",
+      "hot": "热度榜",
+      "official": "官方",
+      "audits": "安全审计",
+      "react": "React",
+      "nextjs": "Next.js",
+      "design": "设计与 UI",
+      "mobile": "移动端",
+      "agentWorkflows": "智能体工作流",
+      "databases": "数据库",
+      "testing": "测试",
+      "marketing": "营销"
+    }
   },
   "error": {
     "sha512Desc": "SHA512 校验失败。\n这通常是由于 CDN 缓存不一致或网络劫持导致的。\n文件可能已下载完成，您可以尝试手动安装。"
@@ -4044,7 +4057,6 @@
     "saveEnvValues": "保存环境变量",
     "savingEnvValues": "正在保存...",
     "envValue": "环境变量值",
-    "managedByPromptHub": "由 PromptHub 管理",
     "agentMcpFilterAll": "{{count}} 个 MCP",
     "agentMcpFilterManaged": "{{count}} 个已管理",
     "agentMcpFilterExternal": "{{count}} 个外部",
@@ -4458,8 +4470,8 @@
     "installSourceError": "无法访问 Plugin 来源。仓库地址可能无效、已删除或需要权限，请检查地址和访问权限后重试。",
     "installPackageError": "Plugin 包未通过校验。manifest、包大小或文件路径不符合要求，请更换来源或向商店条目维护者反馈。",
     "installDuplicateError": "这个 Plugin 已经安装，可前往“我的 Plugin”管理。",
-    "installStorageError": "PromptHub 无法在本地保存 Plugin，请检查磁盘空间和目录权限后重试。",
-    "installGitError": "PromptHub 无法通过 Git 下载 Plugin，请确认 Git 可用且当前网络能访问该来源。",
+    "installStorageError": "AgentsHub 无法在本地保存 Plugin，请检查磁盘空间和目录权限后重试。",
+    "installGitError": "AgentsHub 无法通过 Git 下载 Plugin，请确认 Git 可用且当前网络能访问该来源。",
     "installUnexpectedError": "无法完成此 Plugin 操作。原因：{{reason}}。请根据原因处理后重试。",
     "installRefreshError": "Plugin 操作已完成，但列表刷新失败。请手动刷新页面确认当前状态。",
     "batchInstallFirstFailure": "{{summary}}。首个失败原因：{{reason}}",

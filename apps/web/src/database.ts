@@ -1,4 +1,4 @@
-import { getDatabase, initDatabase } from '@prompthub/db';
+import { getDatabase, initDatabase } from '@agentshub/db';
 import { getDatabasePath } from './runtime-paths.js';
 import { seedTestDatabaseFromTemplate } from './test-helpers/database-template.js';
 

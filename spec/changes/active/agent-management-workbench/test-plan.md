@@ -107,7 +107,7 @@ the isolated device secret store.
 
 **Steps:**
 
-1. Import a compatible PromptHub provider into Claude Code.
+1. Import a compatible AgentsHub provider into Claude Code.
 2. Run connection and model tests against the local HTTP server.
 3. Preview activation and confirm.
 4. Verify native config, then simulate an external native edit.
@@ -127,7 +127,7 @@ the isolated device secret store.
 
 ### `E2E-AGENT-005`: Skill Create, Read, Update, Distribute, Remove, And Delete
 
-**Setup:** Start with an empty PromptHub Skill library and an installed Codex
+**Setup:** Start with an empty AgentsHub Skill library and an installed Codex
 root. Use one multi-file Skill containing `SKILL.md` and a nested text file.
 
 **Steps:**
@@ -140,7 +140,7 @@ root. Use one multi-file Skill containing `SKILL.md` and a nested text file.
 5. Edit the owned Skill again and verify the linked Agent projection changes.
 6. Remove the Skill from Codex.
 7. Restart Electron and re-open the Skill and its version history.
-8. Delete the Skill from the PromptHub library and restart Electron again.
+8. Delete the Skill from the AgentsHub library and restart Electron again.
 
 **Assertions:**
 
@@ -157,7 +157,7 @@ root. Use one multi-file Skill containing `SKILL.md` and a nested text file.
 - Remove deletes only the contained Agent symlink and preserves the owned Skill.
 - Restart preserves exact metadata, file bytes, current version, and snapshot.
 - `[待确认: ISS-20260825-001]` Final library delete removes DB Skill/version
-  rows and PromptHub canonical package state and never touches unrelated Agent
+  rows and AgentsHub canonical package state and never touches unrelated Agent
   files. The stable Skill matrix says managed repos are deleted and linked
   external sources are preserved, while the current confirmation UI promises
   source preservation without classifying ownership. The managed and external

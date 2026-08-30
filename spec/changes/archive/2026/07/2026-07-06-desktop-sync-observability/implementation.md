@@ -19,9 +19,9 @@
 
 ## Verification
 
-- `pnpm --filter @prompthub/desktop test -- tests/unit/services/sync-history.test.ts --run`
-- `pnpm --filter @prompthub/desktop test -- tests/unit/components/data-settings.test.tsx --run`
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/services/sync-history.test.ts --run`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/components/data-settings.test.tsx --run`
+- `pnpm --filter @agentshub/desktop typecheck`
 - `git diff --check`
 
 ## Notes

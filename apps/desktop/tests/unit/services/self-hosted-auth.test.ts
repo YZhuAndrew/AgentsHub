@@ -3,8 +3,8 @@ import { Buffer } from "node:buffer";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
-  issueSolvedPromptHubCaptcha,
-  normalizePromptHubWebBaseUrl,
+  issueSolvedAgentsHubCaptcha,
+  normalizeAgentsHubWebBaseUrl,
 } from "../../../src/renderer/services/self-hosted-auth";
 
 const DIGIT_4_SIGNATURE =
@@ -88,7 +88,7 @@ describe("self-hosted-auth", () => {
     vi.stubGlobal("fetch", fetchMock);
 
     await expect(
-      issueSolvedPromptHubCaptcha("https://backup.example.com"),
+      issueSolvedAgentsHubCaptcha("https://backup.example.com"),
     ).resolves.toEqual({
       captchaId: "550e8400-e29b-41d4-a716-446655440000",
       captchaAnswer: "47",
@@ -115,7 +115,7 @@ describe("self-hosted-auth", () => {
       "https://backup.example.com/prompthub",
     ],
   ])("normalizes pasted AgentsHub Web URLs from %s", (input, expected) => {
-    expect(normalizePromptHubWebBaseUrl(input)).toBe(expected);
+    expect(normalizeAgentsHubWebBaseUrl(input)).toBe(expected);
   });
 
   it("reports a protected captcha endpoint as a URL/auth boundary error", async () => {
@@ -134,7 +134,7 @@ describe("self-hosted-auth", () => {
     vi.stubGlobal("fetch", fetchMock);
 
     await expect(
-      issueSolvedPromptHubCaptcha("https://backup.example.com/api"),
+      issueSolvedAgentsHubCaptcha("https://backup.example.com/api"),
     ).rejects.toThrow(
       "the captcha endpoint is requiring authentication",
     );
@@ -163,7 +163,7 @@ describe("self-hosted-auth", () => {
     vi.stubGlobal("fetch", fetchMock);
 
     await expect(
-      issueSolvedPromptHubCaptcha("https://backup.example.com"),
+      issueSolvedAgentsHubCaptcha("https://backup.example.com"),
     ).resolves.toEqual({
       captchaId: "660e8400-e29b-41d4-a716-446655440000",
       captchaAnswer: "be",

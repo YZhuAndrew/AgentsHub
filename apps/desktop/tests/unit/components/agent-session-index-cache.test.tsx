@@ -6,7 +6,7 @@ import type {
   AgentSessionListResult,
   AgentSessionMetadata,
   ManagedAgentSummary,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { AgentSessionsPanel } from "../../../src/renderer/components/agent/AgentSessionsPanel";
 import { useSettingsStore } from "../../../src/renderer/stores/settings.store";
 import { renderWithI18n } from "../../helpers/i18n";
@@ -47,8 +47,8 @@ const warmedState = (): AgentSessionIndexPublicState => ({
 const cachedSession: AgentSessionMetadata = {
   id: "session-1",
   title: "Cached Gemini session",
-  projectLabel: "PromptHub",
-  projectPath: "/workspace/PromptHub",
+  projectLabel: "AgentsHub",
+  projectPath: "/workspace/AgentsHub",
   createdAt: 1,
   updatedAt: 1,
   model: null,

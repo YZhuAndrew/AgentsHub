@@ -1,7 +1,7 @@
 {
   "auth": {
-    "loginTitle": "Connexion à PromptHub",
-    "loginDescription": "Connectez-vous avec un compte existant pour accéder à votre espace PromptHub auto-hébergé.",
+    "loginTitle": "Connexion à AgentsHub",
+    "loginDescription": "Connectez-vous avec un compte existant pour accéder à votre espace AgentsHub auto-hébergé.",
     "registerTitle": "Créer un compte",
     "username": "Nom d'utilisateur",
     "password": "Mot de passe",
@@ -17,7 +17,7 @@
     "loginError": "Nom d'utilisateur ou mot de passe invalide",
     "registerError": "Échec de l'inscription",
     "setupBadge": "Configuration initiale",
-    "setupTitle": "Initialiser votre PromptHub auto-hébergé",
+    "setupTitle": "Initialiser votre AgentsHub auto-hébergé",
     "setupDescription": "Cette instance n’a pas encore été initialisée. Créez le premier compte administrateur pour activer l’espace web.",
     "setupHint": "Le premier compte devient l’administrateur local de cette instance auto-hébergée. Sauf activation explicite des inscriptions publiques, celles-ci restent fermées après l’initialisation.",
     "confirmPassword": "Confirmer le mot de passe",
@@ -93,7 +93,7 @@
     "noPrompts": "Aucun prompt trouvé."
   },
   "layout": {
-    "appName": "PromptHub Web",
+    "appName": "AgentsHub Web",
     "logout": "Déconnexion",
     "home": "Prompts",
     "notFound": "Page introuvable"
@@ -153,7 +153,7 @@
     "themeSystem": "Suivre le système",
     "language": "Langue",
     "autoSave": "Sauvegarde automatique",
-    "webDataPathPlaceholder": "Répertoire de données web auto-hébergé PromptHub",
+    "webDataPathPlaceholder": "Répertoire de données web auto-hébergé AgentsHub",
     "save": "Enregistrer les paramètres",
     "saved": "Paramètres mis à jour.",
     "languages": {
@@ -202,7 +202,7 @@
   },
   "importExport": {
     "title": "Import / Export",
-    "description": "Déplacez les données PromptHub entre différents environnements.",
+    "description": "Déplacez les données AgentsHub entre différents environnements.",
     "exportTitle": "Exporter les données",
     "importTitle": "Importer les données",
     "exportBtn": "Exporter la sauvegarde",

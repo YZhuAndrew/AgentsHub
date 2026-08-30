@@ -1,7 +1,7 @@
 import type {
   AgentProviderConnectionTestResult,
   AgentProviderModelTestResult,
-} from "@prompthub/shared";
+} from "@agentshub/shared";
 
 import {
   testAnthropicProviderConnection,

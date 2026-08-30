@@ -2,11 +2,11 @@ import fs from "fs";
 import path from "path";
 import { expect, test } from "@playwright/test";
 
-import { closePromptHub, launchPromptHub, setAppLanguage } from "./helpers/electron";
+import { closeAgentsHub, launchAgentsHub, setAppLanguage } from "./helpers/electron";
 
 test.describe("E2E: create skill structure", () => {
   test("creates a new skill inside the managed variant container", async () => {
-    const { app, page, userDataDir } = await launchPromptHub(null);
+    const { app, page, userDataDir } = await launchAgentsHub(null);
 
     try {
       await setAppLanguage(page, "en");
@@ -66,7 +66,7 @@ test.describe("E2E: create skill structure", () => {
         '"repoMode": "copy"',
       );
     } finally {
-      await closePromptHub(app, userDataDir);
+      await closeAgentsHub(app, userDataDir);
     }
   });
 });

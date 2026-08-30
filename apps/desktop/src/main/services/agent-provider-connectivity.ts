@@ -5,7 +5,7 @@ import * as net from "node:net";
 import type {
   AgentProviderConnectionTestResult,
   AgentProviderConnectionTestStatus,
-} from "@prompthub/shared";
+} from "@agentshub/shared";
 
 import { getHttpRequestAgent } from "./network-proxy";
 import {

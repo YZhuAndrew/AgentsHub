@@ -1,6 +1,6 @@
 # Spec Issues
 
-`spec/issues/` 用于存放 PromptHub 内部 SSD 视角下的问题跟踪，而不是对外 issue 模板或零散聊天记录。
+`spec/issues/` 用于存放 AgentsHub 内部 SSD 视角下的问题跟踪，而不是对外 issue 模板或零散聊天记录。
 
 在锁定的 `spec-init` 基线（`f83def1`）中，这一层属于 `records.issues`。
 
@@ -12,11 +12,11 @@
 ## Current Records
 
 - `active/quality.md`：内部质量与工具链问题跟踪。
-- `active/github-open.md`：当前 `legeling/PromptHub` 仓库 open issues 快照。
+- `active/github-open.md`：当前 `legeling/AgentsHub` 仓库 open issues 快照。
 - `active/local-github-status.md`：本地 triage / delivery 状态覆盖层，用于记录已实现但尚未发布的问题。
 - `active/ISS-20260710-001-spec-governance-debt.md`：spec-init 对齐后发现的 active-change、生命周期和索引治理欠账。
 - `active/ISS-20260809-001-remaining-open-issues-roadmap.md`：当前 open GitHub issues 的真实剩余工作分类、优先级与 authoritative change 路由。
-- `archive/github-closed.md`：当前 `legeling/PromptHub` 仓库 closed issues 快照。
+- `archive/github-closed.md`：当前 `legeling/AgentsHub` 仓库 closed issues 快照。
 
 ## Internal Record Index
 
@@ -28,7 +28,7 @@
 
 ## GitHub vs Local State
 
-GitHub issue state and PromptHub local delivery state are intentionally separate:
+GitHub issue state and AgentsHub local delivery state are intentionally separate:
 
 - `github-open.md` / `github-closed.md` only mirror remote GitHub state.
 - `local-github-status.md` records local statuses such as `untriaged`, `accepted`, `in_progress`, `local_done`, `release_pending`, `released`, `wontfix`, and `duplicate`.
@@ -41,7 +41,7 @@ This prevents the project from closing user-reported issues before users can dow
 
 - 当前 GitHub issue 清单通过 GitHub CLI 手工同步到仓库。
 - 本轮同步时间：`2026-08-08`。
-- 新增 #203：清理由 PromptHub 生成的 Agent 配置副产物，并纠正 MCP
+- 新增 #203：清理由 AgentsHub 生成的 Agent 配置副产物，并纠正 MCP
   版本与外部投影的边界；当前本地状态为 `in_progress`，对应 active
   change 为 `mcp-version-history-and-projection-safety`。
 - 当前实施范围已收缩到历史升级与恢复问题 #89、#97、#98。移动端、

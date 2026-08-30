@@ -8,8 +8,8 @@ import {
   PromptOutputFormatDB as BasePromptOutputFormatDB,
   PromptRelationDB as BasePromptRelationDB,
   type DatabaseAdapter,
-} from "@prompthub/db";
-import type { Prompt, PromptVersion } from "@prompthub/shared/types";
+} from "@agentshub/db";
+import type { Prompt, PromptVersion } from "@agentshub/shared/types";
 
 import {
   publishCanonicalEntries,

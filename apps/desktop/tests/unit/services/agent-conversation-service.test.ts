@@ -8,7 +8,7 @@ import type {
   AgentConversationMetadata,
   AgentSessionDetail,
   AgentSessionListResult,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import {
   AgentConversationService,
   type AgentConversationRepository,
@@ -162,7 +162,7 @@ describe("AgentConversationService", () => {
     ]);
   });
 
-  it("permanently deletes natively before removing PromptHub metadata", async () => {
+  it("permanently deletes natively before removing AgentsHub metadata", async () => {
     const nativeDelete = vi.fn(async () => undefined);
     const { repository, service } = createService({
       sessions: {

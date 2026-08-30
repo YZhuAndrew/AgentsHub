@@ -4,8 +4,8 @@ import crypto from "crypto";
 import {
   copyStorageInventory,
   createStorageInventory,
-} from "@prompthub/core";
-import { createConsistentDatabaseImage } from "@prompthub/db";
+} from "@agentshub/core";
+import { createConsistentDatabaseImage } from "@agentshub/db";
 
 /**
  * Upgrade backup service

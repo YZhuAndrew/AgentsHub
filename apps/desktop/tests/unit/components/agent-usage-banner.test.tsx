@@ -6,7 +6,7 @@ import type {
   AgentUsageMetric,
   AgentUsageQuota,
   ManagedAgentSummary,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { AgentUsageBanner } from "../../../src/renderer/components/agent/AgentUsageBanner";
 import {
   readCachedAgentUsage,

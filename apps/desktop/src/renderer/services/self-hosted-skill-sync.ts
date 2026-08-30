@@ -2,7 +2,7 @@ import type {
   Skill,
   SkillFileSnapshot,
   SkillVersion,
-} from "@prompthub/shared/types/skill";
+} from "@agentshub/shared/types/skill";
 
 export interface MergedSkillSnapshots {
   skills: Skill[];

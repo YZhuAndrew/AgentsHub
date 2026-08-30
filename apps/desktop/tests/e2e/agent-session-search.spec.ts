@@ -9,8 +9,8 @@ import os from "node:os";
 import path from "node:path";
 
 import {
-  closePromptHub,
-  launchPromptHub,
+  closeAgentsHub,
+  launchAgentsHub,
   sendAppCommand,
   setAppLanguage,
 } from "./helpers/electron";
@@ -302,7 +302,7 @@ test("submits Agent History title and project search with Enter", async ({}, tes
   );
   const { homeDir, codexRoot } = prepareCodexHome(userDataDir);
 
-  const { app, page } = await launchPromptHub(null, {
+  const { app, page } = await launchAgentsHub(null, {
     userDataDir,
     env: {
       HOME: homeDir,
@@ -464,7 +464,7 @@ test("submits Agent History title and project search with Enter", async ({}, tes
       ],
     });
   } finally {
-    await closePromptHub(app, userDataDir);
+    await closeAgentsHub(app, userDataDir);
   }
 });
 
@@ -477,7 +477,7 @@ test("projects Claude cwd labels and hides internal transcript records", async (
     userDataDir,
     env: { HOME: homeDir, USERPROFILE: homeDir },
   };
-  let activeApp = (await launchPromptHub(null, launchOptions)).app;
+  let activeApp = (await launchAgentsHub(null, launchOptions)).app;
 
   try {
     let page = await activeApp.firstWindow();
@@ -508,17 +508,17 @@ test("projects Claude cwd labels and hides internal transcript records", async (
       animations: "disabled",
     });
 
-    await closePromptHub(activeApp, userDataDir, {
+    await closeAgentsHub(activeApp, userDataDir, {
       preserveUserDataDir: true,
     });
-    const relaunched = await launchPromptHub(null, launchOptions);
+    const relaunched = await launchAgentsHub(null, launchOptions);
     activeApp = relaunched.app;
     page = relaunched.page;
     await openClaudeSessions(activeApp, page);
     await expect(page.getByText("No sessions found.")).toBeVisible();
     expect(fs.existsSync(sessionPath)).toBe(false);
   } finally {
-    await closePromptHub(activeApp, userDataDir);
+    await closeAgentsHub(activeApp, userDataDir);
   }
 });
 
@@ -527,7 +527,7 @@ test("projects Gemini and Cursor native project identities", async ({}, testInfo
     path.join(os.tmpdir(), "prompthub-gemini-cursor-session-e2e-"),
   );
   const { homeDir, cursorProjectKey } = prepareGeminiAndCursorHome(userDataDir);
-  const { app, page } = await launchPromptHub(null, {
+  const { app, page } = await launchAgentsHub(null, {
     userDataDir,
     env: { HOME: homeDir, USERPROFILE: homeDir },
   });
@@ -575,6 +575,6 @@ test("projects Gemini and Cursor native project identities", async ({}, testInfo
       animations: "disabled",
     });
   } finally {
-    await closePromptHub(app, userDataDir);
+    await closeAgentsHub(app, userDataDir);
   }
 });

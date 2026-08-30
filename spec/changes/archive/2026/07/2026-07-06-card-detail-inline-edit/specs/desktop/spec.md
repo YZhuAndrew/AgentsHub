@@ -27,7 +27,7 @@ The desktop card-view detail panel MUST support a lightweight inline edit flow f
 
 - GIVEN the user is in desktop card view
 - WHEN they double-click a prompt card in the left prompt list
-- THEN PromptHub selects that prompt
+- THEN AgentsHub selects that prompt
 - AND opens the right-hand detail panel inline title editor with focus on the title field
 
 ### Scenario: User saves or cancels from the bottom action bar

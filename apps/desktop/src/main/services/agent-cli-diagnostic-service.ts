@@ -1,9 +1,9 @@
-import type { SkillPlatform } from "@prompthub/shared/constants/platforms";
+import type { SkillPlatform } from "@agentshub/shared/constants/platforms";
 import type {
   AgentCliDiagnostic,
   AgentCliDiagnosticErrorCode,
   AgentCliInstallSource,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import type { NativeCommandRunner } from "./native-command";
 
 const VERSION_TIMEOUT_MS = 5_000;

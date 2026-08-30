@@ -32,7 +32,7 @@ Raw `content_url` update remains valid only for explicit single-file sources tha
 
 ## Local Modification Detection Source
 
-For installed package Skills with a managed `local_repo_path`, the managed repo `SKILL.md` is the local package source of truth. Before checking installed-source update status, PromptHub should sync the DB row from the managed repo so stale or previously truncated DB content does not masquerade as a user edit.
+For installed package Skills with a managed `local_repo_path`, the managed repo `SKILL.md` is the local package source of truth. Before checking installed-source update status, AgentsHub should sync the DB row from the managed repo so stale or previously truncated DB content does not masquerade as a user edit.
 
 Repo-to-DB sync must preserve the complete `SKILL.md` content. Import sanitization may trim surrounding whitespace and reject malformed field types, but it must not silently truncate Skill content, metadata fields, tags, prerequisites, or compatibility entries. Any future size cap belongs at an explicit validation boundary that rejects the payload with a visible error instead of mutating persisted Skill data.
 
@@ -40,11 +40,11 @@ Repo-to-DB sync must preserve the complete `SKILL.md` content. Import sanitizati
 
 Installed package Skills are not fresh merely because the local and remote `SKILL.md` entrypoints match. When package metadata records a full package boundary, the update check must compare the installed `directory_fingerprint` with a remote package fingerprint computed by the same local package algorithm: clone or download the package into a temporary directory, read the package files, ignore the standard generated/internal entries, hash each file's bytes, build the normalized manifest, and compute the directory fingerprint from that manifest.
 
-PromptHub must not compare Git provider tree/blob identifiers directly against local `directory_fingerprint`. GitHub tree or blob SHA values are provider object identifiers, not PromptHub package fingerprints. Mixing them can create false positives where an already-updated local package still appears out of date.
+AgentsHub must not compare Git provider tree/blob identifiers directly against local `directory_fingerprint`. GitHub tree or blob SHA values are provider object identifiers, not AgentsHub package fingerprints. Mixing them can create false positives where an already-updated local package still appears out of date.
 
-The package fingerprint ignore list is explicit, not a blanket "ignore every hidden file" rule. It excludes PromptHub-owned metadata such as `.prompthub/`, VCS metadata such as `.git/`, dependency folders, cache/build/test byproducts, logs, editor temporary files, OS sidecars, virtual environments, local environment secrets such as `.env` / `.env.local`, and runtime state such as `*.pid` / `*.sock`. It keeps distributable package assets, including hidden template files such as `.env.example`, `.env.sample`, and `.env.template`.
+The package fingerprint ignore list is explicit, not a blanket "ignore every hidden file" rule. It excludes AgentsHub-owned metadata such as `.prompthub/`, VCS metadata such as `.git/`, dependency folders, cache/build/test byproducts, logs, editor temporary files, OS sidecars, virtual environments, local environment secrets such as `.env` / `.env.local`, and runtime state such as `*.pid` / `*.sock`. It keeps distributable package assets, including hidden template files such as `.env.example`, `.env.sample`, and `.env.template`.
 
-For package Skills, version labels are secondary metadata. A registry or source version label change must not create an `update-available` status when the current local package fingerprint equals the freshly computed remote package fingerprint and the entrypoint content hash also matches. In that case PromptHub may refresh the installed baseline metadata, but the user-facing status remains `up-to-date`.
+For package Skills, version labels are secondary metadata. A registry or source version label change must not create an `update-available` status when the current local package fingerprint equals the freshly computed remote package fingerprint and the entrypoint content hash also matches. In that case AgentsHub may refresh the installed baseline metadata, but the user-facing status remains `up-to-date`.
 
 A changed asset, script, reference, example, or agent config file must report `update-available` even when `SKILL.md` content and `installed_content_hash` are unchanged. After update and repo sync, if the local package fingerprint equals the current remote package fingerprint, the source status is `up-to-date`.
 

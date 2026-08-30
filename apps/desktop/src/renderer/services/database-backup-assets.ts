@@ -3,8 +3,8 @@ import type {
   AgentAssetStoreSourcesSnapshot,
   CustomStoreSourceSnapshot,
   StoreSourceSnapshot,
-} from "@prompthub/shared/types";
-import { redactMcpLibraryForTransport } from "@prompthub/shared/utils/mcp-config";
+} from "@agentshub/shared/types";
+import { redactMcpLibraryForTransport } from "@agentshub/shared/utils/mcp-config";
 
 import type { DatabaseBackup } from "./database-backup-format";
 

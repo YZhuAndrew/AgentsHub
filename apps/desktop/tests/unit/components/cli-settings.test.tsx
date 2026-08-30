@@ -53,13 +53,13 @@ describe("CLISettings", () => {
             packageManagerVersion: "9.15.0",
             releaseTag: "v0.5.8-beta.2",
             installCommand:
-              "pnpm add -g https://github.com/legeling/AgentsHub/releases/download/v0.5.8-beta.2/prompthub-cli-0.5.8-beta.2.tgz",
+              "pnpm add -g https://github.com/YZhuAndrew/AgentsHub/releases/download/v0.5.8-beta.2/prompthub-cli-0.5.8-beta.2.tgz",
             manualInstallCommands: {
-              pnpm: "pnpm add -g https://github.com/legeling/AgentsHub/releases/download/v0.5.8-beta.2/prompthub-cli-0.5.8-beta.2.tgz",
-              npm: "npm install -g https://github.com/legeling/AgentsHub/releases/download/v0.5.8-beta.2/prompthub-cli-0.5.8-beta.2.tgz",
+              pnpm: "pnpm add -g https://github.com/YZhuAndrew/AgentsHub/releases/download/v0.5.8-beta.2/prompthub-cli-0.5.8-beta.2.tgz",
+              npm: "npm install -g https://github.com/YZhuAndrew/AgentsHub/releases/download/v0.5.8-beta.2/prompthub-cli-0.5.8-beta.2.tgz",
             },
             installSource:
-              "https://github.com/legeling/AgentsHub/releases/download/v0.5.8-beta.2/prompthub-cli-0.5.8-beta.2.tgz",
+              "https://github.com/YZhuAndrew/AgentsHub/releases/download/v0.5.8-beta.2/prompthub-cli-0.5.8-beta.2.tgz",
           }),
         },
       },
@@ -85,7 +85,7 @@ describe("CLISettings", () => {
       success: true,
       method: "pnpm",
       command:
-        "pnpm add -g https://github.com/legeling/AgentsHub/releases/download/v0.5.8-beta.2/prompthub-cli-0.5.8-beta.2.tgz",
+        "pnpm add -g https://github.com/YZhuAndrew/AgentsHub/releases/download/v0.5.8-beta.2/prompthub-cli-0.5.8-beta.2.tgz",
     });
     const getStatus = vi
       .fn()
@@ -97,13 +97,13 @@ describe("CLISettings", () => {
         packageManagerVersion: "9.15.0",
         releaseTag: "v0.5.8-beta.2",
         installCommand:
-          "pnpm add -g https://github.com/legeling/AgentsHub/releases/download/v0.5.8-beta.2/prompthub-cli-0.5.8-beta.2.tgz",
+          "pnpm add -g https://github.com/YZhuAndrew/AgentsHub/releases/download/v0.5.8-beta.2/prompthub-cli-0.5.8-beta.2.tgz",
         manualInstallCommands: {
-          pnpm: "pnpm add -g https://github.com/legeling/AgentsHub/releases/download/v0.5.8-beta.2/prompthub-cli-0.5.8-beta.2.tgz",
-          npm: "npm install -g https://github.com/legeling/AgentsHub/releases/download/v0.5.8-beta.2/prompthub-cli-0.5.8-beta.2.tgz",
+          pnpm: "pnpm add -g https://github.com/YZhuAndrew/AgentsHub/releases/download/v0.5.8-beta.2/prompthub-cli-0.5.8-beta.2.tgz",
+          npm: "npm install -g https://github.com/YZhuAndrew/AgentsHub/releases/download/v0.5.8-beta.2/prompthub-cli-0.5.8-beta.2.tgz",
         },
         installSource:
-          "https://github.com/legeling/AgentsHub/releases/download/v0.5.8-beta.2/prompthub-cli-0.5.8-beta.2.tgz",
+          "https://github.com/YZhuAndrew/AgentsHub/releases/download/v0.5.8-beta.2/prompthub-cli-0.5.8-beta.2.tgz",
       })
       .mockResolvedValueOnce({
         installed: true,
@@ -113,13 +113,13 @@ describe("CLISettings", () => {
         packageManagerVersion: "9.15.0",
         releaseTag: "v0.5.8-beta.2",
         installCommand:
-          "pnpm add -g https://github.com/legeling/AgentsHub/releases/download/v0.5.8-beta.2/prompthub-cli-0.5.8-beta.2.tgz",
+          "pnpm add -g https://github.com/YZhuAndrew/AgentsHub/releases/download/v0.5.8-beta.2/prompthub-cli-0.5.8-beta.2.tgz",
         manualInstallCommands: {
-          pnpm: "pnpm add -g https://github.com/legeling/AgentsHub/releases/download/v0.5.8-beta.2/prompthub-cli-0.5.8-beta.2.tgz",
-          npm: "npm install -g https://github.com/legeling/AgentsHub/releases/download/v0.5.8-beta.2/prompthub-cli-0.5.8-beta.2.tgz",
+          pnpm: "pnpm add -g https://github.com/YZhuAndrew/AgentsHub/releases/download/v0.5.8-beta.2/prompthub-cli-0.5.8-beta.2.tgz",
+          npm: "npm install -g https://github.com/YZhuAndrew/AgentsHub/releases/download/v0.5.8-beta.2/prompthub-cli-0.5.8-beta.2.tgz",
         },
         installSource:
-          "https://github.com/legeling/AgentsHub/releases/download/v0.5.8-beta.2/prompthub-cli-0.5.8-beta.2.tgz",
+          "https://github.com/YZhuAndrew/AgentsHub/releases/download/v0.5.8-beta.2/prompthub-cli-0.5.8-beta.2.tgz",
       });
 
     installWindowMocks({
@@ -238,11 +238,11 @@ describe("CLISettings", () => {
             releaseTag: "v0.5.8-beta.2",
             installCommand: null,
             manualInstallCommands: {
-              pnpm: "pnpm add -g https://github.com/legeling/AgentsHub/releases/download/v0.5.8-beta.2/prompthub-cli-0.5.8-beta.2.tgz",
-              npm: "npm install -g https://github.com/legeling/AgentsHub/releases/download/v0.5.8-beta.2/prompthub-cli-0.5.8-beta.2.tgz",
+              pnpm: "pnpm add -g https://github.com/YZhuAndrew/AgentsHub/releases/download/v0.5.8-beta.2/prompthub-cli-0.5.8-beta.2.tgz",
+              npm: "npm install -g https://github.com/YZhuAndrew/AgentsHub/releases/download/v0.5.8-beta.2/prompthub-cli-0.5.8-beta.2.tgz",
             },
             installSource:
-              "https://github.com/legeling/AgentsHub/releases/download/v0.5.8-beta.2/prompthub-cli-0.5.8-beta.2.tgz",
+              "https://github.com/YZhuAndrew/AgentsHub/releases/download/v0.5.8-beta.2/prompthub-cli-0.5.8-beta.2.tgz",
           }),
           install,
         },
@@ -269,12 +269,12 @@ describe("CLISettings", () => {
     ).toBeInTheDocument();
     expect(
       screen.getByText(
-        "pnpm add -g https://github.com/legeling/AgentsHub/releases/download/v0.5.8-beta.2/prompthub-cli-0.5.8-beta.2.tgz",
+        "pnpm add -g https://github.com/YZhuAndrew/AgentsHub/releases/download/v0.5.8-beta.2/prompthub-cli-0.5.8-beta.2.tgz",
       ),
     ).toBeInTheDocument();
     expect(
       screen.getByText(
-        "npm install -g https://github.com/legeling/AgentsHub/releases/download/v0.5.8-beta.2/prompthub-cli-0.5.8-beta.2.tgz",
+        "npm install -g https://github.com/YZhuAndrew/AgentsHub/releases/download/v0.5.8-beta.2/prompthub-cli-0.5.8-beta.2.tgz",
       ),
     ).toBeInTheDocument();
 
@@ -287,7 +287,7 @@ describe("CLISettings", () => {
 
     await waitFor(() => {
       expect(writeText).toHaveBeenCalledWith(
-        "pnpm add -g https://github.com/legeling/AgentsHub/releases/download/v0.5.8-beta.2/prompthub-cli-0.5.8-beta.2.tgz",
+        "pnpm add -g https://github.com/YZhuAndrew/AgentsHub/releases/download/v0.5.8-beta.2/prompthub-cli-0.5.8-beta.2.tgz",
       );
     });
     expect(showToast).toHaveBeenCalledWith("Install command copied", "success");

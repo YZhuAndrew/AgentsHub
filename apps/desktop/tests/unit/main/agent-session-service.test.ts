@@ -442,7 +442,7 @@ describe("Agent session service", () => {
 
   it("indexes Gemini project sessions and returns a bounded transcript", async () => {
     const homeDir = await createHome();
-    const projectPath = path.join(homeDir, "workspace", "PromptHub");
+    const projectPath = path.join(homeDir, "workspace", "AgentsHub");
     const projectCacheDir = path.join(
       homeDir,
       ".gemini",
@@ -515,7 +515,7 @@ describe("Agent session service", () => {
     expect(list.sessions[0]).toMatchObject({
       id: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
       title: "Native Gemini title",
-      projectLabel: "PromptHub",
+      projectLabel: "AgentsHub",
       projectPath,
       sizeBytes: (await fs.stat(sessionPath)).size,
       nativeDeleteSupported: true,

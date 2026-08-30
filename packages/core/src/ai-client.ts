@@ -1,10 +1,10 @@
-import type { SafetyScanAIConfig } from "@prompthub/shared/types";
+import type { SafetyScanAIConfig } from "@agentshub/shared/types";
 import {
   buildChatEndpointFromBase,
   buildHeadersForProtocol,
   resolveAIProtocol,
   resolveProtocolBase,
-} from "@prompthub/shared/utils/ai-protocol";
+} from "@agentshub/shared/utils/ai-protocol";
 
 export interface AIChatMessage {
   role: "system" | "user" | "assistant";

@@ -22,7 +22,7 @@ Current MCP behavior conflates three different concepts:
    `*.prompthub-mcp-backup-*` file beside the Agent or project configuration.
 
 The sidecars are not MCP versions. They contain whole target files, including
-unrelated Agent settings, and grow outside PromptHub's managed data boundary.
+unrelated Agent settings, and grow outside AgentsHub's managed data boundary.
 Moving those files into another backup directory would preserve the semantic
 error instead of fixing it.
 
@@ -40,7 +40,7 @@ error instead of fixing it.
 - External modifications are handled as conflicts: import the selected MCP
   entry as a new My MCP version, or explicitly overwrite the external entry
   from the current My MCP version.
-- Existing PromptHub sidecars are legacy cleanup candidates and are never
+- Existing AgentsHub sidecars are legacy cleanup candidates and are never
   reclassified as MCP versions.
 
 ## Scope

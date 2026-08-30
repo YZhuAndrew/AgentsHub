@@ -7,9 +7,9 @@
 
 ## Verification
 
-- `pnpm --filter @prompthub/desktop test -- tests/unit/main/skill-installer-export.test.ts --run`
-- `pnpm --filter @prompthub/desktop typecheck`
-- `pnpm --filter @prompthub/desktop lint`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/main/skill-installer-export.test.ts --run`
+- `pnpm --filter @agentshub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop lint`
 
 ## Synced Docs
 

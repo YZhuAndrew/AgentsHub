@@ -11,8 +11,8 @@ vi.mock("../../../src/renderer/services/webdav-save-sync", () => ({
 import { useSkillStore } from "../../../src/renderer/stores/skill.store";
 import { useSettingsStore } from "../../../src/renderer/stores/settings.store";
 import { resolveRemoteRegistryDirectoryFingerprint } from "../../../src/renderer/stores/skill/skill-source-update-workflow";
-import { SKILL_PACKAGE_FINGERPRINT_ALGORITHM } from "@prompthub/shared/utils/skill-source-update";
-import type { RegistrySkill } from "@prompthub/shared/types";
+import { SKILL_PACKAGE_FINGERPRINT_ALGORITHM } from "@agentshub/shared/utils/skill-source-update";
+import type { RegistrySkill } from "@agentshub/shared/types";
 import { createSkillFixture } from "../../fixtures/skills";
 import { installWindowMocks } from "../../helpers/window";
 

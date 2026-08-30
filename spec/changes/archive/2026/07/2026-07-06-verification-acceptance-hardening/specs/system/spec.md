@@ -23,7 +23,7 @@ Every UI-visible change MUST include real operation verification, not only stati
 
 ### FR-VAH-003: Reuse And No Duplicate UI Audit
 
-UI work MUST reuse existing PromptHub components, patterns, stores, service contracts, and design tokens unless a documented reason justifies a new abstraction.
+UI work MUST reuse existing AgentsHub components, patterns, stores, service contracts, and design tokens unless a documented reason justifies a new abstraction.
 
 #### Scenarios
 
@@ -77,7 +77,7 @@ Each non-trivial active change SHOULD record the following matrix in `implementa
 
 - TEST-VAH-001: Review non-trivial change records for a functional usability entry with flow, expected result, observed result, and blocker status.
 - TEST-VAH-002: Review UI-visible change records for manual or automated operation steps and screenshot/observation evidence where feasible.
-- TEST-VAH-003: Review UI change records for an explicit reuse audit and consistency checks against related PromptHub surfaces.
+- TEST-VAH-003: Review UI change records for an explicit reuse audit and consistency checks against related AgentsHub surfaces.
 - TEST-VAH-004: Review changed logic for unit or integration tests covering branches, conditions, fallbacks, derived state, and errors.
 - TEST-VAH-005: Review implementation records for targeted scan commands or white-box audit notes tied to the changed risk area.
 - TEST-VAH-006: Review storage, sync, install, delete, network, and bulk-operation changes for rollback, security, recovery, or performance evidence.

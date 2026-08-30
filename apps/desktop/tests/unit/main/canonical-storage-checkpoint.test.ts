@@ -5,8 +5,8 @@ import fs from "fs";
 import os from "os";
 import path from "path";
 
-import { closeDatabase, DatabaseAdapter, initDatabase } from "@prompthub/db";
-import { writeRuntimeLayoutState } from "@prompthub/core";
+import { closeDatabase, DatabaseAdapter, initDatabase } from "@agentshub/db";
+import { writeRuntimeLayoutState } from "@agentshub/core";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {

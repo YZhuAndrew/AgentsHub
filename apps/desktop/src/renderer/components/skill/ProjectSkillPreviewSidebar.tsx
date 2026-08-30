@@ -9,7 +9,7 @@ import {
   TrashIcon,
 } from "lucide-react";
 import type { TFunction } from "i18next";
-import type { Skill } from "@prompthub/shared/types";
+import type { Skill } from "@agentshub/shared/types";
 
 interface ProjectSkillPreviewSidebarProps {
   deployTargets: string[];

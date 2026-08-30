@@ -1,6 +1,6 @@
-import { rewriteRuleWithAi } from "@prompthub/core";
+import { rewriteRuleWithAi } from "@agentshub/core";
 import { ipcMain } from "electron";
-import { IPC_CHANNELS } from "@prompthub/shared/constants/ipc-channels";
+import { IPC_CHANNELS } from "@agentshub/shared/constants/ipc-channels";
 import type {
   CreateRuleProjectInput,
   RuleBackupRecord,
@@ -12,7 +12,7 @@ import type {
   RuleRewriteRequest,
   RuleRewriteResult,
   RuleVersionSnapshot,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import {
   createProjectRule,
   deleteRuleVersion,

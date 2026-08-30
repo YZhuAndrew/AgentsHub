@@ -7,28 +7,28 @@ their own active changes and do not keep this initial shell change active.
 
 ## Shipped
 
-- Added `apps/mobile` as `@prompthub/mobile`, an Expo 57 React Native app using Expo Router.
-- Replaced the generated sample tabs with PromptHub mobile tabs: Prompts, Skills, Store, and Settings.
+- Added `apps/mobile` as `@agentshub/mobile`, an Expo 57 React Native app using Expo Router.
+- Replaced the generated sample tabs with AgentsHub mobile tabs: Prompts, Skills, Store, and Settings.
 - Added mobile-native feature boundaries under `src/features/*`.
 - Added localized resources for the seven project locales.
-- Added preview prompt and skill repositories that reuse `@prompthub/shared` types.
+- Added preview prompt and skill repositories that reuse `@agentshub/shared` types.
 - Preserved the Skill package model by tracking both `packagePath` and `contentPath` in mobile Skill summaries.
 - Generated a mobile visual direction with Image Gen before implementation:
   `/Users/lingxiaotian/.codex/generated_images/019cc0ea-e5fd-7171-aece-31d1b79cac88/ig_0e4203bd9a1a8c15016a4c77815db4819a8841a07a8f9ac6df.png`.
 - Replaced the initial dark direction with a light/day-mode direction matching the desktop app reference:
   `/Users/lingxiaotian/.codex/generated_images/019cc0ea-e5fd-7171-aece-31d1b79cac88/ig_05e7fe10f1c373ff016a4c9838ff3c81998ac8c6c245ed4da2.png`.
-- Reworked the shell UI into a PromptHub-style light workbench: pale gray app background, white cards, blue primary actions, compact search/filter dock, segmented filters, metric cards, dense work rows, row-level chips, and action affordances.
+- Reworked the shell UI into a AgentsHub-style light workbench: pale gray app background, white cards, blue primary actions, compact search/filter dock, segmented filters, metric cards, dense work rows, row-level chips, and action affordances.
 - Added root scripts for `dev:mobile`, `android:mobile`, `ios:mobile`, `web:mobile`, `typecheck:mobile`, and `test:mobile`.
 - Added `/` redirect to the Prompt tab so the web/mobile entry has a valid root route.
 
 ## Verification
 
 - `pnpm install --prefer-offline --ignore-scripts`
-- `pnpm --filter @prompthub/mobile exec expo install --check`
-- `pnpm --filter @prompthub/mobile typecheck`
-- `pnpm --filter @prompthub/mobile test`
-- `pnpm --filter @prompthub/mobile exec expo export --platform web --output-dir /tmp/prompthub-mobile-export`
-- `EXPO_NO_TELEMETRY=1 pnpm --filter @prompthub/mobile exec expo start --web --port 19006`
+- `pnpm --filter @agentshub/mobile exec expo install --check`
+- `pnpm --filter @agentshub/mobile typecheck`
+- `pnpm --filter @agentshub/mobile test`
+- `pnpm --filter @agentshub/mobile exec expo export --platform web --output-dir /tmp/prompthub-mobile-export`
+- `EXPO_NO_TELEMETRY=1 pnpm --filter @agentshub/mobile exec expo start --web --port 19006`
 - `curl -I --max-time 15 http://localhost:19006/prompts`
 - `curl -I --max-time 15 http://localhost:19006/`
 - Chrome/Playwright screenshot captured from `http://localhost:19006/prompts`:

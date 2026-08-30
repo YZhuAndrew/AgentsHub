@@ -267,7 +267,7 @@ function assertRecognizedRoot(
 ): void {
   if (classification.kind !== "canonical" && classification.kind !== "legacy") {
     throw new Error(
-      `${label} must be a verified PromptHub root; got ${classification.kind}`,
+      `${label} must be a verified AgentsHub root; got ${classification.kind}`,
     );
   }
 }

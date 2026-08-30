@@ -1,5 +1,5 @@
 /**
- * Re-export SkillDB from @prompthub/db for backward compatibility.
+ * Re-export SkillDB from @agentshub/db for backward compatibility.
  * Consumers that import from `./database/skill` will continue to work.
  */
-export { SkillDB } from "@prompthub/core";
+export { SkillDB } from "@agentshub/core";

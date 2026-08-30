@@ -1,5 +1,5 @@
 import { ipcRenderer } from "electron";
-import { IPC_CHANNELS } from "@prompthub/shared/constants/ipc-channels";
+import { IPC_CHANNELS } from "@agentshub/shared/constants/ipc-channels";
 import type {
   CloudAccountOverview,
   CloudEntitlementSnapshot,
@@ -10,7 +10,7 @@ import type {
   CloudStoreInstallIntentInput,
   CloudStoreInstallStatusInput,
   CloudStoreReportReason,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 export const cloudApi = {
   auth: {

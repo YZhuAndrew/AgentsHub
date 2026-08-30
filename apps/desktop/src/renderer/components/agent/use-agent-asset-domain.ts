@@ -5,8 +5,8 @@ import type {
   AgentAssetAggregate,
   AgentAssetDomainResult,
   AgentAssetTargetState,
-} from "@prompthub/core/agent-management/asset-aggregation";
-import type { ManagedAgentSummary } from "@prompthub/shared/types";
+} from "@agentshub/core/agent-management/asset-aggregation";
+import type { ManagedAgentSummary } from "@agentshub/shared/types";
 import {
   agentAssetAggregationService,
   readAgentAssetAggregate,

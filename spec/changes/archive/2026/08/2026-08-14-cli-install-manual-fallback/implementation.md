@@ -22,9 +22,9 @@ task, review gate, release gate, or change-owned worktree edit.
 ## Verification
 
 - `pnpm --dir apps/desktop exec vitest run tests/unit/main/cli-installer.test.ts tests/unit/components/cli-settings.test.tsx`
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop typecheck`
 - Locale JSON parse check for `en`, `zh`, `zh-TW`, `ja`, `fr`, `de`, and `es`.
-- `pnpm --filter @prompthub/desktop test -- tests/unit/main/cli-installer.test.ts --run`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/main/cli-installer.test.ts --run`
 
 ## Synced Docs
 

@@ -242,7 +242,7 @@ jobs:
         if: matrix.platform == 'win' && matrix.arch == 'x64'
         shell: pwsh
         working-directory: apps/desktop
-        run: node --experimental-strip-types scripts/smoke-windows-packaged-startup.mts dist/win-unpacked/PromptHub.exe
+        run: node --experimental-strip-types scripts/smoke-windows-packaged-startup.mts dist/win-unpacked/AgentsHub.exe
 
       - name: Verify macOS app architecture
         if: matrix.platform == 'mac' && matrix.arch != ''

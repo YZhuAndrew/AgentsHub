@@ -2,7 +2,7 @@
 
 ## `DES-LOCALID-001`: One local identity source
 
-Canonical local projections derive `device-<32 hex>` from `RuntimeStorageContext.rootIdentity`. This identity is deterministic for the active PromptHub storage root and does not change with sync configuration.
+Canonical local projections derive `device-<32 hex>` from `RuntimeStorageContext.rootIdentity`. This identity is deterministic for the active AgentsHub storage root and does not change with sync configuration.
 
 `selfHostedDeviceId` remains renderer persistence owned by self-hosted synchronization. Renderer migration stores it as null until a synchronization workflow explicitly requests one.
 

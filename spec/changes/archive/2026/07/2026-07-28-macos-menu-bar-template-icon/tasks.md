@@ -5,7 +5,7 @@
       conventions.
 - [x] `T-TRAY-003`: Add failing path, template, dimension, package, and failure
       regression tests.
-- [x] `T-TRAY-004`: Design and export the dedicated PromptHub template assets.
+- [x] `T-TRAY-004`: Design and export the dedicated AgentsHub template assets.
 - [x] `T-TRAY-005`: Extract and integrate the macOS tray icon loader.
 - [x] `T-TRAY-006`: Run focused coverage, lint, typecheck, build, and macOS
       packaged-app verification.

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, useCallback, type DragEvent as ReactDragEvent, type MouseEvent, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StarIcon, CopyIcon, PlayIcon, EditIcon, TrashIcon, CheckIcon, ChevronLeftIcon, ChevronRightIcon, ChevronDownIcon, HistoryIcon, FolderIcon, Trash2Icon, GripVerticalIcon, CornerDownRightIcon, GitBranchIcon } from 'lucide-react';
-import type { PromptSummary } from '@prompthub/shared/types';
+import type { PromptSummary } from '@agentshub/shared/types';
 import { useFolderStore } from '../../stores/folder.store';
 import { usePromptStore } from '../../stores/prompt.store';
 import { useTableConfig, type ColumnConfig } from '../../hooks/useTableConfig';
@@ -232,21 +232,33 @@ export function PromptTableView({
   const totalPages = Math.max(1, Math.ceil(tablePromptNodes.length / pageSize));
   const startIndex = (currentPage - 1) * pageSize;
   const endIndex = startIndex + pageSize;
-  const currentPrompts = tablePromptNodes
-    .slice(startIndex, endIndex)
-    .map((node) => node.prompt);
+  const currentPrompts = useMemo(
+    () =>
+      tablePromptNodes.slice(startIndex, endIndex).map((node) => node.prompt),
+    [tablePromptNodes, startIndex, endIndex],
+  );
 
   // Prefetch full content for the current page so the content columns
   // (systemPrompt / userPrompt / aiResponse) can render. Only loads ids not
-  // already in the detail cache; repeat page visits hit the cache.
-  // 预取当前页完整内容，供内容列渲染；缓存命中后不再发 IPC。
+  // already in the detail cache; repeat page visits hit the cache. A detail
+  // lookup that resolves without populating the cache (e.g. a prompt deleted
+  // mid-flight) is remembered per mount so re-renders cannot turn into a
+  // repeating getPromptDetail IPC loop.
+  // 预取当前页完整内容，供内容列渲染；缓存命中后不再发 IPC。查询结果未进
+  // 缓存的 id（如 prompt 已被删除）在本次挂载内记录，避免每次重渲染都重复
+  // 发起 getPromptDetail IPC。
+  const requestedDetailIdsRef = useRef<Set<string>>(new Set());
   const promptDetailCache = usePromptStore((state) => state.promptDetailCache);
   const getPromptDetail = usePromptStore((state) => state.getPromptDetail);
   useEffect(() => {
     const missing = currentPrompts
       .map((prompt) => prompt.id)
-      .filter((id) => !promptDetailCache[id]);
+      .filter(
+        (id) =>
+          !promptDetailCache[id] && !requestedDetailIdsRef.current.has(id),
+      );
     if (missing.length === 0) return;
+    for (const id of missing) requestedDetailIdsRef.current.add(id);
     let cancelled = false;
     void Promise.all(missing.map((id) => getPromptDetail(id))).then(() => {
       if (cancelled) return;

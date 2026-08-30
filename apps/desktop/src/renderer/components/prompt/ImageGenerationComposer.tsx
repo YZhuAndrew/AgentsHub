@@ -13,7 +13,7 @@ import type {
   GenerationReferenceImage,
   Prompt,
   PromptSummary,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { useTranslation } from "react-i18next";
 import type { AIModelConfig } from "../../stores/settings.store";
 import { ImageGenerationReferencePicker } from "./ImageGenerationReferencePicker";

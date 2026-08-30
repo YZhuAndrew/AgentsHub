@@ -7,13 +7,13 @@ import {
   closeDatabase,
   createCliSkillService,
   resetRuntimePaths,
-} from "@prompthub/core";
-import { SKILL_SECRET_SCAN_MAX_FILE_BYTES } from "@prompthub/core/skills/package-policy";
+} from "@agentshub/core";
+import { SKILL_SECRET_SCAN_MAX_FILE_BYTES } from "@agentshub/core/skills/package-policy";
 import {
   createSkillPackageIgnoreMatcher,
   MAX_SKILL_PACKAGE_SECRET_FINDINGS,
   scanSkillPackageSecrets,
-} from "@prompthub/shared/utils/skill-package-policy";
+} from "@agentshub/shared/utils/skill-package-policy";
 
 import {
   execCli,

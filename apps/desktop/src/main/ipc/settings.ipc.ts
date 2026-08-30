@@ -1,13 +1,13 @@
 import { ipcMain } from 'electron';
 import Database from '../database/sqlite';
-import { coreAIConfigService } from '@prompthub/core';
-import { IPC_CHANNELS } from '@prompthub/shared/constants';
+import { coreAIConfigService } from '@agentshub/core';
+import { IPC_CHANNELS } from '@agentshub/shared/constants';
 import {
   getPlatformById,
   normalizeLegacySkillPathToRootTemplate,
-} from '@prompthub/shared/constants/platforms';
-import type { Settings } from '@prompthub/shared/types';
-import { DEFAULT_SETTINGS } from '@prompthub/shared/types';
+} from '@agentshub/shared/constants/platforms';
+import type { Settings } from '@agentshub/shared/types';
+import { DEFAULT_SETTINGS } from '@agentshub/shared/types';
 import type {
   CoreAIConfigFile,
   CoreAIModelConfig,
@@ -17,7 +17,7 @@ import type {
   RendererPersistenceMigrationInput,
   RendererPersistenceMigrationResult,
   RendererPersistenceStore,
-} from '@prompthub/core';
+} from '@agentshub/core';
 import {
   getMinimizeOnLaunchSetting,
   readGithubTokenSetting,

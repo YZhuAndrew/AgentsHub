@@ -59,7 +59,7 @@
   - 适配层现在优先打开 `Data/agents.db` 并检测新表结构；如果不存在，则回退旧版 `cherrystudio.sqlite` 与 `agent_global_skill` / `agent_skill` / `agent` 表
   - 安装、卸载、安装状态检测和已启用 Agent 软链接清理都通过同一 schema 检测结果选择表名
 - 修复从 Agent/平台目录导入到我的 Skill 后的全局分发状态：
-  - `getSkillMdInstallStatusForSkill(...)` 与 `getSkillMdInstallStatusDetailsForSkill(...)` 仍优先使用 PromptHub 主动分发时写入的 activation 记录保护同名变体
+  - `getSkillMdInstallStatusForSkill(...)` 与 `getSkillMdInstallStatusDetailsForSkill(...)` 仍优先使用 AgentsHub 主动分发时写入的 activation 记录保护同名变体
   - 当 activation 记录不存在时，如果 `source_url` 或 `local_repo_path` 指向某个平台 skills 目录下的直接 skill 文件夹，则把该平台的真实目录/DB 状态作为已安装证据
   - 这让从 Cherry Studio Agent Skills 导入的 `skill-creator` 在我的 Skill 详情页中也能显示 Cherry Studio 已安装，而不是误显示未安装
 - 优化全局平台安装成功 toast：单平台成功时显示“Skill 名 + 平台名”，多平台成功时显示成功平台列表，不再只显示 `1/1` 这类缺少上下文的计数。
@@ -74,119 +74,119 @@
   - `SkillInstaller.uninstallPlatformSkill(...)` 对 Cherry Studio 只做入口分发，不再把 Cherry 的数据库语义散落在通用平台卸载逻辑中
   - Cherry Studio 适配器会同步删除 `Data/agents.db` 中的 `skills` 与 `agent_skills` 记录，并继续清理 copied skill 文件夹和已启用 Agent 的软链接
   - 如果 Cherry Studio 数据库中的 skill 行带有 `builtin` 或 `is_builtin` 标记，则拒绝卸载，避免误删内置 Skill
-  - Cherry Studio 不再强制把 symlink 请求降级成 copy：软连接分发现在会写入 Cherry 自身数据库注册记录，并把 `Data/Skills/<folder>` 建成指向 PromptHub 源目录的目录 symlink；普通安装仍保持 copy
+  - Cherry Studio 不再强制把 symlink 请求降级成 copy：软连接分发现在会写入 Cherry 自身数据库注册记录，并把 `Data/Skills/<folder>` 建成指向 AgentsHub 源目录的目录 symlink；普通安装仍保持 copy
   - Cherry Studio 安装状态详情会检查全局 Skill 文件夹本身是否为 symlink，避免 UI 把软连接安装误报为 copy
-  - 软连接分发 CRUD 已补齐：创建会写 DB 并创建目录 symlink；读取会返回 installed + mode；重复安装会复用原 DB row 并更新 hash/目标；copy 与 symlink 可以互相切换；卸载会删除 DB row 和 Cherry 侧链接/目录，不删除 PromptHub 源目录；symlink 权限失败时回退为 DB-backed copy 安装
+  - 软连接分发 CRUD 已补齐：创建会写 DB 并创建目录 symlink；读取会返回 installed + mode；重复安装会复用原 DB row 并更新 hash/目标；copy 与 symlink 可以互相切换；卸载会删除 DB row 和 Cherry 侧链接/目录，不删除 AgentsHub 源目录；symlink 权限失败时回退为 DB-backed copy 安装
 - 修复商店详情“从我的 Skill 中移除”按钮无效的问题：
   - `uninstallRegistrySkill(...)` 不再只按 `source_id` 精确查找本地 skill，而是先用 `source_id` / `slug` / `source_url` / `content_url` 找到对应 store 条目，再复用 `findInstalledRegistrySkill(...)` 的已导入口径匹配本地 skill
   - `installFromRegistry(...)` 与 `updateRegistrySkill(...)` 也复用同一 key resolver，避免同类无 `source_id` store 条目在导入、更新、移除三个动作上口径不一致
   - 新增组件回归测试，直接点击 `Remove from My Skills`，覆盖“详情显示已导入，但本地 skill 只按 `registry_slug` 关联”的场景
 - 修复项目 Skill 工作区只能添加项目、无法删除项目的问题：
   - 项目详情头部在编辑按钮旁新增删除项目按钮，使用破坏性二次确认
-  - 确认文案明确只会移除 PromptHub 项目工作区记录，不会删除用户磁盘上的项目目录或文件
+  - 确认文案明确只会移除 AgentsHub 项目工作区记录，不会删除用户磁盘上的项目目录或文件
   - 删除当前项目后自动选择下一个项目；没有剩余项目时回到空状态
   - 新增组件回归测试，覆盖确认删除、调用 `removeSkillProject(projectId)`、切换到下一个项目和成功 toast
 
 ## Verification
 
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-projects-view.test.tsx tests/unit/stores/skill.store.test.ts`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-projects-view.test.tsx tests/unit/stores/skill.store.test.ts`
   - 结果：通过（33/33）
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/services/skill-locale-regression.test.ts tests/unit/components/skill-detail-utils.test.ts tests/unit/components/skill-i18n-smoke.test.tsx tests/unit/services/i18n-init.test.ts tests/unit/stores/settings-language.test.ts`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/services/skill-locale-regression.test.ts tests/unit/components/skill-detail-utils.test.ts tests/unit/components/skill-i18n-smoke.test.tsx tests/unit/services/i18n-init.test.ts tests/unit/stores/settings-language.test.ts`
   - 结果：通过（35/35）
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-projects-view.test.tsx tests/unit/components/sidebar.test.tsx tests/unit/components/top-bar.test.tsx tests/unit/stores/skill.store.test.ts`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-projects-view.test.tsx tests/unit/components/sidebar.test.tsx tests/unit/components/top-bar.test.tsx tests/unit/stores/skill.store.test.ts`
   - 结果：通过（48/48）
-- `pnpm --filter @prompthub/desktop lint`
+- `pnpm --filter @agentshub/desktop lint`
   - 结果：通过
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop typecheck`
   - 结果：失败（受现有 `src/renderer/components/settings/AISettings.tsx` 与 `src/renderer/services/database-backup.ts` 的类型错误阻塞，非本次改动引入）
-- `pnpm --filter @prompthub/desktop build`
+- `pnpm --filter @agentshub/desktop build`
   - 结果：通过
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/main/skill-installer.test.ts`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/main/skill-installer.test.ts`
   - 结果：通过（141/141）
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-projects-view.test.tsx`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-projects-view.test.tsx`
   - 结果：通过（15/15）
-- `pnpm --filter @prompthub/desktop test -- tests/unit/components/top-bar.test.tsx tests/unit/components/sidebar.test.tsx tests/unit/components/skill-store-remote.test.tsx tests/unit/services/skill-filter.test.ts --run`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/components/top-bar.test.tsx tests/unit/components/sidebar.test.tsx tests/unit/components/skill-store-remote.test.tsx tests/unit/services/skill-filter.test.ts --run`
   - 结果：通过（36/36）
-- `pnpm --filter @prompthub/desktop test -- tests/unit/stores/skill.store.test.ts tests/unit/components/skill-store-remote.test.tsx --run`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/stores/skill.store.test.ts tests/unit/components/skill-store-remote.test.tsx --run`
 - 结果：通过（47/47）
-- `pnpm --filter @prompthub/desktop exec eslint src/renderer/components/skill/SkillPlatformPanel.tsx src/renderer/components/skill/SkillFullDetailPage.tsx tests/unit/components/skill-i18n-smoke.test.tsx`
+- `pnpm --filter @agentshub/desktop exec eslint src/renderer/components/skill/SkillPlatformPanel.tsx src/renderer/components/skill/SkillFullDetailPage.tsx tests/unit/components/skill-i18n-smoke.test.tsx`
   - 结果：通过
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-i18n-smoke.test.tsx`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-i18n-smoke.test.tsx`
   - 结果：通过（17/17）
-- `pnpm --filter @prompthub/desktop build`
+- `pnpm --filter @agentshub/desktop build`
   - 结果：通过（保留既有 Vite chunk warning，无新增错误）
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-detail-project-distribution.test.tsx`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-detail-project-distribution.test.tsx`
   - 结果：通过（9/9）
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-detail-project-distribution.test.tsx tests/unit/components/skill-i18n-smoke.test.tsx`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-detail-project-distribution.test.tsx tests/unit/components/skill-i18n-smoke.test.tsx`
   - 结果：通过（26/26）
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop typecheck`
   - 结果：通过
-- `pnpm --filter @prompthub/desktop exec eslint src/renderer/components/skill/SkillPlatformPanel.tsx src/renderer/components/skill/SkillFullDetailPage.tsx tests/unit/components/skill-detail-project-distribution.test.tsx tests/unit/components/skill-i18n-smoke.test.tsx`
+- `pnpm --filter @agentshub/desktop exec eslint src/renderer/components/skill/SkillPlatformPanel.tsx src/renderer/components/skill/SkillFullDetailPage.tsx tests/unit/components/skill-detail-project-distribution.test.tsx tests/unit/components/skill-i18n-smoke.test.tsx`
   - 结果：通过
 - 项目 Skill 紧凑列表视觉调整后重新运行：
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-projects-view.test.tsx`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-projects-view.test.tsx`
   - 结果：通过（16/16）
-- `pnpm --filter @prompthub/desktop exec eslint src/renderer/components/skill/SkillProjectsView.tsx tests/unit/components/skill-projects-view.test.tsx`
+- `pnpm --filter @agentshub/desktop exec eslint src/renderer/components/skill/SkillProjectsView.tsx tests/unit/components/skill-projects-view.test.tsx`
   - 结果：通过
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop typecheck`
   - 结果：通过
 - Cherry Studio 路径与图标修复后重新运行：
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/main/cherry-studio-skill-platform.test.ts tests/unit/main/skill-installer-utils.test.ts tests/unit/components/platform-icon.test.tsx`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/main/cherry-studio-skill-platform.test.ts tests/unit/main/skill-installer-utils.test.ts tests/unit/components/platform-icon.test.tsx`
   - 结果：通过（66/66）
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop typecheck`
   - 结果：通过
 - `git diff --check`
   - 结果：通过
 - Agent 导入状态与安装成功 toast 修复后重新运行：
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/main/skill-installer-platform.test.ts`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/main/skill-installer-platform.test.ts`
   - 结果：通过（16/16）
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-detail-project-distribution.test.tsx`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-detail-project-distribution.test.tsx`
   - 结果：通过（16/16）
 - 来源标签完善后重新运行：
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-view-tags.test.tsx tests/unit/components/skill-detail-utils.test.ts`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-view-tags.test.tsx tests/unit/components/skill-detail-utils.test.ts`
   - 结果：通过（24/24；覆盖全局 Claude Code Agent 目录不再误判为项目导入，保留既有 SkillListView act warning）
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop typecheck`
   - 结果：通过
 - `git diff --check`
   - 结果：通过
 - Cherry Studio 平台扫描页卸载与内置 Skill 保护修复后重新运行：
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/main/cherry-studio-skill-platform.test.ts tests/unit/main/skill-installer.test.ts`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/main/cherry-studio-skill-platform.test.ts tests/unit/main/skill-installer.test.ts`
   - 结果：通过（164/164）
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop typecheck`
   - 结果：通过
 - `git diff --check`
   - 结果：通过
 - Cherry Studio DB-backed symlink 分发修复后重新运行：
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/main/cherry-studio-skill-platform.test.ts tests/unit/main/skill-installer-platform.test.ts`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/main/cherry-studio-skill-platform.test.ts tests/unit/main/skill-installer-platform.test.ts`
   - 结果：通过（30/30）
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/main/cherry-studio-skill-platform.test.ts tests/unit/main/skill-installer-platform.test.ts tests/unit/main/skill-installer.test.ts`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/main/cherry-studio-skill-platform.test.ts tests/unit/main/skill-installer-platform.test.ts tests/unit/main/skill-installer.test.ts`
   - 结果：通过（188/188）
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop typecheck`
   - 结果：通过
 - `git diff --check`
   - 结果：通过
 - 商店详情移除按钮修复后重新运行：
-- `pnpm --filter @prompthub/desktop test -- tests/unit/stores/skill.store.test.ts tests/unit/components/skill-store-remote.test.tsx --run`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/stores/skill.store.test.ts tests/unit/components/skill-store-remote.test.tsx --run`
   - 结果：通过（68/68）
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop typecheck`
   - 结果：通过
 - `git diff --check`
   - 结果：通过
 - 项目 Skill 删除项目入口修复后重新运行：
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-projects-view.test.tsx`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-projects-view.test.tsx`
   - 结果：通过（18/18）
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop typecheck`
   - 结果：通过
 - `git diff --check`
   - 结果：通过
 - 同版本 `skillProjects` hydrate 规范化补充验证：
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/stores/settings-agent-roots.test.ts -t "same-version persisted skill projects"`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/stores/settings-agent-roots.test.ts -t "same-version persisted skill projects"`
   - 结果：先复现 current-version hydrate 缺口，修复后通过
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/stores/settings-agent-roots.test.ts`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/stores/settings-agent-roots.test.ts`
   - 结果：通过（7/7）
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop typecheck`
   - 结果：通过
-- `pnpm --filter @prompthub/desktop lint`
+- `pnpm --filter @agentshub/desktop lint`
   - 结果：通过
 - `git diff --check -- apps/desktop/src/renderer/stores/settings.store.ts apps/desktop/tests/unit/stores/settings-agent-roots.test.ts spec/changes/archive/2026/07/2026-07-06-desktop-skill-project-flow spec/issues/active/quality.md`
   - 结果：通过

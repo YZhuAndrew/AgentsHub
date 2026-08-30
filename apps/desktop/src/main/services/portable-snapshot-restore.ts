@@ -14,7 +14,7 @@ import {
   type PortableLogicalEnvelope,
   type PortableSnapshotResult,
   type RendererPersistenceEncryption,
-} from "@prompthub/core";
+} from "@agentshub/core";
 import {
   AgentProviderProfileDB,
   createConsistentDatabaseImage,
@@ -24,15 +24,15 @@ import {
   PromptRelationDB,
   RuleDB,
   SkillDB,
-} from "@prompthub/db";
+} from "@agentshub/db";
 import type {
   AgentAssetFileSnapshot,
   Folder,
   RuleBackupRecord,
   RuleRecord,
   RuleVersionRecord,
-} from "@prompthub/shared/types";
-import { mergeMcpLibraryFromTransport } from "@prompthub/shared/utils/mcp-config";
+} from "@agentshub/shared/types";
+import { mergeMcpLibraryFromTransport } from "@agentshub/shared/utils/mcp-config";
 
 import Database from "../database/sqlite";
 import { verifyCanonicalStorageCheckpointContent } from "./canonical-storage-checkpoint";

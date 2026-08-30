@@ -10,4 +10,4 @@
 
 - Given the user is on `Settings > Data > Backup`
 - When the user drops a supported backup file on the restore target
-- Then PromptHub opens the backup import preview flow for that file
+- Then AgentsHub opens the backup import preview flow for that file

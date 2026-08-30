@@ -11,13 +11,13 @@ import type {
   SkillSafetyReport,
   SkillVersion,
   UpdateSkillParams,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import {
   buildSkillSourceId,
   shouldIgnoreSkillDirectoryEntry,
-} from "@prompthub/shared/utils/skill-identity";
-import { normalizeSkillMdForHash } from "@prompthub/core/skills/skill-frontmatter";
-import { sanitizeSkillPackageSourceUrl } from "@prompthub/core/skills/package-operation";
+} from "@agentshub/shared/utils/skill-identity";
+import { normalizeSkillMdForHash } from "@agentshub/core/skills/skill-frontmatter";
+import { sanitizeSkillPackageSourceUrl } from "@agentshub/core/skills/package-operation";
 import { getSkillsDirAccessor, isPathWithin } from "./skill-installer-internal";
 import { isInternalSkillRepoEntry } from "./skill-installer-repo";
 import { computeRepoDirectoryFingerprint } from "./skill-repo-sync";
@@ -103,7 +103,10 @@ function getSourceUrl(request: SkillPackageOperationRequest): string {
 }
 
 function deriveSourceId(request: SkillPackageOperationRequest): string {
-  if (request.registrySkill.source_id?.trim()) {
+  // Ephemeral identities (synthesized installed-source candidates) may be
+  // repository-level; deriving from the request source fields instead yields
+  // a per-skill identity that is safe to persist.
+  if (request.registrySkill.source_id?.trim() && !request.registrySkill.source_id_ephemeral) {
     return request.registrySkill.source_id.trim();
   }
   return buildSkillSourceId({

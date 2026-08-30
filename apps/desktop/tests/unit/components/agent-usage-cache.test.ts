@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import type {
   AgentUsageMetric,
   AgentUsageQuota,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import {
   readCachedAgentUsage,
   writeCachedAgentUsage,

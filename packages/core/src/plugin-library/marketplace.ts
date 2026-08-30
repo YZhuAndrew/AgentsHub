@@ -6,7 +6,7 @@ import type {
   PluginMarketEntry,
   PluginMarketPreview,
   PluginMarketSource,
-} from "@prompthub/shared/types/plugin";
+} from "@agentshub/shared/types/plugin";
 
 import {
   CODEX_PLUGIN_MANIFEST_FILE,
@@ -35,13 +35,13 @@ import {
 export const BUILTIN_PLUGIN_MARKET_SOURCES: PluginMarketSource[] = [
   {
     id: "prompthub-official",
-    displayName: "PromptHub Official",
-    repository: "https://github.com/legeling/PromptHub",
+    displayName: "AgentsHub Official",
+    repository: "https://github.com/legeling/AgentsHub",
     marketplaceFile: PLUGIN_MARKETPLACE_FILE,
     rawJsonUrl:
       "https://raw.githubusercontent.com/legeling/PromptHub/main/.agents/plugins/marketplace.json",
     trustLevel: "official",
-    description: "PromptHub official plugin marketplace.",
+    description: "AgentsHub official plugin marketplace.",
   },
   {
     id: "openai-curated",
@@ -445,7 +445,7 @@ export function normalizeMarketEntry(
   };
 }
 
-export function readLocalPromptHubMarketplace(
+export function readLocalAgentsHubMarketplace(
   source: PluginMarketSource,
 ): string | null {
   if (source.id !== "prompthub-official") {

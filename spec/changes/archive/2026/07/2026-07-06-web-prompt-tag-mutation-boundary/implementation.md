@@ -13,14 +13,14 @@
 ## Verification
 
 - Failure-first check:
-  - `pnpm --filter @prompthub/web test -- --run src/routes/prompts.test.ts -t "oversized prompt tag mutations"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/prompts.test.ts -t "oversized prompt tag mutations"`
   - Failed because oversized rename returned `200`.
 - Passing checks:
-  - `pnpm --filter @prompthub/web test -- --run src/routes/prompts.test.ts -t "oversized prompt tag mutations"`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/prompts.test.ts -t "scopes tag listing"`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/prompts.test.ts`
-  - `pnpm --filter @prompthub/web typecheck`
-  - `pnpm --filter @prompthub/web lint`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/prompts.test.ts -t "oversized prompt tag mutations"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/prompts.test.ts -t "scopes tag listing"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/prompts.test.ts`
+  - `pnpm --filter @agentshub/web typecheck`
+  - `pnpm --filter @agentshub/web lint`
   - `git diff --check -- apps/web/src/routes/prompts.ts apps/web/src/routes/prompts.test.ts spec/changes/archive/2026/07/2026-07-06-web-prompt-tag-mutation-boundary`
 
 ## Follow-ups

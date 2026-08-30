@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 
-import { getAgentPlatformCapabilityInventory } from "@prompthub/shared/constants/agent-platform-capabilities";
-import { getPlatformById } from "@prompthub/shared/constants/platforms";
-import { buildManagedAgents } from "@prompthub/core/agent-management";
+import { getAgentPlatformCapabilityInventory } from "@agentshub/shared/constants/agent-platform-capabilities";
+import { getPlatformById } from "@agentshub/shared/constants/platforms";
+import { buildManagedAgents } from "@agentshub/core/agent-management";
 
 describe("project Rules and expanded MCP assets", () => {
   it("models Cursor's verified project rule without inventing a user-global file", () => {

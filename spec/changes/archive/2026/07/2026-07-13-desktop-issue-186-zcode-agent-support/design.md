@@ -24,7 +24,7 @@ at `~/.zcode/cli/config.json`, and a `zcode-global` Rules template for
 ## DES-ZCODE-004 Evidence-limited Plugin boundary
 
 ZCode Plugin documentation confirms a bundled capability concept but does not
-currently confirm a stable local package marker/path usable by PromptHub's
+currently confirm a stable local package marker/path usable by AgentsHub's
 distribution service. Keep Plugin support pending rather than generating an
 unverified package format.
 

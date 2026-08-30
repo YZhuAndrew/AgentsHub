@@ -19,6 +19,6 @@ Implemented.
 
 ## Verification
 
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/services/skill-user-sidecar.test.ts` passed: 7 tests passed.
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-i18n-smoke.test.tsx` passed: 24 tests passed.
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/services/skill-user-sidecar.test.ts` passed: 7 tests passed.
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-i18n-smoke.test.tsx` passed: 24 tests passed.
 - `git diff --check -- apps/desktop/src/renderer/services/skill-user-sidecar.ts apps/desktop/tests/unit/services/skill-user-sidecar.test.ts apps/desktop/src/renderer/components/skill/SkillFullDetailPage.tsx apps/desktop/tests/unit/components/skill-i18n-smoke.test.tsx apps/desktop/src/renderer/i18n/locales spec/changes/archive/2026/07/2026-07-06-desktop-issue-163-skill-user-notes packages/shared/types/skill.ts packages/db/src/schema.ts packages/db/src/init.ts packages/db/src/skill.ts apps/desktop/tests/unit/main/skill-db-source-id.test.ts` passed.

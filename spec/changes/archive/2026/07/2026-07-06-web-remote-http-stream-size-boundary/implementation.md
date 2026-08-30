@@ -20,12 +20,12 @@
 
 - Failure-first check: the streamed `maxBytes` regression timed out against the
   old direct stream conversion, proving streamed responses were not capped.
-- `pnpm --filter @prompthub/web test -- --run src/utils/remote-http.test.ts -t "errors streamed responses"`
-- `pnpm --filter @prompthub/web test -- --run src/utils/remote-http.test.ts -t "returns streamed responses"`
-- `pnpm --filter @prompthub/web test -- --run src/utils/remote-http.test.ts`
-- `pnpm --filter @prompthub/web test -- --run src/routes/ai.test.ts`
-- `pnpm --filter @prompthub/web test -- --run src/utils/remote-http.test.ts src/services/webdav.server.test.ts src/routes/ai.test.ts src/routes/media.test.ts src/services/skill.service.test.ts`
-- `pnpm --filter @prompthub/web typecheck`
+- `pnpm --filter @agentshub/web test -- --run src/utils/remote-http.test.ts -t "errors streamed responses"`
+- `pnpm --filter @agentshub/web test -- --run src/utils/remote-http.test.ts -t "returns streamed responses"`
+- `pnpm --filter @agentshub/web test -- --run src/utils/remote-http.test.ts`
+- `pnpm --filter @agentshub/web test -- --run src/routes/ai.test.ts`
+- `pnpm --filter @agentshub/web test -- --run src/utils/remote-http.test.ts src/services/webdav.server.test.ts src/routes/ai.test.ts src/routes/media.test.ts src/services/skill.service.test.ts`
+- `pnpm --filter @agentshub/web typecheck`
 
 ## Synced Docs
 

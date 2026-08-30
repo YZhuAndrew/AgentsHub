@@ -3,7 +3,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
-import type { GenerationBatchManifest } from "@prompthub/shared/types";
+import type { GenerationBatchManifest } from "@agentshub/shared/types";
 import { afterEach, describe, expect, it } from "vitest";
 
 import {

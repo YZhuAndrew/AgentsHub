@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { Prompt } from "@prompthub/shared/types";
+import type { Prompt } from "@agentshub/shared/types";
 import type { VariableInputImageAttachment } from "../prompt/VariableInputModal";
 import { useTemporaryFlag } from "../../hooks/useTemporaryFlag";
 

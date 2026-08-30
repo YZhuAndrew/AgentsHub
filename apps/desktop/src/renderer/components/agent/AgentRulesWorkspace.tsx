@@ -17,7 +17,7 @@ import { useTranslation } from "react-i18next";
 import type {
   ManagedAgentSummary,
   RuleFileDescriptor,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { useRulesStore } from "../../stores/rules.store";
 import { useSettingsStore } from "../../stores/settings.store";
 import { RulesManager } from "../rules/RulesManager";

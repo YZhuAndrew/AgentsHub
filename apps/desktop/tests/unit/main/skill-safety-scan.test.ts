@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from "vitest";
 import type {
   SafetyScanAIConfig,
   SkillLocalFileEntry,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import {
   scanSkillSafety,
   scanSkillSafetyPreflight,

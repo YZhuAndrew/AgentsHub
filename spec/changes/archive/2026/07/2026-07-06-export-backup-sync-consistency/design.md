@@ -8,10 +8,10 @@ The fix is to converge on one logical snapshot contract instead of keeping separ
 
 - Treat `apps/web/src/services/sync-snapshot.ts` as the web-side normalization boundary for importable/exportable sync snapshots.
 - Reuse the shared `DEFAULT_SETTINGS` contract when imported snapshots omit `settings`, instead of letting `/api/import` and `/api/sync/*` drift on separate route-local fallbacks.
-- Keep accepting historical PromptHub envelopes (`prompthub-backup`, `prompthub-export`) and legacy `versions` payloads for compatibility.
+- Keep accepting historical AgentsHub envelopes (`prompthub-backup`, `prompthub-export`) and legacy `versions` payloads for compatibility.
 - Make desktop `import-with-prompthub.json` contain a full re-importable snapshot, even when the ZIP also includes human-readable file trees.
 - Treat `skillFiles` as part of the recoverable snapshot contract, with the web skill workspace acting as the durable backing store instead of introducing a separate database table.
-- Treat My MCP and My Plugins as first-class current-format sync payloads: MCP uses its `McpLibraryFile`; Plugins use `PluginLibraryFile` plus snapshots of PromptHub-managed plugin package files.
+- Treat My MCP and My Plugins as first-class current-format sync payloads: MCP uses its `McpLibraryFile`; Plugins use `PluginLibraryFile` plus snapshots of AgentsHub-managed plugin package files.
 - Treat `data/mcp` and `data/plugins` as complete managed Agent asset directories. Backup/sync must include file snapshots for those directories in addition to structured library fields, while excluding dependency/VCS/cache directories such as `.git`, `node_modules`, `.venv`, `__pycache__`, and `.cache`.
 - Restore managed Agent asset directory snapshots before rewriting structured MCP/Plugin libraries, so files are complete while Plugin `library.json` still gets remapped to current-machine paths.
 - Treat Skill/MCP/Plugin custom store sources as recoverable desktop store-source state, captured from their current Zustand persisted store keys and restored back into those same stores.
@@ -34,7 +34,7 @@ The fix is to converge on one logical snapshot contract instead of keeping separ
 - Apply the same HTTPS-only WebDAV endpoint requirement at settings/sync configuration entry points, matching the transport layer's `allowedProtocols: ['https:']` enforcement before insecure endpoints are persisted.
 - Keep unavailable desktop sync affordances visible but explicitly disabled when the backing capability is not implemented, so the settings UI matches the real execution path; once a capability is wired end-to-end, enable the control and keep the scope explicit.
 - Allow desktop users to enable multiple backup destinations simultaneously, but route startup sync, periodic sync, and save-triggered sync through one explicit `syncProvider` so automatic flows never compete across providers.
-- Promote provider identity in the desktop data submenu (`Self-Hosted PromptHub`, `WebDAV`, `S3 Compatible Storage`) and surface enabled state directly in the menu so the settings IA matches actual runtime behavior.
+- Promote provider identity in the desktop data submenu (`Self-Hosted AgentsHub`, `WebDAV`, `S3 Compatible Storage`) and surface enabled state directly in the menu so the settings IA matches actual runtime behavior.
 - Keep bulky binary/media duplication out of future enhancements when possible, but correctness and re-importability take priority over ZIP size in the embedded JSON payload.
 
 ## Affected Areas

@@ -8,7 +8,7 @@ import type {
   AgentSessionEntry,
   AgentSessionListResult,
   AgentSessionMetadata,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import {
   MAX_SESSION_ENTRY_TEXT,
   MAX_SESSION_SCAN_FILES,

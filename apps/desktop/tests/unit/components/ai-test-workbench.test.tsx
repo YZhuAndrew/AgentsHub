@@ -8,7 +8,7 @@ import { ToastProvider } from "../../../src/renderer/components/ui/Toast";
 import { useSettingsStore } from "../../../src/renderer/stores/settings.store";
 import { renderWithI18n } from "../../helpers/i18n";
 import { installWindowMocks } from "../../helpers/window";
-import type { Prompt } from "@prompthub/shared/types";
+import type { Prompt } from "@agentshub/shared/types";
 
 const chatCompletionMock = vi.fn();
 const multiModelCompareMock = vi.fn();

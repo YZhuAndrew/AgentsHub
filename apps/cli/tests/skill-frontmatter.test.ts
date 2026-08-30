@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 
-import { createCliSkillService } from "@prompthub/core";
-import { parseSkillMd } from "@prompthub/core/cli/skill/parse";
-import type { Skill } from "@prompthub/shared/types";
+import { createCliSkillService } from "@agentshub/core";
+import { parseSkillMd } from "@agentshub/core/cli/skill/parse";
+import type { Skill } from "@agentshub/shared/types";
 
 const SKILL_MD = `---
 name: pdf-processing

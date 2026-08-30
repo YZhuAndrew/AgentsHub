@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { screen } from "@testing-library/react";
 
 import { SkillImportProgressPanel } from "../../../src/renderer/components/skill/SkillImportProgressPanel";
-import type { SkillImportProgressDetail } from "@prompthub/shared/types";
+import type { SkillImportProgressDetail } from "@agentshub/shared/types";
 import { renderWithI18n } from "../../helpers/i18n";
 
 function progress(

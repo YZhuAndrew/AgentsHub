@@ -107,7 +107,7 @@ bundle 体积（gzip，本变更前一次 build）：
 - 做了什么：
   - `PromptKanbanView.tsx`：移除 `motion / LayoutGroup` import；pinned section 的 `<motion.div layout layoutId initial animate exit>` 改为 `<Reveal intent="enter" variant="fade-zoom">`，保留入场效果但放弃 `layoutId` 跨 key 的 spring 动画（仓库其它地方都没用，简约风一致更重要）。
   - 更新 `UnpinnedKanbanGrid` 的注释，反映新现实。
-  - `pnpm --filter @prompthub/desktop remove framer-motion`：从 devDependencies 卸载。
+  - `pnpm --filter @agentshub/desktop remove framer-motion`：从 devDependencies 卸载。
   - `vite.config.ts`：从 `ui-vendor` manualChunk 中移除 `framer-motion`。
   - `bundle-budget.json`：把 `ui vendor` 阈值从 70 KB → 22 KB，并改 entry name 为 `ui vendor (dnd-kit)`。
 - 偏差：无。
@@ -175,11 +175,11 @@ C1–C6 进入仓库后，本地 Electron 实测发现下面 5 个真实问题�
 
 6. **Skill 管理横向切换补齐（2026-06-02）** — 用户反馈 Skill 管理里 My Skills / Project Skills / Agent Skills / Store，以及 Project/Agent 内部切换不同目标时缺少丝滑动画；第一版补成了纵向 `slide-in-from-bottom-2`，复核后改为横向 `slide-in-from-right-3`。`SkillManager` 增加 `SkillViewTransition` keyed wrapper，`SkillAgentsView` 与 `SkillProjectsView` 的右侧详情 shell 分别按 `selectedPlatformId` / `selectedProject.id` remount，从右侧淡入。同步补 `skill-i18n-smoke`、`skill-agents-view`、`skill-projects-view` 断言，防止页面/详情切换回退到纵向动画。
 
-   验证：`pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-i18n-smoke.test.tsx tests/unit/components/skill-agents-view.test.tsx tests/unit/components/skill-projects-view.test.tsx`，49/49 通过。过程中发现 `skill-agents-view` 的安装弹窗测试会在 Agent 初始化完成前点击 disabled 按钮，调整为先等待 Claude Code 平台卡片出现并确认安装按钮可用，测试仍覆盖真实弹窗和 symlink API 调用。
+   验证：`pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-i18n-smoke.test.tsx tests/unit/components/skill-agents-view.test.tsx tests/unit/components/skill-projects-view.test.tsx`，49/49 通过。过程中发现 `skill-agents-view` 的安装弹窗测试会在 Agent 初始化完成前点击 disabled 按钮，调整为先等待 Claude Code 平台卡片出现并确认安装按钮可用，测试仍覆盖真实弹窗和 symlink API 调用。
 
 7. **手写 spinner 收敛（2026-06-06）** — 静态扫描发现 App 启动态、Settings 懒加载、MainContent 懒加载、AI Settings 默认模型测试按钮、DataRecoveryDialog 成功/预览加载态、SkillManager 多个 Suspense fallback 仍直接写 `border-2 border-t-transparent rounded-full animate-spin`。新增共享 `apps/desktop/src/renderer/components/ui/Spinner.tsx`，基于 `Loader2Icon` 提供 `size` / `tone` / 可选 `label`，统一 `motion-reduce:animate-none` 与装饰性 `aria-hidden` 行为；11 处手写 CSS spinner 全部替换为 `<Spinner>`。
 
-   验证：`rg "border.*border-t-transparent.*animate-spin|animate-spin.*border-t-transparent" apps/desktop/src/renderer apps/desktop/tests` 零命中；`pnpm --filter @prompthub/desktop test -- tests/unit/components/spinner.test.tsx tests/unit/components/data-recovery-dialog.test.tsx tests/unit/components/ai-settings-prototype.test.tsx --run`，39/39 通过；`pnpm --filter @prompthub/desktop typecheck` 通过；`pnpm --filter @prompthub/desktop lint` 通过；`pnpm --filter @prompthub/desktop build` 通过。`pnpm --filter @prompthub/desktop bundle:budget` 当前失败在既有 `main entry (index-*.js)`：436.03 KB gzip 超过 384 KB 预算；markdown / settings / ui-vendor / react / icons / i18n / css 预算项均通过。本次不放宽预算，保留为后续主入口拆包优化项。
+   验证：`rg "border.*border-t-transparent.*animate-spin|animate-spin.*border-t-transparent" apps/desktop/src/renderer apps/desktop/tests` 零命中；`pnpm --filter @agentshub/desktop test -- tests/unit/components/spinner.test.tsx tests/unit/components/data-recovery-dialog.test.tsx tests/unit/components/ai-settings-prototype.test.tsx --run`，39/39 通过；`pnpm --filter @agentshub/desktop typecheck` 通过；`pnpm --filter @agentshub/desktop lint` 通过；`pnpm --filter @agentshub/desktop build` 通过。`pnpm --filter @agentshub/desktop bundle:budget` 当前失败在既有 `main entry (index-*.js)`：436.03 KB gzip 超过 384 KB 预算；markdown / settings / ui-vendor / react / icons / i18n / css 预算项均通过。本次不放宽预算，保留为后续主入口拆包优化项。
 
 期间还加固了 token 体系：把 Tailwind 的 `transitionDuration / transitionTimingFunction / animationDuration / animationTimingFunction` 全部改成 `var(--motion-duration-*) / var(--motion-easing-*)`，让 `[data-motion="reduced"]` 改 CSS 变量后能 cascade 到 Tailwind utility，3 档偏好对所有 transition / animation 都真实生效（之前只对手写 CSS 生效）。
 

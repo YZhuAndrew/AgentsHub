@@ -11,7 +11,7 @@ import type {
   AgentSessionListResult,
   AgentSessionMetadata,
   AgentSessionScanRecordInput,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import {
   createNativeCommandRunner,
   type NativeCommandRunner,

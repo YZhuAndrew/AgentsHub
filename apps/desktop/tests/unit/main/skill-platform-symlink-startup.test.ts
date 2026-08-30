@@ -8,7 +8,7 @@ const mocks = vi.hoisted(() => ({
   skills: [{ id: "skill-1", name: "design-system" }],
 }));
 
-vi.mock("@prompthub/core", () => ({
+vi.mock("@agentshub/core", () => ({
   getCacheDir: () => "/active/cache",
   getDataDir: () => "/active/data",
 }));

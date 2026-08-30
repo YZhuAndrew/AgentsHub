@@ -6,7 +6,7 @@ import {
   getSkillSafetyLevelLabel,
   getSkillSafetySummary,
 } from "../../../src/renderer/components/skill/safety-i18n";
-import type { SkillSafetyReport } from "@prompthub/shared/types";
+import type { SkillSafetyReport } from "@agentshub/shared/types";
 
 type TranslationTree = Record<string, unknown>;
 

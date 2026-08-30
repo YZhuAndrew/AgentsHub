@@ -1,7 +1,7 @@
 import * as crypto from "crypto";
 import * as fs from "fs/promises";
 import * as path from "path";
-import type { SkillPlatform } from "@prompthub/shared/constants/platforms";
+import type { SkillPlatform } from "@agentshub/shared/constants/platforms";
 import DatabaseAdapter from "../database/sqlite";
 import { parseSkillMd } from "./skill-validator";
 import { isPathWithin } from "./skill-installer-internal";

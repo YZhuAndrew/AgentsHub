@@ -4,17 +4,17 @@
 
 ### Requirement: CLI as Independent Product
 
-PromptHub MUST provide a standalone CLI product under `apps/cli` that can be installed and executed without requiring the desktop application binary or Electron runtime.
+AgentsHub MUST provide a standalone CLI product under `apps/cli` that can be installed and executed without requiring the desktop application binary or Electron runtime.
 
 #### Scenario: CLI bootstraps shared workspace
 
-- **WHEN** the user runs the standalone CLI with a valid PromptHub workspace
+- **WHEN** the user runs the standalone CLI with a valid AgentsHub workspace
 - **THEN** the CLI resolves the same workspace layout as desktop
-- **AND** it reads and writes the same PromptHub data directories.
+- **AND** it reads and writes the same AgentsHub data directories.
 
 ### Requirement: Shared Runtime Path Contract
 
-PromptHub MUST keep runtime path resolution in a shared module consumed by both desktop and CLI.
+AgentsHub MUST keep runtime path resolution in a shared module consumed by both desktop and CLI.
 
 #### Scenario: Desktop and CLI resolve the same skills directory
 
@@ -23,14 +23,14 @@ PromptHub MUST keep runtime path resolution in a shared module consumed by both 
 
 #### Scenario: Desktop and CLI resolve the same database file
 
-- **WHEN** desktop has migrated the PromptHub database to `userData/data/prompthub.db`
+- **WHEN** desktop has migrated the AgentsHub database to `userData/data/prompthub.db`
 - **THEN** the standalone CLI reads and writes that same unified database path.
 - **AND** a fresh CLI data directory creates `data/prompthub.db`, not the legacy root-level `prompthub.db`.
 - **AND** an existing legacy root-level `prompthub.db` remains readable when no unified database file exists.
 
 ### Requirement: Desktop Stops Shipping a CLI Entry
 
-PromptHub desktop MUST stop exposing and packaging any CLI entry once `apps/cli` becomes the standalone CLI product.
+AgentsHub desktop MUST stop exposing and packaging any CLI entry once `apps/cli` becomes the standalone CLI product.
 
 #### Scenario: Desktop package no longer installs or launches CLI entrypoints
 
@@ -40,12 +40,12 @@ PromptHub desktop MUST stop exposing and packaging any CLI entry once `apps/cli`
 
 ### Requirement: Desktop Settings Must Expose Standalone CLI Installation
 
-PromptHub desktop MUST surface the standalone CLI through a dedicated Settings entry instead of burying it inside the About page, and the install action must use a real release artifact that users can install with npm or pnpm.
+AgentsHub desktop MUST surface the standalone CLI through a dedicated Settings entry instead of burying it inside the About page, and the install action must use a real release artifact that users can install with npm or pnpm.
 
 #### Scenario: User opens the CLI settings page
 
 - **WHEN** the user navigates to desktop Settings
-- **THEN** they can open a dedicated `PromptHub CLI` section
+- **THEN** they can open a dedicated `AgentsHub CLI` section
 - **AND** that section shows whether the `prompthub` command is already installed
 - **AND** it shows the exact install source and one-click install command based on the current release tarball
 
@@ -58,7 +58,7 @@ PromptHub desktop MUST surface the standalone CLI through a dedicated Settings e
 
 ### Requirement: CLI Must Manage AI Providers, Models, And Routes
 
-PromptHub CLI MUST expose the same stable AI configuration concepts used by the desktop model workbench: provider endpoints, model entries, and model routes.
+AgentsHub CLI MUST expose the same stable AI configuration concepts used by the desktop model workbench: provider endpoints, model entries, and model routes.
 
 #### Scenario: User configures a vision route from CLI
 
@@ -82,7 +82,7 @@ PromptHub CLI MUST expose the same stable AI configuration concepts used by the 
 
 ### Requirement: CLI Skill Scan Table Output Must Tolerate Partial Safety Reports
 
-PromptHub CLI MUST render `skill scan` table output without crashing when a scanned skill carries a partial or legacy safety report.
+AgentsHub CLI MUST render `skill scan` table output without crashing when a scanned skill carries a partial or legacy safety report.
 
 #### Scenario: Safety report has no findings array
 

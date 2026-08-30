@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
 
-import type { Prompt, PromptVersion, Variable } from "@prompthub/shared/types";
+import type { Prompt, PromptVersion, Variable } from "@agentshub/shared/types";
 
 export const PROMPT_RESOURCE_KIND = "prompthub-prompt-resource";
 export const PROMPT_VERSION_RESOURCE_KIND = "prompthub-prompt-version-resource";

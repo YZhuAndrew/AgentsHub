@@ -9,7 +9,7 @@ import {
   type McpServerDraft,
   type McpTargetKind,
   type McpTransport,
-} from "@prompthub/shared/types/mcp";
+} from "@agentshub/shared/types/mcp";
 import {
   CliError,
   EXIT_CODES,

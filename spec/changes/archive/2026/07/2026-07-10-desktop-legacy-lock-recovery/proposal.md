@@ -3,7 +3,7 @@
 ## Purpose
 
 Fix the first Desktop startup after the database-concurrency change when an
-ownerless `.lock` directory was left by a pre-lease PromptHub process.
+ownerless `.lock` directory was left by a pre-lease AgentsHub process.
 
 ## Scope
 

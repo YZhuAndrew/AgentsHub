@@ -5,7 +5,7 @@ import type {
   OutputFormatItem,
   OutputFormatItemQuery,
   UpdateOutputFormatItemDTO,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 interface OutputFormatItemRow {
   id: string;

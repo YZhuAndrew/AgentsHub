@@ -8,7 +8,7 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock("electron", () => ({ ipcRenderer: mocks }));
 
-import { IPC_CHANNELS } from "@prompthub/shared/constants/ipc-channels";
+import { IPC_CHANNELS } from "@agentshub/shared/constants/ipc-channels";
 import { agentApi } from "../../../src/preload/api/agent";
 
 describe("Agent Codex account preload API", () => {

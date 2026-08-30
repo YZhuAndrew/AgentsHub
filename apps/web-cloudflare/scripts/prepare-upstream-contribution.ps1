@@ -210,7 +210,7 @@ function Invoke-Typecheck {
     return
   }
 
-  & pnpm --filter "@prompthub/web-cloudflare" typecheck
+  & pnpm --filter "@agentshub/web-cloudflare" typecheck
   if ($LASTEXITCODE -ne 0) {
     throw "web-cloudflare typecheck failed."
   }
@@ -330,4 +330,4 @@ if ($Push) {
 }
 
 Write-Host "Suggested upstream PR command:" -ForegroundColor Cyan
-Write-Host "gh pr create --repo legeling/PromptHub --base main --head <your-github-user>:$TargetBranch --title `"Add Cloudflare Workers self-hosted backend`" --body-file docs/cloudflare-workers.md --draft"
+Write-Host "gh pr create --repo legeling/AgentsHub --base main --head <your-github-user>:$TargetBranch --title `"Add Cloudflare Workers self-hosted backend`" --body-file docs/cloudflare-workers.md --draft"

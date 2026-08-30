@@ -1,5 +1,5 @@
 import { PromptDB, PromptOutputFormatDB, PromptRelationDB } from "../database";
-import type { PromptGraphRelationKind } from "@prompthub/shared/types";
+import type { PromptGraphRelationKind } from "@agentshub/shared/types";
 import {
   CliError,
   EXIT_CODES,

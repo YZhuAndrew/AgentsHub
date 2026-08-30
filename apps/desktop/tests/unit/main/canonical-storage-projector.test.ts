@@ -14,7 +14,7 @@ import {
   readCanonicalStorageShadow,
   resetRuntimePaths,
   stageCanonicalStorageDatabase,
-} from "@prompthub/core";
+} from "@agentshub/core";
 import {
   closeDatabase,
   FolderDB,
@@ -22,7 +22,7 @@ import {
   PromptDB,
   RuleDB,
   SkillDB,
-} from "@prompthub/db";
+} from "@agentshub/db";
 
 import { projectCanonicalStorageShadow } from "../../../src/main/services/canonical-storage-projector";
 import { GenerationLibrary } from "../../../src/main/services/generation-library";
@@ -114,6 +114,66 @@ describe("canonical storage production projector", () => {
       stageCanonicalStorageDatabase(result.targetPath, secondDatabasePath)
         .promptGraphHash,
     ).toBe(result.stagedDatabase.promptGraphHash);
+  });
+
+  it("excludes the canonical workspace bundle-hash marker from package inventories", async () => {
+    const root = fs.mkdtempSync(
+      path.join(os.tmpdir(), "prompthub-canonical-projector-marker-"),
+    );
+    roots.push(root);
+    configureRuntimePaths({ userDataPath: root });
+    const database = initDatabase(path.join(root, "prompthub.db"));
+    const packagePath = path.join(root, "skill-package");
+    fs.mkdirSync(path.join(packagePath, "references"), { recursive: true });
+    fs.writeFileSync(path.join(packagePath, "SKILL.md"), "# Writer\n", "utf8");
+    fs.writeFileSync(
+      path.join(packagePath, "references", "style.md"),
+      "Concise\n",
+      "utf8",
+    );
+    // 水合标记随每次 republish 变化，绝不能进入 canonical shadow 的包清单，
+    // 否则同一 skill 每次 checkpoint 的字节都不同（与 c80cb620 修复的
+    // 无限 republish 循环同源）。
+    fs.writeFileSync(
+      path.join(packagePath, ".canonical-bundle-hash"),
+      "hash-that-changes-every-republish",
+      "utf8",
+    );
+    fs.writeFileSync(
+      path.join(packagePath, "references", ".canonical-bundle-hash"),
+      "nested",
+      "utf8",
+    );
+    new SkillDB(database).create({
+      name: "Writer",
+      description: "Writing helper",
+      instructions: "Write clearly",
+      protocol_type: "skill",
+      local_repo_path: packagePath,
+    });
+    const targetPath = path.join(root, "canonical-shadow");
+
+    const result = await projectCanonicalStorageShadow({
+      database,
+      targetPath,
+      readRules: async () => [],
+      mcpLibrary: {
+        kind: "prompthub-mcp-library",
+        version: 1,
+        updatedAt: new Date().toISOString(),
+        servers: [],
+        bindings: [],
+      },
+      plugins: [],
+      pluginVersions: new Map(),
+      generations: [],
+    });
+
+    const shadow = readCanonicalStorageShadow(result.targetPath);
+    expect(shadow.skills[0].packageFiles.map((entry) => entry.path)).toEqual([
+      "SKILL.md",
+      "references/style.md",
+    ]);
   });
 
   it("uses a bounded sibling verification database for long target names", async () => {

@@ -35,7 +35,7 @@ export const Community = ({ dict }: CommunityProps) => {
             
             <div className="flex flex-wrap gap-4">
               <a 
-                href="https://github.com/legeling/PromptHub" 
+                href="https://github.com/legeling/AgentsHub" 
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-center gap-3 px-6 py-3 rounded-full bg-white text-black font-bold hover:bg-accent hover:scale-105 transition-all"

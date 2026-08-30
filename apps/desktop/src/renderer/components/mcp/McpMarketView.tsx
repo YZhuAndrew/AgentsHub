@@ -16,7 +16,7 @@ import type {
   McpMarketUpdateCheck,
   McpMarketUpdateResult,
   McpServerConfig,
-} from "@prompthub/shared/types/mcp";
+} from "@agentshub/shared/types/mcp";
 import { McpMarketDetailModal } from "./McpMarketDetailModal";
 import {
   getMcpMarketSourceDescription,

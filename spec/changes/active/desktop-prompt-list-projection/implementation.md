@@ -36,12 +36,12 @@
 
 | 命令 | 结果 |
 | --- | --- |
-| `pnpm --filter @prompthub/desktop test -- --run tests/unit/main/prompt-db.test.ts` | ✅ 62/62 |
-| `pnpm --filter @prompthub/desktop test -- --run tests/unit/main/prompt-ipc-idb-migration.test.ts` | ✅ 3/3 |
-| `pnpm --filter @prompthub/desktop typecheck` | ✅ |
-| `pnpm --filter @prompthub/db typecheck` | ✅ |
-| `pnpm --filter @prompthub/shared typecheck` | ✅ |
-| `pnpm --filter @prompthub/desktop lint` | ✅ |
+| `pnpm --filter @agentshub/desktop test -- --run tests/unit/main/prompt-db.test.ts` | ✅ 62/62 |
+| `pnpm --filter @agentshub/desktop test -- --run tests/unit/main/prompt-ipc-idb-migration.test.ts` | ✅ 3/3 |
+| `pnpm --filter @agentshub/desktop typecheck` | ✅ |
+| `pnpm --filter @agentshub/db typecheck` | ✅ |
+| `pnpm --filter @agentshub/shared typecheck` | ✅ |
+| `pnpm --filter @agentshub/desktop lint` | ✅ |
 
 ### 待办
 

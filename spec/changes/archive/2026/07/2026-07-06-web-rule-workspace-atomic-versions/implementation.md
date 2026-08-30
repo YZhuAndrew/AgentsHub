@@ -20,12 +20,12 @@
 ## Verification
 
 - Failure first:
-  - `pnpm --filter @prompthub/web test -- --run src/services/rule-workspace.test.ts -t "preserves existing rule versions"` failed because the old direct rewrite path deleted the existing version history on interrupted version write.
+  - `pnpm --filter @agentshub/web test -- --run src/services/rule-workspace.test.ts -t "preserves existing rule versions"` failed because the old direct rewrite path deleted the existing version history on interrupted version write.
   - After staged version directories, the same focused test failed again because managed content had already been overwritten with new imported content. The test was tightened to require full rule-record preservation.
 - Passing:
-  - `pnpm --filter @prompthub/web test -- --run src/services/rule-workspace.test.ts -t "preserves existing rule versions"`
-  - `pnpm --filter @prompthub/web test -- --run src/services/rule-workspace.test.ts`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/rules.test.ts`
-  - `pnpm --filter @prompthub/web typecheck`
-  - `pnpm --filter @prompthub/web lint`
+  - `pnpm --filter @agentshub/web test -- --run src/services/rule-workspace.test.ts -t "preserves existing rule versions"`
+  - `pnpm --filter @agentshub/web test -- --run src/services/rule-workspace.test.ts`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/rules.test.ts`
+  - `pnpm --filter @agentshub/web typecheck`
+  - `pnpm --filter @agentshub/web lint`
   - `git diff --check -- apps/web/src/services/rule-workspace.ts apps/web/src/services/rule-workspace.test.ts spec/changes/archive/2026/07/2026-07-06-web-rule-workspace-atomic-versions spec/knowledge/behavior/rules-workspace.md`

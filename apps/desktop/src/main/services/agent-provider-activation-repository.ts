@@ -4,9 +4,9 @@ import type {
   AgentProviderProfile,
   AgentProviderSnapshot,
   CreateAgentProviderSnapshotInput,
-} from "@prompthub/shared";
-import type { AgentProviderActivationRepository } from "@prompthub/core";
-import { assertAgentProviderPublicConfig } from "@prompthub/shared/utils/agent-provider-config";
+} from "@agentshub/shared";
+import type { AgentProviderActivationRepository } from "@agentshub/core";
+import { assertAgentProviderPublicConfig } from "@agentshub/shared/utils/agent-provider-config";
 
 interface AgentProviderProfileStorage {
   getProfileById(id: string): AgentProviderProfile | null;

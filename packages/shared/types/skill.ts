@@ -202,6 +202,13 @@ export interface RegistrySkill {
   name: string;
   install_name?: string;
   source_id?: string;
+  /**
+   * Marks a computed installed-source identity as matching-only: persistence
+   * sites must never write it into the unique `skills.source_id` column,
+   * because sibling skills from the same repository root derive the same
+   * value. Cleared whenever a normalize step assigns a persistable identity.
+   */
+  source_id_ephemeral?: boolean;
   source_label?: string;
   source_branch?: string;
   source_directory?: string;
@@ -328,7 +335,7 @@ export type SkillPlatformInstallStatusMap = Record<
 export interface SkillDeleteOptions {
   /**
    * Symlink distributions are always removed because they point back to the
-   * PromptHub-managed source. Copy distributions can be preserved as detached
+   * AgentsHub-managed source. Copy distributions can be preserved as detached
    * snapshots when this is false.
    */
   removeCopyInstallations?: boolean;
@@ -665,8 +672,8 @@ export interface ScannedSkill {
   installMode?: SkillInstallMode;
   /** Resolved source directory when localPath is a symlink. */
   symlinkTargetPath?: string;
-  /** True when the symlink target points into PromptHub-managed skill storage. */
-  isPromptHubManagedLink?: boolean;
+  /** True when the symlink target points into AgentsHub-managed skill storage. */
+  isAgentsHubManagedLink?: boolean;
   platforms: string[];
   safetyReport?: SkillSafetyReport;
   /**

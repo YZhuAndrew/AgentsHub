@@ -1,4 +1,4 @@
-import type { Skill, SkillCategory } from "@prompthub/shared/types";
+import type { Skill, SkillCategory } from "@agentshub/shared/types";
 
 const SKILL_CATEGORIES = new Set<SkillCategory>([
   "general",

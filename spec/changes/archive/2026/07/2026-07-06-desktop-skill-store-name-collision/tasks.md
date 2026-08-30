@@ -14,10 +14,10 @@
 - [x] 调整 Git 分支标签语义：`main/master` 不显示分支标签，非默认分支显示真实分支名，不再显示泛化的 `Stable` / `Dev`。
 - [x] 补齐 `My Skills` 列表/画廊分页、每页数量持久化、右键菜单操作，以及从侧栏标签拖拽到 skill 卡片/行的标签赋值交互。
 - [x] 补充组件测试覆盖 official/dev/community/local 等 badge 展示。
-- [x] 梳理并修复 `My Skills -> 删除 skill` 的 repo 生命周期：区分 PromptHub managed 容器与外部源目录，删除时清理孤儿 repo。
+- [x] 梳理并修复 `My Skills -> 删除 skill` 的 repo 生命周期：区分 AgentsHub managed 容器与外部源目录，删除时清理孤儿 repo。
 - [x] 追查并修复自建 Git / Gitea source refresh 后 `source_id` 漂移问题，确保 refresh 前后 identity 稳定。
 - [x] 补充回归测试：自建 Git source refresh 后 `Imported` 不消失。
-- [x] 补充回归测试：删除 skill 后 PromptHub managed repo 容器不会残留孤儿 `SKILL.md`。
+- [x] 补充回归测试：删除 skill 后 AgentsHub managed repo 容器不会残留孤儿 `SKILL.md`。
 - [x] 将新建/新导入 skill 的 managed 容器目录调整为 `skill-name--短id`，旧纯 id 路径仅保留兼容读取。
 - [x] 建立完整 skill source taxonomy：区分商店源、直接导入、本地扫描、项目扫描、文件恢复、内部 mutation 与对外 projection。
 - [x] 按完整 source taxonomy 重跑白盒：覆盖 built-in registry、built-in remote stores、`skills-sh`、custom stores、direct Git import、local scan、project scan、JSON import、backup restore、managed repo edit、project/platform output。

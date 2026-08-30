@@ -119,7 +119,7 @@ function getClawHubOverview(t: TFunction): SourceOverview {
   };
 }
 
-function getPromptHubCloudOverview(t: TFunction): SourceOverview {
+function getAgentsHubCloudOverview(t: TFunction): SourceOverview {
   return {
     description: t(
       "skill.promptHubCloudStoreHint",
@@ -128,7 +128,7 @@ function getPromptHubCloudOverview(t: TFunction): SourceOverview {
     examples: <>https://api.prompthub.cloud/api/v1/store/feed</>,
     formats: (
       <>
-        {t("skill.formatPromptHubCloudPackage", "AgentsHub Store package v1")}
+        {t("skill.formatAgentsHubCloudPackage", "AgentsHub Store package v1")}
         <br />
         {t("skill.formatSkillMdFile", "`SKILL.md` file")}
       </>
@@ -147,7 +147,7 @@ const SOURCE_OVERVIEW_BUILDERS: Record<
   "openai-codex": getOpenAiOverview,
   community: getCommunityOverview,
   clawhub: getClawHubOverview,
-  "prompthub-cloud": getPromptHubCloudOverview,
+  "prompthub-cloud": getAgentsHubCloudOverview,
 };
 
 function OfficialStoreEmptyState({ t }: { t: TFunction }) {

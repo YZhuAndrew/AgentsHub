@@ -64,7 +64,7 @@ For every requested ID:
 
 - reject non-project and malformed IDs;
 - skip a project whose target is currently present;
-- remove only the PromptHub-managed project directory, managed version
+- remove only the AgentsHub-managed project directory, managed version
   directory, and matching RuleDB row;
 - never remove `projectRootPath` or `targetPath`.
 

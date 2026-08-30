@@ -23,7 +23,7 @@ decisions in the delta spec.
 
 | Concern | Current source of truth | Current evidence | Boundary |
 | --- | --- | --- | --- |
-| Remote issue state | GitHub `legeling/PromptHub` | `gh issue list --state open --limit 1000` on 2026-08-06 | Remote state is not local delivery state |
+| Remote issue state | GitHub `legeling/AgentsHub` | `gh issue list --state open --limit 1000` on 2026-08-06 | Remote state is not local delivery state |
 | Local delivery state | `spec/issues/active/local-github-status.md` | Existing overlay rules | Do not close GitHub issues for local work |
 | MCP library records | `data/mcp/library.json` through `packages/core/src/mcp-library.ts` | Archived MCP management and sync changes | Library is normalized source of truth |
 | Target projection | Explicit target files and `McpTargetBinding` | `packages/core/src/mcp-library.ts`, target presets | Apply is merge + backup + atomic write |
@@ -45,7 +45,7 @@ additional file scan or runtime process is introduced by this triage.
 ## `DES-MCP-TRIAGE-002`: Adapter evaluation boundary
 
 Treat `pi-mcp-adapter` as a compatibility candidate owned by the Pi package
-ecosystem, not as a PromptHub-native target. A future adapter review must
+ecosystem, not as a AgentsHub-native target. A future adapter review must
 capture:
 
 - supported config locations and low-to-high precedence;
@@ -56,11 +56,11 @@ capture:
 - package install and code-execution trust risk.
 
 The default future posture should be bounded, read-only discovery with explicit
-provenance. PromptHub should write only to a target contract it can validate
+provenance. AgentsHub should write only to a target contract it can validate
 and should never execute an imported MCP server or extension during import.
 
 Oh My Pi is a different case: its documented native MCP files can remain an
-explicit PromptHub target, including the existing project target flow.
+explicit AgentsHub target, including the existing project target flow.
 
 ## `DES-MCP-TRIAGE-003`: Current MCP value boundary
 

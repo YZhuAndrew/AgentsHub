@@ -2,7 +2,7 @@
  * @vitest-environment node
  */
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import type { SkillSafetyReport } from "@prompthub/shared/types";
+import type { SkillSafetyReport } from "@agentshub/shared/types";
 
 const mocks = vi.hoisted(() => ({
   mkdtemp: vi.fn(),

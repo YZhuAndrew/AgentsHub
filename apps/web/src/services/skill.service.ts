@@ -1,4 +1,4 @@
-import { SkillDB } from '@prompthub/db';
+import { SkillDB } from '@agentshub/db';
 import type {
   CreateSkillParams,
   Skill,
@@ -6,7 +6,7 @@ import type {
   SkillSafetyScanInput,
   SkillVersion,
   UpdateSkillParams,
-} from '@prompthub/shared';
+} from '@agentshub/shared';
 import { getServerDatabase } from '../database.js';
 import { ErrorCode } from '../utils/response.js';
 import { requestRemoteBuffered } from '../utils/remote-http.js';

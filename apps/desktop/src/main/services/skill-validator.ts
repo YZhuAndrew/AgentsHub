@@ -7,7 +7,7 @@ import {
   parseSkillMd,
   type ParsedSkillMd,
   type SkillFrontmatter,
-} from "@prompthub/core/skills/skill-frontmatter";
+} from "@agentshub/core/skills/skill-frontmatter";
 
 export { parseSkillMd };
 export type { ParsedSkillMd, SkillFrontmatter };

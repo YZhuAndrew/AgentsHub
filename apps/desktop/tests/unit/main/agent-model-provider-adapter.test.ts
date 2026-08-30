@@ -16,7 +16,7 @@ import type {
   AgentProviderModelMapping,
   AgentProviderProfile,
   UpdateAgentModelResult,
-} from "@prompthub/shared";
+} from "@agentshub/shared";
 import { createAgentModelProviderAdapter } from "../../../src/main/services/agent-model-provider-adapter";
 
 const temporaryRoots: string[] = [];

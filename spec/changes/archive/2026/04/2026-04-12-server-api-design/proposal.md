@@ -4,7 +4,7 @@ Archived from historical planning content in `spec/changes/legacy/docs-08-todo/s
 
 ## Summary
 
-Define a REST API surface for PromptHub Web with authentication, prompt management, and desktop-to-web parity where appropriate.
+Define a REST API surface for AgentsHub Web with authentication, prompt management, and desktop-to-web parity where appropriate.
 
 ## Why
 

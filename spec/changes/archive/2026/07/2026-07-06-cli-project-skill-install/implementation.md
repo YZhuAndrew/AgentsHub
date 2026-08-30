@@ -17,4 +17,4 @@ Implemented.
 
 - `pnpm --filter @prompthub/cli exec vitest run tests/run.test.ts`
 - `pnpm --filter @prompthub/cli exec tsc --noEmit`
-- `pnpm --filter @prompthub/core exec tsc --noEmit`
+- `pnpm --filter @agentshub/core exec tsc --noEmit`

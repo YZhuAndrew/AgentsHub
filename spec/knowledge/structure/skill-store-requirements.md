@@ -1,6 +1,6 @@
 # Skill Store Requirements
 
-This document defines the complete requirements for the PromptHub Skill Store, referencing the OpenAI Codex Skills UI and Claude Code Skills best practices.
+This document defines the complete requirements for the AgentsHub Skill Store, referencing the OpenAI Codex Skills UI and Claude Code Skills best practices.
 
 ## Table of Contents
 
@@ -19,7 +19,7 @@ This document defines the complete requirements for the PromptHub Skill Store, r
 
 ### 1.1 Background
 
-The current PromptHub Skills page only displays user-installed/created skills, missing:
+The current AgentsHub Skills page only displays user-installed/created skills, missing:
 - **Built-in Skill Store**: Users cannot browse and discover curated pre-built skills
 - **Skill Icons**: All skills use the same default Cuboid icon, lacking visual identity
 - **Skill Detail Modal**: No way to preview full description, source, and instructions before install
@@ -40,7 +40,7 @@ Following the OpenAI Codex Skills design pattern:
 | Image 1 | Codex Skills main page — "Installed" section, 2-column grid, icon + name + description per item |
 | Image 2 | Codex Skills "Recommended" section — installable skills with + button |
 | Image 3 | Skill detail modal — large icon, name, description, Overview, Prerequisites, Workflow, Install button |
-| Image 4 | Current PromptHub Skills page — grid cards without store or icons |
+| Image 4 | Current AgentsHub Skills page — grid cards without store or icons |
 
 ---
 
@@ -182,7 +182,7 @@ Add sub-navigation in the Skill area:
       "category": "office",
       "icon_url": "https://cdn.prompthub.ai/skills/icons/spreadsheet.png",
       "icon_emoji": "📊",
-      "author": "PromptHub",
+      "author": "AgentsHub",
       "source_url": "https://github.com/anthropics/skills/tree/main/spreadsheet",
       "tags": ["excel", "csv", "data", "office"],
       "version": "1.0.0",

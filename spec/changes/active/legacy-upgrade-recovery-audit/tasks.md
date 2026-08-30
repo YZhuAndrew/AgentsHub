@@ -94,7 +94,7 @@
       empty-model/dangling-route beta state from a matching managed upgrade
       safety point through atomic encrypted canonical publication
       (`FR-LEGACYREC-010`, `DES-LEGACYREC-012`, `TEST-LEGACYREC-010`).
-- [x] `T-LEGACYREC-015` Reconcile PromptHub-owned legacy Agent Skill
+- [x] `T-LEGACYREC-015` Reconcile AgentsHub-owned legacy Agent Skill
       symlinks from the exact legacy managed-repository layout to the current
       canonical workspace by activation Skill id, with bounded state parsing,
       atomic replacement, idempotency, and adversarial filesystem coverage

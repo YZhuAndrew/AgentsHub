@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import type { McpTargetPreset } from "@prompthub/core";
-import type { McpTargetStatusEntry } from "@prompthub/shared/types/mcp";
+import type { McpTargetPreset } from "@agentshub/core";
+import type { McpTargetStatusEntry } from "@agentshub/shared/types/mcp";
 import {
   deriveProjectMcpTargetPresets,
   filterVisibleMcpTargetPresets,

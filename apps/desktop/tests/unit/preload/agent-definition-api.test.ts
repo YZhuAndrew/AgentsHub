@@ -18,7 +18,7 @@ describe("Agent definition preload API", () => {
   it("passes only typed definition requests to main", async () => {
     const [{ agentApi }, { IPC_CHANNELS }] = await Promise.all([
       import("../../../src/preload/api/agent"),
-      import("@prompthub/shared/constants/ipc-channels"),
+      import("@agentshub/shared/constants/ipc-channels"),
     ]);
     const listRequest = {
       agentId: "qwen" as const,

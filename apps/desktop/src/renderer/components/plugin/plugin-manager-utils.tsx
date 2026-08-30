@@ -6,8 +6,8 @@ import type {
   PluginMarketEntry,
   PluginTargetCompatibility,
   PluginTargetStatus,
-} from "@prompthub/shared/types/plugin";
-import { PLUGIN_INVENTORY_KEYS } from "@prompthub/shared/types/plugin";
+} from "@agentshub/shared/types/plugin";
+import { PLUGIN_INVENTORY_KEYS } from "@agentshub/shared/types/plugin";
 import type { PluginLibraryGalleryColumnMode } from "../../stores/plugin.store";
 
 const SAFE_PLUGIN_ICON_DATA_URL_PATTERN =
@@ -118,7 +118,7 @@ const PLUGIN_INSTALL_ERROR_COPY = {
   ],
   git: [
     "plugin.installGitError",
-    "PromptHub could not run Git to download the Plugin. Check that Git is available and the source can be reached.",
+    "AgentsHub could not run Git to download the Plugin. Check that Git is available and the source can be reached.",
   ],
   network: [
     "plugin.installNetworkError",
@@ -134,7 +134,7 @@ const PLUGIN_INSTALL_ERROR_COPY = {
   ],
   storage: [
     "plugin.installStorageError",
-    "PromptHub could not save the Plugin locally. Check disk space and folder permissions, then try again.",
+    "AgentsHub could not save the Plugin locally. Check disk space and folder permissions, then try again.",
   ],
 } as const;
 

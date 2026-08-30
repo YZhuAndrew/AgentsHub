@@ -4,7 +4,7 @@ import { PassThrough } from "stream";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { closeDatabase, runCli } from "@prompthub/core";
+import { closeDatabase, runCli } from "@agentshub/core";
 
 import { makeTempRoot } from "./helpers/cli-harness";
 

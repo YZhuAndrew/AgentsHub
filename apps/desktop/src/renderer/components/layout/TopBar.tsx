@@ -38,7 +38,7 @@ import {
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import { useUIStore } from "../../stores/ui.store";
-import type { CreatePromptDTO } from "@prompthub/shared/types";
+import type { CreatePromptDTO } from "@agentshub/shared/types";
 import { collectPrivateFolderScopeIds } from "../../services/prompt-filter";
 import {
   filterVisibleScannedSkills,

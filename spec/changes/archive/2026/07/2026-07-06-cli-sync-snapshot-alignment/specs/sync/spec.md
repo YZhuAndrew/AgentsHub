@@ -4,7 +4,7 @@
 
 ### Requirement: Sync Snapshot Field Preservation
 
-PromptHub sync-compatible storage endpoints MUST preserve every current `SyncSnapshot` field that is part of the recoverable user-owned data contract.
+AgentsHub sync-compatible storage endpoints MUST preserve every current `SyncSnapshot` field that is part of the recoverable user-owned data contract.
 
 #### Scenario: Cloudflare stores current agent assets
 
@@ -15,7 +15,7 @@ PromptHub sync-compatible storage endpoints MUST preserve every current `SyncSna
 
 ### Requirement: Summary Shape Includes Agent Assets
 
-PromptHub sync summaries SHOULD include `mcpServers` and `plugins` whenever the snapshot contains My MCP or My Plugin libraries.
+AgentsHub sync summaries SHOULD include `mcpServers` and `plugins` whenever the snapshot contains My MCP or My Plugin libraries.
 
 #### Scenario: User checks a cloud sync manifest
 

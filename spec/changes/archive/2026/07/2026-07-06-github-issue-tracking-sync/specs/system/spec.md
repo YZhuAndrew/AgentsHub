@@ -4,7 +4,7 @@
 
 - `spec/issues/` 必须同时支持 active 与 archive 两层，用于区分仍在跟踪的问题和已关闭归档的问题记录。
 - 仓库当前 GitHub issue 状态应有一个可从 `spec/` 内直接访问的记录入口，而不是完全依赖外部 GitHub 页面临时查看。
-- GitHub issue 远端状态与 PromptHub 本地 delivery 状态必须分离记录。
+- GitHub issue 远端状态与 AgentsHub 本地 delivery 状态必须分离记录。
 - 本地完成但尚未发布的问题必须能标记为 `local_done` 或 `release_pending`，且不得因此提前关闭 GitHub issue。
 
 ## Modified

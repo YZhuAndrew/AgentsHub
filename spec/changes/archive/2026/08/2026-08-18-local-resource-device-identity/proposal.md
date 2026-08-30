@@ -2,7 +2,7 @@
 
 ## Why
 
-PromptHub Desktop does not require account login for local Plugin, MCP, or Agent management. The optional renderer field `selfHostedDeviceId` belongs to self-hosted synchronization, but canonical local resource projections were still using it as a required device identity. A null sync identity could therefore block otherwise valid local libraries.
+AgentsHub Desktop does not require account login for local Plugin, MCP, or Agent management. The optional renderer field `selfHostedDeviceId` belongs to self-hosted synchronization, but canonical local resource projections were still using it as a required device identity. A null sync identity could therefore block otherwise valid local libraries.
 
 ## Scope
 

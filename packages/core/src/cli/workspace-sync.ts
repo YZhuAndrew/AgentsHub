@@ -22,18 +22,18 @@ import type {
   AgentAssetFileSnapshot,
   AgentAssetFilesSnapshot,
   SyncSnapshot,
-} from "@prompthub/shared/types/sync";
+} from "@agentshub/shared/types/sync";
 import type {
   OutputFormatItem,
   PromptRelation,
   PromptVersion,
   SkillFileSnapshot,
-} from "@prompthub/shared/types";
-import type { McpLibraryFile } from "@prompthub/shared/types/mcp";
+} from "@agentshub/shared/types";
+import type { McpLibraryFile } from "@agentshub/shared/types/mcp";
 import {
   mergeMcpLibraryFromTransport,
   redactMcpLibraryForTransport,
-} from "@prompthub/shared/utils/mcp-config";
+} from "@agentshub/shared/utils/mcp-config";
 import { coreCliSkillService, type CliSkillService } from "./skill";
 
 const WORKSPACE_BUNDLE_KIND = "prompthub-cli-workspace";

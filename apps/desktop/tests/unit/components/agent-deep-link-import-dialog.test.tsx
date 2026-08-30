@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import type {
   AgentDeepLinkCommand,
   AgentProviderProfilePublic,
-} from "@prompthub/shared";
+} from "@agentshub/shared";
 import { AgentDeepLinkImportDialog } from "../../../src/renderer/components/agent/AgentDeepLinkImportDialog";
 import { useAgentProviderStore } from "../../../src/renderer/stores/agent-provider.store";
 import { renderWithI18n } from "../../helpers/i18n";

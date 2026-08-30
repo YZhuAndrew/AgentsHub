@@ -2,7 +2,7 @@
 
 ## Summary
 
-Port the useful part of `jazzson51569/PromptHub` contribution `fa7b0e6b` into a clean upstream branch: configurable Prompt output sequences that let one Prompt copy action concatenate several Prompt bodies.
+Port the useful part of `jazzson51569/AgentsHub` contribution `fa7b0e6b` into a clean upstream branch: configurable Prompt output sequences that let one Prompt copy action concatenate several Prompt bodies.
 
 ## Scope
 

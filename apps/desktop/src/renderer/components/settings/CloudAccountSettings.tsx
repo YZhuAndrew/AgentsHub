@@ -21,7 +21,7 @@ import type {
   CloudEntitlementSnapshot,
   CloudInstallRecord,
   CloudSession,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { useToast } from "../ui/Toast";
 import { SettingSection } from "./shared";
 

@@ -1,4 +1,4 @@
-import { SKILL_PLATFORMS } from "@prompthub/shared/constants/platforms";
+import { SKILL_PLATFORMS } from "@agentshub/shared/constants/platforms";
 
 /**
  * Canonical id of the shared user-level Skill distribution target

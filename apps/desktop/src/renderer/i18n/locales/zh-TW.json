@@ -987,7 +987,8 @@
       "cachedStale": "快取額度 · 更新失敗",
       "cachedUpdating": "快取額度 · 正在更新",
       "showAllMetrics": "再顯示 {{count}} 項",
-      "showFewerMetrics": "收合"    },
+      "showFewerMetrics": "收合"
+    },
     "overview": "概覽",
     "providerAndModel": "供應商與模型",
     "appearanceTab": "外觀",
@@ -1311,7 +1312,7 @@
         "apiKey": "API Key",
         "envKey": "環境變數名稱",
         "envKeyInvalid": "環境變數名稱不合法",
-        "secretWriteOnly": "將以僅擁有者可讀權限儲存到 Pi 的 auth.json，PromptHub 不會讀回。",
+        "secretWriteOnly": "將以僅擁有者可讀權限儲存到 Pi 的 auth.json，AgentsHub 不會讀回。",
         "required": "必填",
         "create": "建立",
         "saveCredential": "儲存憑證"
@@ -1483,7 +1484,7 @@
     "conflictDiffCount": "+{{added}} · -{{removed}}",
     "conflictNoDiff": "無行級差異",
     "conflictLines": "行",
-    "conflictAgentsHubVersion": "AgentsHub",
+    "conflictAgentsHubVersion": "AgentsHub 託管版本",
     "conflictExternalVersion": "外部檔案",
     "conflictUseManaged": "保留 AgentsHub",
     "conflictUseTarget": "保留外部檔案",
@@ -1511,8 +1512,7 @@
     "loadingSidebar": "正在載入規則側邊欄",
     "codeWorkSection": "Code / Work",
     "clawSection": "龍蝦 Claw",
-    "conflictPromptHubVersion": "PromptHub 託管版本",
-    "conflictManagedSourceHint": "PromptHub 內部副本",
+    "conflictManagedSourceHint": "AgentsHub 內部副本",
     "conflictExternalSourceHint": "磁碟上的檔案"
   },
   "settings": {
@@ -2674,8 +2674,7 @@
     "disabled": "已停用",
     "enable": "啟用",
     "disable": "停用",
-    "continueEditing": "繼續編輯",
-    "reloadPromptHub": "重新載入 AgentsHub"
+    "continueEditing": "繼續編輯"
   },
   "skill": {
     "title": "Skill",
@@ -3379,7 +3378,8 @@
     "confirmDeleteMultiple": "確定要刪除選取的 {{count}} 個 Skill 嗎？",
     "deleteHint": "會刪除此 Skill 的 AgentsHub 記錄、託管套件和版本歷史。外部連結的來源資料夾會保留。平台中的複製安裝會刪除對應副本；符號連結安裝只會刪除連結本身。",
     "deleteSourceOnlyHint": "會刪除此 Skill 的 AgentsHub 記錄、託管套件和版本歷史。外部連結的來源資料夾會保留。",
-    "deleteDistributedHint": "會刪除此 Skill 的 AgentsHub 記錄、託管套件和版本歷史。外部連結的來源資料夾會保留。因為已分發的符號連結指向 AgentsHub，相關符號連結會一併刪除。",    "deleteSymlinkInstallationsHint": "符號連結分發會被直接刪除。",
+    "deleteDistributedHint": "會刪除此 Skill 的 AgentsHub 記錄、託管套件和版本歷史。外部連結的來源資料夾會保留。因為已分發的符號連結指向 AgentsHub，相關符號連結會一併刪除。",
+    "deleteSymlinkInstallationsHint": "符號連結分發會被直接刪除。",
     "deleteCopyInstallationsLabel": "同時刪除已複製的分發",
     "deleteCopyInstallationsHelp": "不勾選時，會保留已複製到 Agent 或專案中的資料夾，作為脫離 AgentsHub 的副本。",
     "refreshTranslation": "重新整理翻譯",
@@ -3553,8 +3553,21 @@
     "selectSkill": "選擇 {{name}}",
     "noDeployablePlatforms": "目前沒有可用的 Skill 分發目標。",
     "addSkillToAgent": "新增 Skill",
-    "loadingPromptHubCloudStore": "正在載入 PromptHub Cloud 商店版本...",
-    "formatPromptHubCloudPackage": "PromptHub 商店 package v1"
+    "skillsShFilter": {
+      "all": "全部",
+      "trending": "熱門趨勢",
+      "hot": "熱度榜",
+      "official": "官方",
+      "audits": "安全稽核",
+      "react": "React",
+      "nextjs": "Next.js",
+      "design": "設計與 UI",
+      "mobile": "行動端",
+      "agentWorkflows": "代理工作流",
+      "databases": "資料庫",
+      "testing": "測試",
+      "marketing": "行銷"
+    }
   },
   "error": {
     "sha512Desc": "SHA512 校验失败。\n这通常是由于 CDN 缓存不一致或网络劫持导致的。\n文件可能已下载完成，您可以尝试手动安装。"
@@ -4006,7 +4019,6 @@
     "saveEnvValues": "儲存環境變數",
     "savingEnvValues": "正在儲存...",
     "envValue": "環境變數值",
-    "managedByPromptHub": "由 PromptHub 管理",
     "agentMcpFilterAll": "{{count}} 個 MCP",
     "agentMcpFilterManaged": "{{count}} 個已管理",
     "agentMcpFilterExternal": "{{count}} 個外部",
@@ -4420,8 +4432,8 @@
     "installSourceError": "無法存取 Plugin 來源。儲存庫位址可能無效、已刪除或需要權限，請檢查位址與存取權限後重試。",
     "installPackageError": "Plugin 套件未通過驗證。manifest、套件大小或檔案路徑不符合要求，請更換來源或回報商店項目維護者。",
     "installDuplicateError": "此 Plugin 已安裝，可前往「我的 Plugin」管理。",
-    "installStorageError": "PromptHub 無法在本機儲存 Plugin，請檢查磁碟空間與目錄權限後重試。",
-    "installGitError": "PromptHub 無法透過 Git 下載 Plugin，請確認 Git 可用且目前網路能存取該來源。",
+    "installStorageError": "AgentsHub 無法在本機儲存 Plugin，請檢查磁碟空間與目錄權限後重試。",
+    "installGitError": "AgentsHub 無法透過 Git 下載 Plugin，請確認 Git 可用且目前網路能存取該來源。",
     "installUnexpectedError": "無法完成此 Plugin 操作。原因：{{reason}}。請根據原因處理後重試。",
     "installRefreshError": "Plugin 操作已完成，但清單重新整理失敗。請手動重新整理頁面以確認目前狀態。",
     "batchInstallFirstFailure": "{{summary}}。第一個失敗原因：{{reason}}",

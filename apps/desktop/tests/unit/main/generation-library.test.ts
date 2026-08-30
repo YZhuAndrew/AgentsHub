@@ -2,19 +2,19 @@ import fs from "fs";
 import os from "os";
 import path from "path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { DatabaseAdapter, SCHEMA } from "@prompthub/db";
+import { DatabaseAdapter, SCHEMA } from "@agentshub/db";
 import {
   acquireStorageMaintenanceIntent,
   readGenerationResourceBundle,
   writeCanonicalStorageAuthority,
   writeRuntimeLayoutState,
-} from "@prompthub/core";
+} from "@agentshub/core";
 import {
   configureRuntimePaths,
   getGeneratedImagesDir,
   getImagesDir,
   resetRuntimePaths,
-} from "@prompthub/core/runtime-paths";
+} from "@agentshub/core/runtime-paths";
 import { GenerationLibrary } from "../../../src/main/services/generation-library";
 
 const PNG_BYTES = Buffer.from("89504e470d0a1a0a0a00000000", "hex");

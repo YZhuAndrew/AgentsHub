@@ -10,7 +10,7 @@ async function setup() {
   const [{ registerAgentCodexAccountIPC }, { IPC_CHANNELS }] =
     await Promise.all([
       import("../../../src/main/ipc/agent-codex-account.ipc"),
-      import("@prompthub/shared/constants/ipc-channels"),
+      import("@agentshub/shared/constants/ipc-channels"),
     ]);
   const summary = {
     id: "account-1",

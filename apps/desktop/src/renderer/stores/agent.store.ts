@@ -2,8 +2,8 @@ import type {
   AgentInventoryResponse,
   AgentIdentityPreferences,
   ManagedAgentSummary,
-} from "@prompthub/shared/types";
-import type { SkillPlatformOsKey } from "@prompthub/shared/constants/platforms";
+} from "@agentshub/shared/types";
+import type { SkillPlatformOsKey } from "@agentshub/shared/constants/platforms";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 

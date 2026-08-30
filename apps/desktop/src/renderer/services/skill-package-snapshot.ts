@@ -2,8 +2,8 @@ import type {
   SkillPackageSnapshot,
   SkillPackageSnapshotFile,
   SkillPackageSnapshotScope,
-} from "@prompthub/shared/types";
-import { computeStableTextHash } from "@prompthub/shared/utils/skill-identity";
+} from "@agentshub/shared/types";
+import { computeStableTextHash } from "@agentshub/shared/utils/skill-identity";
 
 async function sha256Text(content: string): Promise<string> {
   const bytes = new TextEncoder().encode(content);

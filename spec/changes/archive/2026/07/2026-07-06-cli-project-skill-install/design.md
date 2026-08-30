@@ -21,7 +21,7 @@ Aliases may map to the same behavior to reduce discoverability friction.
 - Project root defaults to `process.cwd()`.
 - Target root defaults to `<projectRoot>/.agents/skills`.
 - `<targetRoot>/<skill-name>` is the created Skill package folder.
-- Copy mode preserves the full Skill directory and excludes PromptHub-internal repo entries.
+- Copy mode preserves the full Skill directory and excludes AgentsHub-internal repo entries.
 - Symlink mode links the target folder to the resolved local Skill repo.
 - Existing targets are skipped unless `--force` is passed.
 

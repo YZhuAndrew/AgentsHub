@@ -4,18 +4,18 @@ import type {
   SkillInstallMode,
   SkillPlatformInstallStatusMap,
   SkillPlatformInstallResult,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import {
   DEFAULT_SKILL_PLATFORM_ORDER,
   type SkillPlatform,
-} from "@prompthub/shared/constants/platforms";
+} from "@agentshub/shared/constants/platforms";
 import { useSkillStore } from "../../stores/skill.store";
 import { useSettingsStore } from "../../stores/settings.store";
 import { getRuntimeCapabilities } from "../../runtime";
 import { filterEnabledPlatforms } from "../../services/platform-visibility";
 import { appendSharedSkillDistributionTarget } from "../../services/shared-skill-distribution-target";
 
-export type { SkillInstallMode } from "@prompthub/shared/types";
+export type { SkillInstallMode } from "@agentshub/shared/types";
 
 export interface BatchInstallFallback {
   platformId: string;

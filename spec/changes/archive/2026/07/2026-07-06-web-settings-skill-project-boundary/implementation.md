@@ -12,13 +12,13 @@
 ## Verification
 
 - Failure-first check:
-  - `pnpm --filter @prompthub/web test -- --run src/routes/settings.test.ts -t "skill project settings"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/settings.test.ts -t "skill project settings"`
   - Failed before the fix because a 33-project payload returned `200`.
 - Passing checks:
-  - `pnpm --filter @prompthub/web test -- --run src/routes/settings.test.ts -t "skill project settings"`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/settings.test.ts`
-  - `pnpm --filter @prompthub/web typecheck`
-  - `pnpm --filter @prompthub/web lint`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/settings.test.ts -t "skill project settings"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/settings.test.ts`
+  - `pnpm --filter @agentshub/web typecheck`
+  - `pnpm --filter @agentshub/web lint`
   - `git diff --check -- apps/web/src/routes/settings.ts apps/web/src/routes/settings.test.ts spec/changes/archive/2026/07/2026-07-06-web-settings-skill-project-boundary`
 
 ## Synced Docs

@@ -1,6 +1,6 @@
-import { parseSkillMd } from "@prompthub/core/skills/skill-frontmatter";
-import type { RegistrySkill } from "@prompthub/shared/types";
-import { buildSkillSourceId } from "@prompthub/shared/utils/skill-identity";
+import { parseSkillMd } from "@agentshub/core/skills/skill-frontmatter";
+import type { RegistrySkill } from "@agentshub/shared/types";
+import { buildSkillSourceId } from "@agentshub/shared/utils/skill-identity";
 
 export const CLAWHUB_BASE_URL = "https://clawhub.ai";
 export const CLAWHUB_BROWSE_SORT = "recommended";

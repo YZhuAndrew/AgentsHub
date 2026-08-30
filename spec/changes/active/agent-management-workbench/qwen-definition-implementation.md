@@ -9,8 +9,8 @@
 
 ## Delivered Boundary
 
-PromptHub now exposes a Qwen-only Definitions tab for user and project
-SubAgents and Commands. Qwen Code remains the source of truth. PromptHub does
+AgentsHub now exposes a Qwen-only Definitions tab for user and project
+SubAgents and Commands. Qwen Code remains the source of truth. AgentsHub does
 not copy definitions into SQLite, backup, sync, Skills, Rules, or Plugins.
 Extension-owned child definitions remain excluded so their parent extension is
 the only lifecycle owner.

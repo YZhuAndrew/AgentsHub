@@ -38,8 +38,8 @@ Rules 应改成与当前 `data/` 架构一致的“文件真相源、数据库�
 - UI / UX:
 - 删除 `Current Project` 项
 - 项目规则列表只显示用户手动添加的项目目录所对应的规则记录
-- 规则详情需要显示三层信息：PromptHub 托管状态、managed copy 状态、外部目标文件状态
-- 保存按钮语义变为“保存到 PromptHub”，部署按钮语义变为“同步到目标文件”或“重新部署”
+- 规则详情需要显示三层信息：AgentsHub 托管状态、managed copy 状态、外部目标文件状态
+- 保存按钮语义变为“保存到 AgentsHub”，部署按钮语义变为“同步到目标文件”或“重新部署”
 - 历史版本恢复默认只恢复到当前草稿/当前记录，不自动覆写外部目标文件
 
 ## Proposed Data Model
@@ -110,8 +110,8 @@ Rules 应改成与当前 `data/` 架构一致的“文件真相源、数据库�
 1. 扫描或读取规则时，重新计算 managed copy 与 target file 的内容 hash。
 2. 如果两者不同，详情读取返回 managed content、target content 与 `out-of-sync` 状态。
 3. UI 展示两边内容，由用户选择要保留哪个版本作为事实来源，并在执行覆盖前二次确认：
-   - `use-managed`: 将 PromptHub 托管正文写回外部目标文件。
-   - `use-target`: 将外部目标文件导入 PromptHub 托管正文，并追加一条版本快照。
+   - `use-managed`: 将 AgentsHub 托管正文写回外部目标文件。
+   - `use-target`: 将外部目标文件导入 AgentsHub 托管正文，并追加一条版本快照。
 4. 解决完成后重新计算 `sync_status`，更新 cache metadata 与数据库索引；
    canonical 正文或 placement 改变时发布新的 bundle revision。
 
@@ -127,9 +127,9 @@ Rules 应改成与当前 `data/` 架构一致的“文件真相源、数据库�
 ## `DES-RULESCROLL-002` Persistent Source Key
 
 - 比较模式切换与来源标识组合为同一紧凑工具行，宽屏横排、窄屏换行，不使用横跨整行的分散统计。
-- PromptHub 托管版本使用红色减号语义，外部文件版本使用绿色加号语义；两侧同时显示完整版本名称、存储角色和变更计数。
+- AgentsHub 托管版本使用红色减号语义，外部文件版本使用绿色加号语义；两侧同时显示完整版本名称、存储角色和变更计数。
 - 来源标识位于正文滚动区之外，滚动到底部后仍然可见。
-- 底部操作使用“保留 PromptHub 托管版本”和“保留外部文件版本”的完整名称；长差异行增加垂直内边距，避免内容与工具行、页脚贴合。
+- 底部操作使用“保留 AgentsHub 托管版本”和“保留外部文件版本”的完整名称；长差异行增加垂直内边距，避免内容与工具行、页脚贴合。
 
 ## `DES-RULESCROLL-003` Bounded Source Blocks
 
@@ -171,7 +171,7 @@ Rules 应改成与当前 `data/` 架构一致的“文件真相源、数据库�
 - 恢复后如果目标文件存在且匹配，可标记 `synced`
 - 如果目标文件缺失或不同，标记为 `target_missing` 或 `conflict`，由用户手动部署
 
-这与当前 Skill 恢复逻辑类似：先把 PromptHub 自己的数据恢复完整，再决定是否重新部署到外部生态。
+这与当前 Skill 恢复逻辑类似：先把 AgentsHub 自己的数据恢复完整，再决定是否重新部署到外部生态。
 
 ## Migration Strategy
 
@@ -199,7 +199,7 @@ Rules 应改成与当前 `data/` 架构一致的“文件真相源、数据库�
   - 写新版本到 DB
   - 写 managed copy
   - 选择性重新部署到目标文件
-- 即使外部目标路径暂时不存在，市场下载的规则也已经安全保存在 PromptHub 内部，可稍后绑定和部署
+- 即使外部目标路径暂时不存在，市场下载的规则也已经安全保存在 AgentsHub 内部，可稍后绑定和部署
 
 ## Tradeoffs
 
@@ -220,7 +220,7 @@ Rules 应改成与当前 `data/` 架构一致的“文件真相源、数据库�
   I/O、无无界并发。
 - Rule publication 在正文、逻辑 metadata、版本和项目 placement 均未变化时
   必须幂等 no-op，不能仅因扫描提升 bundle revision 并使 catalog hash 失效。
-- renderer 将 `exists` 解释为外部部署目标是否存在，而不是 PromptHub 托管 Rule 是否存在；main 已过滤无托管数据且平台目录不存在的空占位项。
+- renderer 将 `exists` 解释为外部部署目标是否存在，而不是 AgentsHub 托管 Rule 是否存在；main 已过滤无托管数据且平台目录不存在的空占位项。
 
 ## Rules Rebuild Traceability
 

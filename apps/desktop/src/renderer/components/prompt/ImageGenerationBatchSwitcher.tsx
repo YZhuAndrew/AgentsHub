@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronDownIcon, HistoryIcon } from "lucide-react";
-import type { GenerationBatchManifest } from "@prompthub/shared/types";
+import type { GenerationBatchManifest } from "@agentshub/shared/types";
 import { useTranslation } from "react-i18next";
 
 interface ImageGenerationBatchSwitcherProps {

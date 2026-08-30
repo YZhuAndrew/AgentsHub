@@ -14,7 +14,7 @@ import {
   StarIcon,
   TrashIcon,
 } from "lucide-react";
-import type { PromptSummary } from "@prompthub/shared/types";
+import type { PromptSummary } from "@agentshub/shared/types";
 import type { TFunction } from "i18next";
 import type { ContextMenuItem } from "../ui/ContextMenu";
 import { flattenPromptTree } from "../prompt/prompt-drag-utils";

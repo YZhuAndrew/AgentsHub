@@ -21,13 +21,13 @@ Implemented.
 ## Verification
 
 - `pnpm --filter @prompthub/cli test -- workspace-sync.test.ts`
-- `pnpm --filter @prompthub/web-cloudflare test -- sync.test.ts`
-- `pnpm --filter @prompthub/desktop test -- tests/unit/renderer/agent-root-paths.test.ts tests/unit/renderer/mcp-target-presets.test.ts tests/unit/main/mcp-library.test.ts tests/unit/main/skill-installer-utils.test.ts --run`
-- `pnpm --filter @prompthub/desktop test -- tests/unit/components/mcp-manager.test.tsx --run`
+- `pnpm --filter @agentshub/web-cloudflare test -- sync.test.ts`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/renderer/agent-root-paths.test.ts tests/unit/renderer/mcp-target-presets.test.ts tests/unit/main/mcp-library.test.ts tests/unit/main/skill-installer-utils.test.ts --run`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/components/mcp-manager.test.tsx --run`
 - `pnpm --filter @prompthub/cli typecheck`
-- `pnpm --filter @prompthub/web-cloudflare typecheck`
-- `pnpm --filter @prompthub/web typecheck`
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/web-cloudflare typecheck`
+- `pnpm --filter @agentshub/web typecheck`
+- `pnpm --filter @agentshub/desktop typecheck`
 - `git diff --check`
 
 All listed checks passed.

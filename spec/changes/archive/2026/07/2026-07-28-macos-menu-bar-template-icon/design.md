@@ -2,7 +2,7 @@
 
 ## `DES-TRAY-001` Asset Design
 
-Use a custom PromptHub layers glyph derived from the existing product mark,
+Use a custom AgentsHub layers glyph derived from the existing product mark,
 but remove the blue rounded-square container, shadows, highlights, and other
 full-size app-icon detail. The source is a small vector with black artwork on a
 transparent canvas. Export it at 16x16 and 32x32 pixels as
@@ -17,7 +17,7 @@ upscaling a small raster or exceeding the native status-item footprint.
 An AI-generated bitmap is not appropriate for this surface: the symbol needs
 deterministic geometry, transparency, exact pixel dimensions, and a stable
 1x/2x relationship. SF Symbols provide useful platform conventions, but there
-is no system PromptHub symbol; using the simplified product mark preserves
+is no system AgentsHub symbol; using the simplified product mark preserves
 identity without misusing a generic system action glyph.
 
 ## `DES-TRAY-002` Loading Boundary

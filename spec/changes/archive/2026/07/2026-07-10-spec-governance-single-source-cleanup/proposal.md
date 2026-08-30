@@ -2,7 +2,7 @@
 
 ## Why
 
-PromptHub's canonical spec topology is now defined by `AGENTS.md`,
+AgentsHub's canonical spec topology is now defined by `AGENTS.md`,
 `spec-init.topology.yml`, and `spec/*`, but stale agent rules, a superseded
 active change, and a duplicate delta-spec template can still direct agents
 toward conflicting paths or workflows.

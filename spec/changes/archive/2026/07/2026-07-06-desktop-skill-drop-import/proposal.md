@@ -2,7 +2,7 @@
 
 ## Why
 
-Issue #120 asks for a faster skill import flow in the desktop app: users should be able to drag a folder or markdown file into the skills screen and let PromptHub recognize importable skills automatically.
+Issue #120 asks for a faster skill import flow in the desktop app: users should be able to drag a folder or markdown file into the skills screen and let AgentsHub recognize importable skills automatically.
 
 ## Scope
 

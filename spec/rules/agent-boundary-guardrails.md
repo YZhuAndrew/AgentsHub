@@ -1,6 +1,6 @@
 # Agent Boundary Guardrails
 
-These rules make PromptHub's boundaries visible to memoryless AI agents.
+These rules make AgentsHub's boundaries visible to memoryless AI agents.
 
 ## Mandatory Source Lookup
 
@@ -16,7 +16,7 @@ If a boundary exists, update that boundary. Do not create a parallel source of t
 
 ## Instruction Surface Boundary
 
-PromptHub repository-wide instructions have one hierarchy:
+AgentsHub repository-wide instructions have one hierarchy:
 
 1. `AGENTS.md`
 2. `spec-init.topology.yml`
@@ -30,7 +30,7 @@ generic `docs/rules/`, or tool-specific files such as repository-local
 `CLAUDE.md` and `.cursorrules`.
 
 The embedded `spec-init` assets contain generic `docs/*` output templates for
-other repositories. They are generator inputs, not PromptHub project rules.
+other repositories. They are generator inputs, not AgentsHub project rules.
 
 ## Existing Behavior Changes
 

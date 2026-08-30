@@ -2,8 +2,8 @@ import type { TFunction } from "i18next";
 import type {
   McpMarketSource,
   McpMarketTemplate,
-} from "@prompthub/shared/types/mcp";
-import { MCP_OFFICIAL_MARKET_SOURCE_ID } from "@prompthub/shared/constants/mcp-market";
+} from "@agentshub/shared/types/mcp";
+import { MCP_OFFICIAL_MARKET_SOURCE_ID } from "@agentshub/shared/constants/mcp-market";
 
 export const OFFICIAL_MCP_SOURCE_ID = MCP_OFFICIAL_MARKET_SOURCE_ID;
 

@@ -21,8 +21,8 @@
 - `pnpm vitest --run tests/unit/components/context-menu.test.tsx tests/unit/components/prompt-gallery-view.test.tsx tests/integration/components/main-content-context-move.integration.test.tsx`
 - `pnpm lint`
 - `pnpm --dir apps/desktop test:run tests/integration/components/main-content-context-move.integration.test.tsx`
-- `pnpm --filter @prompthub/desktop typecheck`
-- `pnpm --filter @prompthub/desktop lint`
+- `pnpm --filter @agentshub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop lint`
 
 ## Synced Docs
 

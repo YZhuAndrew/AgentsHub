@@ -9,7 +9,7 @@
 import type {
   AgentCliInstallSource,
   AgentProductLifecycle,
-} from "@prompthub/shared/types/agent";
+} from "@agentshub/shared/types/agent";
 
 export interface AgentCliDescriptor {
   executableCandidates: string[];

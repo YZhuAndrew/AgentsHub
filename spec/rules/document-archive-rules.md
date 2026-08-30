@@ -1,4 +1,4 @@
-# PromptHub Document Archive Rules
+# AgentsHub Document Archive Rules
 
 ## Responsibility
 
@@ -39,7 +39,7 @@ spec/issues/active/ISS-20260710-001-spec-governance-debt.md
 spec/adr/ADR-20260710-001-record-id-policy.md
 ```
 
-## PromptHub Compatibility
+## AgentsHub Compatibility
 
 - Existing active and archived change directories are not renamed.
 - New change directories continue using semantic lowercase kebab-case keys;

@@ -5,7 +5,7 @@ import * as https from "https";
 import path from "path";
 import fs from "fs/promises";
 import { v4 as uuidv4 } from "uuid";
-import { IPC_CHANNELS } from "@prompthub/shared/constants";
+import { IPC_CHANNELS } from "@agentshub/shared/constants";
 import {
   resolvePublicAddress,
   isBlockedHostname,

@@ -26,7 +26,7 @@ function runSourceCli() {
   if (!tsxCli || !fs.existsSync(sourceCliEntry)) {
     process.stderr.write(
       [
-        "PromptHub CLI build output is missing.",
+        "AgentsHub CLI build output is missing.",
         "Run `pnpm --filter @prompthub/cli build` before invoking `prompthub`.",
       ].join("\n") + "\n",
     );

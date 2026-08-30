@@ -1,6 +1,6 @@
 # Skill 商店需求文档
 
-本文档定义了 PromptHub Skill 商店的完整需求，参考了 OpenAI Codex Skills UI 和 Claude Code Skills 的最佳实践。
+本文档定义了 AgentsHub Skill 商店的完整需求，参考了 OpenAI Codex Skills UI 和 Claude Code Skills 的最佳实践。
 
 ## 📋 目录
 
@@ -19,7 +19,7 @@
 
 ### 1.1 背景
 
-当前 PromptHub 的 Skill 管理页面（参考图4）仅展示用户已安装/创建的技能，缺少：
+当前 AgentsHub 的 Skill 管理页面（参考图4）仅展示用户已安装/创建的技能，缺少：
 - **预置技能商店**：用户无法浏览和发现优质预置技能
 - **技能图标**：所有技能使用相同的默认 Cuboid 图标，缺乏辨识度
 - **技能详情弹窗**：无法在安装前查看技能的完整介绍、来源、使用说明
@@ -40,7 +40,7 @@
 | 图1 | Codex Skills 主页面 — "Installed" 区域，2列网格布局，每项含图标+名称+描述 |
 | 图2 | Codex Skills "Recommended" 区域，可安装的推荐技能（带 + 按钮） |
 | 图3 | 技能详情弹窗 — 大图标、名称、描述、Overview、Prerequisites、Required Workflow、Install 按钮 |
-| 图4 | 当前 PromptHub Skills 页面 — 网格卡片，缺乏商店和图标 |
+| 图4 | 当前 AgentsHub Skills 页面 — 网格卡片，缺乏商店和图标 |
 
 ---
 
@@ -184,7 +184,7 @@
       "category": "office",
       "icon_url": "https://cdn.prompthub.ai/skills/icons/spreadsheet.png",
       "icon_emoji": "📊",
-      "author": "PromptHub",
+      "author": "AgentsHub",
       "source_url": "https://github.com/anthropics/skills/tree/main/spreadsheet",
       "tags": ["excel", "csv", "data", "office"],
       "version": "1.0.0",

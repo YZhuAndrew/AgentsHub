@@ -18,8 +18,8 @@ import type {
   PluginLibraryEntry,
   PluginTargetCompatibility,
   PluginTargetInstalledPlugin,
-} from "@prompthub/shared/types/plugin";
-import type { ManagedAgentSummary } from "@prompthub/shared/types";
+} from "@agentshub/shared/types/plugin";
+import type { ManagedAgentSummary } from "@agentshub/shared/types";
 import { AgentPluginDetailPage } from "../plugin/AgentPluginDetailPage";
 import { PluginAgentTargetPicker } from "../plugin/PluginAgentTargetPicker";
 import { PluginLibraryDeployDialog } from "../plugin/PluginLibraryDeployDialog";

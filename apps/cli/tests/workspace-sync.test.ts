@@ -11,8 +11,8 @@ import {
   getPluginLibraryFilePath,
   resetRuntimePaths,
   runCli,
-} from "@prompthub/core";
-import type { PluginLibraryFile } from "@prompthub/shared/types/plugin";
+} from "@agentshub/core";
+import type { PluginLibraryFile } from "@agentshub/shared/types/plugin";
 
 const WORKSPACE_SYNC_TEST_TIMEOUT_MS = 15_000;
 

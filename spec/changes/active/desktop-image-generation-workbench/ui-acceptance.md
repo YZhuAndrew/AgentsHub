@@ -5,7 +5,7 @@
 The accepted visual reference is
 [`assets/workbench-ui-concept-v3.png`](./assets/workbench-ui-concept-v3.png). It defines the
 information architecture and relative visual hierarchy; production implementation must
-reuse the current PromptHub tokens and components rather than rasterizing the mock.
+reuse the current AgentsHub tokens and components rather than rasterizing the mock.
 
 ## Navigation And Entry
 
@@ -131,7 +131,7 @@ is supplementary; icons and text communicate every non-success state.
 - Progress uses determinate semantics when total is known and announces terminal state
   changes without announcing every thumbnail insertion.
 - Focus returns to the triggering control after dialogs/sheets close.
-- Reduced/off motion settings use existing PromptHub motion tokens and never remove
+- Reduced/off motion settings use existing AgentsHub motion tokens and never remove
   state feedback.
 
 ## Destructive And Local-Only Copy

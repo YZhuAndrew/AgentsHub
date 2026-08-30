@@ -73,9 +73,9 @@
 - [x] Split Project MCP into its own left navigation entry so project targets do not appear in Agent MCP.
 - [x] Collapse Kilo Code UI presets to one platform entry per scope instead of exposing JSON/JSONC/path variants as separate targets.
 - [x] Research Kiro/Kilo naming: support Kiro workspace MCP separately and add Kilo Code MCP using Kilo's own `mcp` JSON/JSONC config shape.
-- [x] Preconfigure PromptHub Official Store and MCP Registry as MCP Store channels without fake third-party local templates.
+- [x] Preconfigure AgentsHub Official Store and MCP Registry as MCP Store channels without fake third-party local templates.
 - [x] Align MCP Store with Skill Store's channel model: no top-level count, no `All Sources` pseudo-channel, and selected channel owns the right-side catalog.
-- [x] Make the PromptHub-preconfigured MCP source the real `Official Store` / `官方商店`, instead of treating a third-party registry as the built-in official channel.
+- [x] Make the AgentsHub-preconfigured MCP source the real `Official Store` / `官方商店`, instead of treating a third-party registry as the built-in official channel.
 - [x] Replace static-only MCP Store catalogs with Skill Store-style remote source loading, search, parsing, caching, and no third-party local fallback templates.
 - [x] Add Skill Store-style continuation loading for paginated MCP Store sources using remote cursors, append caching, scroll trigger, and duplicate suppression.
 - [x] Split MCP Store total/loaded count display and send search terms to remote catalog endpoints that support search.

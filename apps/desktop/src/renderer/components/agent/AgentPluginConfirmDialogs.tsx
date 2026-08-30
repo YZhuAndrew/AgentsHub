@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import type {
   PluginLibraryEntry,
   PluginTargetCompatibility,
-} from "@prompthub/shared/types/plugin";
+} from "@agentshub/shared/types/plugin";
 import { ConfirmDialog } from "../ui/ConfirmDialog";
 
 export interface PendingPluginDistributionRemoval {

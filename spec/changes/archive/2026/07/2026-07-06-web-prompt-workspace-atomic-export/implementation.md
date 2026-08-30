@@ -21,12 +21,12 @@
 ## Verification
 
 - Failure first:
-  - `pnpm --filter @prompthub/web test -- --run src/services/prompt-workspace.test.ts -t "preserves the existing workspace"` failed because `stable-prompt.md` was deleted by the old direct rewrite path.
+  - `pnpm --filter @agentshub/web test -- --run src/services/prompt-workspace.test.ts -t "preserves the existing workspace"` failed because `stable-prompt.md` was deleted by the old direct rewrite path.
 - Passing:
-  - `pnpm --filter @prompthub/web test -- --run src/services/prompt-workspace.test.ts -t "preserves the existing workspace"`
-  - `pnpm --filter @prompthub/web test -- --run src/services/prompt-workspace.test.ts -t "ignores interrupted export scratch"`
-  - `pnpm --filter @prompthub/web test -- --run src/services/prompt-workspace.test.ts`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/prompts.test.ts src/routes/folders.test.ts`
-  - `pnpm --filter @prompthub/web typecheck`
-  - `pnpm --filter @prompthub/web lint`
+  - `pnpm --filter @agentshub/web test -- --run src/services/prompt-workspace.test.ts -t "preserves the existing workspace"`
+  - `pnpm --filter @agentshub/web test -- --run src/services/prompt-workspace.test.ts -t "ignores interrupted export scratch"`
+  - `pnpm --filter @agentshub/web test -- --run src/services/prompt-workspace.test.ts`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/prompts.test.ts src/routes/folders.test.ts`
+  - `pnpm --filter @agentshub/web typecheck`
+  - `pnpm --filter @agentshub/web lint`
   - `git diff --check -- apps/web/src/services/prompt-workspace.ts apps/web/src/services/prompt-workspace.test.ts spec/changes/archive/2026/07/2026-07-06-web-prompt-workspace-atomic-export spec/knowledge/behavior/web.md`

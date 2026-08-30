@@ -14,12 +14,12 @@
 ## Verification
 
 - Failure-first check before implementation:
-  - `pnpm --filter @prompthub/web test -- --run src/routes/folders.test.ts -t "legacy isPrivate"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/folders.test.ts -t "legacy isPrivate"`
   - Failed because a normal user request with `isPrivate: false` returned `201`
     instead of `403`.
 - Passing checks after implementation:
-  - `pnpm --filter @prompthub/web test -- --run src/routes/folders.test.ts -t "legacy isPrivate"`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/folders.test.ts`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/folders.test.ts -t "legacy isPrivate"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/folders.test.ts`
 
 ## Follow-ups
 

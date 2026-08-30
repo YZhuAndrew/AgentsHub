@@ -1,7 +1,7 @@
 import { render, screen, fireEvent } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, it, expect, vi } from "vitest";
-import type { RegistrySkill } from "@prompthub/shared/types";
+import type { RegistrySkill } from "@agentshub/shared/types";
 import { SkillStoreCard } from "../../../src/renderer/components/skill/SkillStoreCard";
 
 function makeSkill(overrides: Partial<RegistrySkill> = {}): RegistrySkill {

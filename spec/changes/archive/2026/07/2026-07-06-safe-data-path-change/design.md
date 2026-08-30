@@ -8,7 +8,7 @@
 
 ## Safety Rules
 
-- `migrate` never overwrites an existing PromptHub data marker.
+- `migrate` never overwrites an existing AgentsHub data marker.
 - `switch` only writes `data-path.json` and never copies files.
 - `overwrite` creates an upgrade-style backup of the target directory before replacing target items.
 

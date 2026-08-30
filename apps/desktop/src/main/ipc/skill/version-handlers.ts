@@ -1,11 +1,11 @@
 import { ipcMain } from "electron";
-import { IPC_CHANNELS } from "@prompthub/shared/constants";
-import type { SkillFileSnapshot, SkillVersion } from "@prompthub/shared/types";
+import { IPC_CHANNELS } from "@agentshub/shared/constants";
+import type { SkillFileSnapshot, SkillVersion } from "@agentshub/shared/types";
 import type { SkillIPCContext } from "./shared";
 import { readCurrentFilesSnapshot, replaceRepoFiles } from "./shared";
 import { SkillInstaller } from "../../services/skill-installer";
 import { computeRepoDirectoryFingerprint } from "../../services/skill-repo-sync";
-import { SKILL_PACKAGE_FINGERPRINT_ALGORITHM } from "@prompthub/shared/utils/skill-source-update";
+import { SKILL_PACKAGE_FINGERPRINT_ALGORITHM } from "@agentshub/shared/utils/skill-source-update";
 
 function isValidSkillVersionCreatedAt(value: unknown): boolean {
   if (typeof value === "number") {

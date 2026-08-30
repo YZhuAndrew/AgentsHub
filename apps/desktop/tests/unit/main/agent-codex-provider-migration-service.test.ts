@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import type {
   AgentProviderProfilePublic,
   CreateAgentProviderProfileRequest,
-} from "@prompthub/shared";
+} from "@agentshub/shared";
 
 import {
   createAgentCodexProviderMigrationService,

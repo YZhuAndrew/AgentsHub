@@ -10,7 +10,7 @@
 
 Verification:
 
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/components/skill-quick-install.test.tsx tests/unit/components/prompt-drag-utils.test.ts tests/unit/services/prompt-filter.test.ts tests/unit/components/prompt-list-header.test.tsx`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/components/skill-quick-install.test.tsx tests/unit/components/prompt-drag-utils.test.ts tests/unit/services/prompt-filter.test.ts tests/unit/components/prompt-list-header.test.tsx`
 
 ## Investigation Notes
 
@@ -19,7 +19,7 @@ Verification:
 - Main-process `installSkillMd` copies the skill directory through `fs.cp`.
 - Main-process `installSkillMdSymlink` creates a directory symlink through `fs.symlink`, with structured fallback to copy only for unsupported symlink errors.
 - The direct UI/service mode chain was not reversed.
-- A real filesystem bug was reproduced: when the copy source directory itself is a symlink, Node `fs.cp(sourceSymlink, target, { recursive: true })` creates a symlink target. This made copy mode behave like symlink mode for Skills whose PromptHub local repo was a symlink.
+- A real filesystem bug was reproduced: when the copy source directory itself is a symlink, Node `fs.cp(sourceSymlink, target, { recursive: true })` creates a symlink target. This made copy mode behave like symlink mode for Skills whose AgentsHub local repo was a symlink.
 
 ## Changes
 
@@ -34,8 +34,8 @@ Verification:
 
 ## Verification
 
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-batch-deploy-dialog.test.tsx tests/unit/services/skill-platform-sync.test.ts`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/main/skill-installer-platform.test.ts tests/unit/main/cherry-studio-skill-platform.test.ts`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/main/skill-installer.test.ts --testNamePattern "copyRepoByPathToDirectory|saveToLocalRepo"`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/main/skill-installer.test.ts`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/main/skill-installer-repo.test.ts`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-batch-deploy-dialog.test.tsx tests/unit/services/skill-platform-sync.test.ts`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/main/skill-installer-platform.test.ts tests/unit/main/cherry-studio-skill-platform.test.ts`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/main/skill-installer.test.ts --testNamePattern "copyRepoByPathToDirectory|saveToLocalRepo"`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/main/skill-installer.test.ts`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/main/skill-installer-repo.test.ts`

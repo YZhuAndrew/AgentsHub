@@ -4,20 +4,20 @@ import {
   getMcpLibraryFilePath,
   getMcpTargetPresets,
   type McpTargetPreset,
-} from "@prompthub/core";
-import { IPC_CHANNELS } from "@prompthub/shared/constants/ipc-channels";
-import { isMcpTargetKind } from "@prompthub/shared/types/mcp";
+} from "@agentshub/core";
+import { IPC_CHANNELS } from "@agentshub/shared/constants/ipc-channels";
+import { isMcpTargetKind } from "@agentshub/shared/types/mcp";
 import {
   mergeMcpLibraryFromTransport,
   redactMcpLibraryForTransport,
   redactMcpServerConfig,
-} from "@prompthub/shared/utils/mcp-config";
+} from "@agentshub/shared/utils/mcp-config";
 import { SkillInstaller } from "../services/skill-installer";
 import {
   authorizeMcpMarketFetch,
   readRegisteredMcpMarketSources,
   replaceCustomMcpMarketSources,
-} from "@prompthub/core/mcp-market-source-registry";
+} from "@agentshub/core/mcp-market-source-registry";
 import {
   exportAgentAssetDirectorySnapshot,
   restoreAgentAssetDirectorySnapshot,
@@ -38,8 +38,8 @@ import type {
   McpTargetSyncOptions,
   McpTargetKind,
   McpTargetScope,
-} from "@prompthub/shared/types/mcp";
-import type { AgentAssetFileSnapshot } from "@prompthub/shared/types/sync";
+} from "@agentshub/shared/types/mcp";
+import type { AgentAssetFileSnapshot } from "@agentshub/shared/types/sync";
 import { createDesktopMcpLibraryService } from "../services/desktop-mcp-library";
 
 const MCP_TARGET_SCOPES = new Set<McpTargetScope>([

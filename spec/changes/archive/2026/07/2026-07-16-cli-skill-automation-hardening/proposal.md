@@ -15,7 +15,7 @@ Agent-driven use exposed four related reliability gaps: a legacy Desktop CLI wra
 
 - In scope:
   - detect the legacy Desktop `prompthub` wrapper without executing it and remove it only after standalone CLI installation succeeds
-  - reject direct retired `PromptHub --cli` launches before updater, database, migrations, or window bootstrap
+  - reject direct retired `AgentsHub --cli` launches before updater, database, migrations, or window bootstrap
   - add an explicit guarded database-lock doctor command; keep normal CLI startup conservative
   - make built-in ignore rules and root `.prompthubignore` apply to CLI inventory, managed copy, snapshot, fingerprint, and distribution paths
   - block high-confidence private keys, access tokens, and password assignments before managed copy, version snapshot, or distribution

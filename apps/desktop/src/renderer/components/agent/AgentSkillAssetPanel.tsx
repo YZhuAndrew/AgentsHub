@@ -14,7 +14,7 @@ import type {
   ManagedAgentSummary,
   Skill,
   SkillInstallMode,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import {
   getSkillScanStatus,
   type SkillScanStatus,

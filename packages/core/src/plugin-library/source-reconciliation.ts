@@ -3,7 +3,7 @@ import fs from "fs";
 import type {
   PluginMarketPreview,
   PluginSourceUpdateCheck,
-} from "@prompthub/shared/types/plugin";
+} from "@agentshub/shared/types/plugin";
 
 import type { SourcePackageMaterializer } from "./shared";
 import { CorePluginError } from "./shared";

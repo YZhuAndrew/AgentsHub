@@ -7,7 +7,7 @@
 - 补齐了稳定领域文档、active changes、archive、legacy、issues、templates
 - 将稳定 specs 从最初的 `system / web / skills` 扩展到 `desktop / sync / data-recovery / release / prompt-workspace`
 - 把关键历史主题整理为更标准的 archive change 目录，包括 monorepo migration、server API design、web self-hosted plan、web data-layout migration、test infrastructure evolution、yolo evolution
-- 为 `spec/changes/_templates/` 增加了 README，明确 PromptHub 如何对齐 OpenSpec 的 stable domains / delta specs / archive 逻辑
+- 为 `spec/changes/_templates/` 增加了 README，明确 AgentsHub 如何对齐 OpenSpec 的 stable domains / delta specs / archive 逻辑
 - 更新了仓库关键入口，使 `docs/` / `spec/` 职责更清晰
 
 ## Verification

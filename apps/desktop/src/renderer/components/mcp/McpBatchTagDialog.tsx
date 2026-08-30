@@ -1,7 +1,7 @@
 import { useId, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Loader2Icon, TagsIcon } from "lucide-react";
-import type { McpServerConfig } from "@prompthub/shared/types/mcp";
+import type { McpServerConfig } from "@agentshub/shared/types/mcp";
 import { Modal } from "../ui";
 import {
   collectMcpTags,

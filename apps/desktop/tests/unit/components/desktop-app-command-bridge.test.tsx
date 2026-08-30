@@ -2,7 +2,7 @@ import { act, fireEvent, render, waitFor } from "@testing-library/react";
 import { useState } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { AppCommand } from "@prompthub/shared/types";
+import type { AppCommand } from "@agentshub/shared/types";
 import { DesktopAppCommandBridge } from "../../../src/renderer/components/app/DesktopAppCommandBridge";
 import { APP_ASSET_WORKFLOW_READY_EVENT } from "../../../src/renderer/components/app/app-command-events";
 import { useAgentStore } from "../../../src/renderer/stores/agent.store";

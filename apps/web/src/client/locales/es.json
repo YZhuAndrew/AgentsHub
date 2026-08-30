@@ -1,7 +1,7 @@
 {
   "auth": {
-    "loginTitle": "Iniciar sesión en PromptHub",
-    "loginDescription": "Inicia sesión con una cuenta existente para acceder a tu espacio de trabajo autoalojado de PromptHub.",
+    "loginTitle": "Iniciar sesión en AgentsHub",
+    "loginDescription": "Inicia sesión con una cuenta existente para acceder a tu espacio de trabajo autoalojado de AgentsHub.",
     "registerTitle": "Crear cuenta",
     "username": "Nombre de usuario",
     "password": "Contraseña",
@@ -17,7 +17,7 @@
     "loginError": "Nombre de usuario o contraseña incorrectos",
     "registerError": "Error al registrarse",
     "setupBadge": "Configuración inicial",
-    "setupTitle": "Configura tu PromptHub autoalojado",
+    "setupTitle": "Configura tu AgentsHub autoalojado",
     "setupDescription": "Esta instalación todavía no se ha inicializado. Crea la primera cuenta administradora para habilitar el espacio web.",
     "setupHint": "La primera cuenta se convierte en el administrador local de esta instancia autoalojada. A menos que habilites el registro público de forma explícita, los nuevos registros quedan cerrados por defecto después de la inicialización.",
     "confirmPassword": "Confirmar contraseña",
@@ -93,7 +93,7 @@
     "noPrompts": "No se encontraron prompts."
   },
   "layout": {
-    "appName": "PromptHub Web",
+    "appName": "AgentsHub Web",
     "logout": "Cerrar sesión",
     "home": "Prompts",
     "notFound": "Página no encontrada"
@@ -153,7 +153,7 @@
     "themeSystem": "Seguir sistema",
     "language": "Idioma",
     "autoSave": "Guardado automático",
-    "webDataPathPlaceholder": "Directorio de datos web autoalojado de PromptHub",
+    "webDataPathPlaceholder": "Directorio de datos web autoalojado de AgentsHub",
     "save": "Guardar configuración",
     "saved": "Configuración actualizada.",
     "languages": {
@@ -202,7 +202,7 @@
   },
   "importExport": {
     "title": "Importar / Exportar",
-    "description": "Mueve datos de PromptHub entre distintos entornos.",
+    "description": "Mueve datos de AgentsHub entre distintos entornos.",
     "exportTitle": "Exportar datos",
     "importTitle": "Importar datos",
     "exportBtn": "Exportar copia",

@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 
-import { getPluginTargetMatrix } from "@prompthub/core";
-import { getPlatformById } from "@prompthub/shared/constants/platforms";
-import { KNOWN_RULE_FILE_TEMPLATES } from "@prompthub/shared/constants/rules";
+import { getPluginTargetMatrix } from "@agentshub/core";
+import { getPlatformById } from "@agentshub/shared/constants/platforms";
+import { KNOWN_RULE_FILE_TEMPLATES } from "@agentshub/shared/constants/rules";
 
 describe("Qwen Code platform support", () => {
   it("keeps the documented identity, root, assets and global rule in one platform", () => {

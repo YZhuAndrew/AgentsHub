@@ -7,11 +7,12 @@ import {
   SCHEMA,
   SCHEMA_INDEXES,
   SCHEMA_TABLES,
-} from "@prompthub/db";
-import type { InitDatabaseHooks } from "@prompthub/db";
+} from "@agentshub/db";
+import type { InitDatabaseHooks } from "@agentshub/db";
 
 import { getDataDir, getDatabasePath, getUserDataPath } from "./runtime-paths";
 import { recoverCanonicalResourcePublications } from "./resource-bundle-publication";
+import { repairSkillSourceIdentities } from "./skill-source-identity-repair";
 import { assertStorageMaintenanceAvailable } from "./storage-maintenance-intent";
 import { CanonicalSkillDB } from "./canonical-skill-db";
 import { CanonicalRuleDB } from "./canonical-rule-db";
@@ -33,6 +34,9 @@ export function initDatabase(
   assertStorageMaintenanceAvailable(getUserDataPath());
   recoverCanonicalResourcePublications(getDataDir());
   const database = dbInit(getDatabasePath(), hooks);
+  // Idempotent: clears legacy repo-level installed-source identities that
+  // block sibling skills from ever updating (see skill-source-identity-repair).
+  repairSkillSourceIdentities(database);
   const dataRoot = getDataDir();
   if (
     getRuntimeStorageContext().localAuthority === "canonical-files" &&

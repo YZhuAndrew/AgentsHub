@@ -14,7 +14,7 @@ async function setup() {
   const [{ registerAgentManagementBackupIPC }, { IPC_CHANNELS }] =
     await Promise.all([
       import("../../../src/main/ipc/agent-management-backup.ipc"),
-      import("@prompthub/shared/constants/ipc-channels"),
+      import("@agentshub/shared/constants/ipc-channels"),
     ]);
   const service = {
     exportBackup: vi.fn(async () => ({

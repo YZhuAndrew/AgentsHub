@@ -11,15 +11,15 @@
 ## Verification
 
 - Failure-first checks:
-  - `pnpm --filter @prompthub/web test -- --run src/config.test.ts`
+  - `pnpm --filter @agentshub/web test -- --run src/config.test.ts`
   - First failed because the new test pointed at `apps/.env.example`; the test
     path was corrected before validating the target behavior.
   - Re-running the same command then failed because `DATA_ROOT` was undefined in
     `apps/web/.env.example`.
 - Passing checks:
-  - `pnpm --filter @prompthub/web test -- --run src/config.test.ts`
-  - `pnpm --filter @prompthub/web typecheck`
-  - `pnpm --filter @prompthub/web lint`
+  - `pnpm --filter @agentshub/web test -- --run src/config.test.ts`
+  - `pnpm --filter @agentshub/web typecheck`
+  - `pnpm --filter @agentshub/web lint`
   - `git diff --check -- apps/web/.env.example apps/web/src/config.test.ts spec/changes/archive/2026/07/2026-07-06-web-env-data-root-example`
 
 ## Synced Docs

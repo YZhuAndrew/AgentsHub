@@ -14,8 +14,8 @@ import {
   resetRuntimePaths,
   writeCanonicalStorageAuthority,
   writeRuntimeLayoutState,
-} from "@prompthub/core";
-import { closeDatabase, initDatabase } from "@prompthub/db";
+} from "@agentshub/core";
+import { closeDatabase, initDatabase } from "@agentshub/db";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { ensureCanonicalStorageAuthorityOnStartup } from "../../../src/main/services/canonical-storage-startup";

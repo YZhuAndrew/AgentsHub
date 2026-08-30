@@ -6,7 +6,7 @@ Implemented and visually accepted; awaiting publication.
 
 ## Implemented
 
-- Added a transparent monochrome PromptHub layers source plus 16x16 72-dpi and
+- Added a transparent monochrome AgentsHub layers source plus 16x16 72-dpi and
   32x32 144-dpi template PNG representations.
 - Expanded the second draft to almost the full canvas and made the upper plate
   the dominant shape after the first running-app review found the mark too
@@ -20,14 +20,14 @@ Implemented and visually accepted; awaiting publication.
 
 ## Verification
 
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/main/tray-icon.test.ts --coverage --coverage.include=src/main/tray-icon.ts --coverage.reporter=text`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/main/tray-icon.test.ts --coverage --coverage.include=src/main/tray-icon.ts --coverage.reporter=text`
   - 7 tests passed.
   - `tray-icon.ts`: 100% statements, branches, functions, and lines.
 - `pnpm lint:file-size`: passed; the near-limit main entry shrank because tray
   policy moved to a focused module.
-- `pnpm --filter @prompthub/desktop lint`: passed.
-- `pnpm --filter @prompthub/desktop typecheck`: passed.
-- `pnpm --filter @prompthub/desktop build`: passed.
+- `pnpm --filter @agentshub/desktop lint`: passed.
+- `pnpm --filter @agentshub/desktop typecheck`: passed.
+- `pnpm --filter @agentshub/desktop build`: passed.
 - Packaged an unsigned local arm64 `.app`, verified all three tray resources
   under `Contents/Resources/tray`, launched the app with an isolated E2E user
   data directory, and exercised the real renderer-to-main minimize-to-tray

@@ -2,7 +2,7 @@
 
 ## Added
 
-- PromptHub MUST provide a root release verification harness that can be run before publishing a desktop, CLI, web, or worker release.
+- AgentsHub MUST provide a root release verification harness that can be run before publishing a desktop, CLI, web, or worker release.
 - The release harness MUST cover all maintained distribution surfaces: desktop, CLI, web, Cloudflare worker, and shared workspace packages.
 - The release harness MUST avoid duplicate validation commands inside the same profile.
 - The release harness MUST fail fast and report the failed layer by stable check id.

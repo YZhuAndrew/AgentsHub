@@ -177,7 +177,7 @@ export function classifyStorageRoot(
     const message = error instanceof Error ? error.message : String(error);
     return {
       rootPath: root,
-      kind: /mixed (?:PromptHub|AgentsHub) storage layout/i.test(message)
+      kind: /mixed (?:AgentsHub|AgentsHub) storage layout/i.test(message)
         ? "mixed"
         : "invalid",
       unknownEntries: entries.map((entry) => entry.name).sort(),
@@ -189,7 +189,7 @@ export function classifyStorageRoot(
     rootPath: root,
     kind: "unknown",
     unknownEntries: entries.map((entry) => entry.name).sort(),
-    reason: "directory has no complete PromptHub storage identity",
+    reason: "directory has no complete AgentsHub storage identity",
   };
 }
 
@@ -296,7 +296,7 @@ export function createStorageInventory(
     classification.kind !== "legacy"
   ) {
     throw new Error(
-      `Cannot inventory ${classification.kind} PromptHub root: ${classification.rootPath}`,
+      `Cannot inventory ${classification.kind} AgentsHub root: ${classification.rootPath}`,
     );
   }
   if (!classification) {

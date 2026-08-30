@@ -135,7 +135,7 @@ the result reports every logical target represented by that operation.
 
 The compatibility evidence matrix may additionally mark
 `discoversSharedGlobal: true` and record precedence. When a user selects both
-the shared target and such an Agent's native target, PromptHub warns that the
+the shared target and such an Agent's native target, AgentsHub warns that the
 Agent may load two copies even though the physical paths differ. This warning
 requires confirmation but does not guess which copy wins.
 

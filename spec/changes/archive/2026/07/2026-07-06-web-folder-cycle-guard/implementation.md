@@ -24,19 +24,19 @@
 ## Verification
 
 - Failure-first check before implementation:
-  - `pnpm --filter @prompthub/web test -- --run src/routes/folders.test.ts -t "parent updates"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/folders.test.ts -t "parent updates"`
   - Failed because self-parent update returned `200` instead of `422`.
-  - `pnpm --filter @prompthub/web test -- --run src/routes/folders.test.ts -t "moving a nested folder back to the root"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/folders.test.ts -t "moving a nested folder back to the root"`
   - Failed because `parentId: null` returned `422` instead of clearing the
     parent.
-  - `pnpm --filter @prompthub/web test -- --run src/routes/folders.test.ts -t "visibility-only"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/folders.test.ts -t "visibility-only"`
   - Failed because changing a shared child to private under an existing shared
     parent returned `200`.
 - Passing checks after implementation:
-  - `pnpm --filter @prompthub/web test -- --run src/routes/folders.test.ts -t "parent updates"`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/folders.test.ts -t "moving a nested folder back to the root"`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/folders.test.ts -t "visibility-only"`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/folders.test.ts`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/folders.test.ts -t "parent updates"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/folders.test.ts -t "moving a nested folder back to the root"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/folders.test.ts -t "visibility-only"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/folders.test.ts`
 
 ## Synced Docs
 

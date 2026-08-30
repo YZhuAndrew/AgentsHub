@@ -13,7 +13,7 @@ import type {
   CreateAgentProviderProfileRequest,
   ImportAgentProviderSourceRequest,
   UpdateAgentProviderProfileRequest,
-} from "@prompthub/shared";
+} from "@agentshub/shared";
 
 type AgentProviderAction =
   | "load"

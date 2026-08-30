@@ -4,10 +4,10 @@ import type {
   SkillPackageSnapshot,
   Skill,
   SkillSafetyReport,
-} from "@prompthub/shared/types";
-import { parseGitRepo } from "@prompthub/shared/utils/git-repo";
-import { computeSkillPackageFingerprintV1Sync } from "@prompthub/shared/utils/skill-source-update";
-import { sanitizeSkillPackageSourceUrl } from "@prompthub/core/skills/package-operation";
+} from "@agentshub/shared/types";
+import { parseGitRepo } from "@agentshub/shared/utils/git-repo";
+import { computeSkillPackageFingerprintV1Sync } from "@agentshub/shared/utils/skill-source-update";
+import { sanitizeSkillPackageSourceUrl } from "@agentshub/core/skills/package-operation";
 import { extractSkillZipArchive } from "./skill-archive-extractor";
 import {
   resolveSkillDirBySelectorFromRepo,

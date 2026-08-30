@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from "vitest";
 
-import type { AgentScannedSkill } from "@prompthub/shared/types";
+import type { AgentScannedSkill } from "@agentshub/shared/types";
 import {
   agentAssetAggregationService,
   createAgentAssetDomainAdapters,

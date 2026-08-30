@@ -10,7 +10,7 @@ import type {
   AgentSessionListResult,
   AgentSessionMetadata,
   ManagedAgentSummary,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { renderWithI18n } from "../../helpers/i18n";
 import { installWindowMocks } from "../../helpers/window";
 
@@ -630,7 +630,7 @@ describe("AgentSessionsPanel", () => {
       "space-y-2.5",
       "py-4",
     );
-    expect(screen.queryByText("/workspace/PromptHub")).not.toBeInTheDocument();
+    expect(screen.queryByText("/workspace/AgentsHub")).not.toBeInTheDocument();
     expect(screen.getByTestId("conversation-avatar-entry-0")).toHaveClass(
       "rounded-full",
     );

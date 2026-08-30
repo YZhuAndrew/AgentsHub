@@ -2,12 +2,12 @@
 
 ## Why
 
-PromptHub skill platform deployment currently treats a skill as a single `SKILL.md` file in parts of the stack. As a result, copy installs drop attachments and helper scripts, GitHub-installed skills only sync an allow-listed subset of files, symlink installs expose only one file instead of a usable skill directory, and the CLI/core platform install path still deploys only `SKILL.md`.
+AgentsHub skill platform deployment currently treats a skill as a single `SKILL.md` file in parts of the stack. As a result, copy installs drop attachments and helper scripts, GitHub-installed skills only sync an allow-listed subset of files, symlink installs expose only one file instead of a usable skill directory, and the CLI/core platform install path still deploys only `SKILL.md`.
 
 ## Scope
 
 - change desktop and core/CLI platform copy installs to deploy the full managed skill repo directory
-- change desktop platform symlink installs to expose the full skill directory while still filtering PromptHub-internal sidecar directories
+- change desktop platform symlink installs to expose the full skill directory while still filtering AgentsHub-internal sidecar directories
 - preserve full remote GitHub skill directories, including binary attachments, when importing registry skills into the managed local repo
 - add regression tests for directory copy, directory-level symlink behavior, and remote repo asset sync
 

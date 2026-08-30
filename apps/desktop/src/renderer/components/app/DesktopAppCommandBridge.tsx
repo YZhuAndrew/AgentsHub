@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import type { AgentAssetCommand, AppCommand } from "@prompthub/shared/types";
+import type { AgentAssetCommand, AppCommand } from "@agentshub/shared/types";
 
 import { AgentDeepLinkImportDialog } from "../agent/AgentDeepLinkImportDialog";
 import { useAgentStore } from "../../stores/agent.store";

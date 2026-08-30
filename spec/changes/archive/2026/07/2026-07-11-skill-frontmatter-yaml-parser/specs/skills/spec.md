@@ -4,11 +4,11 @@
 
 ### FR-SFY-001 Standard YAML Parsing
 
-PromptHub MUST parse valid YAML scalar forms in `SKILL.md` frontmatter, including literal and folded block scalars, quoted values, flow collections, and nested maps.
+AgentsHub MUST parse valid YAML scalar forms in `SKILL.md` frontmatter, including literal and folded block scalars, quoted values, flow collections, and nested maps.
 
 ### FR-SFY-002 Standard Field Preservation
 
-PromptHub MUST expose and preserve the Agent Skills standard optional fields `license`, `compatibility`, `metadata`, and `allowed-tools` when reading and rewriting an existing Skill.
+AgentsHub MUST expose and preserve the Agent Skills standard optional fields `license`, `compatibility`, `metadata`, and `allowed-tools` when reading and rewriting an existing Skill.
 
 ### FR-SFY-003 Extension Preservation
 

@@ -2,10 +2,10 @@
 
 ## Problem
 
-GitHub issue #186 requests built-in PromptHub support for 智谱 ZCode. ZCode
+GitHub issue #186 requests built-in AgentsHub support for 智谱 ZCode. ZCode
 has documented local surfaces for user skills, global instructions, commands,
 and native MCP configuration, but these surfaces are not currently present in
-PromptHub's built-in Agent platform registry.
+AgentsHub's built-in Agent platform registry.
 
 ## Scope
 

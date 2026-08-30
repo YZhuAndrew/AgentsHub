@@ -104,7 +104,7 @@
   - 模型 ID 推断新增 embedding / rerank / reasoning / web search 常见关键词
   - 保存双能力模型时同时保留 chatParams 与 imageParams，路由解析会按当前业务请求类型生成 AIConfig，避免图像主类型模型被文本路由误当成生图请求
 - 已继续收口供应商/模型边界：
-  - 当前模型拆分为供应商实例、供应商预设/来源、模型列表三层；PromptHub 现在不再把“供应商实例名称”和“供应商类型/协议预设”混在一个下拉里
+  - 当前模型拆分为供应商实例、供应商预设/来源、模型列表三层；AgentsHub 现在不再把“供应商实例名称”和“供应商类型/协议预设”混在一个下拉里
   - `AIProviderConfig` 新增可选 `name`，用于保存用户自己的供应商实例名
   - 添加/编辑供应商弹窗新增“供应商名称”和“供应商类型”两个字段；类型下拉仍负责 OpenAI / New API / Gemini / Anthropic 等协议预设和默认 URL
   - 中栏供应商列表、右侧详情标题和搜索优先使用实例名，多个同类型供应商不会都显示成同一个 OpenAI/New API
@@ -179,42 +179,42 @@
 - `pnpm test -- apps/desktop/tests/unit/services/ai-defaults.test.ts --run`
 - `pnpm test -- apps/desktop/tests/unit/services/settings-snapshot.test.ts --run`
 - `pnpm test -- apps/desktop/tests/unit/components/ai-settings-prototype.test.tsx --run`
-- `pnpm --filter @prompthub/desktop typecheck`
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/components/ai-workbench-model-form-modal.test.tsx tests/unit/components/available-models-list.test.tsx`
+- `pnpm --filter @agentshub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/components/ai-workbench-model-form-modal.test.tsx tests/unit/components/available-models-list.test.tsx`
   - 结果：2 个文件通过，6 个测试通过。
 - 桌面 renderer 静态 `t("...")` / `i18n.t("...")` key 扫描
   - 结果：0 个缺失 key。
 - 后续补充验证（本次 timeout 修复）：
-- `pnpm --filter @prompthub/desktop exec eslint src/main/ipc/ai.ipc.ts src/renderer/services/ai.ts tests/unit/services/ai-transport.test.ts tests/unit/components/ai-settings-prototype.test.tsx`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/ai-test-workbench.test.tsx`
+- `pnpm --filter @agentshub/desktop exec eslint src/main/ipc/ai.ipc.ts src/renderer/services/ai.ts tests/unit/services/ai-transport.test.ts tests/unit/components/ai-settings-prototype.test.tsx`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/ai-test-workbench.test.tsx`
   - 结果：通过（7/7），覆盖 Prompt 生图测试面板显示供应商实例名、生图成功后渲染生成图片，以及生图失败原因在面板内保留。
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/services/ai-transport.test.ts`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/services/ai-transport.test.ts`
   - 结果：通过（16/16），覆盖对话流式、非流式多模态、模型发现，以及 OpenAI-compatible / FLUX / Ideogram / Recraft / Replicate / Stability 生图请求走主进程 request transport，且不会调用 renderer `fetch`。
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/services/ai.test.ts`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/services/ai.test.ts`
   - 结果：通过（30/30），覆盖 Gemini 生图路由和 OpenAI-compatible 生图 endpoint 构造未回退。
-- `pnpm --filter @prompthub/desktop exec eslint src/renderer/components/prompt/AiTestModal.tsx tests/unit/components/ai-test-workbench.test.tsx`
+- `pnpm --filter @agentshub/desktop exec eslint src/renderer/components/prompt/AiTestModal.tsx tests/unit/components/ai-test-workbench.test.tsx`
   - 结果：通过
 - 生图 300s 超时与弹窗动画补充验证：
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/services/ai-transport.test.ts tests/unit/services/ai.test.ts tests/unit/components/ai-test-workbench.test.tsx tests/unit/components/quick-add-modal.test.tsx tests/unit/components/image-prompt-reverse-modal.test.tsx tests/unit/components/close-dialog.test.tsx`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/services/ai-transport.test.ts tests/unit/services/ai.test.ts tests/unit/components/ai-test-workbench.test.tsx tests/unit/components/quick-add-modal.test.tsx tests/unit/components/image-prompt-reverse-modal.test.tsx tests/unit/components/close-dialog.test.tsx`
   - 结果：通过（65/65）
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/services/ai-transport.test.ts -t "formats provider HTML gateway timeout"`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/services/ai-transport.test.ts -t "formats provider HTML gateway timeout"`
   - 结果：通过，覆盖服务商 HTML 504 错误页不会原样展示
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/services/ai-transport.test.ts -t "minimal GPT Image"`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/services/ai-transport.test.ts -t "minimal GPT Image"`
   - 结果：通过，覆盖 `gpt-image-2` 单图请求不再发送默认 `n: 1`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/services/ai-transport.test.ts tests/unit/services/ai.test.ts tests/unit/components/ai-test-workbench.test.tsx`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/services/ai-transport.test.ts tests/unit/services/ai.test.ts tests/unit/components/ai-test-workbench.test.tsx`
   - 结果：通过（56/56）
-- `pnpm --filter @prompthub/desktop exec eslint src/renderer/services/ai.ts src/renderer/components/prompt/AiTestModal.tsx src/renderer/components/prompt/QuickAddModal.tsx src/renderer/components/prompt/ImagePromptReverseModal.tsx src/renderer/components/ui/CloseDialog.tsx tests/unit/services/ai-transport.test.ts tests/unit/services/ai.test.ts tests/unit/components/ai-test-workbench.test.tsx tests/unit/components/quick-add-modal.test.tsx tests/unit/components/image-prompt-reverse-modal.test.tsx tests/unit/components/close-dialog.test.tsx`
+- `pnpm --filter @agentshub/desktop exec eslint src/renderer/services/ai.ts src/renderer/components/prompt/AiTestModal.tsx src/renderer/components/prompt/QuickAddModal.tsx src/renderer/components/prompt/ImagePromptReverseModal.tsx src/renderer/components/ui/CloseDialog.tsx tests/unit/services/ai-transport.test.ts tests/unit/services/ai.test.ts tests/unit/components/ai-test-workbench.test.tsx tests/unit/components/quick-add-modal.test.tsx tests/unit/components/image-prompt-reverse-modal.test.tsx tests/unit/components/close-dialog.test.tsx`
   - 结果：通过
-- `pnpm --filter @prompthub/desktop exec eslint src/renderer/services/ai.ts tests/unit/services/ai-transport.test.ts`
+- `pnpm --filter @agentshub/desktop exec eslint src/renderer/services/ai.ts tests/unit/services/ai-transport.test.ts`
   - 结果：通过
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop typecheck`
   - 结果：通过
 - AI JSON 单源 / providerId 修复补充验证：
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/stores/settings-ai-models.test.ts tests/unit/main/settings-ipc-ai-config.test.ts tests/unit/components/ai-settings-prototype.test.tsx tests/unit/components/ai-workbench-base-fields.test.tsx`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/stores/settings-ai-models.test.ts tests/unit/main/settings-ipc-ai-config.test.ts tests/unit/components/ai-settings-prototype.test.tsx tests/unit/components/ai-workbench-base-fields.test.tsx`
   - 结果：通过（47/47）
 - `pnpm --filter @prompthub/cli test -- tests/ai-config.test.ts`
   - 结果：通过（3/3）
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop typecheck`
   - 结果：通过
 - `pnpm --filter @prompthub/cli typecheck`
   - 结果：通过
@@ -222,92 +222,92 @@
   - 结果：通过
 - `git diff --check`
   - 结果：通过
-- `pnpm --filter @prompthub/desktop typecheck`
-- `pnpm --filter @prompthub/desktop build`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/services/ai-transport.test.ts tests/unit/components/ai-settings-prototype.test.tsx tests/unit/services/ai-url-preview.test.ts tests/unit/services/ai-defaults.test.ts`
+- `pnpm --filter @agentshub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop build`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/services/ai-transport.test.ts tests/unit/components/ai-settings-prototype.test.tsx tests/unit/services/ai-url-preview.test.ts tests/unit/services/ai-defaults.test.ts`
 - 模型列表分组回归补充验证：
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/available-models-list.test.tsx`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/available-models-list.test.tsx tests/unit/components/ai-workbench-base-fields.test.tsx tests/unit/components/ai-settings-prototype.test.tsx`
-- `pnpm --filter @prompthub/desktop exec eslint src/renderer/components/settings/ai-workbench/helpers.ts src/renderer/components/settings/ai-workbench/model-form/AvailableModelsList.tsx tests/unit/components/available-models-list.test.tsx`
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/available-models-list.test.tsx`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/available-models-list.test.tsx tests/unit/components/ai-workbench-base-fields.test.tsx tests/unit/components/ai-settings-prototype.test.tsx`
+- `pnpm --filter @agentshub/desktop exec eslint src/renderer/components/settings/ai-workbench/helpers.ts src/renderer/components/settings/ai-workbench/model-form/AvailableModelsList.tsx tests/unit/components/available-models-list.test.tsx`
+- `pnpm --filter @agentshub/desktop typecheck`
 - 同版本 AI settings hydrate 回归补充验证：
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/stores/settings-ai-models.test.ts -t "same-version persisted AI model"` first reproduced the hydrate gap, then passed after shared normalization.
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/stores/settings-ai-models.test.ts`
-- `pnpm --filter @prompthub/desktop typecheck`
-- `pnpm --filter @prompthub/desktop lint`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/stores/settings-ai-models.test.ts -t "same-version persisted AI model"` first reproduced the hydrate gap, then passed after shared normalization.
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/stores/settings-ai-models.test.ts`
+- `pnpm --filter @agentshub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop lint`
 - `git diff --check -- apps/desktop/src/renderer/stores/settings.store.ts apps/desktop/tests/unit/stores/settings-ai-models.test.ts spec/changes/archive/2026/07/2026-07-06-ai-protocol-first spec/issues/active/quality.md`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/ai-settings-prototype.test.tsx`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/ai-settings-prototype.test.tsx`
 - 主流模型族补充后重新运行：
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/available-models-list.test.tsx`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/available-models-list.test.tsx tests/unit/components/ai-workbench-base-fields.test.tsx tests/unit/components/ai-settings-prototype.test.tsx`
-- `pnpm --filter @prompthub/desktop exec eslint src/renderer/components/settings/ai-workbench/helpers.ts src/renderer/components/settings/ai-workbench/model-form/AvailableModelsList.tsx tests/unit/components/available-models-list.test.tsx`
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/available-models-list.test.tsx`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/available-models-list.test.tsx tests/unit/components/ai-workbench-base-fields.test.tsx tests/unit/components/ai-settings-prototype.test.tsx`
+- `pnpm --filter @agentshub/desktop exec eslint src/renderer/components/settings/ai-workbench/helpers.ts src/renderer/components/settings/ai-workbench/model-form/AvailableModelsList.tsx tests/unit/components/available-models-list.test.tsx`
+- `pnpm --filter @agentshub/desktop typecheck`
 - 供应商优先布局和模型属性推断补充后重新运行：
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/ai-settings-prototype.test.tsx tests/unit/components/available-models-list.test.tsx tests/unit/components/ai-workbench-base-fields.test.tsx`
-- `pnpm --filter @prompthub/desktop exec eslint src/renderer/components/settings/AISettingsPrototype.tsx src/renderer/components/settings/ai-workbench/EndpointsSection.tsx src/renderer/components/settings/ai-workbench/ModelFormModal.tsx src/renderer/components/settings/ai-workbench/model-form/BaseFields.tsx src/renderer/components/settings/ai-workbench/model-form/AvailableModelsList.tsx src/renderer/components/settings/ai-workbench/helpers.ts tests/unit/components/ai-settings-prototype.test.tsx tests/unit/components/available-models-list.test.tsx tests/unit/components/ai-workbench-base-fields.test.tsx`
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/ai-settings-prototype.test.tsx tests/unit/components/available-models-list.test.tsx tests/unit/components/ai-workbench-base-fields.test.tsx`
+- `pnpm --filter @agentshub/desktop exec eslint src/renderer/components/settings/AISettingsPrototype.tsx src/renderer/components/settings/ai-workbench/EndpointsSection.tsx src/renderer/components/settings/ai-workbench/ModelFormModal.tsx src/renderer/components/settings/ai-workbench/model-form/BaseFields.tsx src/renderer/components/settings/ai-workbench/model-form/AvailableModelsList.tsx src/renderer/components/settings/ai-workbench/helpers.ts tests/unit/components/ai-settings-prototype.test.tsx tests/unit/components/available-models-list.test.tsx tests/unit/components/ai-workbench-base-fields.test.tsx`
+- `pnpm --filter @agentshub/desktop typecheck`
 - 批量混合模型类型推断修复后重新运行：
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/ai-settings-prototype.test.tsx -t "infers each selected model independently"`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/ai-settings-prototype.test.tsx tests/unit/components/available-models-list.test.tsx tests/unit/components/ai-workbench-base-fields.test.tsx tests/unit/services/ai-defaults.test.ts tests/unit/stores/settings-ai-models.test.ts`
-- `pnpm --filter @prompthub/desktop exec eslint src/renderer/components/settings/AISettingsPrototype.tsx src/renderer/components/settings/ai-workbench/EndpointsSection.tsx src/renderer/components/settings/ai-workbench/ModelFormModal.tsx src/renderer/components/settings/ai-workbench/model-form/BaseFields.tsx src/renderer/components/settings/ai-workbench/model-form/AvailableModelsList.tsx src/renderer/components/settings/ai-workbench/helpers.ts tests/unit/components/ai-settings-prototype.test.tsx tests/unit/components/available-models-list.test.tsx tests/unit/components/ai-workbench-base-fields.test.tsx tests/unit/services/ai-defaults.test.ts tests/unit/stores/settings-ai-models.test.ts`
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/ai-settings-prototype.test.tsx -t "infers each selected model independently"`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/ai-settings-prototype.test.tsx tests/unit/components/available-models-list.test.tsx tests/unit/components/ai-workbench-base-fields.test.tsx tests/unit/services/ai-defaults.test.ts tests/unit/stores/settings-ai-models.test.ts`
+- `pnpm --filter @agentshub/desktop exec eslint src/renderer/components/settings/AISettingsPrototype.tsx src/renderer/components/settings/ai-workbench/EndpointsSection.tsx src/renderer/components/settings/ai-workbench/ModelFormModal.tsx src/renderer/components/settings/ai-workbench/model-form/BaseFields.tsx src/renderer/components/settings/ai-workbench/model-form/AvailableModelsList.tsx src/renderer/components/settings/ai-workbench/helpers.ts tests/unit/components/ai-settings-prototype.test.tsx tests/unit/components/available-models-list.test.tsx tests/unit/components/ai-workbench-base-fields.test.tsx tests/unit/services/ai-defaults.test.ts tests/unit/stores/settings-ai-models.test.ts`
+- `pnpm --filter @agentshub/desktop typecheck`
 - 集成测试 mock 修复后重新运行：
-- `pnpm --filter @prompthub/desktop exec vitest run tests/integration/components/main-content-context-move.integration.test.tsx tests/integration/components/main-content-inline-edit.integration.test.tsx tests/integration/components/main-content-large-dataset.integration.test.tsx tests/integration/components/main-content-selection-restore.integration.test.tsx`
-- `pnpm --filter @prompthub/desktop exec eslint src/renderer/components/settings/AISettingsPrototype.tsx src/renderer/components/settings/ai-workbench/EndpointsSection.tsx src/renderer/components/settings/ai-workbench/ModelFormModal.tsx src/renderer/components/settings/ai-workbench/model-form/BaseFields.tsx src/renderer/components/settings/ai-workbench/model-form/AvailableModelsList.tsx src/renderer/components/settings/ai-workbench/helpers.ts tests/unit/components/ai-settings-prototype.test.tsx tests/unit/components/available-models-list.test.tsx tests/unit/components/ai-workbench-base-fields.test.tsx tests/unit/services/ai-defaults.test.ts tests/unit/stores/settings-ai-models.test.ts tests/integration/components/main-content-context-move.integration.test.tsx tests/integration/components/main-content-inline-edit.integration.test.tsx tests/integration/components/main-content-large-dataset.integration.test.tsx tests/integration/components/main-content-selection-restore.integration.test.tsx tests/integration/components/skill-manager-large-dataset.integration.test.tsx`
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/integration/components/main-content-context-move.integration.test.tsx tests/integration/components/main-content-inline-edit.integration.test.tsx tests/integration/components/main-content-large-dataset.integration.test.tsx tests/integration/components/main-content-selection-restore.integration.test.tsx`
+- `pnpm --filter @agentshub/desktop exec eslint src/renderer/components/settings/AISettingsPrototype.tsx src/renderer/components/settings/ai-workbench/EndpointsSection.tsx src/renderer/components/settings/ai-workbench/ModelFormModal.tsx src/renderer/components/settings/ai-workbench/model-form/BaseFields.tsx src/renderer/components/settings/ai-workbench/model-form/AvailableModelsList.tsx src/renderer/components/settings/ai-workbench/helpers.ts tests/unit/components/ai-settings-prototype.test.tsx tests/unit/components/available-models-list.test.tsx tests/unit/components/ai-workbench-base-fields.test.tsx tests/unit/services/ai-defaults.test.ts tests/unit/stores/settings-ai-models.test.ts tests/integration/components/main-content-context-move.integration.test.tsx tests/integration/components/main-content-inline-edit.integration.test.tsx tests/integration/components/main-content-large-dataset.integration.test.tsx tests/integration/components/main-content-selection-restore.integration.test.tsx tests/integration/components/skill-manager-large-dataset.integration.test.tsx`
+- `pnpm --filter @agentshub/desktop typecheck`
 - 供应商设置页结构重排后重新运行：
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/ai-settings-prototype.test.tsx tests/unit/components/available-models-list.test.tsx tests/unit/components/ai-workbench-base-fields.test.tsx`
-- `pnpm --filter @prompthub/desktop typecheck`
-- `pnpm --filter @prompthub/desktop exec eslint src/renderer/components/settings/ai-workbench/EndpointsSection.tsx src/renderer/components/settings/ai-workbench/constants.ts src/renderer/components/settings/ai-workbench/model-form/BaseFields.tsx tests/unit/components/ai-settings-prototype.test.tsx tests/unit/components/ai-workbench-base-fields.test.tsx tests/unit/components/available-models-list.test.tsx`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/ai-settings-prototype.test.tsx tests/unit/components/available-models-list.test.tsx tests/unit/components/ai-workbench-base-fields.test.tsx`
+- `pnpm --filter @agentshub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop exec eslint src/renderer/components/settings/ai-workbench/EndpointsSection.tsx src/renderer/components/settings/ai-workbench/constants.ts src/renderer/components/settings/ai-workbench/model-form/BaseFields.tsx tests/unit/components/ai-settings-prototype.test.tsx tests/unit/components/ai-workbench-base-fields.test.tsx tests/unit/components/available-models-list.test.tsx`
 - 三栏主视图修正后重新运行：
-- `pnpm --filter @prompthub/desktop typecheck`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/ai-settings-prototype.test.tsx tests/unit/components/ai-workbench-base-fields.test.tsx`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/ai-settings-prototype.test.tsx tests/unit/components/available-models-list.test.tsx tests/unit/components/ai-workbench-base-fields.test.tsx`
-- `pnpm --filter @prompthub/desktop exec eslint src/renderer/components/settings/AISettingsPrototype.tsx src/renderer/components/settings/ai-workbench/EndpointsSection.tsx src/renderer/components/settings/ai-workbench/constants.ts tests/unit/components/ai-settings-prototype.test.tsx tests/unit/components/ai-workbench-base-fields.test.tsx tests/unit/components/available-models-list.test.tsx`
+- `pnpm --filter @agentshub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/ai-settings-prototype.test.tsx tests/unit/components/ai-workbench-base-fields.test.tsx`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/ai-settings-prototype.test.tsx tests/unit/components/available-models-list.test.tsx tests/unit/components/ai-workbench-base-fields.test.tsx`
+- `pnpm --filter @agentshub/desktop exec eslint src/renderer/components/settings/AISettingsPrototype.tsx src/renderer/components/settings/ai-workbench/EndpointsSection.tsx src/renderer/components/settings/ai-workbench/constants.ts tests/unit/components/ai-settings-prototype.test.tsx tests/unit/components/ai-workbench-base-fields.test.tsx tests/unit/components/available-models-list.test.tsx`
 - 中栏菜单修正后重新运行：
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/settings-page.test.tsx tests/unit/components/ai-settings-prototype.test.tsx tests/unit/components/ai-workbench-base-fields.test.tsx`
-- `pnpm --filter @prompthub/desktop typecheck`
-- `pnpm --filter @prompthub/desktop exec eslint src/renderer/components/settings/SettingsPage.tsx src/renderer/components/settings/AISettingsPrototype.tsx src/renderer/components/settings/ai-workbench/EndpointsSection.tsx tests/unit/components/settings-page.test.tsx tests/unit/components/ai-settings-prototype.test.tsx tests/unit/components/ai-workbench-base-fields.test.tsx`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/settings-page.test.tsx tests/unit/components/ai-settings-prototype.test.tsx tests/unit/components/ai-workbench-base-fields.test.tsx`
+- `pnpm --filter @agentshub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop exec eslint src/renderer/components/settings/SettingsPage.tsx src/renderer/components/settings/AISettingsPrototype.tsx src/renderer/components/settings/ai-workbench/EndpointsSection.tsx tests/unit/components/settings-page.test.tsx tests/unit/components/ai-settings-prototype.test.tsx tests/unit/components/ai-workbench-base-fields.test.tsx`
 - 供应商不分地域、自定义优先和图标补充后重新运行：
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/ai-workbench-base-fields.test.tsx tests/unit/components/ai-settings-prototype.test.tsx`
-- `pnpm --filter @prompthub/desktop typecheck`
-- `pnpm --filter @prompthub/desktop exec eslint src/renderer/components/settings/AISettingsPrototype.tsx src/renderer/components/settings/ai-workbench/EndpointFormModal.tsx src/renderer/components/settings/ai-workbench/EndpointsSection.tsx src/renderer/components/settings/ai-workbench/ModelFormModal.tsx src/renderer/components/settings/ai-workbench/constants.ts src/renderer/components/settings/ai-workbench/helpers.ts src/renderer/components/settings/ai-workbench/model-form/BaseFields.tsx src/renderer/components/settings/ai-workbench/types.ts tests/unit/components/ai-settings-prototype.test.tsx tests/unit/components/ai-workbench-base-fields.test.tsx`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/ai-workbench-base-fields.test.tsx tests/unit/components/ai-settings-prototype.test.tsx`
+- `pnpm --filter @agentshub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop exec eslint src/renderer/components/settings/AISettingsPrototype.tsx src/renderer/components/settings/ai-workbench/EndpointFormModal.tsx src/renderer/components/settings/ai-workbench/EndpointsSection.tsx src/renderer/components/settings/ai-workbench/ModelFormModal.tsx src/renderer/components/settings/ai-workbench/constants.ts src/renderer/components/settings/ai-workbench/helpers.ts src/renderer/components/settings/ai-workbench/model-form/BaseFields.tsx src/renderer/components/settings/ai-workbench/types.ts tests/unit/components/ai-settings-prototype.test.tsx tests/unit/components/ai-workbench-base-fields.test.tsx`
 - `git diff --check`
 - 模型删除/供应商保留和供应商模型区添加/拉取列表拆分后重新运行：
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/ai-settings-prototype.test.tsx tests/unit/components/ai-workbench-base-fields.test.tsx`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/settings-page.test.tsx`
-- `pnpm --filter @prompthub/desktop typecheck`
-- `pnpm --filter @prompthub/desktop exec eslint src/renderer/components/settings/AISettingsPrototype.tsx src/renderer/components/settings/ai-workbench/EndpointsSection.tsx tests/unit/components/ai-settings-prototype.test.tsx`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/ai-settings-prototype.test.tsx tests/unit/components/ai-workbench-base-fields.test.tsx`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/settings-page.test.tsx`
+- `pnpm --filter @agentshub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop exec eslint src/renderer/components/settings/AISettingsPrototype.tsx src/renderer/components/settings/ai-workbench/EndpointsSection.tsx tests/unit/components/ai-settings-prototype.test.tsx`
 - `git diff --check`
 - 供应商实例名 / 供应商类型拆分后重新运行：
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/ai-settings-prototype.test.tsx tests/unit/components/ai-workbench-base-fields.test.tsx tests/unit/stores/settings-ai-models.test.ts tests/unit/services/settings-snapshot.test.ts tests/unit/components/settings-page.test.tsx`
-- `pnpm --filter @prompthub/desktop exec eslint src/renderer/components/settings/AISettingsPrototype.tsx src/renderer/components/settings/ai-workbench/EndpointFormModal.tsx src/renderer/components/settings/ai-workbench/EndpointsSection.tsx src/renderer/components/settings/ai-workbench/constants.ts src/renderer/components/settings/ai-workbench/helpers.ts src/renderer/components/settings/ai-workbench/types.ts src/renderer/stores/settings.store.ts tests/unit/components/ai-settings-prototype.test.tsx tests/unit/stores/settings-ai-models.test.ts tests/unit/services/settings-snapshot.test.ts`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/ai-settings-prototype.test.tsx tests/unit/components/ai-workbench-base-fields.test.tsx tests/unit/stores/settings-ai-models.test.ts tests/unit/services/settings-snapshot.test.ts tests/unit/components/settings-page.test.tsx`
+- `pnpm --filter @agentshub/desktop exec eslint src/renderer/components/settings/AISettingsPrototype.tsx src/renderer/components/settings/ai-workbench/EndpointFormModal.tsx src/renderer/components/settings/ai-workbench/EndpointsSection.tsx src/renderer/components/settings/ai-workbench/constants.ts src/renderer/components/settings/ai-workbench/helpers.ts src/renderer/components/settings/ai-workbench/types.ts src/renderer/stores/settings.store.ts tests/unit/components/ai-settings-prototype.test.tsx tests/unit/stores/settings-ai-models.test.ts tests/unit/services/settings-snapshot.test.ts`
 - `git diff --check`
 - 手动添加 / 获取模型列表弹窗拆分后重新运行：
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/ai-settings-prototype.test.tsx tests/unit/components/ai-workbench-base-fields.test.tsx`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/settings-page.test.tsx`
-- `pnpm --filter @prompthub/desktop exec eslint src/renderer/components/settings/AISettingsPrototype.tsx src/renderer/components/settings/ai-workbench/EndpointsSection.tsx src/renderer/components/settings/ai-workbench/ModelFormModal.tsx src/renderer/components/settings/ai-workbench/ModelFetchModal.tsx src/renderer/components/settings/ai-workbench/model-form/BaseFields.tsx src/renderer/components/settings/ai-workbench/model-form/AvailableModelsList.tsx tests/unit/components/ai-settings-prototype.test.tsx`
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/ai-settings-prototype.test.tsx tests/unit/components/ai-workbench-base-fields.test.tsx`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/settings-page.test.tsx`
+- `pnpm --filter @agentshub/desktop exec eslint src/renderer/components/settings/AISettingsPrototype.tsx src/renderer/components/settings/ai-workbench/EndpointsSection.tsx src/renderer/components/settings/ai-workbench/ModelFormModal.tsx src/renderer/components/settings/ai-workbench/ModelFetchModal.tsx src/renderer/components/settings/ai-workbench/model-form/BaseFields.tsx src/renderer/components/settings/ai-workbench/model-form/AvailableModelsList.tsx tests/unit/components/ai-settings-prototype.test.tsx`
+- `pnpm --filter @agentshub/desktop typecheck`
 - 模型能力维度改造后重新运行：
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/ai-settings-prototype.test.tsx tests/unit/components/ai-workbench-base-fields.test.tsx tests/unit/stores/settings-ai-models.test.ts tests/unit/services/ai-defaults.test.ts`
-- `pnpm --filter @prompthub/desktop exec eslint src/renderer/stores/settings.store.ts src/renderer/services/ai-defaults.ts src/renderer/components/settings/AISettingsPrototype.tsx src/renderer/components/settings/ai-workbench/constants.ts src/renderer/components/settings/ai-workbench/helpers.ts src/renderer/components/settings/ai-workbench/model-form/BaseFields.tsx tests/unit/components/ai-settings-prototype.test.tsx tests/unit/components/ai-workbench-base-fields.test.tsx tests/unit/stores/settings-ai-models.test.ts tests/unit/services/ai-defaults.test.ts`
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/ai-settings-prototype.test.tsx tests/unit/components/ai-workbench-base-fields.test.tsx tests/unit/stores/settings-ai-models.test.ts tests/unit/services/ai-defaults.test.ts`
+- `pnpm --filter @agentshub/desktop exec eslint src/renderer/stores/settings.store.ts src/renderer/services/ai-defaults.ts src/renderer/components/settings/AISettingsPrototype.tsx src/renderer/components/settings/ai-workbench/constants.ts src/renderer/components/settings/ai-workbench/helpers.ts src/renderer/components/settings/ai-workbench/model-form/BaseFields.tsx tests/unit/components/ai-settings-prototype.test.tsx tests/unit/components/ai-workbench-base-fields.test.tsx tests/unit/stores/settings-ai-models.test.ts tests/unit/services/ai-defaults.test.ts`
+- `pnpm --filter @agentshub/desktop typecheck`
 - 外部模型管理能力对照与能力补齐后重新运行：
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/ai-settings-prototype.test.tsx tests/unit/components/ai-workbench-base-fields.test.tsx tests/unit/stores/settings-ai-models.test.ts tests/unit/services/ai-defaults.test.ts`
-- `pnpm --filter @prompthub/desktop exec eslint src/renderer/stores/settings.store.ts src/renderer/services/ai-defaults.ts src/renderer/components/settings/AISettingsPrototype.tsx src/renderer/components/settings/ai-workbench/constants.ts src/renderer/components/settings/ai-workbench/helpers.ts src/renderer/components/settings/ai-workbench/model-form/BaseFields.tsx tests/unit/components/ai-settings-prototype.test.tsx tests/unit/components/ai-workbench-base-fields.test.tsx tests/unit/stores/settings-ai-models.test.ts tests/unit/services/ai-defaults.test.ts`
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/ai-settings-prototype.test.tsx tests/unit/components/ai-workbench-base-fields.test.tsx tests/unit/stores/settings-ai-models.test.ts tests/unit/services/ai-defaults.test.ts`
+- `pnpm --filter @agentshub/desktop exec eslint src/renderer/stores/settings.store.ts src/renderer/services/ai-defaults.ts src/renderer/components/settings/AISettingsPrototype.tsx src/renderer/components/settings/ai-workbench/constants.ts src/renderer/components/settings/ai-workbench/helpers.ts src/renderer/components/settings/ai-workbench/model-form/BaseFields.tsx tests/unit/components/ai-settings-prototype.test.tsx tests/unit/components/ai-workbench-base-fields.test.tsx tests/unit/stores/settings-ai-models.test.ts tests/unit/services/ai-defaults.test.ts`
+- `pnpm --filter @agentshub/desktop typecheck`
 - `git diff --check`
 - 供应商真实品牌图标补齐后重新运行：
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/ai-workbench-base-fields.test.tsx tests/unit/components/available-models-list.test.tsx tests/unit/components/ai-settings-prototype.test.tsx`
-- `pnpm --filter @prompthub/desktop exec eslint src/renderer/components/ui/ModelIcons.tsx src/renderer/components/settings/ai-workbench/constants.ts tests/unit/components/ai-workbench-base-fields.test.tsx`
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/ai-workbench-base-fields.test.tsx tests/unit/components/available-models-list.test.tsx tests/unit/components/ai-settings-prototype.test.tsx`
+- `pnpm --filter @agentshub/desktop exec eslint src/renderer/components/ui/ModelIcons.tsx src/renderer/components/settings/ai-workbench/constants.ts tests/unit/components/ai-workbench-base-fields.test.tsx`
+- `pnpm --filter @agentshub/desktop typecheck`
 - `git diff --check`
 - 模型列表能力/路由标签和测试图标修正后重新运行：
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/ai-settings-prototype.test.tsx tests/unit/components/ai-workbench-base-fields.test.tsx`
-- `pnpm --filter @prompthub/desktop exec eslint src/renderer/components/settings/AISettingsPrototype.tsx src/renderer/components/settings/AISettings.tsx src/renderer/components/settings/ai-workbench/EndpointsSection.tsx src/renderer/components/settings/ai-workbench/HeaderSection.tsx src/renderer/components/settings/ai-workbench/ModelFormModal.tsx src/renderer/components/settings/ai-workbench/model-form/BaseFields.tsx src/renderer/components/settings/ai-workbench/model-form/chat-params/ToggleFields.tsx tests/unit/components/ai-settings-prototype.test.tsx tests/unit/components/ai-workbench-base-fields.test.tsx`
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/ai-settings-prototype.test.tsx tests/unit/components/ai-workbench-base-fields.test.tsx`
+- `pnpm --filter @agentshub/desktop exec eslint src/renderer/components/settings/AISettingsPrototype.tsx src/renderer/components/settings/AISettings.tsx src/renderer/components/settings/ai-workbench/EndpointsSection.tsx src/renderer/components/settings/ai-workbench/HeaderSection.tsx src/renderer/components/settings/ai-workbench/ModelFormModal.tsx src/renderer/components/settings/ai-workbench/model-form/BaseFields.tsx src/renderer/components/settings/ai-workbench/model-form/chat-params/ToggleFields.tsx tests/unit/components/ai-settings-prototype.test.tsx tests/unit/components/ai-workbench-base-fields.test.tsx`
+- `pnpm --filter @agentshub/desktop typecheck`
 - `git diff --check`
-- 全量 `pnpm --filter @prompthub/desktop test -- --run` 已尝试，结果为 177 个测试文件通过、7 个测试文件失败；AI 设置、模型路由、MainContent 相关测试通过，但当前工作区仍有非本 change 的失败：
+- 全量 `pnpm --filter @agentshub/desktop test -- --run` 已尝试，结果为 177 个测试文件通过、7 个测试文件失败；AI 设置、模型路由、MainContent 相关测试通过，但当前工作区仍有非本 change 的失败：
   - `skill-i18n-smoke.test.tsx` 里 project deployment action 用例超时
   - `skill-filter*.test.ts` / `skill-stats.test.ts` / `skill-platform-sync.test.ts` 与当前 skill 分发/过滤改动相关
   - `skill-store-custom-sources.test.tsx` 空搜索态当前落到官方商店未开放空态
@@ -336,10 +336,10 @@
   - `syncSettingsToMain()` 在 preload `settings.set` 不存在时按 no-op 处理，避免测试或
     bridge 未完整注入窗口中因可选 API 缺失而抛错。
 - 验证：
-  - `pnpm --filter @prompthub/desktop test -- --run tests/unit/stores/settings-ai-models.test.ts -t "route defaults"`
-  - `pnpm --filter @prompthub/desktop test -- --run tests/unit/stores/settings-ai-models.test.ts`
-  - `pnpm --filter @prompthub/desktop typecheck`
-  - `pnpm --filter @prompthub/desktop lint`
+  - `pnpm --filter @agentshub/desktop test -- --run tests/unit/stores/settings-ai-models.test.ts -t "route defaults"`
+  - `pnpm --filter @agentshub/desktop test -- --run tests/unit/stores/settings-ai-models.test.ts`
+  - `pnpm --filter @agentshub/desktop typecheck`
+  - `pnpm --filter @agentshub/desktop lint`
   - `git diff --check -- apps/desktop/src/renderer/stores/settings.store.ts apps/desktop/tests/unit/stores/settings-ai-models.test.ts spec/changes/archive/2026/07/2026-07-06-ai-protocol-first spec/issues/active/quality.md`
 
 ## 2026-06-10 main-process AI config overlay normalization
@@ -357,8 +357,8 @@
   - 既有 main-process overlay 测试改为断言 normalized capabilities shape，并新增坏配置
     回归测试覆盖畸形 provider/model 过滤、协议推断、capabilities 补齐和 route 过滤。
 - 验证：
-  - `pnpm --filter @prompthub/desktop test -- --run tests/unit/stores/settings-ai-models.test.ts -t "normalizes shared AI"`
-  - `pnpm --filter @prompthub/desktop test -- --run tests/unit/stores/settings-ai-models.test.ts`
-  - `pnpm --filter @prompthub/desktop typecheck`
-  - `pnpm --filter @prompthub/desktop lint`
+  - `pnpm --filter @agentshub/desktop test -- --run tests/unit/stores/settings-ai-models.test.ts -t "normalizes shared AI"`
+  - `pnpm --filter @agentshub/desktop test -- --run tests/unit/stores/settings-ai-models.test.ts`
+  - `pnpm --filter @agentshub/desktop typecheck`
+  - `pnpm --filter @agentshub/desktop lint`
   - `git diff --check -- apps/desktop/src/renderer/stores/settings.store.ts apps/desktop/tests/unit/stores/settings-ai-models.test.ts spec/changes/archive/2026/07/2026-07-06-ai-protocol-first spec/issues/active/quality.md`

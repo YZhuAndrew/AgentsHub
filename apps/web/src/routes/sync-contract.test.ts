@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { DEFAULT_SETTINGS } from "@prompthub/shared";
+import { DEFAULT_SETTINGS } from "@agentshub/shared";
 import {
   SYNC_ROUTE_TEST_TIMEOUT,
   authHeaders,

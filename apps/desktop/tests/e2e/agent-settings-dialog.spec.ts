@@ -4,8 +4,8 @@ import os from "os";
 import path from "path";
 
 import {
-  closePromptHub,
-  launchPromptHub,
+  closeAgentsHub,
+  launchAgentsHub,
   sendAppCommand,
   setAppLanguage,
 } from "./helpers/electron";
@@ -24,7 +24,7 @@ test.describe("E2E: Agent settings dialog", () => {
       "utf8",
     );
 
-    const { app, page } = await launchPromptHub(null, {
+    const { app, page } = await launchAgentsHub(null, {
       userDataDir,
       env: { HOME: homeDir, USERPROFILE: homeDir },
     });
@@ -61,7 +61,7 @@ test.describe("E2E: Agent settings dialog", () => {
         page.getByRole("heading", { name: "Claude Code", exact: true }),
       ).toBeVisible();
     } finally {
-      await closePromptHub(app, userDataDir);
+      await closeAgentsHub(app, userDataDir);
     }
   });
 });

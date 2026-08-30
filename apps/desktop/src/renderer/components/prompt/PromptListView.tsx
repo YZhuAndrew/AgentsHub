@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { StarIcon, CopyIcon, ImageIcon } from 'lucide-react';
 import type { KeyboardEvent } from 'react';
-import type { Prompt } from '@prompthub/shared/types';
+import type { Prompt } from '@agentshub/shared/types';
 
 interface PromptListViewProps {
   prompts: Prompt[];

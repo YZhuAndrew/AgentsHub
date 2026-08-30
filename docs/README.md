@@ -1,4 +1,4 @@
-# PromptHub Docs 索引
+# AgentsHub Docs 索引
 
 `docs/` 现在只保留面向仓库访客、用户、部署者、贡献者的说明文档。
 

@@ -1,14 +1,14 @@
 import type { TFunction } from "i18next";
-import { parseSkillMd } from "@prompthub/core/skills/skill-frontmatter";
+import { parseSkillMd } from "@agentshub/core/skills/skill-frontmatter";
 import type {
   SafetyScanAIConfig,
   Skill,
   SkillSafetyFinding,
   SkillVersion,
-} from "@prompthub/shared/types";
-import type { SkillPlatform } from "@prompthub/shared/constants/platforms";
+} from "@agentshub/shared/types";
+import type { SkillPlatform } from "@agentshub/shared/constants/platforms";
 import type { AIModelConfig } from "../../stores/settings.store";
-import { parseGitRepo } from "@prompthub/shared/utils/git-repo";
+import { parseGitRepo } from "@agentshub/shared/utils/git-repo";
 import { scheduleAllSaveSync } from "../../services/webdav-save-sync";
 import { detectAgentPlatformSkillSource } from "../../services/skill-agent-source";
 import { detectRemoteSourceChannel } from "../../services/skill-source-channel";

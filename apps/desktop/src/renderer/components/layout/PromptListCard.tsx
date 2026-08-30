@@ -11,7 +11,7 @@ import {
   StarIcon,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import type { PromptSummary } from "@prompthub/shared/types";
+import type { PromptSummary } from "@agentshub/shared/types";
 import type { PromptCardProps } from "./prompt-list-types";
 import { renderHighlightedText } from "./prompt-list-highlight";
 

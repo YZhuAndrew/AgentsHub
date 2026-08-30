@@ -11,7 +11,7 @@ import {
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useSettingsStore } from "../../stores/settings.store";
 import { useToast } from "../ui/Toast";
-import type { Skill } from "@prompthub/shared/types";
+import type { Skill } from "@agentshub/shared/types";
 import { PlatformIcon } from "../ui/PlatformIcon";
 import { getErrorMessage } from "./detail-utils";
 import { useSkillPlatform, type SkillInstallMode } from "./use-skill-platform";

@@ -4,8 +4,8 @@ import type {
   SkillFileSnapshot,
   SkillVersion,
   UpdateSkillParams,
-} from "@prompthub/shared/types";
-import { SkillDB as BaseSkillDB, type DatabaseAdapter } from "@prompthub/db";
+} from "@agentshub/shared/types";
+import { SkillDB as BaseSkillDB, type DatabaseAdapter } from "@agentshub/db";
 
 import {
   deleteCanonicalSkill,

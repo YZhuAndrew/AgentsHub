@@ -18,11 +18,11 @@
 
 ## Verification
 
-- Failure-first: `pnpm --filter @prompthub/desktop test -- --run tests/unit/main/rules-workspace.test.ts -t "rejects imported project ids"` failed before the fix because the shared service did not reject at the project-id boundary and surfaced `Unknown rule file id: project:../../../escaped-rules`.
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/main/rules-workspace.test.ts -t "rejects unsafe project ids before creating"`
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/main/rules-workspace.test.ts -t "rejects imported project ids"`
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/main/rules-workspace.test.ts -t "imports backup records|creates a managed project rule"`
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/main/rules-workspace.test.ts`
-- `pnpm --filter @prompthub/core typecheck`
-- `pnpm --filter @prompthub/desktop typecheck`
-- `pnpm --filter @prompthub/desktop exec eslint tests/unit/main/rules-workspace.test.ts --max-warnings 0`
+- Failure-first: `pnpm --filter @agentshub/desktop test -- --run tests/unit/main/rules-workspace.test.ts -t "rejects imported project ids"` failed before the fix because the shared service did not reject at the project-id boundary and surfaced `Unknown rule file id: project:../../../escaped-rules`.
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/main/rules-workspace.test.ts -t "rejects unsafe project ids before creating"`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/main/rules-workspace.test.ts -t "rejects imported project ids"`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/main/rules-workspace.test.ts -t "imports backup records|creates a managed project rule"`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/main/rules-workspace.test.ts`
+- `pnpm --filter @agentshub/core typecheck`
+- `pnpm --filter @agentshub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop exec eslint tests/unit/main/rules-workspace.test.ts --max-warnings 0`

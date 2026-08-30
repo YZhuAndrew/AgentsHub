@@ -6,7 +6,7 @@ import type {
   CliInstallMethod,
   CliInstallResult,
   CliStatus,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 const CLI_COMMAND = "prompthub";
 const PACKAGE_MANAGER_NOT_FOUND_ERROR = "CLI_PACKAGE_MANAGER_NOT_FOUND";

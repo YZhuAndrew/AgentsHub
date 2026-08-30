@@ -22,8 +22,8 @@ Implementation landed and targeted verification passed.
 
 - `pnpm exec vitest run tests/unit/components/general-settings.test.tsx tests/unit/components/sidebar.test.tsx tests/unit/components/tag-manager-modal.test.tsx`
 - `pnpm lint`
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/stores/settings-tags.test.ts` first reproduced the current-version hydrate gap, then passed after settings normalization.
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/stores/settings-tags.test.ts tests/unit/components/tag-manager-modal.test.tsx tests/unit/components/general-settings.test.tsx`
-- `pnpm --filter @prompthub/desktop typecheck`
-- `pnpm --filter @prompthub/desktop lint`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/stores/settings-tags.test.ts` first reproduced the current-version hydrate gap, then passed after settings normalization.
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/stores/settings-tags.test.ts tests/unit/components/tag-manager-modal.test.tsx tests/unit/components/general-settings.test.tsx`
+- `pnpm --filter @agentshub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop lint`
 - `git diff --check -- apps/desktop/src/renderer/stores/settings.store.ts apps/desktop/tests/unit/stores/settings-tags.test.ts spec/changes/archive/2026/07/2026-07-06-desktop-tag-management-preferences spec/issues/active/quality.md`

@@ -4,12 +4,12 @@ import type {
   AgentUsageQuota,
   AppCommand,
   Language,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import {
   formatAgentUsagePlan,
   getPrimaryUsageMetric,
   getUsageMetricRemainingPercent,
-} from "@prompthub/shared/utils/agent-usage-presentation";
+} from "@agentshub/shared/utils/agent-usage-presentation";
 import type { AgentProviderTrayGroup } from "./services/agent-provider-tray-service";
 import type { AgentUsageTrayEntry } from "./services/agent-usage-tray-projection";
 
@@ -69,11 +69,11 @@ export interface TrayMenuLabels {
   providerReviewRequired: string;
   providerSwitchFailed: string;
   openAgents: string;
-  showPromptHub: string;
-  hidePromptHub: string;
+  showAgentsHub: string;
+  hideAgentsHub: string;
   checkUpdates: string;
   settings: string;
-  quitPromptHub: string;
+  quitAgentsHub: string;
 }
 
 const LABELS: Record<Language, TrayMenuLabels> = {
@@ -123,11 +123,11 @@ const LABELS: Record<Language, TrayMenuLabels> = {
     providerReviewRequired: "Review this change in the Agent workspace.",
     providerSwitchFailed: "Provider switch failed and no state was assumed.",
     openAgents: "Open Agents",
-    showPromptHub: "Show AgentsHub",
-    hidePromptHub: "Hide AgentsHub",
+    showAgentsHub: "Show AgentsHub",
+    hideAgentsHub: "Hide AgentsHub",
     checkUpdates: "Check for Updates…",
     settings: "Settings…",
-    quitPromptHub: "Quit AgentsHub",
+    quitAgentsHub: "Quit AgentsHub",
   },
   zh: {
     addAgentAsset: "添加 Agent 资产",
@@ -175,11 +175,11 @@ const LABELS: Record<Language, TrayMenuLabels> = {
     providerReviewRequired: "请在 Agent 工作区审查这次变更。",
     providerSwitchFailed: "Provider 切换失败，未假定任何状态。",
     openAgents: "打开 Agents",
-    showPromptHub: "显示 AgentsHub",
-    hidePromptHub: "隐藏 AgentsHub",
+    showAgentsHub: "显示 AgentsHub",
+    hideAgentsHub: "隐藏 AgentsHub",
     checkUpdates: "检查更新…",
     settings: "设置…",
-    quitPromptHub: "退出 AgentsHub",
+    quitAgentsHub: "退出 AgentsHub",
   },
   "zh-TW": {
     addAgentAsset: "新增 Agent 資產",
@@ -227,11 +227,11 @@ const LABELS: Record<Language, TrayMenuLabels> = {
     providerReviewRequired: "請在 Agent 工作區審查這次變更。",
     providerSwitchFailed: "Provider 切換失敗，未假定任何狀態。",
     openAgents: "開啟 Agents",
-    showPromptHub: "顯示 AgentsHub",
-    hidePromptHub: "隱藏 AgentsHub",
+    showAgentsHub: "顯示 AgentsHub",
+    hideAgentsHub: "隱藏 AgentsHub",
     checkUpdates: "檢查更新…",
     settings: "設定…",
-    quitPromptHub: "結束 AgentsHub",
+    quitAgentsHub: "結束 AgentsHub",
   },
   ja: {
     addAgentAsset: "Agent アセットを追加",
@@ -279,11 +279,11 @@ const LABELS: Record<Language, TrayMenuLabels> = {
     providerReviewRequired: "Agent ワークスペースで変更を確認してください。",
     providerSwitchFailed: "Provider の切り替えに失敗しました。",
     openAgents: "Agents を開く",
-    showPromptHub: "AgentsHub を表示",
-    hidePromptHub: "AgentsHub を隠す",
+    showAgentsHub: "AgentsHub を表示",
+    hideAgentsHub: "AgentsHub を隠す",
     checkUpdates: "アップデートを確認…",
     settings: "設定…",
-    quitPromptHub: "AgentsHub を終了",
+    quitAgentsHub: "AgentsHub を終了",
   },
   fr: {
     addAgentAsset: "Ajouter un actif Agent",
@@ -331,11 +331,11 @@ const LABELS: Record<Language, TrayMenuLabels> = {
     providerReviewRequired: "Vérifiez ce changement dans l’espace Agent.",
     providerSwitchFailed: "Le changement de Provider a échoué.",
     openAgents: "Ouvrir Agents",
-    showPromptHub: "Afficher AgentsHub",
-    hidePromptHub: "Masquer AgentsHub",
+    showAgentsHub: "Afficher AgentsHub",
+    hideAgentsHub: "Masquer AgentsHub",
     checkUpdates: "Rechercher des mises à jour…",
     settings: "Réglages…",
-    quitPromptHub: "Quitter AgentsHub",
+    quitAgentsHub: "Quitter AgentsHub",
   },
   de: {
     addAgentAsset: "Agent-Asset hinzufügen",
@@ -383,11 +383,11 @@ const LABELS: Record<Language, TrayMenuLabels> = {
     providerReviewRequired: "Prüfen Sie diese Änderung im Agent-Bereich.",
     providerSwitchFailed: "Der Provider-Wechsel ist fehlgeschlagen.",
     openAgents: "Agents öffnen",
-    showPromptHub: "AgentsHub anzeigen",
-    hidePromptHub: "AgentsHub ausblenden",
+    showAgentsHub: "AgentsHub anzeigen",
+    hideAgentsHub: "AgentsHub ausblenden",
     checkUpdates: "Nach Updates suchen…",
     settings: "Einstellungen…",
-    quitPromptHub: "AgentsHub beenden",
+    quitAgentsHub: "AgentsHub beenden",
   },
   es: {
     addAgentAsset: "Añadir activo de Agent",
@@ -435,11 +435,11 @@ const LABELS: Record<Language, TrayMenuLabels> = {
     providerReviewRequired: "Revisa este cambio en el espacio de Agent.",
     providerSwitchFailed: "No se pudo cambiar el Provider.",
     openAgents: "Abrir Agents",
-    showPromptHub: "Mostrar AgentsHub",
-    hidePromptHub: "Ocultar AgentsHub",
+    showAgentsHub: "Mostrar AgentsHub",
+    hideAgentsHub: "Ocultar AgentsHub",
     checkUpdates: "Buscar actualizaciones…",
     settings: "Ajustes…",
-    quitPromptHub: "Salir de AgentsHub",
+    quitAgentsHub: "Salir de AgentsHub",
   },
 };
 
@@ -758,7 +758,7 @@ export function buildTrayMenuTemplate({
   template.push(
     { type: "separator" },
     {
-      label: isWindowVisible ? labels.hidePromptHub : labels.showPromptHub,
+      label: isWindowVisible ? labels.hideAgentsHub : labels.showAgentsHub,
       click: onToggleWindow,
     },
     {
@@ -770,7 +770,7 @@ export function buildTrayMenuTemplate({
       click: () => onCommand({ type: "settings:open" }),
     },
     { type: "separator" },
-    { label: labels.quitPromptHub, click: onQuit },
+    { label: labels.quitAgentsHub, click: onQuit },
   );
 
   return template;

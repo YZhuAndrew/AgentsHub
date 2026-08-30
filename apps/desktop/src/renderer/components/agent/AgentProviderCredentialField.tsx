@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import type {
   AgentProviderProfilePublic,
   UpdateAgentProviderProfileRequest,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 export type AgentProviderCredentialAction =
   UpdateAgentProviderProfileRequest["secretAction"];

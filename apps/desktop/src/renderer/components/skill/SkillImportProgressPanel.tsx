@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { LoaderIcon } from "lucide-react";
-import type { SkillImportProgressDetail } from "@prompthub/shared/types";
+import type { SkillImportProgressDetail } from "@agentshub/shared/types";
 
 interface SkillImportProgressPanelProps {
   progress: SkillImportProgressDetail | null;

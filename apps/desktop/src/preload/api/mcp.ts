@@ -1,5 +1,5 @@
 import { ipcRenderer } from "electron";
-import { IPC_CHANNELS } from "@prompthub/shared/constants/ipc-channels";
+import { IPC_CHANNELS } from "@agentshub/shared/constants/ipc-channels";
 import type {
   McpCreateFromSourceRequest,
   McpCreateFromSourceResult,
@@ -22,9 +22,9 @@ import type {
   McpTargetSyncCheck,
   McpTargetSyncOptions,
   McpTargetStatusEntry,
-} from "@prompthub/shared/types/mcp";
-import type { AgentAssetFileSnapshot } from "@prompthub/shared/types/sync";
-import type { McpTargetPreset } from "@prompthub/core";
+} from "@agentshub/shared/types/mcp";
+import type { AgentAssetFileSnapshot } from "@agentshub/shared/types/sync";
+import type { McpTargetPreset } from "@agentshub/core";
 
 export const mcpApi = {
   getLibrary: (): Promise<McpLibraryFile> =>

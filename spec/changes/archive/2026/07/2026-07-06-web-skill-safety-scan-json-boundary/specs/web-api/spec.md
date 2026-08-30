@@ -27,7 +27,7 @@ route must reject oversized scan input fields before calling the AI provider.
 
 - Given an authenticated user submits a safety scan request with overlong name,
   content, local path, audit metadata, or AI config fields
-- When PromptHub validates the request
+- When AgentsHub validates the request
 - Then the response status is `422`
 - And the response code is `VALIDATION_ERROR`
 - And no upstream AI provider request is attempted

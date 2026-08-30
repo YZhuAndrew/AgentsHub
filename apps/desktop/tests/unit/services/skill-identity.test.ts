@@ -4,7 +4,7 @@ import {
   buildSkillSourceId,
   computeDirectoryFingerprint,
   computeDirectoryFingerprintFromHashes,
-} from "@prompthub/shared/utils/skill-identity";
+} from "@agentshub/shared/utils/skill-identity";
 
 describe("skill identity utils", () => {
   it("normalizes equivalent source identity fields into the same source id", () => {

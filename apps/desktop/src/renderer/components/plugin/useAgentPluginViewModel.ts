@@ -3,7 +3,7 @@ import type {
   PluginLibraryEntry,
   PluginTargetCompatibility,
   PluginTargetInstalledPlugin,
-} from "@prompthub/shared/types/plugin";
+} from "@agentshub/shared/types/plugin";
 import type { AgentPluginFilter } from "./plugin-manager-utils";
 
 export interface AgentPluginViewProps {

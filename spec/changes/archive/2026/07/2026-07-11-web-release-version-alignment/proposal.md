@@ -7,7 +7,7 @@ release tag used by the Desktop distribution.
 
 ## Scope
 
-- Publish future Web images from standard PromptHub release tags.
+- Publish future Web images from standard AgentsHub release tags.
 - Keep GHCR semantic version and `latest` tags aligned with the release.
 - Replace the `0.5.9` container image from the finalized replacement release
   commit using the standard `v0.5.9` tag.

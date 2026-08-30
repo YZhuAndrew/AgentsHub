@@ -1,4 +1,4 @@
-import type { PromptSummary, PromptRelation } from "@prompthub/shared/types";
+import type { PromptSummary, PromptRelation } from "@agentshub/shared/types";
 
 export type GraphEdgeKind = PromptRelation["kind"] | "grouped_under";
 

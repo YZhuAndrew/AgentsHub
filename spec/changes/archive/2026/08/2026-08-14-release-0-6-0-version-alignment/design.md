@@ -1,4 +1,4 @@
-# PromptHub 0.6.0 Version Alignment Design
+# AgentsHub 0.6.0 Version Alignment Design
 
 <!-- traceability: enforced -->
 

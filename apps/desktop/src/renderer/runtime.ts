@@ -36,7 +36,7 @@ export function isWebRuntime(): boolean {
   return getRuntimeWindow()?.__PROMPTHUB_WEB__ === true;
 }
 
-export function isPromptHubCloudEnabled(): boolean {
+export function isAgentsHubCloudEnabled(): boolean {
   return (
     !isWebRuntime() &&
     import.meta.env.VITE_PROMPTHUB_CLOUD_ENABLED?.trim().toLowerCase() ===
@@ -65,7 +65,7 @@ export function getRuntimeCapabilities(): PromptHubRuntimeCapabilities {
     appUpdate: true,
     dataRecovery: true,
     desktopWindowControls: true,
-    promptHubCloud: isPromptHubCloudEnabled(),
+    promptHubCloud: isAgentsHubCloudEnabled(),
     skillDistribution: true,
     skillFileEditing: true,
     skillLocalScan: true,

@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import type {
   SkillLocalFileEntry,
   SkillVersion,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import {
   buildVersionFileDiffEntries,
   resolveVersionSnapshots,

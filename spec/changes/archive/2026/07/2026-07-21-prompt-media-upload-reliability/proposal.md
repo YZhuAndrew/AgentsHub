@@ -5,13 +5,13 @@
 The desktop Prompt editor opens image and video pickers without associating the
 native dialog with the Electron window that initiated the request. Depending on
 window focus, fullscreen, or multi-window state, the picker can appear behind
-PromptHub and make the upload control look unresponsive. Renderer-side picker
+AgentsHub and make the upload control look unresponsive. Renderer-side picker
 and copy failures are also logged only to the console, so the user receives no
 visible diagnosis.
 
 ## Outcome
 
-- Native media pickers are owned by the invoking PromptHub window when one is
+- Native media pickers are owned by the invoking AgentsHub window when one is
   available, while retaining a safe parentless fallback.
 - Canceling the picker remains a quiet no-op.
 - Picker, bridge, and managed-copy failures show the existing localized media

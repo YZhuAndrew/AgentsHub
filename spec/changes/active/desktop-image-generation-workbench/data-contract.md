@@ -208,7 +208,7 @@ the index dirty and schedules rebuild; it does not delete a durable manifest-own
   with hundreds of base64 images. The data settings UI and workbench must state that the
   generation library is device-local and should be protected through data-directory
   backup or batch export.
-- WebDAV, S3, self-hosted and PromptHub cloud payload builders exclude
+- WebDAV, S3, self-hosted and AgentsHub cloud payload builders exclude
   `data/generations/` and the legacy `data/assets/images/generated/` location. Future
   member cloud storage is a separate versioned contract.
 

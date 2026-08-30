@@ -38,7 +38,7 @@ a fallback before the settings database is ready.
 
 ## Acceptance Scenarios
 
-- Selecting an asset command reveals and focuses PromptHub, navigates home,
+- Selecting an asset command reveals and focuses AgentsHub, navigates home,
   selects the target module, and opens the existing workflow when one exists.
 - Selecting Rule management navigates to Rules without claiming a nonexistent
   creation workflow.

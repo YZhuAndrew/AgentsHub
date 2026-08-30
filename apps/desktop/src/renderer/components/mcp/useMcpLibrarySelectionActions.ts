@@ -1,4 +1,4 @@
-import type { McpServerConfig } from "@prompthub/shared/types/mcp";
+import type { McpServerConfig } from "@agentshub/shared/types/mcp";
 import type { McpLibraryModel } from "./useMcpLibraryModel";
 import type { McpManagerState } from "./useMcpManagerState";
 import type { McpManagerBindings } from "./useMcpManagerBindings";

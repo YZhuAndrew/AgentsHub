@@ -4,7 +4,7 @@
 
 Trace local-source registry entries back to disk on every update/reimport operation instead of trusting stale in-memory content. Ensure source-detail install actions reuse the same scanned-skill import path as the project/source list.
 
-Extend the same local-source boundary with a My Skills link import mode. Copy mode continues to materialize a managed PromptHub package. Link mode stores the scanned local directory directly in `skills.local_repo_path` and treats that directory as the package source for file browsing, editing, and sync.
+Extend the same local-source boundary with a My Skills link import mode. Copy mode continues to materialize a managed AgentsHub package. Link mode stores the scanned local directory directly in `skills.local_repo_path` and treats that directory as the package source for file browsing, editing, and sync.
 
 ## Design Decisions
 
@@ -38,18 +38,18 @@ Extend the same local-source boundary with a My Skills link import mode. Copy mo
 
 - No SQLite schema change is required.
 - `skills.local_repo_path` remains the package path used by the desktop file editor and repo sync flows.
-- For copy imports, `local_repo_path` points at a PromptHub-managed package path under the data Skills directory.
+- For copy imports, `local_repo_path` points at a AgentsHub-managed package path under the data Skills directory.
 - For link imports, `local_repo_path` points at the scanned external Skill directory.
 - `source_url` remains the scanned source path for source matching and user-facing source context.
 - `directory_fingerprint` is computed from the imported source and refreshed from the active package path.
 
 ## Source-of-Truth Rules
 
-- Copy import: PromptHub-managed package is the My Skills source of truth after import.
+- Copy import: AgentsHub-managed package is the My Skills source of truth after import.
 - Link import: external local directory is the My Skills source of truth after import.
 - Existing external `local_repo_path` values that resolve to directories must not be auto-copied into managed storage by `ensureLocalRepoPath`.
 - Missing external linked directories should return unresolved repo state instead of silently creating a managed copy from stale DB content.
-- Delete flows may remove PromptHub-owned managed containers and distribution links, but must not delete non-managed external source directories.
+- Delete flows may remove AgentsHub-owned managed containers and distribution links, but must not delete non-managed external source directories.
 
 ## UI
 

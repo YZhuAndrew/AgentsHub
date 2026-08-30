@@ -4,7 +4,7 @@ title: Core Features
 
 # Core Features
 
-PromptHub is a feature-rich AI Prompt management tool. This page details all core capabilities.
+AgentsHub is a feature-rich AI Prompt management tool. This page details all core capabilities.
 
 ## Prompt Management
 
@@ -37,7 +37,7 @@ Flexible categorization with tags:
 ![Gallery View](/imgs/2-gallery-view.png)
 ![List View](/imgs/3-list-view.png)
 
-PromptHub provides three view modes (Card, Gallery, List) to suit different scenarios.
+AgentsHub provides three view modes (Card, Gallery, List) to suit different scenarios.
 
 ## Variable Templates
 
@@ -67,7 +67,7 @@ Please analyze the following:
 
 ![Bilingual Mode](/imgs/6-double-language.png)
 
-PromptHub supports maintaining both Chinese and English versions for the same prompt:
+AgentsHub supports maintaining both Chinese and English versions for the same prompt:
 
 - **Quick Toggle**: Seamlessly switch between languages in the detail view.
 - **Smart Adapt**: Automatic selection of the active language version when copying or testing.
@@ -183,7 +183,7 @@ Works with any WebDAV service:
 
 ## Advanced Settings
 
-PromptHub provides extensive customization options to suit your workflow:
+AgentsHub provides extensive customization options to suit your workflow:
 
 ### Personalized Display
 
@@ -216,7 +216,7 @@ Configure global parameters for different use cases:
 
 ## Keyboard Shortcuts
 
-PromptHub provides extensive global and local shortcuts for maximum efficiency.
+AgentsHub provides extensive global and local shortcuts for maximum efficiency.
 
 ### Essential Shortcuts
 
@@ -231,7 +231,7 @@ PromptHub provides extensive global and local shortcuts for maximum efficiency.
 
 ## Skill Management
 
-Starting from v0.4.0, PromptHub includes a Skill management module to help you manage and distribute AI agent skills (SKILL.md).
+Starting from v0.4.0, AgentsHub includes a Skill management module to help you manage and distribute AI agent skills (SKILL.md).
 
 ### Skill Store
 

@@ -6,7 +6,7 @@ import type {
   PromptSummary,
   PromptVersion,
   UpdatePromptDTO,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import type { TFunction } from "i18next";
 import type { useToast } from "../ui/Toast";
 

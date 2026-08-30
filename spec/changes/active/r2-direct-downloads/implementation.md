@@ -38,7 +38,7 @@
 
 User-visible failure: README "Direct download" buttons pointed at
 `https://pub-fff1cbc0121241d480624bd3de5a2735.r2.dev/latest/...`, but
-`latest/PromptHub-Setup-x64.exe`, `latest/latest.json`, and
+`latest/AgentsHub-Setup-x64.exe`, `latest/latest.json`, and
 `latest/checksums.txt` were absent from R2 and returned 404. GitHub Releases
 assets for v0.5.8 returned 200.
 
@@ -85,16 +85,16 @@ Fix:
   the older `article-assets` bucket.
 - `curl -s https://pub-fff1cbc0121241d480624bd3de5a2735.r2.dev/README.md`
   returns the layout doc (HTTP 200, 1971 bytes).
-- `curl -I https://pub-fff1cbc0121241d480624bd3de5a2735.r2.dev/latest/PromptHub-Setup-x64.exe`
+- `curl -I https://pub-fff1cbc0121241d480624bd3de5a2735.r2.dev/latest/AgentsHub-Setup-x64.exe`
   reproduced the current CDN failure (HTTP 404).
-- `curl -I -L https://github.com/legeling/PromptHub/releases/latest/download/PromptHub-Setup-0.5.8-x64.exe`
+- `curl -I -L https://github.com/legeling/PromptHub/releases/latest/download/AgentsHub-Setup-0.5.8-x64.exe`
   verified the fallback asset exists (HTTP 200 after redirects).
 - `python3 -c "import yaml; yaml.safe_load(open('.github/workflows/release.yml'))"`
   parses the workflow without error.
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/scripts/release-workflow.test.ts` ✅
-- `pnpm --filter @prompthub/desktop typecheck` ✅
-- `pnpm --filter @prompthub/desktop lint` ✅
-- `pnpm --filter @prompthub/desktop test:unit` ✅ 152 files / 1263 tests.
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/scripts/release-workflow.test.ts` ✅
+- `pnpm --filter @agentshub/desktop typecheck` ✅
+- `pnpm --filter @agentshub/desktop lint` ✅
+- `pnpm --filter @agentshub/desktop test:unit` ✅ 152 files / 1263 tests.
 - `node website/scripts/sync-release.mjs` (without
   `PROMPTHUB_USE_CDN_MIRROR=1`) regenerated `website/src/generated/release.ts`
   with the GitHub Releases URLs as expected.

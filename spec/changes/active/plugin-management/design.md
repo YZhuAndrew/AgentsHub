@@ -21,7 +21,7 @@ Reference links:
 
 `DES-PLUGIN-001`
 
-PromptHub should model Plugin with three layers:
+AgentsHub should model Plugin with three layers:
 
 1. Plugin source: store entry, Git URL, SSH URL, HTTP(S) URL, or local folder.
 2. Plugin package: manifest, repo/files, version, provenance, install state, update state.
@@ -54,8 +54,8 @@ The UI should avoid saying “install Skill” when the package contains multipl
 
 Recommended first implementation:
 
-- Store installed plugin repositories under a PromptHub-owned plugin workspace, for example `<userData>/data/plugins/<source-slug>/repo`.
-- Store PromptHub plugin library metadata under a PromptHub-owned source of truth:
+- Store installed plugin repositories under a AgentsHub-owned plugin workspace, for example `<userData>/data/plugins/<source-slug>/repo`.
+- Store AgentsHub plugin library metadata under a AgentsHub-owned source of truth:
   - option A: `<userData>/data/plugins/library.json`
   - option B: SQLite `plugins`, `plugin_sources`, `plugin_assets`, `plugin_bindings`
   - option C: hybrid SQLite metadata plus plugin repo directory
@@ -66,7 +66,7 @@ Decision for the first implementation: use option A, `<userData>/data/plugins/li
 
 Canonical migration treats superseded Plugin JSON metadata as a compatibility input, not as an invalid resource bundle. Exact regular `library.json`, `versions.json`, and `market-cache.json` files can coexist during migration; undeclared files, directories, and symlinks remain rejected. Publication uses the canonical journaled writer, verifies the resulting bundles and projection, and only then removes superseded library/version files.
 
-Canonical Plugin target projections are local to one PromptHub storage root, so their device identity is derived from the stable storage-root identity rather than the optional self-hosted sync identity. This keeps Plugin library reads and first-read migration available before cloud/self-hosted sync is configured, and prevents synchronization configuration changes from changing the projection identity.
+Canonical Plugin target projections are local to one AgentsHub storage root, so their device identity is derived from the stable storage-root identity rather than the optional self-hosted sync identity. This keeps Plugin library reads and first-read migration available before cloud/self-hosted sync is configured, and prevents synchronization configuration changes from changing the projection identity.
 
 No durable business rule should live only in React state. The renderer only chooses filters, selected rows, and confirmation state.
 
@@ -85,42 +85,42 @@ Store entries should not be considered installed by display name alone. Matching
 
 ## Built-in Marketplace Sources
 
-PromptHub should ship with these default Plugin Store sources:
+AgentsHub should ship with these default Plugin Store sources:
 
 | Source ID            | Display Name   | Repository                              | Marketplace File                   | Raw JSON                                                                                     |
 | -------------------- | -------------- | --------------------------------------- | ---------------------------------- | -------------------------------------------------------------------------------------------- |
 | `openai-curated`     | Codex official | `https://github.com/openai/plugins`     | `.agents/plugins/marketplace.json` | `https://raw.githubusercontent.com/openai/plugins/main/.agents/plugins/marketplace.json`     |
-| `prompthub-official` | Official Store | `https://github.com/legeling/PromptHub` | `.agents/plugins/marketplace.json` | `https://raw.githubusercontent.com/legeling/PromptHub/main/.agents/plugins/marketplace.json` |
+| `prompthub-official` | Official Store | `https://github.com/legeling/AgentsHub` | `.agents/plugins/marketplace.json` | `https://raw.githubusercontent.com/legeling/PromptHub/main/.agents/plugins/marketplace.json` |
 
 Implementation notes:
 
-- The OpenAI source is public Git content, not a private API. PromptHub can clone/read it directly for catalog browsing and package download.
-- If Codex CLI is available, PromptHub may also call `codex plugin marketplace add openai/plugins --ref main` or read `codex plugin list --marketplace openai-curated --available --json`.
-- PromptHub must not depend on Codex CLI for the basic browsing path. API-only users should still be able to download public plugin packages into PromptHub's Plugin Library.
-- PromptHub's own marketplace starts at `.agents/plugins/marketplace.json` in this repository. It may begin with an empty `plugins` array and later add official PromptHub plugin packages.
-- If PromptHub later splits official plugins into a dedicated repository, the app should keep the current source as a compatibility alias or migration source.
+- The OpenAI source is public Git content, not a private API. AgentsHub can clone/read it directly for catalog browsing and package download.
+- If Codex CLI is available, AgentsHub may also call `codex plugin marketplace add openai/plugins --ref main` or read `codex plugin list --marketplace openai-curated --available --json`.
+- AgentsHub must not depend on Codex CLI for the basic browsing path. API-only users should still be able to download public plugin packages into AgentsHub's Plugin Library.
+- AgentsHub's own marketplace starts at `.agents/plugins/marketplace.json` in this repository. It may begin with an empty `plugins` array and later add official AgentsHub plugin packages.
+- If AgentsHub later splits official plugins into a dedicated repository, the app should keep the current source as a compatibility alias or migration source.
 
 ## Official Store and Codex Store Experience
 
 `DES-PLUGIN-007`
 
-PromptHub's built-in `prompthub-official` marketplace is the first default Official Store source. The OpenAI `openai-curated` marketplace remains a first-class built-in Codex Official Store source, not an anonymous custom source.
+AgentsHub's built-in `prompthub-official` marketplace is the first default Official Store source. The OpenAI `openai-curated` marketplace remains a first-class built-in Codex Official Store source, not an anonymous custom source.
 
 Product behavior:
 
-- Plugin Store should default to PromptHub's `prompthub-official` source when it is available, while still exposing the Codex official source and an "all sources" view.
+- Plugin Store should default to AgentsHub's `prompthub-official` source when it is available, while still exposing the Codex official source and an "all sources" view.
 - Store list loading should read only marketplace JSON first. It must not fetch every plugin manifest eagerly because the official store can contain many entries.
 - Each store card should expose a lazy manifest preview action. Preview reads `.codex-plugin/plugin.json`, enriches the card/detail cache with version, author, manifest URL, package path, presentation metadata, and semantic classification.
 - Store cards may background-enrich the currently visible first batch of entries so the Official Store does not appear as sparse marketplace JSON. This enrichment still uses the same safe manifest preview path and should be capped rather than fetching the whole store at once.
 - Manifest presentation metadata should be parsed from `interface.displayName`, `interface.shortDescription`, `interface.longDescription`, `interface.composerIcon`, `interface.logo`, and `interface.brandColor`. Relative icon/logo paths are resolved against the plugin package path and converted to the source raw file URL only when they remain inside the package.
 - Manifest presentation metadata should be persisted in `data/plugins/market-cache.json` after preview/background enrichment. Older `config/plugin-market-cache.json` files remain readable as a legacy cache source and are migrated into the data path on first read when the data cache is missing. Later marketplace listing reads merge this cache into store entries so official icons/descriptions render immediately without refetching every manifest on every app open. Missing entries may be enriched in the background with bounded concurrency.
 - Marketplace policy metadata such as `installation: AVAILABLE` and `authentication: ON_INSTALL` should remain visible so users understand whether setup or app auth is expected.
-- The store chrome label should name the surface as `Plugins Store` / `Plugins 商店`; source rows and provenance badges should name concrete sources such as `Codex Official Store` / `Codex 官方商店` for the external Codex source and `Official Store` / `官方商店` for PromptHub's built-in source.
+- The store chrome label should name the surface as `Plugins Store` / `Plugins 商店`; source rows and provenance badges should name concrete sources such as `Codex Official Store` / `Codex 官方商店` for the external Codex source and `Official Store` / `官方商店` for AgentsHub's built-in source.
 - Store cards should avoid redundant provenance badges: when a built-in official source label such as `Codex official store` already communicates official provenance, the card should not render a second standalone `Official` trust chip. Non-official or custom sources can still show trust level so users can distinguish provenance.
 - Store cards should not render child inventory count chips such as `1 Skill`, `2 Hooks`, `1 个 Skill`, `Includes 1 Skill`, or `Skills · 1`. Cards focus on source, category, icon, and description; the detail modal keeps the complete inventory for inspection.
 - If a Codex/OpenAI manifest declares `skills` as a directory path such as `./skills/`, preview should expand the GitHub repository tree and count nested `SKILL.md` files under the plugin package path. The tree response should be cached in memory per marketplace source during the process so visible-card enrichment does not make one GitHub tree request per card. If the tree lookup fails, preview falls back to the manifest-field count without blocking the store.
 - OpenAI curated entries should expose a Codex detail deep link such as `codex://plugins/openai-developers@openai-curated` for users who also run Codex.
-- PromptHub install must not require the Codex CLI. Desktop install should download the plugin package into PromptHub's managed plugin directory with Git transport, then record the library metadata.
+- AgentsHub install must not require the Codex CLI. Desktop install should download the plugin package into AgentsHub's managed plugin directory with Git transport, then record the library metadata.
 - Git transport should avoid the GitHub REST API path for package download. SSH marketplace/repo sources should use the user's local Git/SSH configuration and keys.
 - Preview/install still must not execute plugin code, install dependencies, start MCP servers, or authorize Apps/connectors.
 
@@ -128,20 +128,20 @@ Implementation boundary:
 
 - Installed plugin metadata remains in `<userData>/data/plugins/library.json`.
 - Downloaded plugin package files live under `<userData>/data/plugins/<plugin-id>/repo`.
-- The installed record stores the managed root, local repository path, and local package path so uninstall can clean only PromptHub-owned files.
+- The installed record stores the managed root, local repository path, and local package path so uninstall can clean only AgentsHub-owned files.
 - Child asset import/distribution remains a later explicit action; installing a Codex official plugin does not automatically add child Skills/MCP into their libraries.
 
 ## Agent Bundle Adapter Matrix
 
 `DES-PLUGIN-006`
 
-PromptHub must treat Plugin support as adapter work. A target can be supported when it has a native bundle/extension/package mechanism that PromptHub can generate or install into, even if that mechanism is not Codex-compatible. The product question is not "does the agent read `.codex-plugin` directly"; it is "does the agent have a first-class integrated package concept we can map PromptHub Plugins onto."
+AgentsHub must treat Plugin support as adapter work. A target can be supported when it has a native bundle/extension/package mechanism that AgentsHub can generate or install into, even if that mechanism is not Codex-compatible. The product question is not "does the agent read `.codex-plugin` directly"; it is "does the agent have a first-class integrated package concept we can map AgentsHub Plugins onto."
 
-This must pass a strict semantic gate. A supported Plugin target must model a bundle, not merely a runtime function or a single asset. It should be able to carry or point to multiple child capability classes such as skills, agents, commands, hooks, MCP servers, LSP servers, scripts, assets, or package-level docs. Single-skill packages and single JS/TS hook modules should not be presented as full PromptHub Plugins.
+This must pass a strict semantic gate. A supported Plugin target must model a bundle, not merely a runtime function or a single asset. It should be able to carry or point to multiple child capability classes such as skills, agents, commands, hooks, MCP servers, LSP servers, scripts, assets, or package-level docs. Single-skill packages and single JS/TS hook modules should not be presented as full AgentsHub Plugins.
 
 Current adapter matrix:
 
-| Platform                              | Native bundle concept                                                         | Native marker / install surface                                                               | PromptHub stance                      |
+| Platform                              | Native bundle concept                                                         | Native marker / install surface                                                               | AgentsHub stance                      |
 | ------------------------------------- | ----------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | ------------------------------------- |
 | Codex CLI / Codex app                 | Codex plugin marketplace and plugin package                                   | `.codex-plugin/plugin.json`, `.agents/plugins/marketplace.json`, `codex plugin ...`           | Supported native target               |
 | Claude Code                           | Claude Code plugin marketplace and plugin package                             | `.claude-plugin/plugin.json`, `/plugin`, `claude plugin ...`, `--plugin-dir`, `--plugin-url`  | High-priority adapter target          |
@@ -159,12 +159,12 @@ Current adapter matrix:
 Product rule:
 
 - Plugin Targets should show four statuses: `Native`, `Adapter`, `RuntimeOnly`, and `Composite`; evidence-limited targets can remain `Pending`.
-- `Native` means PromptHub can install the source package format directly or with only manifest/source-path normalization.
-- `Adapter` means PromptHub can generate a target-native package from the PromptHub Plugin inventory.
-- `RuntimeOnly` means the target has a plugin runtime, but it is a hook/module/function surface rather than a bundle package; first implementation keeps it disabled and labels it unsupported for PromptHub Plugin bundles.
-- `Composite` means the target has no single bundle mechanism; PromptHub must install the plugin's parts into multiple target-native surfaces and show that this is a decomposition.
+- `Native` means AgentsHub can install the source package format directly or with only manifest/source-path normalization.
+- `Adapter` means AgentsHub can generate a target-native package from the AgentsHub Plugin inventory.
+- `RuntimeOnly` means the target has a plugin runtime, but it is a hook/module/function surface rather than a bundle package; first implementation keeps it disabled and labels it unsupported for AgentsHub Plugin bundles.
+- `Composite` means the target has no single bundle mechanism; AgentsHub must install the plugin's parts into multiple target-native surfaces and show that this is a decomposition.
 - First implementation should enable only `Native` and bundle-semantics `Adapter` targets. `RuntimeOnly`, `Composite`, and `Pending` targets remain visible but disabled/greyed out, with explicit "not supported for Plugin bundles" copy, until dedicated wrapper/composite designs or new evidence exist.
-- UI copy must avoid saying non-Codex agents "support Codex plugins"; it should say PromptHub can "adapt this plugin to Claude Code", "adapt this plugin to Gemini CLI", and so on.
+- UI copy must avoid saying non-Codex agents "support Codex plugins"; it should say AgentsHub can "adapt this plugin to Claude Code", "adapt this plugin to Gemini CLI", and so on.
 
 Evidence references:
 
@@ -195,15 +195,15 @@ Claude root scanning supports legacy/manual capability bundles that were install
 `DES-PLUGIN-004`
 
 1. User chooses a store entry or enters a source.
-2. PromptHub performs a static scan.
-3. PromptHub shows manifest and inventory preview.
+2. AgentsHub performs a static scan.
+3. AgentsHub shows manifest and inventory preview.
 4. User confirms install.
-5. PromptHub copies/clones into a temp install directory. For Git-backed Codex marketplace entries, PromptHub uses Git transport and sparse checkout instead of GitHub REST API package download.
-6. PromptHub validates paths, symlinks, manifest identity, and child inventory.
-7. PromptHub commits metadata and repo/files atomically as much as the chosen storage allows.
-8. PromptHub shows next actions for child capabilities instead of auto-distributing them.
+5. AgentsHub copies/clones into a temp install directory. For Git-backed Codex marketplace entries, AgentsHub uses Git transport and sparse checkout instead of GitHub REST API package download.
+6. AgentsHub validates paths, symlinks, manifest identity, and child inventory.
+7. AgentsHub commits metadata and repo/files atomically as much as the chosen storage allows.
+8. AgentsHub shows next actions for child capabilities instead of auto-distributing them.
 
-Uninstall should remove the PromptHub-managed plugin record and managed plugin repo. It should not silently delete child Skills/MCP entries that were already copied into My Skills/My MCP or distributed to external agent directories unless those child entries are explicitly recorded as plugin-managed and the user confirms.
+Uninstall should remove the AgentsHub-managed plugin record and managed plugin repo. It should not silently delete child Skills/MCP entries that were already copied into My Skills/My MCP or distributed to external agent directories unless those child entries are explicitly recorded as plugin-managed and the user confirms.
 
 ## Agent Plugin Package Distribution
 
@@ -246,7 +246,7 @@ Before any package write or removal, the core Plugin library treats the resolved
 - a missing path;
 - an empty directory reserved for the target package;
 - a directory containing a recognized Plugin package marker such as `.codex-plugin/plugin.json`, `.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json`, `gemini-extension.json`, `POWER.md`, or `plugin.json`;
-- a symlink that resolves to a recognized Plugin package or to a PromptHub-managed Plugin package path.
+- a symlink that resolves to a recognized Plugin package or to a AgentsHub-managed Plugin package path.
 
 If the resolved path is a normal Agent config file, a non-Plugin directory, the Agent root, or any unrelated user-owned path, distribution and undistribution fail before calling `rm`, `cp`, or `symlink`. This protects Agent JSON/config files even if a future resolver or custom Agent path is misconfigured.
 
@@ -287,7 +287,7 @@ Skills:
 
 - installed baseline: the complete package fingerprint recorded after the last
   successful install or update;
-- local current: the complete fingerprint of the PromptHub-managed package;
+- local current: the complete fingerprint of the AgentsHub-managed package;
 - source current: the complete fingerprint of a freshly validated local or
   materialized Git/marketplace package.
 

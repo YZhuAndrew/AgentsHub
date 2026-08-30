@@ -1,4 +1,4 @@
-import { DEFAULT_SETTINGS } from "@prompthub/shared";
+import { DEFAULT_SETTINGS } from "@agentshub/shared";
 
 const REMOTE_PAYLOAD = {
   version: "web-backup-v2",

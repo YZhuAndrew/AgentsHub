@@ -1,6 +1,6 @@
 import Database from "./adapter";
-import { isRuleFileId, isRulePlatformId } from "@prompthub/shared";
-import type { RuleRecord, RuleVersionRecord } from "@prompthub/shared";
+import { isRuleFileId, isRulePlatformId } from "@agentshub/shared";
+import type { RuleRecord, RuleVersionRecord } from "@agentshub/shared";
 
 interface RuleRow {
   id: string;

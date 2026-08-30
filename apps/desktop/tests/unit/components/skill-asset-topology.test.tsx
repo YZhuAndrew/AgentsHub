@@ -2,11 +2,11 @@ import { fireEvent, screen } from "@testing-library/react";
 import { useTranslation } from "react-i18next";
 import { describe, expect, it, vi } from "vitest";
 
-import type { SkillPlatform } from "@prompthub/shared/constants/platforms";
+import type { SkillPlatform } from "@agentshub/shared/constants/platforms";
 import type {
   Skill,
   SkillPlatformInstallStatusMap,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 import { SkillAssetTopology } from "../../../src/renderer/components/skill/SkillAssetTopology";
 import { renderWithI18n } from "../../helpers/i18n";

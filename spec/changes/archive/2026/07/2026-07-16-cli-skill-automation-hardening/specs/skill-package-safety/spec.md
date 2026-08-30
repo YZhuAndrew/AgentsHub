@@ -4,7 +4,7 @@
 
 ### `FR-SP-001`: One package ignore policy
 
-PromptHub MUST apply the shared built-in Skill ignore rules and an optional root `.prompthubignore` to CLI package inventory, managed copies, fingerprints, version snapshots, project/platform distribution, and secret scanning.
+AgentsHub MUST apply the shared built-in Skill ignore rules and an optional root `.prompthubignore` to CLI package inventory, managed copies, fingerprints, version snapshots, project/platform distribution, and secret scanning.
 
 #### Scenario: Generated and user-ignored files stay outside the package
 
@@ -15,7 +15,7 @@ PromptHub MUST apply the shared built-in Skill ignore rules and an optional root
 
 ### `FR-SP-002`: Secret snapshot guard
 
-PromptHub MUST block high-confidence private keys, provider tokens, and password assignments before a Skill package is copied into managed storage, captured in a version snapshot, or distributed.
+AgentsHub MUST block high-confidence private keys, provider tokens, and password assignments before a Skill package is copied into managed storage, captured in a version snapshot, or distributed.
 
 #### Scenario: Package contains a secret
 

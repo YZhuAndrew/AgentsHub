@@ -5,9 +5,9 @@ import type {
   PluginLibraryEntry,
   PluginSourceUpdateCheck,
   PluginTargetCompatibility,
-} from "@prompthub/shared/types/plugin";
-import { PLUGIN_INVENTORY_KEYS } from "@prompthub/shared/types/plugin";
-import type { SkillSafetyReport } from "@prompthub/shared/types";
+} from "@agentshub/shared/types/plugin";
+import { PLUGIN_INVENTORY_KEYS } from "@agentshub/shared/types/plugin";
+import type { SkillSafetyReport } from "@agentshub/shared/types";
 
 const SAFE_PLUGIN_ICON_URL_PATTERN =
   /^data:image\/(?:png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/]+={0,2}$/i;

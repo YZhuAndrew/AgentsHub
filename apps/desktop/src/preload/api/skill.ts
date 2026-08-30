@@ -1,5 +1,5 @@
 import { ipcRenderer } from "electron";
-import { IPC_CHANNELS } from "@prompthub/shared/constants/ipc-channels";
+import { IPC_CHANNELS } from "@agentshub/shared/constants/ipc-channels";
 import type {
   SkillPackageSnapshot,
   CreateSkillParams,
@@ -20,7 +20,7 @@ import type {
   SkillMCPConfig,
   SkillVersion,
   UpdateSkillParams,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 /** Generate a client-side correlation id for progress events. */
 function generateSkillRequestId(): string {

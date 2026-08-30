@@ -35,7 +35,7 @@ vi.mock("../../../src/main/services/rules-workspace", () => ({
   importRuleBackupRecords: importRuleBackupRecordsMock,
 }));
 
-vi.mock("@prompthub/core", () => ({
+vi.mock("@agentshub/core", () => ({
   rewriteRuleWithAi: rewriteRuleWithAiMock,
 }));
 
@@ -47,7 +47,7 @@ async function setupRulesIpc() {
 
   const [{ registerRulesIPC }, { IPC_CHANNELS }] = await Promise.all([
     import("../../../src/main/ipc/rules.ipc"),
-    import("@prompthub/shared/constants/ipc-channels"),
+    import("@agentshub/shared/constants/ipc-channels"),
   ]);
 
   registerRulesIPC();

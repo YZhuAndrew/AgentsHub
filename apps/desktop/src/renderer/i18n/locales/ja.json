@@ -987,7 +987,8 @@
       "cachedStale": "キャッシュ済み · 更新失敗",
       "cachedUpdating": "キャッシュ済み · 更新中",
       "showAllMetrics": "さらに {{count}} 件表示",
-      "showFewerMetrics": "折りたたむ"    },
+      "showFewerMetrics": "折りたたむ"
+    },
     "overview": "概要",
     "providerAndModel": "プロバイダーとモデル",
     "appearanceTab": "外観",
@@ -1311,7 +1312,7 @@
         "apiKey": "API キー",
         "envKey": "環境変数名",
         "envKeyInvalid": "環境変数名が無効です",
-        "secretWriteOnly": "所有者のみ読み取り可能な権限で Pi の auth.json に保存されます。PromptHub が読み戻すことはありません。",
+        "secretWriteOnly": "所有者のみ読み取り可能な権限で Pi の auth.json に保存されます。AgentsHub が読み戻すことはありません。",
         "required": "必須",
         "create": "作成",
         "saveCredential": "認証情報を保存"
@@ -1483,7 +1484,7 @@
     "conflictDiffCount": "+{{added}} · -{{removed}}",
     "conflictNoDiff": "行差分なし",
     "conflictLines": "行",
-    "conflictAgentsHubVersion": "AgentsHub",
+    "conflictAgentsHubVersion": "AgentsHub 管理版",
     "conflictExternalVersion": "外部ファイル",
     "conflictUseManaged": "AgentsHub を保持",
     "conflictUseTarget": "外部を保持",
@@ -1511,8 +1512,7 @@
     "loadingSidebar": "ルールサイドバーを読み込み中",
     "codeWorkSection": "Code / Work",
     "clawSection": "Claw",
-    "conflictPromptHubVersion": "PromptHub 管理版",
-    "conflictManagedSourceHint": "PromptHub 内部コピー",
+    "conflictManagedSourceHint": "AgentsHub 内部コピー",
     "conflictExternalSourceHint": "ディスク上のファイル"
   },
   "settings": {
@@ -2674,8 +2674,7 @@
     "disabled": "無効",
     "enable": "有効にする",
     "disable": "無効にする",
-    "continueEditing": "編集を続ける",
-    "reloadPromptHub": "AgentsHub を再読み込み"
+    "continueEditing": "編集を続ける"
   },
   "skill": {
     "title": "スキル",
@@ -3395,7 +3394,8 @@
     "confirmDeleteMultiple": "選択した {{count}} 件の Skill を削除してもよろしいですか？",
     "deleteHint": "この Skill の AgentsHub レコード、管理パッケージ、バージョン履歴を削除します。外部からリンクされたソースフォルダーは保持されます。プラットフォームのコピーインストールはコピーを削除し、シンボリックリンクはリンクだけを削除します。",
     "deleteSourceOnlyHint": "この Skill の AgentsHub レコード、管理パッケージ、バージョン履歴を削除します。外部からリンクされたソースフォルダーは保持されます。",
-    "deleteDistributedHint": "この Skill の AgentsHub レコード、管理パッケージ、バージョン履歴を削除します。外部からリンクされたソースフォルダーは保持されます。AgentsHub を参照している配布済みシンボリックリンクも削除されます。",    "deleteSymlinkInstallationsHint": "シンボリックリンク配布は直接削除されます。",
+    "deleteDistributedHint": "この Skill の AgentsHub レコード、管理パッケージ、バージョン履歴を削除します。外部からリンクされたソースフォルダーは保持されます。AgentsHub を参照している配布済みシンボリックリンクも削除されます。",
+    "deleteSymlinkInstallationsHint": "シンボリックリンク配布は直接削除されます。",
     "deleteCopyInstallationsLabel": "コピー済みの配布も削除",
     "deleteCopyInstallationsHelp": "チェックしない場合、Agent またはプロジェクト内のコピー済みフォルダーは AgentsHub から切り離されたコピーとして残ります。",
     "refreshTranslation": "Refresh Translation",
@@ -3553,8 +3553,21 @@
     "selectSkill": "{{name}} を選択",
     "noDeployablePlatforms": "配布可能な Agent ターゲットがありません。",
     "addSkillToAgent": "Skill を追加",
-    "loadingPromptHubCloudStore": "PromptHub Cloud Store のリリースを読み込んでいます...",
-    "formatPromptHubCloudPackage": "PromptHub Store package v1"
+    "skillsShFilter": {
+      "all": "すべて",
+      "trending": "トレンド",
+      "hot": "急上昇",
+      "official": "公式",
+      "audits": "セキュリティ監査",
+      "react": "React",
+      "nextjs": "Next.js",
+      "design": "デザイン & UI",
+      "mobile": "モバイル",
+      "agentWorkflows": "エージェントワークフロー",
+      "databases": "データベース",
+      "testing": "テスト",
+      "marketing": "マーケティング"
+    }
   },
   "error": {
     "sha512Desc": "SHA512 checksum mismatch.\nThis is usually caused by CDN cache inconsistencies or network issues.\nThe file may have been downloaded successfully. You can try to install it manually."
@@ -4006,7 +4019,6 @@
     "saveEnvValues": "Save env",
     "savingEnvValues": "Saving...",
     "envValue": "env value",
-    "managedByPromptHub": "PromptHub で管理",
     "agentMcpFilterAll": "{{count}} MCP",
     "agentMcpFilterManaged": "{{count}} 件管理中",
     "agentMcpFilterExternal": "{{count}} 件外部",
@@ -4420,8 +4432,8 @@
     "installSourceError": "Plugin の配布元にアクセスできないか、アクセスが拒否されました。リポジトリアドレスと権限を確認して、もう一度お試しください。",
     "installPackageError": "Plugin パッケージの検証に失敗しました。manifest、サイズ、またはファイルパスが無効です。別の配布元を選ぶか、ストア項目の管理者に報告してください。",
     "installDuplicateError": "この Plugin はすでにインストールされています。My Plugins で管理できます。",
-    "installStorageError": "PromptHub は Plugin をローカルに保存できませんでした。ディスク容量とフォルダ権限を確認して、もう一度お試しください。",
-    "installGitError": "PromptHub は Git で Plugin をダウンロードできませんでした。Git が利用可能で、配布元へ接続できることを確認してください。",
+    "installStorageError": "AgentsHub は Plugin をローカルに保存できませんでした。ディスク容量とフォルダ権限を確認して、もう一度お試しください。",
+    "installGitError": "AgentsHub は Git で Plugin をダウンロードできませんでした。Git が利用可能で、配布元へ接続できることを確認してください。",
     "installUnexpectedError": "Plugin 操作を完了できませんでした。理由: {{reason}}。理由を確認して対処後、再試行してください。",
     "installRefreshError": "Plugin 操作は完了しましたが、一覧を更新できませんでした。ページを再読み込みして現在の状態を確認してください。",
     "batchInstallFirstFailure": "{{summary}}。最初の失敗理由: {{reason}}",

@@ -1,7 +1,7 @@
 import { ipcMain } from "electron";
 
-import type { ImportAgentCodexAccountRequest } from "@prompthub/shared";
-import { IPC_CHANNELS } from "@prompthub/shared/constants/ipc-channels";
+import type { ImportAgentCodexAccountRequest } from "@agentshub/shared";
+import { IPC_CHANNELS } from "@agentshub/shared/constants/ipc-channels";
 
 import type { AgentCodexAccountService } from "../services/agent-codex-account-service";
 

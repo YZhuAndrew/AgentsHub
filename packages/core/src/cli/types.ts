@@ -6,7 +6,7 @@ import type {
 } from "../runtime-paths";
 import type { closeDatabase, initDatabase } from "../database";
 import type { CliSkillService } from "./skill";
-import type { Skill } from "@prompthub/shared/types";
+import type { Skill } from "@agentshub/shared/types";
 
 type CliWriter = (message: string) => void;
 export type OutputFormat = "json" | "table";

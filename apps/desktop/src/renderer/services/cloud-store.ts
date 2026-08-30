@@ -2,8 +2,8 @@ import type {
   CloudStoreListing,
   CloudStorePackageResponse,
   RegistrySkill,
-} from "@prompthub/shared/types";
-import { isPromptHubCloudEnabled } from "../runtime";
+} from "@agentshub/shared/types";
+import { isAgentsHubCloudEnabled } from "../runtime";
 
 export const PROMPTHUB_CLOUD_STORE_ID = "prompthub-cloud";
 export const PROMPTHUB_CLOUD_STORE_URL = "https://api.prompthub.cloud";
@@ -11,7 +11,7 @@ export const PROMPTHUB_CLOUD_STORE_URL = "https://api.prompthub.cloud";
 export function normalizeSkillStoreSourceIdForRuntime(
   sourceId: string,
 ): string {
-  return sourceId === PROMPTHUB_CLOUD_STORE_ID && !isPromptHubCloudEnabled()
+  return sourceId === PROMPTHUB_CLOUD_STORE_ID && !isAgentsHubCloudEnabled()
     ? "official"
     : sourceId;
 }

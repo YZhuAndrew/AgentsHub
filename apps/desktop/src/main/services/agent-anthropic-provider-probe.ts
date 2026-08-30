@@ -7,7 +7,7 @@ import type {
   AgentProviderConnectionTestStatus,
   AgentProviderModelTestResult,
   AgentProviderModelTestStatus,
-} from "@prompthub/shared";
+} from "@agentshub/shared";
 
 import {
   type OpenAICompatibleLookupHost,

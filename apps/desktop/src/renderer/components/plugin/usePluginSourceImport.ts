@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import type {
   PluginImportSourceRequest,
   PluginMarketPreview,
-} from "@prompthub/shared/types/plugin";
+} from "@agentshub/shared/types/plugin";
 import { usePluginStore } from "../../stores/plugin.store";
 import { useToast } from "../ui/Toast";
 import {

@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import { Modal } from "../ui";
 import { ConfirmDialog } from "../ui/ConfirmDialog";
-import type { Skill, SkillVersion } from "@prompthub/shared/types";
+import type { Skill, SkillVersion } from "@agentshub/shared/types";
 import { generateTextDiff, restoreSkillVersion } from "./detail-utils";
 import { scheduleAllSaveSync } from "../../services/webdav-save-sync";
 import {

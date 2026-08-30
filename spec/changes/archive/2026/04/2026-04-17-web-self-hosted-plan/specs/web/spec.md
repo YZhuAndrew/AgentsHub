@@ -4,10 +4,10 @@
 
 ### Requirement: Browser-Accessible Self-Hosted Workspace
 
-The system SHALL support a browser-accessible self-hosted web workspace with core PromptHub capabilities.
+The system SHALL support a browser-accessible self-hosted web workspace with core AgentsHub capabilities.
 
 #### Scenario
 
-- GIVEN a user deploys PromptHub Web
+- GIVEN a user deploys AgentsHub Web
 - WHEN the system is fully implemented
 - THEN the user can manage prompts, folders, skills, settings, and media through the browser

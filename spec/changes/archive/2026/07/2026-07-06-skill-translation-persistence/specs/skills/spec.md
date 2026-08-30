@@ -10,7 +10,7 @@ Skill 详情相关页面必须把翻译结果当作可恢复的用户状态，�
 
 - **Given** 某个 Skill 已经有可写入的本地 repo
 - **When** 用户执行 AI 翻译
-- **Then** PromptHub 必须把翻译结果写入 `.prompthub/translations/<language>/<mode>/SKILL.md`
+- **Then** AgentsHub 必须把翻译结果写入 `.prompthub/translations/<language>/<mode>/SKILL.md`
 - **And** 必须同时写入包含原始 `SKILL.md` fingerprint 的 `meta.json`
 - **And** 原始 `SKILL.md` 不得被修改
 

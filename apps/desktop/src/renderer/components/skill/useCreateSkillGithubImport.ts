@@ -6,9 +6,9 @@ import {
   type SetStateAction,
 } from "react";
 import type { TFunction } from "i18next";
-import type { RegistrySkill, Skill } from "@prompthub/shared/types/skill";
-import { BUILTIN_SKILL_REGISTRY } from "@prompthub/shared/constants/skill-registry";
-import { isGitHubHost, parseGitRepo } from "@prompthub/shared/utils/git-repo";
+import type { RegistrySkill, Skill } from "@agentshub/shared/types/skill";
+import { BUILTIN_SKILL_REGISTRY } from "@agentshub/shared/constants/skill-registry";
+import { isGitHubHost, parseGitRepo } from "@agentshub/shared/utils/git-repo";
 import { loadGitHubSkillRepo } from "../../services/github-skill-store";
 import { findInstalledRegistrySkill } from "../../services/skill-store-update";
 import type { SkillState } from "../../stores/skill/skill-store-types";

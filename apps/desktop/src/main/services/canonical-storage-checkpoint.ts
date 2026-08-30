@@ -9,14 +9,14 @@ import {
   readCanonicalStorageShadow,
   stageCanonicalStorageDatabase,
   type ExtractedMcpSecret,
-} from "@prompthub/core";
+} from "@agentshub/core";
 import {
   createConsistentDatabaseImage,
   DatabaseAdapter,
   inspectDatabaseClientLeases,
   cleanupOwnedTemporaryDatabase,
   createOwnedTemporaryDatabasePath,
-} from "@prompthub/db";
+} from "@agentshub/db";
 
 import {
   projectCanonicalStorageShadow,

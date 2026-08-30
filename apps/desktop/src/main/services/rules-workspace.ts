@@ -1,7 +1,7 @@
 import {
   assertStorageMaintenanceAvailable,
   createRulesWorkspaceService,
-} from "@prompthub/core";
+} from "@agentshub/core";
 
 import { initDatabase, RuleDB } from "../database";
 import { getRulesDir, getUserDataPath } from "../runtime-paths";

@@ -1,7 +1,7 @@
 import path from "node:path";
 
-import type { AppCommand } from "@prompthub/shared/types";
-import { parseAgentDeepLink } from "@prompthub/shared/utils/agent-deep-link";
+import type { AppCommand } from "@agentshub/shared/types";
+import { parseAgentDeepLink } from "@agentshub/shared/utils/agent-deep-link";
 
 type CommandSink = (command: AppCommand) => void;
 

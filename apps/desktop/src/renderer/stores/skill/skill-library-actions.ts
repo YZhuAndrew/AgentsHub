@@ -3,14 +3,14 @@ import type {
   ScannedSkill,
   Skill,
   SkillSafetyReport,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { filterVisibleSkills } from "../../services/skill-filter";
 import { computeSkillContentHash } from "../../services/skill-store-update";
 import {
   normalizeSkill,
   normalizeSkills,
 } from "../../services/skill-normalize";
-import { buildSkillSourceId } from "@prompthub/shared/utils/skill-identity";
+import { buildSkillSourceId } from "@agentshub/shared/utils/skill-identity";
 import { scheduleAllSaveSync } from "../../services/webdav-save-sync";
 import { useSettingsStore } from "../settings.store";
 import {
@@ -294,7 +294,7 @@ function getImportedSourcePath(
   if (
     importMode === "copy" &&
     scanned.installMode === "symlink" &&
-    !scanned.isPromptHubManagedLink &&
+    !scanned.isAgentsHubManagedLink &&
     scanned.symlinkTargetPath?.trim()
   ) {
     return scanned.symlinkTargetPath.trim();

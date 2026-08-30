@@ -11,14 +11,14 @@
 ## Verification
 
 - Failure-first check:
-  - `pnpm --filter @prompthub/web test -- --run src/services/skill.service.test.ts -t "lists visible skills without per-skill detail queries"`
+  - `pnpm --filter @agentshub/web test -- --run src/services/skill.service.test.ts -t "lists visible skills without per-skill detail queries"`
   - Failed before implementation because listing two visible skills called
     `prepare()` five times.
-- `pnpm --filter @prompthub/web test -- --run src/services/skill.service.test.ts -t "lists visible skills without per-skill detail queries"`
-- `pnpm --filter @prompthub/web test -- --run src/services/skill.service.test.ts`
-- `pnpm --filter @prompthub/web test -- --run src/routes/skills.test.ts`
-- `pnpm --filter @prompthub/web typecheck`
-- `pnpm --filter @prompthub/web lint`
+- `pnpm --filter @agentshub/web test -- --run src/services/skill.service.test.ts -t "lists visible skills without per-skill detail queries"`
+- `pnpm --filter @agentshub/web test -- --run src/services/skill.service.test.ts`
+- `pnpm --filter @agentshub/web test -- --run src/routes/skills.test.ts`
+- `pnpm --filter @agentshub/web typecheck`
+- `pnpm --filter @agentshub/web lint`
 - `git diff --check -- apps/web/src/services/skill.service.ts apps/web/src/services/skill.service.test.ts apps/web/src/routes/skills.ts apps/web/src/routes/skills.test.ts spec/changes/archive/2026/07/2026-07-06-web-skill-metadata-array-boundary spec/changes/archive/2026/07/2026-07-06-web-skill-list-query-efficiency`
 
 ## Synced Docs

@@ -3,7 +3,7 @@ import { GripVerticalIcon, ImagesIcon, UploadIcon, XIcon } from "lucide-react";
 import type {
   GenerationReferenceImage,
   PromptSummary,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { useTranslation } from "react-i18next";
 import { resolveLocalImageSrc } from "../../utils/media-url";
 

@@ -12,7 +12,7 @@ import type {
   AgentProviderAdapterContext,
   AgentProviderModelMapping,
   AgentProviderProfile,
-} from "@prompthub/shared";
+} from "@agentshub/shared";
 import { createAgentQwenProviderAdapter } from "../../../src/main/services/agent-qwen-provider-adapter";
 
 const temporaryRoots: string[] = [];

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { parseAgentManagementBackup } from "@prompthub/shared/utils/agent-management-backup";
+import { parseAgentManagementBackup } from "@agentshub/shared/utils/agent-management-backup";
 
 function validBackup() {
   return {

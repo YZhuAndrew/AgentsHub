@@ -2,8 +2,8 @@
 
 ## FR-DBCON-001 Preserve active writers
 
-When a PromptHub process opens the shared SQLite database, initialization MUST
-preserve a `.lock` owned by another live PromptHub database client. It MUST NOT
+When a AgentsHub process opens the shared SQLite database, initialization MUST
+preserve a `.lock` owned by another live AgentsHub database client. It MUST NOT
 classify every existing lock as stale.
 
 Completed prepared-statement operations MUST release their underlying WASM

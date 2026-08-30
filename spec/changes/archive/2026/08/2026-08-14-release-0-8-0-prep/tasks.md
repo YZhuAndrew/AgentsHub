@@ -26,6 +26,6 @@
       issue snapshots and the local delivery overlay, then archive completed
       active changes and regenerate `spec/changes/index.md`.
   - Publication: run `31835755727` green, release promoted to latest
-    2026-08-14. #200/#201/#202 live on upstream `legeling/PromptHub` where
+    2026-08-14. #200/#201/#202 live on upstream `legeling/AgentsHub` where
     the fork credentials are read-only, so the GitHub issues stay open and
     the local overlay records `released` (fork 0.8.0) instead.

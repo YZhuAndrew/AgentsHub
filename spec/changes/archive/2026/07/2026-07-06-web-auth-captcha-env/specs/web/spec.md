@@ -4,7 +4,7 @@
 
 ### Requirement FR-001: Captcha can be disabled by environment variable
 
-PromptHub Web MUST keep auth captcha enabled by default and MUST disable setup/login captcha only when `AUTH_CAPTCHA_ENABLED=false` is set.
+AgentsHub Web MUST keep auth captcha enabled by default and MUST disable setup/login captcha only when `AUTH_CAPTCHA_ENABLED=false` is set.
 
 #### Scenario: Default deployment keeps captcha
 

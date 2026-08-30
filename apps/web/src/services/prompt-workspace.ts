@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import type { Database, FolderDB, PromptDB } from '@prompthub/db';
-import type { Folder, Prompt, PromptVersion } from '@prompthub/shared';
+import type { Database, FolderDB, PromptDB } from '@agentshub/db';
+import type { Folder, Prompt, PromptVersion } from '@agentshub/shared';
 import { getPromptsDir } from '../runtime-paths.js';
 
 /**

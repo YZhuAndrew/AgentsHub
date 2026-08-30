@@ -1,6 +1,6 @@
-# PromptHub Coding Standards
+# AgentsHub Coding Standards
 
-本规则是 PromptHub 编码标准的项目入口。详细架构、测试和提交要求分别由 `code-quality-architecture.md`、`testing-standards.md`、`tdd-design-gate.md` 和 `submission-traceability-rules.md` 承担。
+本规则是 AgentsHub 编码标准的项目入口。详细架构、测试和提交要求分别由 `code-quality-architecture.md`、`testing-standards.md`、`tdd-design-gate.md` 和 `submission-traceability-rules.md` 承担。
 
 ## 基本原则
 

@@ -1,11 +1,11 @@
 import { ipcMain } from "electron";
-import { IPC_CHANNELS } from "@prompthub/shared/constants";
+import { IPC_CHANNELS } from "@agentshub/shared/constants";
 import type {
   SkillPackageSnapshot,
   RemoteSkillPackageSaveResult,
   SkillSafetyScanInput,
-} from "@prompthub/shared/types";
-import { SKILL_PACKAGE_FINGERPRINT_ALGORITHM } from "@prompthub/shared/utils/skill-source-update";
+} from "@agentshub/shared/types";
+import { SKILL_PACKAGE_FINGERPRINT_ALGORITHM } from "@agentshub/shared/utils/skill-source-update";
 import { SkillInstaller } from "../../services/skill-installer";
 import { getLocalZipSkillPackageSnapshot } from "../../services/skill-installer-local-zip";
 import { SkillSafetyReviewRequiredError } from "../../services/skill-update-safety";

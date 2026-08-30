@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef } from "react";
 import type { MutableRefObject } from "react";
 import { flushSync } from "react-dom";
 import type { TFunction } from "i18next";
-import type { PromptSummary } from "@prompthub/shared/types";
+import type { PromptSummary } from "@agentshub/shared/types";
 import type {
   AIConfig,
   AITestResult,

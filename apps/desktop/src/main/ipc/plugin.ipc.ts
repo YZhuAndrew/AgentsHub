@@ -5,9 +5,9 @@ import {
   CorePluginLibraryService,
   emptyPluginInventory,
   getPluginLibraryFilePath,
-} from "@prompthub/core";
-import { IPC_CHANNELS } from "@prompthub/shared/constants/ipc-channels";
-import { getPlatformById } from "@prompthub/shared/constants/platforms";
+} from "@agentshub/core";
+import { IPC_CHANNELS } from "@agentshub/shared/constants/ipc-channels";
+import { getPlatformById } from "@agentshub/shared/constants/platforms";
 import type {
   PluginCapabilityKind,
   PluginDeleteOptions,
@@ -19,7 +19,7 @@ import type {
   PluginMarketSource,
   PluginTargetCompatibility,
   PluginTargetInstalledPlugin,
-} from "@prompthub/shared/types/plugin";
+} from "@agentshub/shared/types/plugin";
 import {
   getDefaultPluginsRelativePath,
   getPlatformPluginDir,

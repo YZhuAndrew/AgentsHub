@@ -1,17 +1,17 @@
-# PromptHub Cloudflare Workers 版
+# AgentsHub Cloudflare Workers 版
 
-`apps/web-cloudflare` 是 PromptHub 的 Cloudflare Workers 自部署实现。它独立于 `apps/web` 的 Node/Docker 自部署服务，目的是在不破坏上游 Web 实现的前提下，把在线自部署能力搬到 Cloudflare Workers + D1 + R2。
+`apps/web-cloudflare` 是 AgentsHub 的 Cloudflare Workers 自部署实现。它独立于 `apps/web` 的 Node/Docker 自部署服务，目的是在不破坏上游 Web 实现的前提下，把在线自部署能力搬到 Cloudflare Workers + D1 + R2。
 
 > 状态：分支实验功能。适合想把桌面版数据同步到 Cloudflare 边缘网络、自行承担 Cloudflare 账号和资源维护的用户。
 
 <div align="center">
-  <img src="./imgs/cloudflare-login.png" width="72%" alt="PromptHub Cloudflare Workers 登录页"/>
+  <img src="./imgs/cloudflare-login.png" width="72%" alt="AgentsHub Cloudflare Workers 登录页"/>
   <p><strong>Cloudflare Workers 在线自部署登录页</strong></p>
 </div>
 
 ## 目标
 
-- 保持桌面客户端「Self-Hosted PromptHub」同步协议不变。
+- 保持桌面客户端「Self-Hosted AgentsHub」同步协议不变。
 - 支持本地客户端把已有数据上传到 Cloudflare 在线自部署版。
 - 使用 D1 保存账号、设备心跳、Prompt/Folder/Rules/Skills 同步快照元数据。
 - 使用 R2 保存图片和视频媒体。
@@ -81,9 +81,9 @@
 
 ```powershell
 pnpm install
-pnpm --filter @prompthub/web-cloudflare cf-typegen
-pnpm --filter @prompthub/web-cloudflare typecheck
-pnpm --filter @prompthub/web-cloudflare test
+pnpm --filter @agentshub/web-cloudflare cf-typegen
+pnpm --filter @agentshub/web-cloudflare typecheck
+pnpm --filter @agentshub/web-cloudflare test
 pnpm build:web:cf
 
 cd apps/web-cloudflare
@@ -96,7 +96,7 @@ npx wrangler d1 migrations apply prompthub_d1 --remote
 npx wrangler deploy
 ```
 
-如果你修改了 `wrangler.jsonc` 里的 binding、bucket、D1 或其他 runtime 配置，重新部署前请再次执行 `pnpm --filter @prompthub/web-cloudflare cf-typegen`，以刷新 `worker-configuration.d.ts`。
+如果你修改了 `wrangler.jsonc` 里的 binding、bucket、D1 或其他 runtime 配置，重新部署前请再次执行 `pnpm --filter @agentshub/web-cloudflare cf-typegen`，以刷新 `worker-configuration.d.ts`。
 
 部署成功后，记录 Worker 输出的访问地址，例如：
 
@@ -126,7 +126,7 @@ curl.exe https://<your-worker-url>/api/auth/bootstrap
 
 ## 桌面客户端同步
 
-在桌面端进入「设置 → 数据 → Self-Hosted PromptHub」：
+在桌面端进入「设置 → 数据 → Self-Hosted AgentsHub」：
 
 1. URL 填你的 Worker 地址或自定义域名。
 2. 填刚创建的用户名和密码。
@@ -139,7 +139,7 @@ curl.exe https://<your-worker-url>/api/auth/bootstrap
 
 建议保持两个远端：
 
-- `origin`: 上游仓库，例如 `https://github.com/legeling/PromptHub.git`
+- `origin`: 上游仓库，例如 `https://github.com/legeling/AgentsHub.git`
 - `fork`: 你的 fork 仓库
 
 建议把个人部署分支和上游贡献分支分开维护：
@@ -153,7 +153,7 @@ curl.exe https://<your-worker-url>/api/auth/bootstrap
 .\apps\web-cloudflare\scripts\prepare-upstream-contribution.ps1
 ```
 
-默认只打印计划，不改分支。确认计划后加 `-Apply`，脚本会要求你输入 `SYNC`，然后从 `origin/main` 重新生成干净的 `cloudflare-workers-upstream-contribution`，只把允许范围内的文件变化从 `cf-workers-selfhost-sync` 应用过去，再重新写入公开 Cloudflare 模板，扫描个人域名、真实 Worker URL、真实 D1 ID、账号 ID、本机路径等敏感信息，并运行 `@prompthub/web-cloudflare` typecheck。这样 PR 历史里不会带上个人部署分支曾经提交过的真实 Cloudflare 配置。
+默认只打印计划，不改分支。确认计划后加 `-Apply`，脚本会要求你输入 `SYNC`，然后从 `origin/main` 重新生成干净的 `cloudflare-workers-upstream-contribution`，只把允许范围内的文件变化从 `cf-workers-selfhost-sync` 应用过去，再重新写入公开 Cloudflare 模板，扫描个人域名、真实 Worker URL、真实 D1 ID、账号 ID、本机路径等敏感信息，并运行 `@agentshub/web-cloudflare` typecheck。这样 PR 历史里不会带上个人部署分支曾经提交过的真实 Cloudflare 配置。
 
 ```powershell
 .\apps\web-cloudflare\scripts\prepare-upstream-contribution.ps1 -Apply
@@ -186,10 +186,10 @@ pnpm build:web:cf
 当前仓库内建议的最小验证闭环：
 
 ```powershell
-pnpm --filter @prompthub/web-cloudflare cf-typegen
-pnpm --filter @prompthub/web-cloudflare typecheck
-pnpm --filter @prompthub/web-cloudflare lint
-pnpm --filter @prompthub/web-cloudflare test
+pnpm --filter @agentshub/web-cloudflare cf-typegen
+pnpm --filter @agentshub/web-cloudflare typecheck
+pnpm --filter @agentshub/web-cloudflare lint
+pnpm --filter @agentshub/web-cloudflare test
 pnpm build:web:cf
 ```
 

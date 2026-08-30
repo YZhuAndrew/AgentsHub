@@ -17,7 +17,7 @@
 
 - 不改变 `SKILL.md` frontmatter 作为元数据/说明入口的格式约定。
 - 不要求每个 Skill 都必须有额外文件；只有一个 `SKILL.md` 的目录仍是合法 Skill package。
-- 不改变外部平台可能只消费 `SKILL.md` 的兼容输出；PromptHub 内部存储仍以目录 package 为准。
+- 不改变外部平台可能只消费 `SKILL.md` 的兼容输出；AgentsHub 内部存储仍以目录 package 为准。
 
 ## Risk
 

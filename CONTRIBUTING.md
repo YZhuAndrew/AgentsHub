@@ -1,4 +1,4 @@
-# Contributing to PromptHub
+# Contributing to AgentsHub
 
 GitHub 的贡献入口文件保留在仓库根目录，便于仓库访客和潜在贡献者快速找到协作说明。
 

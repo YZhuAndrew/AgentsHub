@@ -6,7 +6,7 @@ import type {
   AgentProviderMigrationResult,
   AgentProviderProfilePublic,
   CreateAgentProviderProfileRequest,
-} from "@prompthub/shared";
+} from "@agentshub/shared";
 
 import type { AgentSecretStore } from "./agent-secret-store";
 

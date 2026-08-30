@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import type { AgentSessionIndexDB } from "@prompthub/db";
+import type { AgentSessionIndexDB } from "@agentshub/db";
 
 import { WebAgentSessionsService } from "./agent-sessions.service";
 

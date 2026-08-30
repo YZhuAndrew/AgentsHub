@@ -1,11 +1,11 @@
 import fs from "fs/promises";
 
-import type { SkillDB } from "@prompthub/db";
+import type { SkillDB } from "@agentshub/db";
 import type {
   Skill,
   SkillLocalFileTreeEntry,
   SkillVersion,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 import type { CliContext } from "./types";
 import { normalizeExistingPath, walkRepoDir } from "./skill/paths";

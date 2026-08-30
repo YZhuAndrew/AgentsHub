@@ -8,6 +8,6 @@ The web runtime SHALL move toward a `data/ + config/ + backups/ + logs/` layout 
 
 #### Scenario
 
-- GIVEN the web runtime persists PromptHub data
+- GIVEN the web runtime persists AgentsHub data
 - WHEN the new layout is fully adopted
 - THEN prompts, settings, devices, media, and backups follow the newer structured layout

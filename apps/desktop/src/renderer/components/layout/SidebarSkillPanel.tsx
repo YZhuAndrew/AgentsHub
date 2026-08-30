@@ -9,7 +9,7 @@ import {
   PlusIcon,
   StoreIcon,
 } from "lucide-react";
-import type { Skill } from "@prompthub/shared/types";
+import type { Skill } from "@agentshub/shared/types";
 import { getRemoteStoreSkillCount } from "../../services/remote-store-entry";
 import { getPrimarySkillSourceBadge } from "../../services/skill-source-badges";
 import { SidebarNavigationItem } from "./SidebarNavigationItem";

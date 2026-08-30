@@ -2,7 +2,7 @@
 
 ## FR-MCP-MARKET-001: Main-Process Source Registration
 
-PromptHub MUST keep the security-relevant MCP market source allowlist in the main process.
+AgentsHub MUST keep the security-relevant MCP market source allowlist in the main process.
 
 ### Scenario: Explicit self-hosted source
 
@@ -20,19 +20,19 @@ PromptHub MUST keep the security-relevant MCP market source allowlist in the mai
 
 ## FR-MCP-MARKET-002: Upstream Template Reconciliation
 
-PromptHub MUST track the installed market template baseline for every MCP installed from PromptHub Official Store, a remote registry, or a custom store.
+AgentsHub MUST track the installed market template baseline for every MCP installed from AgentsHub Official Store, a remote registry, or a custom store.
 
 ### Scenario: Official or custom template changes
 
 - **GIVEN** an installed MCP has a stable market template identity and baseline fingerprint
 - **WHEN** the same template id is loaded with a different source-owned configuration or version
-- **THEN** PromptHub reports an update available when the local source-owned fields still match the baseline
+- **THEN** AgentsHub reports an update available when the local source-owned fields still match the baseline
 - **AND** reports local modification or conflict instead of silently overwriting divergent fields
 
 ### Scenario: Apply an MCP market update
 
 - **GIVEN** an upstream update is safely applicable or the user explicitly confirms a conflict
-- **WHEN** PromptHub applies the template update
+- **WHEN** AgentsHub applies the template update
 - **THEN** source-owned runtime/configuration fields and the baseline are refreshed
 - **AND** enabled state, favorite state, notes, tags, env/header secret values, record identity, target bindings, and target files are preserved
 - **AND** existing target digest reconciliation reports that affected distributed targets need re-sync

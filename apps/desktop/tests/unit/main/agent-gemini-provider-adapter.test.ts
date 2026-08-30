@@ -11,7 +11,7 @@ import type {
   AgentProviderAdapterContext,
   AgentProviderModelMapping,
   AgentProviderProfile,
-} from "@prompthub/shared";
+} from "@agentshub/shared";
 import { createAgentGeminiProviderAdapter } from "../../../src/main/services/agent-gemini-provider-adapter";
 
 const temporaryRoots: string[] = [];

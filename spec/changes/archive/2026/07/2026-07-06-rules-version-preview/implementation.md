@@ -11,9 +11,9 @@
 ## Verification
 
 - `pnpm lint`
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/components/rules-manager.test.tsx tests/unit/stores/rules.store.test.ts`
-- `pnpm --filter @prompthub/desktop build`
-- `pnpm --filter @prompthub/desktop test -- tests/unit/components/top-bar.test.tsx tests/unit/components/sidebar.test.tsx tests/unit/components/skill-store-remote.test.tsx tests/unit/services/skill-filter.test.ts --run`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/components/rules-manager.test.tsx tests/unit/stores/rules.store.test.ts`
+- `pnpm --filter @agentshub/desktop build`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/components/top-bar.test.tsx tests/unit/components/sidebar.test.tsx tests/unit/components/skill-store-remote.test.tsx tests/unit/services/skill-filter.test.ts --run`
   - 结果：通过（36/36），其中新增覆盖 Rules 顶部搜索输入、共享筛选、`Enter` 选中与 `Tab` 结果导航行为
 
 ## Follow-up Adjustments

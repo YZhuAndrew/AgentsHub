@@ -2,8 +2,8 @@
 
 ## Shipped
 
-- Added PromptHub-adapted rule entries for bug fixes, clarification, coding standards, and issue management.
-- Updated the rule index and document routing rules so new `spec-init` rule categories map to PromptHub's existing `spec/*` topology.
+- Added AgentsHub-adapted rule entries for bug fixes, clarification, coding standards, and issue management.
+- Updated the rule index and document routing rules so new `spec-init` rule categories map to AgentsHub's existing `spec/*` topology.
 - Documented folder naming and numbering rules for workflow stages, active change keys, archive date prefixes, and in-file traceability IDs.
 - Renamed the single non-conforming active change folder from `readme-screenshots-v0.5.6` to `readme-screenshots-v0-5-6`.
 - Archived 135 completed historical active changes to `spec/changes/archive/2026/07/2026-07-06-*/`.

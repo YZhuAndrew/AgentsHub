@@ -33,5 +33,5 @@ Implemented.
 - `pnpm --filter @prompthub/cli exec vitest run tests/run.test.ts`
 - `pnpm --filter @prompthub/cli exec vitest run tests/ai-config.test.ts`
 - `pnpm --filter @prompthub/cli exec tsc --noEmit`
-- `pnpm --filter @prompthub/core exec tsc --noEmit`
+- `pnpm --filter @agentshub/core exec tsc --noEmit`
 - `git diff --check -- packages/core/src/cli/run.ts packages/core/src/cli/ai-config-command.ts apps/cli/tests/run.test.ts apps/cli/tests/ai-config.test.ts spec/changes/archive/2026/07/2026-07-06-cli-cwd-ergonomics`

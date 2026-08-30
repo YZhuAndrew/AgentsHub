@@ -6,7 +6,7 @@ import os from "os";
 import path from "path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
-import { writeRuntimeLayoutState } from "@prompthub/core/runtime-paths";
+import { writeRuntimeLayoutState } from "@agentshub/core/runtime-paths";
 
 import {
   configureRuntimePaths,

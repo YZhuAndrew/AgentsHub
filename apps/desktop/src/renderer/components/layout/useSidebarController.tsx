@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import type { Folder } from "@prompthub/shared/types";
+import type { Folder } from "@agentshub/shared/types";
 import type { SidebarProps } from "./sidebar-controller-types";
 import { useSidebarPromptController } from "./useSidebarPromptController";
 import { useSidebarResizeController } from "./useSidebarResizeController";

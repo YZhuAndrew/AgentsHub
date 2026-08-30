@@ -2,12 +2,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { closeDatabase } from "@prompthub/db";
+import { closeDatabase } from "@agentshub/db";
 import { Hono } from "hono";
 import {
   AGENT_SERVICE_DOMAINS,
   DEFAULT_SETTINGS,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { issueSolvedCaptcha } from "../test-helpers/auth-captcha";
 import { createAgentRoutes } from "./agents";
 

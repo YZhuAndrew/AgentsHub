@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import type {
   AgentProviderProfilePublic,
   ManagedAgentSummary,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { AgentProviderProfileWorkbench } from "../../../src/renderer/components/agent/AgentProviderProfileWorkbench";
 import { AgentsSidebarPanel } from "../../../src/renderer/components/agent/AgentsSidebarPanel";
 import { AgentsWorkspace } from "../../../src/renderer/components/agent/AgentsWorkspace";

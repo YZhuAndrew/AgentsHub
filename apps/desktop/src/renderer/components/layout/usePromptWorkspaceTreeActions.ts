@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 import type { Dispatch, SetStateAction } from "react";
-import type { PromptSummary, UpdatePromptDTO } from "@prompthub/shared/types";
+import type { PromptSummary, UpdatePromptDTO } from "@agentshub/shared/types";
 import type { TFunction } from "i18next";
 import type { useToast } from "../ui/Toast";
 

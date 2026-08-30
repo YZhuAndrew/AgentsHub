@@ -2,7 +2,7 @@
 
 ## FR-PMU-001 Visible Native Picker
 
-When a user activates image or video upload from a Prompt editor, PromptHub MUST
+When a user activates image or video upload from a Prompt editor, AgentsHub MUST
 open the native file picker as a child of the invoking application window when
 that window can be resolved.
 
@@ -15,7 +15,7 @@ that window can be resolved.
 ### Scenario: Invoking window is unavailable
 
 - **WHEN** no owning `BrowserWindow` can be resolved
-- **THEN** PromptHub opens the same native picker without a parent
+- **THEN** AgentsHub opens the same native picker without a parent
 - **AND** preserves the existing result contract
 
 ## FR-PMU-002 Explicit Image Selection Failure

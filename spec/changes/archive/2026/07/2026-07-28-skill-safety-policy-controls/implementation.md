@@ -38,16 +38,16 @@ boundary.
 
 ## Verification Record
 
-- `pnpm --filter @prompthub/core exec vitest run tests/skill-package-operation.test.ts`
+- `pnpm --filter @agentshub/core exec vitest run tests/skill-package-operation.test.ts`
   passed: 19 tests.
 - Focused Desktop Skill Store, settings, source-update, package lifecycle, and
   validation regression run passed: 25 files / 278 tests.
 - Desktop locale regression and renderer i18n smoke passed: 2 files / 9 tests.
 - Pure policy resolver coverage passed at 100% statements, branches, functions,
   and lines.
-- `pnpm --filter @prompthub/shared typecheck`,
-  `pnpm --filter @prompthub/core typecheck`, and
-  `pnpm --filter @prompthub/desktop typecheck` passed.
+- `pnpm --filter @agentshub/shared typecheck`,
+  `pnpm --filter @agentshub/core typecheck`, and
+  `pnpm --filter @agentshub/desktop typecheck` passed.
 - All seven locale JSON files parsed successfully.
 - `pnpm spec:test` passed all spec-init governance, submission scaffold,
   inventory, and single-source checks after archive.

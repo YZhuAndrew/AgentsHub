@@ -9,7 +9,7 @@ platform signing, public asset, and container-isolation gates passed.
 ## Problem
 
 In the published Beta, installing a Skill can fail with
-`DATABASE_FINALIZE_FAILED` and the user-visible message that PromptHub cannot
+`DATABASE_FINALIZE_FAILED` and the user-visible message that AgentsHub cannot
 save the Skill operation. The product remains readable, but the primary Skill
 mutation workflow is unusable.
 

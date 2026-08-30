@@ -28,7 +28,7 @@ export interface AgentProviderPresetModelMapping {
 }
 
 export interface AgentProviderPresetCredential {
-  /** "managed": PromptHub secret store owns the key; "environment": env var. */
+  /** "managed": AgentsHub secret store owns the key; "environment": env var. */
   source: "managed" | "environment";
   /** Environment variable name; required when source is "environment". */
   envKey?: string;

@@ -4,8 +4,8 @@
 - [x] Add delta spec for Plugin as a first-class distribution surface.
 - [x] Add stable knowledge docs for Plugin behavior and Codex extension surface mapping.
 - [x] Sync Plugin references into the spec index and Agent platform asset reference.
-- [x] Define built-in OpenAI curated and PromptHub official marketplace source URLs.
-- [x] Add PromptHub official marketplace JSON entry point at `.agents/plugins/marketplace.json`.
+- [x] Define built-in OpenAI curated and AgentsHub official marketplace source URLs.
+- [x] Add AgentsHub official marketplace JSON entry point at `.agents/plugins/marketplace.json`.
 - [x] Define Agent bundle adapter matrix across Codex, Claude Code, Cursor, Gemini CLI, Kiro, GitHub Copilot / VS Code Agent Plugins, runtime-only OpenCode/Cline, Windsurf/Devin, Roo, Cherry Studio, and pending targets.
 - [x] Add detailed Plugin Agent Adapter reference with target package markers, install surfaces, adapter outputs, disabled targets, and evidence sources.
 - [x] Tighten Plugin semantic gate so single-skill packages and runtime hook modules are not treated as full Plugin bundles.
@@ -14,11 +14,11 @@
 - [x] Implement marketplace manifest parsing and semantic bundle classification in `packages/core` with no code execution.
 - [x] Implement install/delete metadata persistence for marketplace plugins.
 - [x] Add lazy Codex marketplace manifest preview with version, author, inventory, semantic classification, manifest URL, package path, policy metadata, and Codex deep link.
-- [x] Make the Plugin Store default to the PromptHub `prompthub-official` Official Store while keeping the Codex official `openai-curated` source and an all-sources filter.
-- [x] Download marketplace plugins into PromptHub's managed `data/plugins` workspace during desktop install using Git transport, with installed records pointing at managed/local package paths.
+- [x] Make the Plugin Store default to the AgentsHub `prompthub-official` Official Store while keeping the Codex official `openai-curated` source and an all-sources filter.
+- [x] Download marketplace plugins into AgentsHub's managed `data/plugins` workspace during desktop install using Git transport, with installed records pointing at managed/local package paths.
 - [x] Store Plugin marketplace preview cache in `data/plugins/market-cache.json`, with legacy reads from `config/plugin-market-cache.json`.
 - [x] Auto-migrate legacy Plugin library/cache files into `data/plugins` on first read when the data-path file is missing.
-- [x] Clean PromptHub-managed plugin package files on uninstall without deleting external child assets or user-owned paths.
+- [x] Clean AgentsHub-managed plugin package files on uninstall without deleting external child assets or user-owned paths.
 - [x] Add desktop IPC/preload API for plugin management.
 - [x] Build Plugin module UI: My Plugins, Plugin Store, Plugin Targets.
 - [x] Align Agent Plugin with Agent Skill's workbench pattern instead of a detached compatibility-card grid.
@@ -29,7 +29,7 @@
 - [x] Persist Plugin Store manifest preview metadata in a local cache so reopening the store shows official icons/descriptions without refetching every manifest.
 - [x] Start manifest icon/description prefetch for visible Plugin Store cards even while marketplace sources are still refreshing.
 - [x] Simplify Official Store card badges by removing redundant official trust chips from official-source cards and making inventory counts human-readable.
-- [x] Rename the store surface to `Plugins Store` / `Plugins 商店` while keeping concrete source provenance as `Codex Official Store` / `Codex 官方商店` for the external Codex source and `Official Store` / `官方商店` for PromptHub's built-in source.
+- [x] Rename the store surface to `Plugins Store` / `Plugins 商店` while keeping concrete source provenance as `Codex Official Store` / `Codex 官方商店` for the external Codex source and `Official Store` / `官方商店` for AgentsHub's built-in source.
 - [x] Keep Plugin Store cards focused on source, category, icon, and description while preserving full child inventory in detail.
 - [x] Remove Plugin Store card-level child inventory count chips; Skills, MCP, commands, hooks, Apps, and other child assets stay visible in detail.
 - [x] Expand directory-based Codex manifest `skills` fields through the GitHub repository tree so official plugins with multiple nested `SKILL.md` files do not display as one Skill.
@@ -53,7 +53,7 @@
 - [x] Add direct My Plugins Git/SSH/HTTPS source import with branch/package path metadata, local git/SSH-key transport for SSH, managed package copy, duplicate detection by URL/package/branch, and single-skill rejection.
 - [x] Make Agent-installed Plugin cards clickable into a read-only detail page, with localized Agent source, direct inventory counts, a read-only Files tab, import-to-My-Plugins, and open-folder actions.
 - [x] Make Agent Plugin My Plugins entries clickable into the same full installed Plugin detail page used by My Plugins.
-- [x] Localize Agent Plugin target support descriptions and disabled-target labels so unsupported targets clearly say they do not support PromptHub Plugin bundles.
+- [x] Localize Agent Plugin target support descriptions and disabled-target labels so unsupported targets clearly say they do not support AgentsHub Plugin bundles.
 - [x] Replace placeholder Plugin target selection with real Plugin package distribution through core/main IPC, supporting copy and symlink modes.
 - [x] Resolve enabled Agent Plugin targets to configured Agent plugin directories and record successful `distributedTargetIds`.
 - [x] Let Agent Plugin remove a distributed My Plugins package from the currently selected Agent target without deleting the My Plugins entry.
@@ -115,7 +115,7 @@
 - [x] Desktop main tests cover target-native installed Plugin inventory for Codex, Claude Code, Cursor, Gemini CLI, Kiro, and GitHub Copilot, including normal Claude state directories not being treated as Plugins.
 - [x] Add an exact GitHub #176 regression for markerless `~/.claude/get-shit-done` multi-capability bundles while rejecting single-capability false positives.
 - [x] Reject Agent Plugin markers and capability directories that resolve through symlinks outside the scanned package root.
-- [x] Core Plugin library tests cover importing a target-native Agent Plugin package into My Plugins by copying the package into PromptHub-managed storage.
+- [x] Core Plugin library tests cover importing a target-native Agent Plugin package into My Plugins by copying the package into AgentsHub-managed storage.
 - [x] Core Plugin library tests cover HTTPS and SSH Plugin source imports, duplicate handling across branches, branch metadata retention after library readback, and single-skill source rejection.
 - [x] Core Plugin library tests cover package copy distribution to resolved Agent Plugin paths, unsupported target rejection, and `distributedTargetIds` persistence.
 - [x] Canonical Plugin projection tests cover first-read migration while self-hosted sync identity is null, using the stable local storage-root identity instead.

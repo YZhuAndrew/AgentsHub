@@ -2,7 +2,7 @@ import type {
   PluginLibraryEntry,
   PluginTargetCompatibility,
   PluginTargetInstalledPlugin,
-} from "@prompthub/shared/types/plugin";
+} from "@agentshub/shared/types/plugin";
 import { buildAgentDetailPlugin } from "./agent-plugin-detail-adapter";
 import { PluginFullDetailPage } from "./PluginFullDetailPage";
 

@@ -1,12 +1,12 @@
 import type {
   McpEnvImportResult,
   McpServerConfig,
-} from "@prompthub/shared/types/mcp";
+} from "@agentshub/shared/types/mcp";
 import {
   inferMcpEnvRequirements,
   normalizeMcpServerDraft,
   parseMcpDotEnv,
-} from "@prompthub/shared/utils/mcp-config";
+} from "@agentshub/shared/utils/mcp-config";
 
 export function buildMcpEnvImportResult(
   server: McpServerConfig,

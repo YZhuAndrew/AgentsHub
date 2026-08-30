@@ -2,7 +2,7 @@
 
 ## Overview
 
-新增 `spec/knowledge/reference/ai-provider-apis.md`，作为 PromptHub 的稳定 API 资产文档。文档结构分为：
+新增 `spec/knowledge/reference/ai-provider-apis.md`，作为 AgentsHub 的稳定 API 资产文档。文档结构分为：
 
 - purpose / evidence rules
 - built-in provider matrix
@@ -10,7 +10,7 @@
 - common provider alias mapping
 - protocol mismatch watchlist
 - provider notes
-- PromptHub source-of-truth mapping
+- AgentsHub source-of-truth mapping
 - evidence links
 
 这样既能用于工程排障，也能约束后续 provider 扩展时的文档同步行为。

@@ -6,7 +6,7 @@ import * as fs from "fs/promises";
 import * as os from "os";
 import * as path from "path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { SkillPlatform } from "@prompthub/shared/constants/platforms";
+import type { SkillPlatform } from "@agentshub/shared/constants/platforms";
 import DatabaseAdapter from "../../../src/main/database/sqlite";
 import {
   getCherryStudioPlatformSkillMetadata,

@@ -4,7 +4,7 @@
 
 ### `FR-CR-001`: Legacy desktop wrapper migration
 
-PromptHub Desktop MUST identify the retired shell wrapper that launches the Electron binary with `--cli` without executing that wrapper, MUST report it as requiring migration rather than a working standalone CLI, and MUST remove only that exact wrapper after standalone installation succeeds.
+AgentsHub Desktop MUST identify the retired shell wrapper that launches the Electron binary with `--cli` without executing that wrapper, MUST report it as requiring migration rather than a working standalone CLI, and MUST remove only that exact wrapper after standalone installation succeeds.
 
 #### Scenario: Legacy wrapper shadows standalone command
 
@@ -22,7 +22,7 @@ PromptHub Desktop MUST identify the retired shell wrapper that launches the Elec
 
 ### `FR-CR-002`: Guarded ownerless lock recovery
 
-PromptHub CLI MUST expose an explicit database-lock diagnostic and recovery command while normal resource commands continue to preserve ownerless locks by default.
+AgentsHub CLI MUST expose an explicit database-lock diagnostic and recovery command while normal resource commands continue to preserve ownerless locks by default.
 
 #### Scenario: User explicitly recovers an ordinary ownerless lock
 

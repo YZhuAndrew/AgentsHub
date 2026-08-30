@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
 
-import { buildManagedAgents } from "@prompthub/core";
+import { buildManagedAgents } from "@agentshub/core";
 import {
   DEFAULT_SKILL_PLATFORM_ORDER,
   getAgentPlatformFamily,
   getPlatformById,
-} from "@prompthub/shared/constants/platforms";
-import { KNOWN_RULE_FILE_TEMPLATES } from "@prompthub/shared/constants/rules";
+} from "@agentshub/shared/constants/platforms";
+import { KNOWN_RULE_FILE_TEMPLATES } from "@agentshub/shared/constants/rules";
 
 describe("Pi platform support", () => {
   it("keeps Pi and Oh My Pi as independent built-in agents", () => {

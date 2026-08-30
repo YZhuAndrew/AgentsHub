@@ -34,14 +34,14 @@ Use public read endpoints:
 
 skills.sh is loaded from the public leaderboard HTML and then from each skill
 detail page. The store reads `totalSkills` from the skills.sh page payload when
-available and treats PromptHub's page size as the batch boundary. It loads one
+available and treats AgentsHub's page size as the batch boundary. It loads one
 batch of 24 detail pages at a time and exposes an offset cursor for continued
-browsing. When the user scrolls near the end of the list, PromptHub loads the
+browsing. When the user scrolls near the end of the list, AgentsHub loads the
 next batch and appends it to the visible catalog.
 
 Search is index-first for skills.sh. The loader parses lightweight entries from
 the page anchors and embedded Next payload (`source`, `skillId`, `name`) before
-fetching detail pages. When the user searches, PromptHub filters that lightweight
+fetching detail pages. When the user searches, AgentsHub filters that lightweight
 index first and fetches only the current batch of matching details. This keeps
 search usable without eagerly downloading thousands of `SKILL.md` files.
 
@@ -67,7 +67,7 @@ accounts for any content rendered above the catalog through `scrollMargin`.
 The threshold is intentionally above normal first-browse batches so skills.sh and
 ClawHub do not switch card widths/styles after a few scroll loads.
 
-Preconfigured external public stores do not use PromptHub's generic inferred
+Preconfigured external public stores do not use AgentsHub's generic inferred
 category chips unless that source actually follows the same taxonomy. skills.sh
 uses source-specific browse filters backed by its public pages instead: `All`,
 `Trending`, `Hot`, `Official`, `Audits`, and selected `/topic/<slug>` pages such
@@ -77,7 +77,7 @@ the same detail-fetch pipeline. ClawHub's list API does not provide a stable
 category taxonomy, so it still hides category chips.
 
 External stores that do not expose native category metadata must not receive a
-guessed PromptHub category from broad keyword matching. skills.sh and ClawHub
+guessed AgentsHub category from broad keyword matching. skills.sh and ClawHub
 entries use the neutral `general` value only to satisfy the current
 `RegistrySkill` contract, and the Store detail UI hides that category for these
 sources. This avoids misleading labels such as every API/web/code skill showing
@@ -147,7 +147,7 @@ materialization path and then `syncFromRepo()` so DB content, version snapshots,
 and local files are derived from the actual managed repo.
 
 The installed content hash remains based on resolved `SKILL.md` content, while
-`directory_fingerprint` records the full package tree. This lets PromptHub keep
+`directory_fingerprint` records the full package tree. This lets AgentsHub keep
 existing update checks for text changes and separately detect local package
 drift across scripts/assets.
 
@@ -157,7 +157,7 @@ exists, package extraction must rely on strict path boundaries and the existing
 managed repo ignore rules.
 
 For non-`All` skills.sh filters, the visible total is the parsed result count
-from that source page. PromptHub must not reuse any global `totalSkills` value
+from that source page. AgentsHub must not reuse any global `totalSkills` value
 embedded elsewhere in a topic page, because that produces false counts such as a
 Next.js topic showing thousands of skills while only a small topic page is being
 browsed.
@@ -209,7 +209,7 @@ show a header refresh badge.
 - Component test proving stale pre-cursor ClawHub caches are reloaded instead of
   showing a false end-of-results state.
 - Component test proving external public stores with unreliable category facets
-  do not show the generic PromptHub category chip row.
+  do not show the generic AgentsHub category chip row.
 - Component test proving skills.sh renders source-specific official filters and
   loads the selected official skills.sh browse page instead of using inferred
   local categories.

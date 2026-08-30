@@ -1,4 +1,4 @@
-# PromptHub 0.6.0-beta.1 Readiness Implementation
+# AgentsHub 0.6.0-beta.1 Readiness Implementation
 
 ## Status
 

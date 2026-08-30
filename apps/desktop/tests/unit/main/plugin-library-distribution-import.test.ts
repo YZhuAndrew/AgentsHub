@@ -16,13 +16,13 @@ import {
   getPluginLibraryFilePath,
   getPluginMarketCacheFilePath,
   resetRuntimePaths,
-} from "@prompthub/core";
+} from "@agentshub/core";
 import type {
   PluginLibraryEntry,
   PluginLibraryFile,
   PluginMarketEntry,
   PluginMarketSource,
-} from "@prompthub/shared/types/plugin";
+} from "@agentshub/shared/types/plugin";
 
 const marketplaceUrl =
   "https://raw.example.test/plugins/.agents/plugins/marketplace.json";

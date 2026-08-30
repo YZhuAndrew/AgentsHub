@@ -4,7 +4,7 @@ title: Quick Start
 
 # Quick Start
 
-Welcome to PromptHub! This guide will help you get started in under 2 minutes.
+Welcome to AgentsHub! This guide will help you get started in under 2 minutes.
 
 ## 1. Install & Launch
 
@@ -17,7 +17,7 @@ Download and install the app for your OS. You'll see a clean workspace on first 
 
 ![Gallery Mode](/imgs/2-gallery-view.png)
 
-PromptHub defaults to **Gallery Mode**, allowing you to find prompts at a glance with visual cards. You can also switch to list view in the top right for bulk actions.
+AgentsHub defaults to **Gallery Mode**, allowing you to find prompts at a glance with visual cards. You can also switch to list view in the top right for bulk actions.
 
 ## 3. Create First Prompt
 

@@ -9,7 +9,7 @@ import {
   Settings2Icon,
   SquareIcon,
 } from "lucide-react";
-import type { GenerationBatchManifest } from "@prompthub/shared/types";
+import type { GenerationBatchManifest } from "@agentshub/shared/types";
 import { useTranslation } from "react-i18next";
 
 export type GenerationGalleryFilter = "current" | "all" | "favorite" | "failed";

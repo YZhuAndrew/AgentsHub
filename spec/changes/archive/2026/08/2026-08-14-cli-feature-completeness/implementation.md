@@ -66,7 +66,7 @@ helpers/cli-harness.ts         ~84     isolated runtime and output harness
 
 ## Verification
 
-- `pnpm --filter @prompthub/core typecheck` passed
+- `pnpm --filter @agentshub/core typecheck` passed
 - `pnpm --filter @prompthub/cli typecheck` passed
 - `pnpm --filter @prompthub/cli exec vitest run tests/skill.test.ts tests/skill-project-install.test.ts` passed
 - `pnpm --filter @prompthub/cli test` passed

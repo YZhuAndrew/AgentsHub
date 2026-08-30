@@ -5,7 +5,7 @@ import {
   deriveLocalResourceDeviceId,
   listRecoveryArtifacts,
   readMcpLibraryRecoverySource,
-} from "@prompthub/core";
+} from "@agentshub/core";
 
 import { closeDatabase } from "../database";
 import { logStartupEvent, scrubPath } from "../startup-log";

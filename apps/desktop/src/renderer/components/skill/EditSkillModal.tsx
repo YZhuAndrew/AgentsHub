@@ -19,7 +19,7 @@ import {
   FolderOpenIcon,
 } from "lucide-react";
 import { useSkillStore } from "../../stores/skill.store";
-import type { Skill } from "@prompthub/shared/types";
+import type { Skill } from "@agentshub/shared/types";
 import { UnsavedChangesDialog } from "../ui/UnsavedChangesDialog";
 import { Spinner } from "../ui";
 import { SkillIconPicker } from "./SkillIconPicker";

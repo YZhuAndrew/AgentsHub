@@ -1,8 +1,8 @@
-# PromptHub Rules
+# AgentsHub Rules
 
 `spec/rules/` 对齐 `spec-init` 的 rules 边界，用来放项目默认工程规则。
 
-当前 PromptHub 的主要工程规则来源：
+当前 AgentsHub 的主要工程规则来源：
 
 - `AGENTS.md`
 - `spec/knowledge/behavior/`
@@ -43,8 +43,8 @@ Phase and lifecycle rules:
 
 ## 与 `spec-init` 规则模板的关系
 
-PromptHub 使用 `spec-init` 的规则分类，但不逐字复制通用模板：
+AgentsHub 使用 `spec-init` 的规则分类，但不逐字复制通用模板：
 
-- 通用模板中的 `docs/*` 路由在 PromptHub 内改写为 `spec/*`。
-- PromptHub 保留现有 active change 结构：`proposal.md`、`specs/<domain>/spec.md`、`design.md`、`tasks.md`、`implementation.md`。
-- 已经更严格的规则，例如测试、架构质量、提交追踪，继续以 PromptHub 现有文件为准。
+- 通用模板中的 `docs/*` 路由在 AgentsHub 内改写为 `spec/*`。
+- AgentsHub 保留现有 active change 结构：`proposal.md`、`specs/<domain>/spec.md`、`design.md`、`tasks.md`、`implementation.md`。
+- 已经更严格的规则，例如测试、架构质量、提交追踪，继续以 AgentsHub 现有文件为准。

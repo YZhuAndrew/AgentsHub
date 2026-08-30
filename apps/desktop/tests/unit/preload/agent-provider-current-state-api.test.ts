@@ -18,7 +18,7 @@ describe("agent provider current-state preload API", () => {
   it("routes the platform id through the fixed IPC channel", async () => {
     const [{ agentApi }, { IPC_CHANNELS }] = await Promise.all([
       import("../../../src/preload/api/agent"),
-      import("@prompthub/shared/constants/ipc-channels"),
+      import("@agentshub/shared/constants/ipc-channels"),
     ]);
 
     await agentApi.getProviderCurrentState("claude");

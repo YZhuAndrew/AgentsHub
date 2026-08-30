@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
 import type { TFunction } from "i18next";
-import type { SkillStoreSource } from "@prompthub/shared/types";
+import type { SkillStoreSource } from "@agentshub/shared/types";
 import {
   isLikelyLocalSource,
   normalizeGitStoreSourceInput,
 } from "../../services/skill-store-source";
-import { isGitHubHost, parseGitRepo } from "@prompthub/shared/utils/git-repo";
+import { isGitHubHost, parseGitRepo } from "@agentshub/shared/utils/git-repo";
 
 interface SkillStoreSourceFormProps {
   branch: string;

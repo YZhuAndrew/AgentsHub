@@ -6,10 +6,10 @@
   (4 folders, 8 prompts spread across them with realistic tags / favorites /
   pin / version counts, 3 skills with sidecar files).
 - Added a new script at `apps/desktop/scripts/capture-screenshots.mts` that
-  boots PromptHub via Playwright Electron, applies the seed, fixes language to
+  boots AgentsHub via Playwright Electron, applies the seed, fixes language to
   English and theme to dark, then walks each surface and writes a 1440×900
   PNG into `docs/imgs/`.
-- Wired `pnpm --filter @prompthub/desktop screenshots` into the desktop
+- Wired `pnpm --filter @agentshub/desktop screenshots` into the desktop
   package.json.
 - Captured fresh PNGs for:
   - `1-index.png` (two-column home, freshly populated)
@@ -43,11 +43,11 @@
 
 ## Verification
 
-- `pnpm --filter @prompthub/desktop screenshots` exits 0 from a clean
+- `pnpm --filter @agentshub/desktop screenshots` exits 0 from a clean
   `out/main` build with all 9 generated entries (only the 7 we kept are
   unique; 12/16 are duplicates of 11/15 and were intentionally removed).
 - All resulting PNGs are 1440×900 RGB, between ~60 KB and ~190 KB.
-- `pnpm --filter @prompthub/desktop lint` continues to pass.
+- `pnpm --filter @agentshub/desktop lint` continues to pass.
 
 ## Known caveats
 

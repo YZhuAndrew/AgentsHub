@@ -20,7 +20,7 @@ import type {
   PluginUndistributeResult,
   PluginVersion,
   PluginVersionRollbackResult,
-} from "@prompthub/shared/types/plugin";
+} from "@agentshub/shared/types/plugin";
 import {
   addCustomStoreSource as addCustomStoreSourceToList,
   removeCustomStoreSource as removeCustomStoreSourceFromList,

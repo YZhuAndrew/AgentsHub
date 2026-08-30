@@ -7,7 +7,7 @@ import type {
   AgentProviderNativeConfigSummary,
   AgentProviderProfilePublic,
   AgentProviderSnapshot,
-} from "@prompthub/shared";
+} from "@agentshub/shared";
 
 export interface AgentProviderTrayProfile {
   id: string;

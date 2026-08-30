@@ -34,7 +34,7 @@ represent confirmed sources such as Claude's `.claude/rules`.
 
 - Agent behavior can change by version. Unsupported or unverified rows remain
   documented but disabled.
-- PromptHub-managed copies remain canonical; external paths are source/target
+- AgentsHub-managed copies remain canonical; external paths are source/target
   projections with explicit status.
 - Disabling a matrix row stops future scans but does not delete managed Rules or
   external files.

@@ -2,7 +2,7 @@ import userEvent from "@testing-library/user-event";
 import { act, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-import type { RuleVersionSnapshot } from "@prompthub/shared/types";
+import type { RuleVersionSnapshot } from "@agentshub/shared/types";
 import { RuleHistoryDialog } from "../../../src/renderer/components/rules/RuleHistoryDialog";
 import { renderWithI18n } from "../../helpers/i18n";
 

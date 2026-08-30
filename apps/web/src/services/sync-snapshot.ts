@@ -17,13 +17,13 @@ import type {
   AgentAssetStoreSourcesSnapshot,
   SyncOperationSummary,
   SyncSnapshot,
-} from "@prompthub/shared";
+} from "@agentshub/shared";
 import {
   DEFAULT_SETTINGS,
   isRuleFileId,
   isRulePlatformId,
-} from "@prompthub/shared";
-import { normalizeSnapshotSkills } from "@prompthub/shared/utils/skill-safety-report";
+} from "@agentshub/shared";
+import { normalizeSnapshotSkills } from "@agentshub/shared/utils/skill-safety-report";
 import { importedSettingsSchema } from "./settings-validation.js";
 import { isHttpUrl, isSafeSkillIconUrl } from "./skill-url-validation.js";
 
@@ -425,7 +425,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-function unwrapPromptHubEnvelope(rawPayload: unknown): unknown {
+function unwrapAgentsHubEnvelope(rawPayload: unknown): unknown {
   const envelope = promptHubEnvelopeSchema.safeParse(rawPayload);
   if (envelope.success) {
     return envelope.data.payload;
@@ -714,7 +714,7 @@ function validateFolderHierarchy(folders: Folder[]): void {
 function normalizeImportedSnapshot(
   rawPayload: unknown,
 ): z.infer<typeof syncSnapshotSchema> {
-  const unwrapped = unwrapPromptHubEnvelope(rawPayload);
+  const unwrapped = unwrapAgentsHubEnvelope(rawPayload);
   if (!isRecord(unwrapped)) {
     throw new Error("Sync snapshot is invalid: expected an object");
   }

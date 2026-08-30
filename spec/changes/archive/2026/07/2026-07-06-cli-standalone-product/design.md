@@ -26,8 +26,8 @@ packages/
 
 其中：
 
-- `runtime-paths.ts` 负责 PromptHub 工作区目录协议。
-- `database.ts` 负责基于 runtime paths 初始化 `@prompthub/db`。
+- `runtime-paths.ts` 负责 AgentsHub 工作区目录协议。
+- `database.ts` 负责基于 runtime paths 初始化 `@agentshub/db`。
 - `cli/run.ts` 承载当前 CLI 命令实现。
 
 在 standalone CLI 继续扩能力时，优先补齐与 Prompt 基础资产管理直接相关、且底层 DB 已经支持的命令，而不是重复实现 desktop 独有工作流。

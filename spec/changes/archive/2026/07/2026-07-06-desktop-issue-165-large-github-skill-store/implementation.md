@@ -13,6 +13,6 @@ Implemented.
 
 ## Verification
 
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/main/skill-installer-remote.test.ts` passed: 29 tests passed.
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/services/github-skill-store.test.ts` passed: 4 tests passed.
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/main/skill-installer-remote.test.ts` passed: 29 tests passed.
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/services/github-skill-store.test.ts` passed: 4 tests passed.
 - `git diff --check -- apps/desktop/src/main/services/skill-installer-remote.ts apps/desktop/tests/unit/main/skill-installer-remote.test.ts spec/changes/archive/2026/07/2026-07-06-desktop-issue-165-large-github-skill-store` passed.

@@ -6,13 +6,13 @@
 
 本轮又确认了两组尚未收口的问题：
 
-- 删除 skill 当前只删数据库记录，不删 PromptHub managed repo 容器，导致用户看到 repo 目录残留 `SKILL.md` / sidecar。
+- 删除 skill 当前只删数据库记录，不删 AgentsHub managed repo 容器，导致用户看到 repo 目录残留 `SKILL.md` / sidecar。
 - 自建 Git / Gitea source refresh 后，存在远端 identity 漂移风险，表现为 `Imported` 消失、看起来像重新出现了新条目或新 source。
 
 其中本轮已先收口第一组问题，并同步了新的目录命名决策：
 
-- `My Skills` 删除 skill 时，现在会在删除 DB 记录前清理 PromptHub managed 容器。
-- 清理范围仅限 PromptHub `data` 目录中的 managed 容器，不会删除用户原始外部目录。
+- `My Skills` 删除 skill 时，现在会在删除 DB 记录前清理 AgentsHub managed 容器。
+- 清理范围仅限 AgentsHub `data` 目录中的 managed 容器，不会删除用户原始外部目录。
 - 新创建/新导入的 managed 容器目录改为可读格式：`<skill-name>--<short-id>`。
 - 旧的纯 `skill.id` 容器目录继续作为 legacy 路径兼容读取。
 
@@ -21,7 +21,7 @@
 - 当前远端列表会在加载阶段对同名 skill 直接折叠，问题发生在 source 进入 UI 之前。
 - 当前安装态判断存在 name-based fallback，会把“另一个来源的同名 skill”错误地标成已安装。
 - 当前数据库 `skills` 表对 `LOWER(name)` 存在唯一索引，因此即使 UI 不折叠，也无法并行安装同名实例。
-- 在实际启动迁移中，`drop_skill_name_unique_v2` 还暴露出一个底层适配问题：`node-sqlite3-wasm` 的 `prepare()` statement 必须手动 `finalize()`，而现有 `@prompthub/db` 适配层没有对单次查询/执行自动释放，导致前序 migration statement 把后续 `DROP INDEX idx_skills_name_lower` 锁住，报 `SQLite3Error: database table is locked`。
+- 在实际启动迁移中，`drop_skill_name_unique_v2` 还暴露出一个底层适配问题：`node-sqlite3-wasm` 的 `prepare()` statement 必须手动 `finalize()`，而现有 `@agentshub/db` 适配层没有对单次查询/执行自动释放，导致前序 migration statement 把后续 `DROP INDEX idx_skills_name_lower` 锁住，报 `SQLite3Error: database table is locked`。
 - 当前删除调用链是 `deleteSkill -> ipc skill:delete -> uninstallSkillMdForSkill -> db.delete(id)`，不会调用 repo 清理逻辑；因此删除后 repo 残留是当前实现行为，不是偶发脏数据。
 - 当前商店 installed 判定已切到 `source_id`，因此 refresh 后“已导入消失”基本可以收敛为 `source_id` 生成链不稳定，而不是 name-based 旧逻辑回归。
 - 用户已明确要求容器目录名不能退化成纯 UID；因此本轮把 managed 容器命名收敛为“skill 名称前缀 + 稳定短后缀”，例如 `writer--7dc211f6`。
@@ -33,7 +33,7 @@
 
 本轮先把 skill 来源从“商店源”扩展为完整生命周期 taxonomy。当前代码里至少有以下入口和出口需要分别建模：
 
-- PromptHub-authored：手工创建、AI 生成后创建。
+- AgentsHub-authored：手工创建、AI 生成后创建。
 - Built-in registry：packaged `BUILTIN_SKILL_REGISTRY`。
 - Built-in remote stores：Claude Code git source、OpenAI Codex git source、Community / `skills.sh`。
 - Custom stores：`marketplace-json`、remote `git-repo`、`local-dir`。
@@ -41,7 +41,7 @@
 - Direct Git import：Create modal 里粘贴 Git URL 扫描后直接安装，不一定持久化为 store source。
 - Local scan import：默认平台目录或用户指定目录扫描导入。
 - Project scan import：project root / deploy target 扫描，project 同时可能是来源和分发目标。
-- File import / restore：JSON import、PromptHub backup / export restore。
+- File import / restore：JSON import、AgentsHub backup / export restore。
 - Internal managed mutation：managed repo 文件编辑、repo sync、store update、version restore、metadata/safety update。
 - Outputs/projections：project copy/symlink、platform activation、exports。
 
@@ -268,13 +268,13 @@
   - 新增 preferred managed container path 逻辑：新写入优先使用 `<skill-name>--<short-id>`。
   - 保留 legacy `skill.id/repo` 路径 helper 供旧数据兼容读取。
   - 新增 `getManagedContainerPathForSkill(...)`，用于在 preferred / legacy / 当前 managed 路径之间解析真实容器。
-  - 新增 `deleteManagedVariantContainer(...)`，统一删除整個 PromptHub managed 容器。
+  - 新增 `deleteManagedVariantContainer(...)`，统一删除整個 AgentsHub managed 容器。
 - `apps/desktop/src/main/ipc/skill/shared.ts`
   - managed repo 自举与解析改为优先使用 preferred path，但保持 legacy fallback。
 - `apps/desktop/src/main/ipc/skill/local-repo-handlers.ts`
   - repo path 回写改为 preferred managed path。
 - `apps/desktop/src/main/ipc/skill/crud-handlers.ts`
-  - `skill:delete` 现在会在删除 DB 记录前解析并删除 PromptHub managed 容器。
+  - `skill:delete` 现在会在删除 DB 记录前解析并删除 AgentsHub managed 容器。
   - 删除前仍会先做平台卸载；容器删除只对 managed 路径生效，不会触碰外部原始目录。
 - `apps/desktop/src/main/services/skill-installer.ts`
   - 自建 Git / Gitea 的 `scanRemoteGithub(...)` 现在优先使用 `filePath` 推导 repo-relative canonical path，而不是依赖临时 clone 目录下的绝对 `localPath`。
@@ -285,7 +285,7 @@
     - 验证 repo 与 sidecar 文件落在可读容器目录下
     - 验证 legacy managed repo 路径可继续复用
   - `apps/desktop/tests/unit/main/skill-crud-ipc.test.ts`
-    - 验证删除 skill 时会清理 PromptHub managed 容器
+    - 验证删除 skill 时会清理 AgentsHub managed 容器
     - 验证不会误删外部原始目录
   - `apps/desktop/tests/unit/main/skill-installer.test.ts`
     - 新增自建 Git nested directory 场景，验证 refresh 后 `source_directory` / `canonical_skill_path` 使用 repo-relative 口径
@@ -314,7 +314,7 @@
   - `RegistrySkill` / `Skill` 新增并持久化 `source_id`
   - `source_id` 成为同名实例并存的主判定键
   - `SkillStore` / `SkillStoreDetail` / `TopBar` / store update path 不再按 `slug/name` 判安装或选中
-- 已把 PromptHub managed repo 路径从按 `skill.name` 切换为实例唯一目录保存，避免同名 skill 覆盖本地仓库目录。
+- 已把 AgentsHub managed repo 路径从按 `skill.name` 切换为实例唯一目录保存，避免同名 skill 覆盖本地仓库目录。
 - 已把平台安装/卸载/安装状态从按 `skill.name` 切换为按 `skill.id` 调度，并补上基础兼容层。
 - 当前代码中一度引入“平台唯一目录名”以避免同名覆盖，但经过结构评审后，已将长期方向收敛为：
   - 进入 My Skills 的所有 skill 都进入统一 variant 容器
@@ -333,7 +333,7 @@
 - 已把平台侧从“唯一目录并存”收敛为“逻辑名单激活”：
   - 平台技能目录恢复为 `~/.xxx/skills/<logical-name>/`
   - 当前激活的 variant 通过平台激活映射文件记录
-  - 同逻辑名 skill 在 PromptHub 库内可并存，但平台侧一次只激活一个
+  - 同逻辑名 skill 在 AgentsHub 库内可并存，但平台侧一次只激活一个
 - 已将上述长期方向同步到当前 change 的 `proposal.md` / `design.md` / `specs/desktop/spec.md`，作为后续代码继续收敛的约束。
 - 已修复 `SkillStore` 中 custom source 列表区被隐藏的 UI bug：此前 header 会显示数量，但 `showCatalog` 为 `false` 导致实际卡片列表不渲染。
 - 已补充并通过当前回归测试：
@@ -498,7 +498,7 @@
     - `git-repo` 即使 URL 是本地文件路径，也表示用户显式选择了 git source 语义；
       `source_id` 必须包含配置的 `branch`、`directory` 与相对 repo root 的
       `canonical_skill_path`。
-    - PromptHub 不隐式探测当前 checkout / detached HEAD / dirty working tree 来改变
+    - AgentsHub 不隐式探测当前 checkout / detached HEAD / dirty working tree 来改变
       `source_id`，避免用户切分支后已安装身份漂移；dirty 内容差异继续由
       `directory_fingerprint`、本地文件读取和更新检测处理。
   - 修复：
@@ -533,17 +533,17 @@
 - 两个同名实例安装后，本地库与详情页都能区分来源。
 - 仅当 source identity 与内容都一致时，系统才允许折叠或强提示重复。
 - 从自建 Git / Gitea source 导入的 skill，在手动 refresh source 后仍保持相同 `source_id`，且 `Imported` badge 不消失。
-- 从 `My Skills` 删除一个由 PromptHub 托管的 skill 后，对应 managed repo 容器不再残留孤儿 `SKILL.md`。
+- 从 `My Skills` 删除一个由 AgentsHub 托管的 skill 后，对应 managed repo 容器不再残留孤儿 `SKILL.md`。
 
 ## Verified So Far
 
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/main/skill-installer-platform.test.ts tests/unit/stores/skill.store.test.ts tests/unit/components/skill-store-remote.test.tsx`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/main/skill-installer.test.ts --testNamePattern="SkillInstaller.installFromGithub"`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/main/skill-installer-repo.test.ts tests/unit/main/skill-installer-platform.test.ts tests/unit/stores/skill.store.test.ts tests/unit/components/skill-store-remote.test.tsx`
-- `pnpm --filter @prompthub/desktop lint`
-- `pnpm --filter @prompthub/desktop typecheck`
-- `pnpm --filter @prompthub/desktop test:e2e -- tests/e2e/local-store-source.spec.ts`
-- `pnpm --filter @prompthub/desktop test:e2e -- tests/e2e/skill-create-structure.spec.ts`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/main/skill-installer-platform.test.ts tests/unit/stores/skill.store.test.ts tests/unit/components/skill-store-remote.test.tsx`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/main/skill-installer.test.ts --testNamePattern="SkillInstaller.installFromGithub"`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/main/skill-installer-repo.test.ts tests/unit/main/skill-installer-platform.test.ts tests/unit/stores/skill.store.test.ts tests/unit/components/skill-store-remote.test.tsx`
+- `pnpm --filter @agentshub/desktop lint`
+- `pnpm --filter @agentshub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop test:e2e -- tests/e2e/local-store-source.spec.ts`
+- `pnpm --filter @agentshub/desktop test:e2e -- tests/e2e/skill-create-structure.spec.ts`
 - `pnpm exec playwright test tests/e2e/local-store-source.spec.ts tests/e2e/skill-create-structure.spec.ts`
 - `pnpm exec vitest run tests/unit/services/skill-identity.test.ts tests/unit/services/github-skill-store.test.ts tests/unit/main/skill-db.test.ts tests/unit/main/skill-db-source-id.test.ts`
 - `pnpm exec vitest run tests/unit/stores/skill.store.test.ts tests/unit/components/skill-store-remote.test.tsx tests/unit/main/skill-installer-platform.test.ts tests/unit/main/skill-installer-repo.test.ts tests/unit/main/skill-installer.test.ts tests/unit/main/database-migration-locks.test.ts tests/unit/services/skill-identity.test.ts tests/unit/services/github-skill-store.test.ts tests/unit/main/skill-db.test.ts tests/unit/main/skill-db-source-id.test.ts`
@@ -551,35 +551,35 @@
 - `pnpm exec vitest run tests/unit/stores/skill.store.test.ts`
 - `pnpm exec vitest run tests/unit/components/skill-view-tags.test.tsx tests/unit/components/skill-store-remote.test.tsx`
 - `pnpm exec vitest run tests/unit/main/skill-db.test.ts tests/unit/main/skill-db-source-id.test.ts tests/unit/main/skill-installer.test.ts`
-- `pnpm --filter @prompthub/desktop test:e2e -- tests/e2e/local-store-same-name-variants.spec.ts`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-projects-view.test.tsx tests/unit/components/skill-i18n-smoke.test.tsx tests/unit/main/skill-installer-platform.test.ts tests/unit/main/skill-installer.test.ts tests/unit/main/skill-installer-repo.test.ts tests/unit/main/skill-crud-ipc.test.ts tests/unit/components/skill-store-remote.test.tsx`
-- `pnpm --filter @prompthub/desktop test:e2e -- tests/e2e/skill-create-structure.spec.ts tests/e2e/local-store-source.spec.ts tests/e2e/local-store-same-name-variants.spec.ts`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/main/skill-installer.test.ts --testNamePattern="importFromJson preserves source_id alongside source metadata"`
-- `pnpm --filter @prompthub/desktop test:e2e -- tests/e2e/backup-restore.spec.ts`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/services/skills-sh-store.test.ts tests/unit/components/create-skill-modal.test.tsx`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-store-remote.test.tsx`
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/components/skill-view-tags.test.tsx tests/unit/components/skill-store-card.test.tsx tests/unit/components/skill-store-remote.test.tsx tests/unit/components/create-skill-modal.test.tsx`
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/components/skill-view-tags.test.tsx tests/unit/components/skill-detail-utils.test.ts`
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/components/skill-preview-pane.test.tsx tests/unit/components/skill-view-tags.test.tsx tests/unit/components/skill-detail-utils.test.ts`
-- `pnpm --filter @prompthub/desktop exec eslint src/renderer/services/skill-source-badges.ts src/renderer/components/skill/SkillGalleryCard.tsx src/renderer/components/skill/SkillListView.tsx src/renderer/components/skill/SkillStore.tsx src/renderer/components/skill/SkillStoreCard.tsx src/renderer/components/skill/SkillStoreDetail.tsx src/renderer/components/skill/SkillScanPreview.tsx src/renderer/components/skill/CreateSkillModal.tsx tests/unit/components/skill-view-tags.test.tsx tests/unit/components/skill-store-card.test.tsx tests/unit/components/skill-store-remote.test.tsx tests/unit/components/create-skill-modal.test.tsx`
-- `pnpm --filter @prompthub/desktop exec eslint src/renderer/services/skill-source-channel.ts src/renderer/services/skill-source-badges.ts src/renderer/components/skill/detail-utils.ts tests/unit/components/skill-view-tags.test.tsx tests/unit/components/skill-detail-utils.test.ts`
-- `pnpm --filter @prompthub/desktop exec eslint src/renderer/components/skill/SkillPreviewPane.tsx tests/unit/components/skill-preview-pane.test.tsx src/renderer/services/skill-source-channel.ts src/renderer/services/skill-source-badges.ts src/renderer/components/skill/detail-utils.ts tests/unit/components/skill-view-tags.test.tsx tests/unit/components/skill-detail-utils.test.ts`
-- `pnpm --filter @prompthub/desktop lint`
-- `pnpm --filter @prompthub/desktop typecheck`
-- `pnpm --filter @prompthub/desktop test -- --run tests/integration/components/skill-ui.integration.test.tsx tests/unit/components/skill-view-tags.test.tsx tests/unit/components/skill-preview-pane.test.tsx`
-- `pnpm --filter @prompthub/desktop exec eslint src/renderer/components/skill/SkillManager.tsx src/renderer/components/skill/SkillGalleryCard.tsx src/renderer/components/skill/SkillListView.tsx src/renderer/components/layout/Sidebar.tsx src/renderer/components/skill/SkillStoreDetail.tsx tests/integration/components/skill-ui.integration.test.tsx`
-- `pnpm --filter @prompthub/desktop typecheck`
-- `pnpm --filter @prompthub/desktop test -- --run tests/integration/components/skill-ui.integration.test.tsx tests/unit/components/skill-view-tags.test.tsx`
-- `pnpm --filter @prompthub/desktop exec eslint src/renderer/components/skill/SkillListView.tsx tests/unit/components/skill-view-tags.test.tsx tests/integration/components/skill-ui.integration.test.tsx`
-- `pnpm --filter @prompthub/desktop typecheck`
-- `pnpm --filter @prompthub/desktop test -- --run tests/integration/components/skill-ui.integration.test.tsx tests/unit/components/skill-i18n-smoke.test.tsx tests/unit/components/skill-view-tags.test.tsx`
-- `pnpm --filter @prompthub/desktop exec eslint tests/integration/components/skill-ui.integration.test.tsx tests/unit/components/skill-i18n-smoke.test.tsx`
-- `pnpm --filter @prompthub/desktop typecheck`
-- `pnpm --filter @prompthub/desktop test -- --run tests/integration/components/skill-ui.integration.test.tsx tests/unit/components/skill-i18n-smoke.test.tsx tests/unit/stores/settings-desktop-workspace.test.ts`
-- `pnpm --filter @prompthub/desktop exec eslint src/renderer/stores/settings.store.ts src/renderer/components/skill/SkillManager.tsx tests/integration/components/skill-ui.integration.test.tsx tests/unit/components/skill-i18n-smoke.test.tsx tests/unit/stores/settings-desktop-workspace.test.ts`
-- `pnpm --filter @prompthub/desktop typecheck`
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/components/skill-view-tags.test.tsx tests/unit/components/skill-store-card.test.tsx tests/unit/components/skill-store-remote.test.tsx tests/unit/components/skill-preview-pane.test.tsx`
-- `pnpm --filter @prompthub/desktop exec eslint src/renderer/services/skill-source-badges.ts src/renderer/services/skill-variant-badges.ts src/renderer/components/skill/SkillStoreCard.tsx tests/unit/components/skill-view-tags.test.tsx tests/unit/components/skill-store-card.test.tsx tests/unit/components/skill-store-remote.test.tsx`
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop test:e2e -- tests/e2e/local-store-same-name-variants.spec.ts`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-projects-view.test.tsx tests/unit/components/skill-i18n-smoke.test.tsx tests/unit/main/skill-installer-platform.test.ts tests/unit/main/skill-installer.test.ts tests/unit/main/skill-installer-repo.test.ts tests/unit/main/skill-crud-ipc.test.ts tests/unit/components/skill-store-remote.test.tsx`
+- `pnpm --filter @agentshub/desktop test:e2e -- tests/e2e/skill-create-structure.spec.ts tests/e2e/local-store-source.spec.ts tests/e2e/local-store-same-name-variants.spec.ts`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/main/skill-installer.test.ts --testNamePattern="importFromJson preserves source_id alongside source metadata"`
+- `pnpm --filter @agentshub/desktop test:e2e -- tests/e2e/backup-restore.spec.ts`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/services/skills-sh-store.test.ts tests/unit/components/create-skill-modal.test.tsx`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-store-remote.test.tsx`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/components/skill-view-tags.test.tsx tests/unit/components/skill-store-card.test.tsx tests/unit/components/skill-store-remote.test.tsx tests/unit/components/create-skill-modal.test.tsx`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/components/skill-view-tags.test.tsx tests/unit/components/skill-detail-utils.test.ts`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/components/skill-preview-pane.test.tsx tests/unit/components/skill-view-tags.test.tsx tests/unit/components/skill-detail-utils.test.ts`
+- `pnpm --filter @agentshub/desktop exec eslint src/renderer/services/skill-source-badges.ts src/renderer/components/skill/SkillGalleryCard.tsx src/renderer/components/skill/SkillListView.tsx src/renderer/components/skill/SkillStore.tsx src/renderer/components/skill/SkillStoreCard.tsx src/renderer/components/skill/SkillStoreDetail.tsx src/renderer/components/skill/SkillScanPreview.tsx src/renderer/components/skill/CreateSkillModal.tsx tests/unit/components/skill-view-tags.test.tsx tests/unit/components/skill-store-card.test.tsx tests/unit/components/skill-store-remote.test.tsx tests/unit/components/create-skill-modal.test.tsx`
+- `pnpm --filter @agentshub/desktop exec eslint src/renderer/services/skill-source-channel.ts src/renderer/services/skill-source-badges.ts src/renderer/components/skill/detail-utils.ts tests/unit/components/skill-view-tags.test.tsx tests/unit/components/skill-detail-utils.test.ts`
+- `pnpm --filter @agentshub/desktop exec eslint src/renderer/components/skill/SkillPreviewPane.tsx tests/unit/components/skill-preview-pane.test.tsx src/renderer/services/skill-source-channel.ts src/renderer/services/skill-source-badges.ts src/renderer/components/skill/detail-utils.ts tests/unit/components/skill-view-tags.test.tsx tests/unit/components/skill-detail-utils.test.ts`
+- `pnpm --filter @agentshub/desktop lint`
+- `pnpm --filter @agentshub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop test -- --run tests/integration/components/skill-ui.integration.test.tsx tests/unit/components/skill-view-tags.test.tsx tests/unit/components/skill-preview-pane.test.tsx`
+- `pnpm --filter @agentshub/desktop exec eslint src/renderer/components/skill/SkillManager.tsx src/renderer/components/skill/SkillGalleryCard.tsx src/renderer/components/skill/SkillListView.tsx src/renderer/components/layout/Sidebar.tsx src/renderer/components/skill/SkillStoreDetail.tsx tests/integration/components/skill-ui.integration.test.tsx`
+- `pnpm --filter @agentshub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop test -- --run tests/integration/components/skill-ui.integration.test.tsx tests/unit/components/skill-view-tags.test.tsx`
+- `pnpm --filter @agentshub/desktop exec eslint src/renderer/components/skill/SkillListView.tsx tests/unit/components/skill-view-tags.test.tsx tests/integration/components/skill-ui.integration.test.tsx`
+- `pnpm --filter @agentshub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop test -- --run tests/integration/components/skill-ui.integration.test.tsx tests/unit/components/skill-i18n-smoke.test.tsx tests/unit/components/skill-view-tags.test.tsx`
+- `pnpm --filter @agentshub/desktop exec eslint tests/integration/components/skill-ui.integration.test.tsx tests/unit/components/skill-i18n-smoke.test.tsx`
+- `pnpm --filter @agentshub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop test -- --run tests/integration/components/skill-ui.integration.test.tsx tests/unit/components/skill-i18n-smoke.test.tsx tests/unit/stores/settings-desktop-workspace.test.ts`
+- `pnpm --filter @agentshub/desktop exec eslint src/renderer/stores/settings.store.ts src/renderer/components/skill/SkillManager.tsx tests/integration/components/skill-ui.integration.test.tsx tests/unit/components/skill-i18n-smoke.test.tsx tests/unit/stores/settings-desktop-workspace.test.ts`
+- `pnpm --filter @agentshub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/components/skill-view-tags.test.tsx tests/unit/components/skill-store-card.test.tsx tests/unit/components/skill-store-remote.test.tsx tests/unit/components/skill-preview-pane.test.tsx`
+- `pnpm --filter @agentshub/desktop exec eslint src/renderer/services/skill-source-badges.ts src/renderer/services/skill-variant-badges.ts src/renderer/components/skill/SkillStoreCard.tsx tests/unit/components/skill-view-tags.test.tsx tests/unit/components/skill-store-card.test.tsx tests/unit/components/skill-store-remote.test.tsx`
+- `pnpm --filter @agentshub/desktop typecheck`
 
 以上验证均已通过。

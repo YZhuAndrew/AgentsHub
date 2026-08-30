@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { Prompt, UpdatePromptDTO } from "@prompthub/shared/types";
+import type { Prompt, UpdatePromptDTO } from "@agentshub/shared/types";
 import { useTranslation } from "react-i18next";
 import { usePromptStore } from "../../stores/prompt.store";
 import { useToast } from "../ui/Toast";

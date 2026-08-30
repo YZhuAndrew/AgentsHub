@@ -7,7 +7,7 @@ import {
   readPortableSnapshot,
   type PortableSnapshotGeneratedFile,
   type PortableSnapshotScope,
-} from "@prompthub/core";
+} from "@agentshub/core";
 import { Zip, ZipDeflate } from "fflate";
 
 const STREAM_BUFFER_BYTES = 1024 * 1024;

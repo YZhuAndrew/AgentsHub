@@ -22,7 +22,7 @@ import {
   getCurrentDatabaseSchemaInvariants,
   initDatabase as initSharedDatabase,
   listDatabaseSafetyPoints,
-} from "@prompthub/db";
+} from "@agentshub/db";
 
 function createLegacySkillSchema(dbPath: string): DatabaseAdapter.Database {
   const db = new DatabaseAdapter(dbPath);

@@ -13,7 +13,7 @@ single local JSONL log file under `logs/auto-sync.jsonl`.
 
 - **Given** desktop automatic sync runs for WebDAV, S3, or self-hosted sync
 - **When** the run succeeds
-- **Then** PromptHub records the provider, trigger reason, result status,
+- **Then** AgentsHub records the provider, trigger reason, result status,
   timestamp, and a sanitized summary message in settings history and
   `logs/auto-sync.jsonl`.
 
@@ -21,7 +21,7 @@ single local JSONL log file under `logs/auto-sync.jsonl`.
 
 - **Given** desktop automatic sync runs for WebDAV, S3, or self-hosted sync
 - **When** the run fails or throws
-- **Then** PromptHub records a failure entry with the provider, trigger reason,
+- **Then** AgentsHub records a failure entry with the provider, trigger reason,
   timestamp, and a sanitized error message in settings history and
   `logs/auto-sync.jsonl`.
 
@@ -31,7 +31,7 @@ single local JSONL log file under `logs/auto-sync.jsonl`.
   hidden, the device is offline, the provider is not selected, the config is
   incomplete, or another sync is already running
 - **When** the scheduler evaluates the run
-- **Then** PromptHub records a skipped entry that explains the reason without
+- **Then** AgentsHub records a skipped entry that explains the reason without
   exposing credentials or endpoint details.
 
 #### Scenario: User reviews automatic sync history
@@ -44,6 +44,6 @@ single local JSONL log file under `logs/auto-sync.jsonl`.
 #### Scenario: User opens the local automatic sync log
 
 - **Given** the user opens desktop local data paths
-- **When** PromptHub shows local data paths
+- **When** AgentsHub shows local data paths
 - **Then** the automatic sync log file path is visible and can be opened from
   `logs/auto-sync.jsonl`.

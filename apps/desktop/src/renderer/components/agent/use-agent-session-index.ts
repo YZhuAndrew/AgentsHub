@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type {
   AgentSessionIndexProgress,
   AgentSessionIndexPublicState,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 const EMPTY_STATE: AgentSessionIndexPublicState = {
   supported: false,

@@ -4,8 +4,8 @@ import type {
   AgentProviderMigrationPreview,
   AgentProviderMigrationRequest,
   AgentProviderMigrationResult,
-} from "@prompthub/shared";
-import { IPC_CHANNELS } from "@prompthub/shared/constants/ipc-channels";
+} from "@agentshub/shared";
+import { IPC_CHANNELS } from "@agentshub/shared/constants/ipc-channels";
 
 interface AgentProviderMigrationOperations {
   preview(agentId: string): Promise<AgentProviderMigrationPreview>;

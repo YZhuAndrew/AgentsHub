@@ -1,7 +1,7 @@
 import { act, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { Skill, SkillSafetyReport } from "@prompthub/shared/types";
+import type { Skill, SkillSafetyReport } from "@agentshub/shared/types";
 import { SkillFullDetailPage } from "../../../src/renderer/components/skill/SkillFullDetailPage";
 import { ToastProvider } from "../../../src/renderer/components/ui/Toast";
 import { useSettingsStore } from "../../../src/renderer/stores/settings.store";

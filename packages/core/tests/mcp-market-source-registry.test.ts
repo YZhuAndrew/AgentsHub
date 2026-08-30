@@ -12,8 +12,8 @@ import {
   readRegisteredMcpMarketSources,
   replaceCustomMcpMarketSources,
   sanitizeMcpMarketSourceUrl,
-} from "@prompthub/core/mcp-market-source-registry";
-import { configureRuntimePaths, resetRuntimePaths } from "@prompthub/core";
+} from "@agentshub/core/mcp-market-source-registry";
+import { configureRuntimePaths, resetRuntimePaths } from "@agentshub/core";
 
 describe("MCP market source registry", () => {
   let userDataPath: string;
@@ -55,7 +55,7 @@ describe("MCP market source registry", () => {
     ]);
     expect(
       sources.find((source) => source.id === "prompthub-official"),
-    ).toMatchObject({ url: "https://github.com/legeling/AgentsHub" });
+    ).toMatchObject({ url: "https://github.com/YZhuAndrew/AgentsHub" });
     expect(fs.existsSync(getMcpMarketSourceRegistryFilePath())).toBe(true);
     expect(readRegisteredMcpMarketSources()).toEqual(sources);
   });

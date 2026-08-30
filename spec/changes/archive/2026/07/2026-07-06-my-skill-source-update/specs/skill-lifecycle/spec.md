@@ -11,7 +11,7 @@ An installed skill that has `source_url` or `content_url` metadata MUST be able 
 - **Given** an installed skill has a GitHub tree `source_url`
 - **And** no registry or remote store entry matches it
 - **When** the user checks for source updates
-- **Then** PromptHub derives the raw `SKILL.md` URL
+- **Then** AgentsHub derives the raw `SKILL.md` URL
 - **And** compares the fetched content with `installed_content_hash`
 - **And** reports whether an update is available, up to date, locally modified, or conflicted.
 
@@ -24,7 +24,7 @@ Source updates MUST create a version snapshot before applying remote content and
 - **Given** an installed GitHub skill is unchanged since its last installed content hash
 - **And** the remote `SKILL.md` content changed
 - **When** the user applies the source update
-- **Then** PromptHub creates a skill version snapshot
+- **Then** AgentsHub creates a skill version snapshot
 - **And** updates the installed skill content and source metadata
 - **And** refreshes its managed local repo content.
 
@@ -36,7 +36,7 @@ Updating a skill from a private or custom store MUST NOT replace the user-facing
 
 - **Given** a skill was installed from a user-named private store
 - **And** its underlying source is a Gitea repository
-- **When** PromptHub checks the unchanged source content
+- **When** AgentsHub checks the unchanged source content
 - **Then** the skill is reported as up to date
 - **When** the remote source later changes and the user applies the update
 - **Then** the installed skill keeps the private store label

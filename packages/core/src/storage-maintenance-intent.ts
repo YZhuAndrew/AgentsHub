@@ -23,7 +23,7 @@ export class StorageMaintenanceBusyError extends Error {
   readonly code = "STORAGE_MAINTENANCE_BUSY";
 
   constructor(
-    message = "PromptHub storage maintenance is already in progress",
+    message = "AgentsHub storage maintenance is already in progress",
   ) {
     super(message);
     this.name = "StorageMaintenanceBusyError";
@@ -101,7 +101,7 @@ export function assertStorageMaintenanceAvailable(
   const record = readRecord(activeRoot, intentPath);
   if (!record) {
     throw new StorageMaintenanceBusyError(
-      "PromptHub storage maintenance intent is malformed or unsafe",
+      "AgentsHub storage maintenance intent is malformed or unsafe",
     );
   }
   if ((options.isProcessAlive ?? defaultIsProcessAlive)(record.pid)) {
@@ -122,7 +122,7 @@ export function assertStorageMaintenanceIntentHeld(
     record.operationId !== operationId
   ) {
     throw new StorageMaintenanceBusyError(
-      "PromptHub storage maintenance ownership could not be verified",
+      "AgentsHub storage maintenance ownership could not be verified",
     );
   }
 }

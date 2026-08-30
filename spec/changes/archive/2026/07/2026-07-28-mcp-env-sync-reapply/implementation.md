@@ -19,7 +19,7 @@ Implemented on 2026-07-08. The feature is still active until review and archive,
 
 ## Review Follow-Up Fixes
 
-- Target-side digests now hash the raw target entry object instead of importing the entry into `McpServerConfig` and projecting it again. Extra target-side fields that PromptHub does not project are detected as external modifications.
+- Target-side digests now hash the raw target entry object instead of importing the entry into `McpServerConfig` and projecting it again. Extra target-side fields that AgentsHub does not project are detected as external modifications.
 - Codex/custom TOML digest projection now matches the serialized TOML entry shape, including `http_headers` for remote entries.
 - TOML single-server sync now checks still-managed enabled sibling servers on the same binding before rewriting the managed block. Unsafe sibling states block the write unless the caller explicitly forces conflicts or recreates missing entries.
 - Health warning copy for unresolved env references is now English in core service output.
@@ -38,9 +38,9 @@ Implemented on 2026-07-08. The feature is still active until review and archive,
 - `pnpm --dir apps/desktop exec vitest run tests/unit/main/mcp-library.test.ts tests/unit/services/mcp-config.test.ts`
 - `pnpm --dir apps/desktop exec vitest run tests/unit/main/mcp-library.test.ts`
 - `pnpm --dir apps/desktop exec vitest run tests/unit/components/plugin-manager.test.tsx tests/unit/components/skill-projects-view.test.tsx tests/unit/components/skill-library-import-modal.test.tsx`
-- `pnpm --filter @prompthub/shared typecheck`
-- `pnpm --filter @prompthub/core typecheck`
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/shared typecheck`
+- `pnpm --filter @agentshub/core typecheck`
+- `pnpm --filter @agentshub/desktop typecheck`
 - `node -e 'for (const f of ["en","zh","zh-TW","ja","fr","de","es"]) JSON.parse(require("fs").readFileSync(`apps/desktop/src/renderer/i18n/locales/${f}.json`, "utf8")); console.log("locales ok")'`
 - `git diff --check`
 - `pnpm verify:release:quick`

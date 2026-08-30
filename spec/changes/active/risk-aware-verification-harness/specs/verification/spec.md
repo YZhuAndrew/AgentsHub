@@ -4,7 +4,7 @@
 
 ### `FR-HARNESS-001`: One executable verification registry
 
-PromptHub MUST define verification checks, maintained surfaces, dependencies,
+AgentsHub MUST define verification checks, maintained surfaces, dependencies,
 profiles, timeouts, and resource constraints in one executable registry used by
 both local commands and CI.
 

@@ -1,7 +1,7 @@
 import { ipcMain } from "electron";
 
-import { IPC_CHANNELS } from "@prompthub/shared/constants/ipc-channels";
-import type { AgentHarnessPluginMutationRequest } from "@prompthub/shared/types";
+import { IPC_CHANNELS } from "@agentshub/shared/constants/ipc-channels";
+import type { AgentHarnessPluginMutationRequest } from "@agentshub/shared/types";
 import {
   createAgentDeepSeekHarnessService,
   type AgentDeepSeekHarnessService,

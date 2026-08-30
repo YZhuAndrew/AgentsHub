@@ -4,7 +4,7 @@
 
 ### `FR-SYNC191-001`: Accept current safety scan provenance
 
-PromptHub MUST accept a valid sync Skill carrying `scanMethod: "ai"` or
+AgentsHub MUST accept a valid sync Skill carrying `scanMethod: "ai"` or
 `scanMethod: "preflight"` without rejecting the backup.
 
 #### Scenario: Desktop preflight report reaches self-hosted Web
@@ -17,7 +17,7 @@ PromptHub MUST accept a valid sync Skill carrying `scanMethod: "ai"` or
 
 ### `FR-SYNC191-002`: Normalize only the legacy provenance field
 
-PromptHub MUST normalize the legacy scan method `static` to `preflight`.
+AgentsHub MUST normalize the legacy scan method `static` to `preflight`.
 An unknown scan method MUST remove only that Skill's auxiliary safety report
 instead of rejecting or deleting the Skill.
 
@@ -32,7 +32,7 @@ instead of rejecting or deleting the Skill.
 
 ### `FR-SYNC191-003`: Restored reports do not authorize installation
 
-PromptHub MUST treat a safety report restored from backup as descriptive
+AgentsHub MUST treat a safety report restored from backup as descriptive
 metadata, not as fingerprint-pinned approval for a future install or update.
 
 #### Scenario: Restored report has no authorization effect

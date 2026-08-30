@@ -1,6 +1,6 @@
 # Code Quality and Architecture Rules
 
-These rules are the default quality bar for PromptHub implementation work. They apply to production code, tests, scripts, and release harness code.
+These rules are the default quality bar for AgentsHub implementation work. They apply to production code, tests, scripts, and release harness code.
 
 ## Principles
 
@@ -46,7 +46,7 @@ Do not bypass these boundaries for convenience. If the correct dependency direct
 
 ## Reuse Rules
 
-Existing PromptHub components, stores, services, adapters, and shared helpers are part of the architecture. Before adding a new implementation, check the owning surface for an existing pattern.
+Existing AgentsHub components, stores, services, adapters, and shared helpers are part of the architecture. Before adding a new implementation, check the owning surface for an existing pattern.
 
 - Skill, Plugin, MCP, Agent, Store, Prompt, Settings, and Sync surfaces should share card structure, status badges, destructive confirmations, update indicators, install/distribution actions, and layout primitives where the product behavior is intentionally consistent.
 - Business rules such as update detection, source comparison, filesystem filtering, sort comparators, proxy/mirror routing, and sync inclusion must live in reusable helpers or services when more than one surface needs them.

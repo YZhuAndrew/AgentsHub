@@ -1,4 +1,4 @@
-import { SELF_HOSTED_BACKUP_PROTOCOL_VERSION } from "@prompthub/shared/types";
+import { SELF_HOSTED_BACKUP_PROTOCOL_VERSION } from "@agentshub/shared/types";
 import type {
   AgentAssetFilesSnapshot,
   AgentAssetStoreSourcesSnapshot,
@@ -12,14 +12,14 @@ import type {
   SelfHostedBackupEnvelope,
   SelfHostedBackupMetadata,
   Settings,
-} from "@prompthub/shared/types";
-import type { Folder } from "@prompthub/shared/types/folder";
-import type { Prompt, PromptVersion } from "@prompthub/shared/types/prompt";
+} from "@agentshub/shared/types";
+import type { Folder } from "@agentshub/shared/types/folder";
+import type { Prompt, PromptVersion } from "@agentshub/shared/types/prompt";
 import type {
   Skill,
   SkillFileSnapshot,
   SkillVersion,
-} from "@prompthub/shared/types/skill";
+} from "@agentshub/shared/types/skill";
 import { exportDatabase, restoreFromBackup } from "./database-backup";
 import type { DatabaseBackup } from "./database-backup-format";
 import {
@@ -27,9 +27,9 @@ import {
   normalizeSkillsForWebSync,
 } from "./self-hosted-skill-sync";
 import {
-  issueSolvedPromptHubCaptcha,
-  isPromptHubCaptchaAuthBoundaryError,
-  normalizePromptHubWebBaseUrl,
+  issueSolvedAgentsHubCaptcha,
+  isAgentsHubCaptchaAuthBoundaryError,
+  normalizeAgentsHubWebBaseUrl,
 } from "./self-hosted-auth";
 import { useSettingsStore } from "../stores/settings.store";
 
@@ -183,7 +183,7 @@ async function fetchSelfHosted(
 }
 
 function normalizeBaseUrl(url: string): string {
-  return normalizePromptHubWebBaseUrl(url);
+  return normalizeAgentsHubWebBaseUrl(url);
 }
 
 async function getOrCreateDesktopDeviceId(): Promise<string> {
@@ -290,9 +290,9 @@ async function loginToSelfHostedWeb(
   let captchaBoundaryError: Error | undefined;
 
   try {
-    captcha = await issueSolvedPromptHubCaptcha(baseUrl);
+    captcha = await issueSolvedAgentsHubCaptcha(baseUrl);
   } catch (error) {
-    if (!isPromptHubCaptchaAuthBoundaryError(error)) {
+    if (!isAgentsHubCaptchaAuthBoundaryError(error)) {
       throw error;
     }
     captchaBoundaryError = error;

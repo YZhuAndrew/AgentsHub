@@ -2,7 +2,7 @@ import { describe, expect, it, beforeEach, afterEach } from "vitest";
 import fs from "fs";
 import path from "path";
 import os from "os";
-import { listDatabaseSafetyPoints } from "@prompthub/db";
+import { listDatabaseSafetyPoints } from "@agentshub/db";
 import DatabaseAdapter from "../../../src/main/database/sqlite";
 import {
   SCHEMA_TABLES,

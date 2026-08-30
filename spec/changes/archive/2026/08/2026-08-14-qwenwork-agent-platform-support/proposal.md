@@ -5,13 +5,13 @@
 - Phase: implement
 - Status: complete
 - Primary requirement: `FR-QWENWORK-001`
-- Exit condition: QwenWork (千问办公) is available as a built-in PromptHub Agent and Skill target with a documented user root, a `skills/` directory convention, a platform-visible entry with the official QwenWork brand mark, empty placeholder capabilities, and stable reference documentation. MCP, session, provider/model, and Plugin distribution remain out of scope until QwenWork-specific adapters exist.
+- Exit condition: QwenWork (千问办公) is available as a built-in AgentsHub Agent and Skill target with a documented user root, a `skills/` directory convention, a platform-visible entry with the official QwenWork brand mark, empty placeholder capabilities, and stable reference documentation. MCP, session, provider/model, and Plugin distribution remain out of scope until QwenWork-specific adapters exist.
 
 ## Why
 
 QwenWork (千问办公, https://qwenwork.cn) is an AI agent platform and intelligent
 workspace from the Qwen family, exposing Skills, Hooks, and Connectors. It is a
-sibling product to the already-integrated Qwen Code (`qwen`). PromptHub should
+sibling product to the already-integrated Qwen Code (`qwen`). AgentsHub should
 recognize it as a native platform target so users can distribute Skills to the
 documented user root instead of creating a generic custom agent.
 
@@ -28,7 +28,7 @@ changes once the official QwenWork local contracts are confirmed.
 ## Risks
 
 - The official QwenWork documentation (https://qwenwork.cn/docs) could not be re-fetched during this change because the documentation tooling was rate-limited. The user root `~/.qwenwork` is specified by the requesting user and follows the `qwen` / `qoderwork` naming convention; it remains a follow-up item to re-confirm against the live QwenWork docs before deeper integration.
-- A minimal-skeleton platform exposes Skill distribution without a verified MCP/session/provider contract. PromptHub must not imply those capabilities until dedicated adapters exist; the empty `depthCapabilities()` placeholder correctly advertises all depth features as `planned`.
+- A minimal-skeleton platform exposes Skill distribution without a verified MCP/session/provider contract. AgentsHub must not imply those capabilities until dedicated adapters exist; the empty `depthCapabilities()` placeholder correctly advertises all depth features as `planned`.
 
 ## Rollback Thinking
 

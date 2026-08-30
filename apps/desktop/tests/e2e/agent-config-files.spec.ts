@@ -4,8 +4,8 @@ import os from "node:os";
 import path from "node:path";
 
 import {
-  closePromptHub,
-  launchPromptHub,
+  closeAgentsHub,
+  launchAgentsHub,
   sendAppCommand,
   setAppLanguage,
 } from "./helpers/electron";
@@ -74,7 +74,7 @@ test("manages discovered user-level Agent config files safely", async ({}, testI
     "utf8",
   );
 
-  const { app, page } = await launchPromptHub(null, {
+  const { app, page } = await launchAgentsHub(null, {
     userDataDir,
     env: { HOME: homeDir, USERPROFILE: homeDir },
   });
@@ -161,6 +161,6 @@ test("manages discovered user-level Agent config files safely", async ({}, testI
       animations: "disabled",
     });
   } finally {
-    await closePromptHub(app, userDataDir);
+    await closeAgentsHub(app, userDataDir);
   }
 });

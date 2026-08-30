@@ -1,10 +1,10 @@
-# PromptHub Workflow Intake
+# AgentsHub Workflow Intake
 
-`spec/workflow/00-intake/README.md` 是 PromptHub 当前项目级 intake 主入口，对齐锁定的 `spec-init` 基线（`f83def1`）中的 workflow/intake 边界，主要回答“这件事为什么值得做”。
+`spec/workflow/00-intake/README.md` 是 AgentsHub 当前项目级 intake 主入口，对齐锁定的 `spec-init` 基线（`f83def1`）中的 workflow/intake 边界，主要回答“这件事为什么值得做”。
 
 ## 项目背景
 
-PromptHub 是一个本地优先的 Prompt、Skill、Rules 与 AI 编程资产工作台，当前同时覆盖：
+AgentsHub 是一个本地优先的 Prompt、Skill、Rules 与 AI 编程资产工作台，当前同时覆盖：
 
 - Electron 桌面应用
 - 自部署 Web 版本
@@ -35,7 +35,7 @@ PromptHub 是一个本地优先的 Prompt、Skill、Rules 与 AI 编程资产工
 
 ## 当前约束
 
-- PromptHub 已有一套稳定的 `spec/knowledge/ + spec/changes/active/` 文档体系，不能再引入第二套并行主入口
+- AgentsHub 已有一套稳定的 `spec/knowledge/ + spec/changes/active/` 文档体系，不能再引入第二套并行主入口
 - 桌面、Web、CLI 三端共享部分语义，但仍有各自边界
 - 许多内部文档已经作为稳定真相源或历史记录被引用，需要兼容迁移
 

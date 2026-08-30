@@ -12,5 +12,5 @@ Implemented.
 
 ## Verification
 
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/stores/ui-columns.test.ts` passed: 12 tests passed.
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/stores/ui-columns.test.ts` passed: 12 tests passed.
 - Added regression coverage for restoring `skill`, restoring `rules`, persisting module changes, and falling back from invalid persisted modules.

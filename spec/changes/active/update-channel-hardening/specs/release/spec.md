@@ -28,7 +28,7 @@ Desktop clients running a prerelease app version must default to the preview upd
 
 - Given the installed app version contains a prerelease component
 - And the user has not explicitly chosen a different update lane before
-- When PromptHub hydrates settings on startup
+- When AgentsHub hydrates settings on startup
 - Then the effective update lane defaults to preview
 
 ### Requirement: Update checks must never present downgrade candidates as available updates
@@ -38,7 +38,7 @@ Desktop update checks must filter out remote versions that are less than or equa
 #### Scenario: Preview build checks the stable lane
 
 - Given a user is running a newer preview build than the latest stable release
-- When PromptHub checks for updates
+- When AgentsHub checks for updates
 - Then the UI does not show the older stable release as an available update
 
 ### Requirement: Preview checks must not depend on missing custom preview manifests
@@ -58,7 +58,7 @@ Desktop background update polling must not force the UI back into a transient ch
 
 #### Scenario: User has a pending available update in the UI
 
-- Given PromptHub already detected an available update
+- Given AgentsHub already detected an available update
 - When a scheduled background check runs again
 - Then the top bar indicator and update dialog do not start flickering between `available` and `checking`
 
@@ -68,7 +68,7 @@ Desktop update dialogs must keep long release notes and upgrade guidance inside 
 
 #### Scenario: User opens an available update with long release notes
 
-- Given PromptHub has detected an available update with markdown release notes
+- Given AgentsHub has detected an available update with markdown release notes
 - When the user opens the update dialog
 - Then the dialog uses a bounded modal layout that fits within the current desktop viewport
 - And release notes scroll inside the content area instead of forcing the whole dialog to overflow
@@ -79,19 +79,19 @@ Desktop update dialogs must keep the `available` state focused on download guida
 
 #### Scenario: User views an available update before downloading
 
-- Given PromptHub detected an available update that has not been downloaded yet
+- Given AgentsHub detected an available update that has not been downloaded yet
 - When the update dialog renders the `available` state
 - Then it may still expose the manual backup shortcut
 - But it does not require the installation acknowledgement checkbox or install-only warning copy yet
 
 ### Requirement: Homebrew-managed updates must not show in-app install gating
 
-Desktop update dialogs must not show manual-backup install gates for Homebrew-managed builds when the user cannot complete the upgrade inside PromptHub.
+Desktop update dialogs must not show manual-backup install gates for Homebrew-managed builds when the user cannot complete the upgrade inside AgentsHub.
 
 #### Scenario: Homebrew user sees an available update
 
-- Given PromptHub is running from a Homebrew-managed installation
-- And PromptHub detects an available update
+- Given AgentsHub is running from a Homebrew-managed installation
+- And AgentsHub detects an available update
 - When the update dialog renders the `available` state
 - Then it guides the user to Homebrew / Releases instead of showing the in-app installation backup gate
 
@@ -109,7 +109,7 @@ assumed was never activated for the fork.)
 
 #### Scenario: Direct-install macOS user is offered an update
 
-- Given PromptHub is running from a direct macOS installation rather than Homebrew
+- Given AgentsHub is running from a direct macOS installation rather than Homebrew
 - And an update is available
 - When the update dialog renders the available or downloaded state
 - Then it shows an unsigned-fork notice and an "Open Releases" action
@@ -124,9 +124,9 @@ assumed was never activated for the fork.)
 
 #### Scenario: Homebrew macOS user installs a downloaded update
 
-- Given PromptHub is running from a Homebrew Caskroom
+- Given AgentsHub is running from a Homebrew Caskroom
 - When the user requests an update
-- Then PromptHub does not download or replace the application through `electron-updater`
+- Then AgentsHub does not download or replace the application through `electron-updater`
 - And it continues to direct the user to Homebrew
 
 ### `FR-UPDATER-006`: One manual check must keep one authoritative dialog state
@@ -138,7 +138,7 @@ downloading states after the user's request.
 
 #### Scenario: Developer opens the update dialog once
 
-- Given PromptHub is running unpackaged in development mode
+- Given AgentsHub is running unpackaged in development mode
 - When the user clicks Check updates once
 - Then one update dialog reports that the development check is unavailable
 - And no delayed demo status replaces that result or appears as another update prompt

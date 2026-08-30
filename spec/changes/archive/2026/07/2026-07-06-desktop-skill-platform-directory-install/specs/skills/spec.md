@@ -11,7 +11,7 @@ Desktop platform deployment MUST install the full managed skill directory for a 
 - Given a managed skill repo contains `SKILL.md`, nested helper scripts, and attachments
 - When the user deploys the skill to a detected platform in copy mode
 - Then the platform skill directory contains the same allowed files and subdirectories
-- And PromptHub-internal directories such as `.git` and `.prompthub` are excluded
+- And AgentsHub-internal directories such as `.git` and `.prompthub` are excluded
 
 #### Scenario: soft install uses a directory symlink
 
@@ -24,7 +24,7 @@ Desktop platform deployment MUST install the full managed skill directory for a 
 
 - Given the user deploys a skill in symlink mode
 - And the target platform cannot create directory symlinks because of filesystem permissions or platform limitations
-- When PromptHub falls back to a copy install to keep the deployment usable
+- When AgentsHub falls back to a copy install to keep the deployment usable
 - Then the install still completes successfully with the copied skill directory
 - And the desktop renderer receives structured fallback metadata instead of treating the install as a plain symlink success
 - And the UI shows a warning that copy mode was used for the affected platforms, including the fallback reason
@@ -37,22 +37,22 @@ GitHub-backed registry installs MUST sync the full skill directory into the mana
 
 - Given a GitHub-backed registry skill directory includes `SKILL.md` and binary assets such as images
 - When the user installs the skill from the registry
-- Then PromptHub stores `SKILL.md` and sibling assets in the managed local repo
+- Then AgentsHub stores `SKILL.md` and sibling assets in the managed local repo
 - And binary files are written byte-for-byte rather than as UTF-8 text
 
 ### GitHub repository installs resolve a single skill directory
 
-When installing from a GitHub repository URL, PromptHub MUST treat the skill unit as the directory that contains `SKILL.md`, not the whole repository root by default.
+When installing from a GitHub repository URL, AgentsHub MUST treat the skill unit as the directory that contains `SKILL.md`, not the whole repository root by default.
 
 #### Scenario: repository root contains one nested skill directory
 
 - Given a GitHub repository root does not contain `SKILL.md`
 - And exactly one nested directory contains `SKILL.md`
 - When the user installs that GitHub repository URL as a skill
-- Then PromptHub stores that nested `SKILL.md` directory as the skill repo path
+- Then AgentsHub stores that nested `SKILL.md` directory as the skill repo path
 
 #### Scenario: repository contains multiple skill directories
 
 - Given a GitHub repository contains more than one directory with `SKILL.md`
 - When the user installs that GitHub repository URL as a single skill
-- Then PromptHub rejects the install and instructs the user to install a specific skill directory instead of the repo root
+- Then AgentsHub rejects the install and instructs the user to install a specific skill directory instead of the repo root

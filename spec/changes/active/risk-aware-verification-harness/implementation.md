@@ -42,10 +42,10 @@ platform package execution remain CI/release-candidate gates.
 - `node --test scripts/validate-change-traceability.test.mjs`: 3 tests passed.
 - `pnpm spec:traceability`: passed for the enforced active change.
 - `pnpm test:ci-config`: 6 tests passed.
-- `pnpm --filter @prompthub/web typecheck`: passed.
-- `pnpm --filter @prompthub/web lint`: passed.
+- `pnpm --filter @agentshub/web typecheck`: passed.
+- `pnpm --filter @agentshub/web lint`: passed.
 - Focused database template and orphan-lock recovery tests: 3 tests passed.
-- `pnpm --filter @prompthub/web test`: 61 files / 369 tests passed; Vitest
+- `pnpm --filter @agentshub/web test`: 61 files / 369 tests passed; Vitest
   duration 20.94 seconds, wall time 21.84 seconds.
 - `ruby` YAML parsing passed for `quality.yml`, `web-self-hosted.yml`, and
   `web-cloudflare.yml`.

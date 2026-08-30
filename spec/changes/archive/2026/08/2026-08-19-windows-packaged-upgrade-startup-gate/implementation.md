@@ -13,7 +13,7 @@ platform matrix, artifact checks, and explicit promotion all completed.
 - Added Windows-handle regression tests for all three startup paths.
 - Added `startup:window_ready` after the main window has loaded.
 - Added a bounded packaged Windows x64 smoke that seeds a `0.5.9` profile,
-  launches `win-unpacked/PromptHub.exe`, and requires both the upgrade snapshot
+  launches `win-unpacked/AgentsHub.exe`, and requires both the upgrade snapshot
   and loaded-window startup events.
 - Added the packaged smoke as a blocking Windows x64 release workflow step.
 - Updated the stable release gate and withdrew the affected beta record.
@@ -34,7 +34,7 @@ platform matrix, artifact checks, and explicit promotion all completed.
   smoke passed all seven tests.
 - Manual GitHub Actions run `31774646606` passed the full Linux verification job
   and reached the Windows x64 packaged smoke. The smoke failed before launching
-  PromptHub because Node strip-types could not transform a parameter property in
+  AgentsHub because Node strip-types could not transform a parameter property in
   an imported package TypeScript source file.
 - The smoke now seeds SQLite through the installed `node-sqlite3-wasm` runtime
   dependency instead of importing `packages/db/src/adapter.ts`. A regression

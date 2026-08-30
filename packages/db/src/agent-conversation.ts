@@ -8,7 +8,7 @@ import type {
   CreateAgentConversationHandoffInput,
   UpdateAgentConversationHandoffInput,
   UpsertAgentConversationMetadataInput,
-} from "@prompthub/shared";
+} from "@agentshub/shared";
 import Database from "./adapter";
 
 interface MetadataRow {

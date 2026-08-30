@@ -12,7 +12,7 @@ import type {
   PluginPackageSource,
   PluginSourceKind,
   PluginSourceUpdateCheck,
-} from "@prompthub/shared/types/plugin";
+} from "@agentshub/shared/types/plugin";
 
 import { getCacheDir, getRuntimeStorageContext } from "../runtime-paths";
 import {

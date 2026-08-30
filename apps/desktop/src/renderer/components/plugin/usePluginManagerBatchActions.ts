@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import type {
   PluginLibraryEntry,
   PluginMarketEntry,
-} from "@prompthub/shared/types/plugin";
+} from "@agentshub/shared/types/plugin";
 import { useToast } from "../ui/Toast";
 import type { PluginManagerBindings } from "./usePluginManagerBindings";
 import type { PluginManagerState } from "./usePluginManagerState";

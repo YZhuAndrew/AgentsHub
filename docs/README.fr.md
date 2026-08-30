@@ -64,7 +64,7 @@ Vos données restent sur votre machine.
 
 | 模型服务合作伙伴                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **PromptHub × infistar.cc 无限星河｜全模型 API · 高效管理与测试 AI 资产**<br><br>[![Infistar.cc 一站式全球大模型 API 服务平台](./imgs/sponsors/infistar-banner.png)](https://infistar.cc/register?aff=RX9CVLVQ&ref_source=link)<br><br>感谢 Infistar.ai 无限星河 赞助并为 PromptHub 提供模型服务支持！<br><br>⚡ 稳定支持多模型测试：提供企业级高并发通道与多节点冗余，价格低至官方渠道 1 折，满足 Prompt 测试、AI生成、翻译润色及多模型并行对比等场景。<br><br>🧠 一个 API Key 接入主流模型：全面支持 ChatGPT、Claude、Gemini、Kimi、GLM、DeepSeek 等模型，兼容 OpenAI 标准接口，可在 PromptHub 中快速完成Provider与模型配置。<br><br>🛠️ 赋能Prompt与Skill工作流：适用于Prompt优化、Skill生成、图片Prompt反推及不同模型效果对比，帮助用户更高效地管理和复用AI编程资产。<br><br>🎁 PromptHub用户专属福利：通过 [专属推广链接](https://infistar.cc/register?aff=RX9CVLVQ&ref_source=link) 注册并完成首次调用，即可领取 [5美元等值测试额度 / 首充专属优惠]！ |
+| **AgentsHub × infistar.cc 无限星河｜全模型 API · 高效管理与测试 AI 资产**<br><br>[![Infistar.cc 一站式全球大模型 API 服务平台](./imgs/sponsors/infistar-banner.png)](https://infistar.cc/register?aff=RX9CVLVQ&ref_source=link)<br><br>感谢 Infistar.ai 无限星河 赞助并为 AgentsHub 提供模型服务支持！<br><br>⚡ 稳定支持多模型测试：提供企业级高并发通道与多节点冗余，价格低至官方渠道 1 折，满足 Prompt 测试、AI生成、翻译润色及多模型并行对比等场景。<br><br>🧠 一个 API Key 接入主流模型：全面支持 ChatGPT、Claude、Gemini、Kimi、GLM、DeepSeek 等模型，兼容 OpenAI 标准接口，可在 AgentsHub 中快速完成Provider与模型配置。<br><br>🛠️ 赋能Prompt与Skill工作流：适用于Prompt优化、Skill生成、图片Prompt反推及不同模型效果对比，帮助用户更高效地管理和复用AI编程资产。<br><br>🎁 AgentsHub用户专属福利：通过 [专属推广链接](https://infistar.cc/register?aff=RX9CVLVQ&ref_source=link) 注册并完成首次调用，即可领取 [5美元等值测试额度 / 首充专属优惠]！ |
 
 ---
 
@@ -341,7 +341,7 @@ Journal complet : **[CHANGELOG.md](../CHANGELOG.md)**
 ### v0.8.0 (2026-08-14, stable)
 
 - Configs MCP projet et cibles compatibles Pi : My MCP fusionne la projection des cibles globales/projet ; variables d'environnement et en-têtes acceptent valeurs directes ou référencées, avec avertissements de santé des références et masquage des valeurs littérales (#200 / #201 / #202)
-- Achevement de l'atelier Agent : atelier fournisseur/modèle unifié ; import en un clic des fournisseurs PromptHub vers les `models.json`/`auth.json` natifs de Pi ; édition du catalogue de modèles Pi avec tests sensibles au quota ; popover de quota (renouvellement Kimi) et pagination des sessions améliorée
+- Achevement de l'atelier Agent : atelier fournisseur/modèle unifié ; import en un clic des fournisseurs AgentsHub vers les `models.json`/`auth.json` natifs de Pi ; édition du catalogue de modèles Pi avec tests sensibles au quota ; popover de quota (renouvellement Kimi) et pagination des sessions améliorée
 - Cibles vérifiées étendues : découverte MCP compatible Pi, règles Cursor/Qoder au niveau projet, projections MCP OpenClaw/Qoder/Grok/Antigravity/Reasonix
 - Refonte de l'atelier de génération d'images : revue d'une seule œuvre, panneaux réglages/historique épinglés, sélection explicite des images de référence
 - Autorité locale des données « fichier d'abord » et chargement à la demande de la liste des prompts (performance)
@@ -536,7 +536,7 @@ pnpm build:web
 | `pnpm test:e2e`                                  | Playwright e2e                        |
 | `pnpm verify:web`                                | Web lint + typecheck + test + build   |
 | `pnpm test:release`                              | Pré-vérification release desktop      |
-| `pnpm --filter @prompthub/desktop bundle:budget` | Vérification du budget bundle desktop |
+| `pnpm --filter @agentshub/desktop bundle:budget` | Vérification du budget bundle desktop |
 
 <div id="project-structure"></div>
 
@@ -627,7 +627,7 @@ Si AgentsHub vous est utile, offrez un café au mainteneur ☕
 
 ## Remerciements
 
-AgentsHub est un fork de [PromptHub](https://github.com/legeling/PromptHub) (AGPL-3.0). Merci à l'auteur original [legeling](https://github.com/legeling) pour sa contribution open source. Ce projet l'étend avec la gestion des actifs des Agents, le diagnostic CLI et le suivi d'utilisation.
+AgentsHub est un fork de [AgentsHub](https://github.com/legeling/AgentsHub) (AGPL-3.0). Merci à l'auteur original [legeling](https://github.com/legeling) pour sa contribution open source. Ce projet l'étend avec la gestion des actifs des Agents, le diagnostic CLI et le suivi d'utilisation.
 
 ---
 

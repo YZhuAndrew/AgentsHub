@@ -1,5 +1,5 @@
 import { ipcMain } from "electron";
-import { IPC_CHANNELS } from "@prompthub/shared/constants/ipc-channels";
+import { IPC_CHANNELS } from "@agentshub/shared/constants/ipc-channels";
 import { SkillPackageLifecycleService } from "../../services/skill-package-lifecycle";
 import {
   cleanupAbandonedSkillPackageOperations,

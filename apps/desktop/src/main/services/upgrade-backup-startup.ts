@@ -1,6 +1,6 @@
 import fs from "fs";
 import path from "path";
-import { recoverDatabaseClientLock } from "@prompthub/db";
+import { recoverDatabaseClientLock } from "@agentshub/db";
 import { compareVersions } from "../../utils/version";
 
 import {
@@ -112,7 +112,7 @@ export async function runUpgradeBackupStartupTasks(
     compareAppVersions(currentVersion, previousVersion) < 0
   ) {
     throw new Error(
-      `This data was last opened by newer PromptHub version ${previousVersion}. ` +
+      `This data was last opened by newer AgentsHub version ${previousVersion}. ` +
         `Version ${currentVersion} will not modify it.`,
     );
   }

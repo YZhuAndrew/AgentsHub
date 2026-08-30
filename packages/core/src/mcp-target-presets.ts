@@ -4,7 +4,7 @@ import path from "path";
 import type {
   McpTargetKind,
   McpTargetScope,
-} from "@prompthub/shared/types/mcp";
+} from "@agentshub/shared/types/mcp";
 
 export interface McpTargetPreset {
   id: string;

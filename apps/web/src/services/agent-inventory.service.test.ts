@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { DEFAULT_SETTINGS } from "@prompthub/shared/types";
-import { SKILL_PLATFORMS } from "@prompthub/shared/constants/platforms";
+import { DEFAULT_SETTINGS } from "@agentshub/shared/types";
+import { SKILL_PLATFORMS } from "@agentshub/shared/constants/platforms";
 import { AgentInventoryService } from "./agent-inventory.service.js";
 
 function largeSettings() {

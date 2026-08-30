@@ -1,6 +1,6 @@
 import { ipcMain } from "electron";
-import { IPC_CHANNELS } from "@prompthub/shared/constants";
-import type { CliInstallMethod } from "@prompthub/shared/types";
+import { IPC_CHANNELS } from "@agentshub/shared/constants";
+import type { CliInstallMethod } from "@agentshub/shared/types";
 import { getCliStatus, installCli } from "../services/cli-installer";
 
 export function registerCliIPC(): void {

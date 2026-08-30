@@ -59,15 +59,15 @@ unsigned-fork policy.
 - `pnpm test -- --run tests/unit/main/updater.test.ts tests/unit/components/update-dialog.test.tsx tests/unit/components/about-settings.test.tsx tests/unit/main/updater-real-scenario.test.ts`
 - `pnpm lint`
 - `pnpm build`
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/main/updater.test.ts tests/unit/main/updater-real-scenario.test.ts tests/unit/components/about-settings.test.tsx tests/unit/components/update-dialog.test.tsx tests/unit/components/renderer-i18n-smoke.test.tsx tests/integration/components/main-content-inline-edit.integration.test.tsx tests/integration/components/main-content-large-dataset.integration.test.tsx tests/unit/cli/run.test.ts`
-- `pnpm --filter @prompthub/desktop lint` (passed after `TEST-UPDATER-007`)
-- `pnpm --filter @prompthub/desktop typecheck` (passed after `TEST-UPDATER-007`)
-- `pnpm --filter @prompthub/desktop build` (passed after `TEST-UPDATER-007`)
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/update-dialog.test.tsx tests/unit/components/about-settings.test.tsx tests/unit/main/updater.test.ts tests/unit/main/updater-real-scenario.test.ts` (42 tests passed)
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/main/updater.test.ts tests/unit/main/updater-real-scenario.test.ts tests/unit/components/about-settings.test.tsx tests/unit/components/update-dialog.test.tsx tests/unit/components/renderer-i18n-smoke.test.tsx tests/integration/components/main-content-inline-edit.integration.test.tsx tests/integration/components/main-content-large-dataset.integration.test.tsx tests/unit/cli/run.test.ts`
+- `pnpm --filter @agentshub/desktop lint` (passed after `TEST-UPDATER-007`)
+- `pnpm --filter @agentshub/desktop typecheck` (passed after `TEST-UPDATER-007`)
+- `pnpm --filter @agentshub/desktop build` (passed after `TEST-UPDATER-007`)
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/update-dialog.test.tsx tests/unit/components/about-settings.test.tsx tests/unit/main/updater.test.ts tests/unit/main/updater-real-scenario.test.ts` (42 tests passed)
 - `git diff --check` for the current update dialog change: passed
-- `pnpm --filter @prompthub/desktop test -- tests/unit/components/update-dialog.test.tsx --run`
-- `pnpm --filter @prompthub/desktop lint`
-- `pnpm --filter @prompthub/desktop build`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/components/update-dialog.test.tsx --run`
+- `pnpm --filter @agentshub/desktop lint`
+- `pnpm --filter @agentshub/desktop build`
 
 ## Synced Docs
 

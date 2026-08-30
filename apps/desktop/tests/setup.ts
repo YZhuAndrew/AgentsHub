@@ -4,7 +4,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { afterAll, afterEach, beforeAll, beforeEach, vi } from "vitest";
-import { configureRuntimePaths } from "@prompthub/core/runtime-paths";
+import { configureRuntimePaths } from "@agentshub/core/runtime-paths";
 import { installWindowMocks } from "./helpers/window";
 
 const workerRuntimeRoot = path.join(

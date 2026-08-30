@@ -1,7 +1,7 @@
 import type {
   ScannedSkill,
   SkillPlatformScanResult,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 export interface ProjectSkillScanState {
   scannedSkills: ScannedSkill[];

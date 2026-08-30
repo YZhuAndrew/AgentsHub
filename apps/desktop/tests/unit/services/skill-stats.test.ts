@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { Skill } from "@prompthub/shared/types";
+import type { Skill } from "@agentshub/shared/types";
 import { buildSkillStats } from "../../../src/renderer/services/skill-stats";
 
 function createSkill(index: number): Skill {

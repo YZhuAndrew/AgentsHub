@@ -217,7 +217,7 @@ describe("storage inventory", () => {
     const unknown = root();
     write(unknown, "unrelated.txt", "unknown");
     expect(() => createStorageInventory(unknown)).toThrow(
-      /Cannot inventory unknown PromptHub root/,
+      /Cannot inventory unknown AgentsHub root/,
     );
 
     const canonical = canonicalFixture();

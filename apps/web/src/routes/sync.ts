@@ -1,6 +1,6 @@
 import { Hono } from 'hono';
 import { z } from 'zod';
-import type { Settings, SyncProviderKind, SyncSettings, SyncSnapshot } from '@prompthub/shared';
+import type { Settings, SyncProviderKind, SyncSettings, SyncSnapshot } from '@agentshub/shared';
 import { getAuthUser } from '../middleware/auth.js';
 import { BackupService } from '../services/backup.service.js';
 import { validatePromptWorkspaceSnapshotPaths } from '../services/prompt-workspace.js';

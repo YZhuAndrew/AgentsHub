@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
-import type { AgentCodexAccountSummary } from "@prompthub/shared";
+import type { AgentCodexAccountSummary } from "@agentshub/shared";
 import { Button, ConfirmDialog, Input, Modal, Textarea, useToast } from "../ui";
 import { AgentProviderDetailSection } from "./AgentProviderWorkbenchLayout";
 

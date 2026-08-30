@@ -1,4 +1,4 @@
-import type { Prompt, PromptVersion, UpdatePromptDTO } from '@prompthub/shared';
+import type { Prompt, PromptVersion, UpdatePromptDTO } from '@agentshub/shared';
 import { fetchWithAuthRetry } from './auth-session';
 
 export interface PromptData extends Prompt {}

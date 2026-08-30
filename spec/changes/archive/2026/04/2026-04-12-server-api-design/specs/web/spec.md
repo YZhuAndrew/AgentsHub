@@ -8,6 +8,6 @@ The web product SHALL expose a REST API surface for its supported resources and 
 
 #### Scenario
 
-- GIVEN a browser client or integration calls PromptHub Web
+- GIVEN a browser client or integration calls AgentsHub Web
 - WHEN the relevant feature is supported on the web surface
 - THEN the system exposes a consistent HTTP endpoint with auth and resource semantics

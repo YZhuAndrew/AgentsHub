@@ -2,9 +2,9 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import type { TFunction } from "i18next";
 
-import { SHARED_AGENT_SKILLS_TARGET_ID } from "@prompthub/shared/constants/skill-distribution-targets";
+import { SHARED_AGENT_SKILLS_TARGET_ID } from "@agentshub/shared/constants/skill-distribution-targets";
 import { SkillPlatformTargetRow } from "../../../src/renderer/components/skill/SkillPlatformTargetRow";
-import type { SkillPlatform } from "@prompthub/shared/constants/platforms";
+import type { SkillPlatform } from "@agentshub/shared/constants/platforms";
 
 // Minimal t stub: returns the key so assertions can look up by key.
 const t = ((key: string) => key) as unknown as TFunction;

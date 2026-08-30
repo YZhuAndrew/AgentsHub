@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { SKILL_PLATFORMS } from '@prompthub/shared/constants/platforms';
+import { SKILL_PLATFORMS } from '@agentshub/shared/constants/platforms';
 import { syncSettingsPatchSchema, syncSettingsSchema } from './sync-settings-validation.js';
 
 const MAX_PROMPT_TAG_CATALOG_ITEMS = 200;

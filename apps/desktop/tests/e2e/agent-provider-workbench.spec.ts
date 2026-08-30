@@ -11,10 +11,10 @@ import path from "node:path";
 import {
   writeCanonicalStorageAuthority,
   writeRuntimeLayoutState,
-} from "@prompthub/core";
+} from "@agentshub/core";
 import {
-  closePromptHub,
-  launchPromptHub,
+  closeAgentsHub,
+  launchAgentsHub,
   sendAppCommand,
   setAppLanguage,
 } from "./helpers/electron";
@@ -179,7 +179,7 @@ test("uses one Provider workbench shell for Claude Code, Codex and Pi", async ({
     "utf8",
   );
 
-  const { app, page } = await launchPromptHub(null, {
+  const { app, page } = await launchAgentsHub(null, {
     userDataDir,
     env: { HOME: homeDir, USERPROFILE: homeDir },
   });
@@ -203,7 +203,7 @@ test("uses one Provider workbench shell for Claude Code, Codex and Pi", async ({
     await expect(
       page
         .getByTestId("agent-provider-workbench-toolbar")
-        .getByText("Import from PromptHub"),
+        .getByText("Import from AgentsHub"),
     ).toBeVisible();
     const currentProviderSwitch = page
       .getByTestId("agent-provider-workbench-sidebar")
@@ -327,7 +327,7 @@ test("uses one Provider workbench shell for Claude Code, Codex and Pi", async ({
       animations: "disabled",
     });
     await page
-      .getByRole("option", { name: "PromptHub-managed credential" })
+      .getByRole("option", { name: "AgentsHub-managed credential" })
       .click();
     await codexEditor.getByRole("button", { name: "Cancel" }).click();
 
@@ -340,7 +340,7 @@ test("uses one Provider workbench shell for Claude Code, Codex and Pi", async ({
       page.getByRole("navigation", { name: "Pi providers" }),
     ).toBeVisible();
     await expect(
-      page.getByRole("button", { name: "Import from PromptHub" }),
+      page.getByRole("button", { name: "Import from AgentsHub" }),
     ).toBeVisible();
     await expect(
       page.getByRole("button", { name: "Add custom provider" }),
@@ -369,11 +369,11 @@ test("uses one Provider workbench shell for Claude Code, Codex and Pi", async ({
       .getByRole("navigation", { name: "Pi providers" })
       .click({ button: "right" });
     await page
-      .getByRole("button", { name: "Import from PromptHub" })
+      .getByRole("button", { name: "Import from AgentsHub" })
       .last()
       .click();
     await expect(
-      page.getByRole("dialog", { name: "Import PromptHub provider" }),
+      page.getByRole("dialog", { name: "Import AgentsHub provider" }),
     ).toBeVisible();
     await page.getByRole("button", { name: "Close" }).click();
 
@@ -390,10 +390,10 @@ test("uses one Provider workbench shell for Claude Code, Codex and Pi", async ({
     await page.getByRole("button", { name: "Toggle theme" }).click();
     await page
       .getByTestId("agent-provider-workbench-toolbar")
-      .getByRole("button", { name: "Import from PromptHub" })
+      .getByRole("button", { name: "Import from AgentsHub" })
       .click();
     const sourceDialog = page.getByRole("dialog", {
-      name: "Import PromptHub provider",
+      name: "Import AgentsHub provider",
     });
     await expect(sourceDialog).toBeVisible();
     await expect(
@@ -420,7 +420,7 @@ test("uses one Provider workbench shell for Claude Code, Codex and Pi", async ({
       animations: "disabled",
     });
   } finally {
-    await closePromptHub(app, userDataDir);
+    await closeAgentsHub(app, userDataDir);
   }
 });
 
@@ -446,7 +446,7 @@ test("creates, updates, restarts, and deletes a Claude provider without changing
   let currentApp: ElectronApplication | null = null;
 
   try {
-    let launched = await launchPromptHub(null, {
+    let launched = await launchAgentsHub(null, {
       userDataDir,
       env: { HOME: homeDir, USERPROFILE: homeDir },
     });
@@ -657,7 +657,7 @@ test("creates, updates, restarts, and deletes a Claude provider without changing
     });
     expect(fs.readFileSync(nativeConfigPath, "utf8")).toBe(nativeConfigBefore);
 
-    await closePromptHub(launched.app, userDataDir, {
+    await closeAgentsHub(launched.app, userDataDir, {
       preserveUserDataDir: true,
     });
     currentApp = null;
@@ -669,7 +669,7 @@ test("creates, updates, restarts, and deletes a Claude provider without changing
       ),
     ).toBe(updatedResourceText);
 
-    launched = await launchPromptHub(null, {
+    launched = await launchAgentsHub(null, {
       userDataDir,
       env: { HOME: homeDir, USERPROFILE: homeDir },
     });
@@ -713,7 +713,7 @@ test("creates, updates, restarts, and deletes a Claude provider without changing
     expect(fs.readFileSync(nativeConfigPath, "utf8")).toBe(nativeConfigBefore);
   } finally {
     if (currentApp) {
-      await closePromptHub(currentApp, userDataDir).catch(() => {
+      await closeAgentsHub(currentApp, userDataDir).catch(() => {
         fs.rmSync(userDataDir, { recursive: true, force: true });
       });
     } else {
@@ -742,7 +742,7 @@ test("keeps credential writes atomic when system encryption is unavailable", asy
   let app: ElectronApplication | null = null;
 
   try {
-    const launched = await launchPromptHub(null, {
+    const launched = await launchAgentsHub(null, {
       userDataDir,
       env: { HOME: homeDir, USERPROFILE: homeDir },
     });
@@ -801,7 +801,7 @@ test("keeps credential writes atomic when system encryption is unavailable", asy
     expect(fs.readFileSync(nativeConfigPath, "utf8")).toBe(nativeConfigBefore);
   } finally {
     if (app) {
-      await closePromptHub(app, userDataDir).catch(() => {
+      await closeAgentsHub(app, userDataDir).catch(() => {
         fs.rmSync(userDataDir, { recursive: true, force: true });
       });
     } else {
@@ -832,7 +832,7 @@ test("keeps duplicate provider display names as separate stable profiles", async
   let app: ElectronApplication | null = null;
 
   try {
-    let launched = await launchPromptHub(null, {
+    let launched = await launchAgentsHub(null, {
       userDataDir,
       env: { HOME: homeDir, USERPROFILE: homeDir },
     });
@@ -882,9 +882,9 @@ test("keeps duplicate provider display names as separate stable profiles", async
     ).toHaveLength(3);
     expect(fs.readFileSync(nativeConfigPath, "utf8")).toBe(nativeConfigBefore);
 
-    await closePromptHub(app, userDataDir, { preserveUserDataDir: true });
+    await closeAgentsHub(app, userDataDir, { preserveUserDataDir: true });
     app = null;
-    launched = await launchPromptHub(null, {
+    launched = await launchAgentsHub(null, {
       userDataDir,
       env: { HOME: homeDir, USERPROFILE: homeDir },
     });
@@ -901,7 +901,7 @@ test("keeps duplicate provider display names as separate stable profiles", async
     expect(fs.readFileSync(nativeConfigPath, "utf8")).toBe(nativeConfigBefore);
   } finally {
     if (app) {
-      await closePromptHub(app, userDataDir).catch(() => {
+      await closeAgentsHub(app, userDataDir).catch(() => {
         fs.rmSync(userDataDir, { recursive: true, force: true });
       });
     } else {

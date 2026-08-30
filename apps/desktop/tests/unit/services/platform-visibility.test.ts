@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { SHARED_AGENT_SKILLS_TARGET_ID } from "@prompthub/shared/constants/skill-distribution-targets";
+import { SHARED_AGENT_SKILLS_TARGET_ID } from "@agentshub/shared/constants/skill-distribution-targets";
 import {
   filterDetectedPlatforms,
   filterEnabledPlatforms,

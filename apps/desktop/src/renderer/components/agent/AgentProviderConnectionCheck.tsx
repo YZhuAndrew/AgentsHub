@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import type {
   AgentProviderConnectionTestResult,
   AgentProviderModelTestResult,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { Button } from "../ui";
 import { AgentProviderDetailSection } from "./AgentProviderWorkbenchLayout";
 

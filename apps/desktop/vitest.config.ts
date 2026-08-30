@@ -18,10 +18,10 @@ export default defineConfig({
     alias: {
       "@": path.resolve(__dirname, "src"),
       "@renderer": path.resolve(__dirname, "src/renderer"),
-      "@prompthub/core": path.resolve(__dirname, "../../packages/core/src"),
+      "@agentshub/core": path.resolve(__dirname, "../../packages/core/src"),
       "@shared": path.resolve(__dirname, "../../packages/shared"),
-      "@prompthub/shared": path.resolve(__dirname, "../../packages/shared"),
-      "@prompthub/db": path.resolve(__dirname, "../../packages/db/src"),
+      "@agentshub/shared": path.resolve(__dirname, "../../packages/shared"),
+      "@agentshub/db": path.resolve(__dirname, "../../packages/db/src"),
       "@tanstack/react-virtual": path.resolve(
         __dirname,
         "tests/mocks/tanstack-react-virtual.ts",

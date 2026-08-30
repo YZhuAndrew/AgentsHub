@@ -16,20 +16,20 @@
 ## Verification
 
 - `TEST-PORT-001`:
-  - Command: `pnpm --filter @prompthub/desktop build`
+  - Command: `pnpm --filter @agentshub/desktop build`
   - Result: passed; renderer bootstrap emits `index-*.js` at 32.05 KB gzip and the application moves to `App-*.js`.
 - `TEST-PORT-002`:
-  - Command: `pnpm --filter @prompthub/desktop bundle:budget`
+  - Command: `pnpm --filter @agentshub/desktop bundle:budget`
   - Result: passed; main entry 32.05 KB gzip / 150 KB and DataSettings 13.98 KB gzip / 15 KB.
 - `TEST-PORT-003`:
-  - Command: `pnpm --filter @prompthub/desktop exec vitest run tests/unit/services/database-backup.test.ts`
+  - Command: `pnpm --filter @agentshub/desktop exec vitest run tests/unit/services/database-backup.test.ts`
   - Result: passed, 21 tests. The new stale-path assertion failed before the restore sanitization and passes after it.
 - `TEST-PORT-004`:
-  - Command: `pnpm --filter @prompthub/desktop exec playwright test tests/e2e/backup-restore.spec.ts`
+  - Command: `pnpm --filter @agentshub/desktop exec playwright test tests/e2e/backup-restore.spec.ts`
   - Result: passed, 1 test. The test launches Electron with `PROMPTHUB_E2E=1`, observes the backup bridge, and completes media, Skill metadata, versions, and multi-file Skill restore.
 - Additional checks:
-  - `pnpm --filter @prompthub/desktop typecheck` passed.
-  - `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/data-settings-paths-recovery.test.tsx tests/unit/components/data-settings-backup-sync.test.tsx` passed, 16 tests.
+  - `pnpm --filter @agentshub/desktop typecheck` passed.
+  - `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/data-settings-paths-recovery.test.tsx tests/unit/components/data-settings-backup-sync.test.tsx` passed, 16 tests.
 
 ## Analyze
 

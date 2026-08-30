@@ -14,7 +14,7 @@ English project scaffolds.
 
 ## FR-COMMIT-002: Enforce a pre-commit rule lookup
 
-PromptHub and generated projects MUST treat submission rules as a required
+AgentsHub and generated projects MUST treat submission rules as a required
 pre-commit lookup rather than optional guidance.
 
 ### Scenario: Commit non-trivial work

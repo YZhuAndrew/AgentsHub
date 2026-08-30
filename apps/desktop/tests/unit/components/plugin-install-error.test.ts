@@ -60,7 +60,7 @@ describe("Plugin install error presentation", () => {
         t,
       ),
     ).toBe(
-      "PromptHub could not save the Plugin locally. Check disk space and folder permissions, then try again.",
+      "AgentsHub could not save the Plugin locally. Check disk space and folder permissions, then try again.",
     );
   });
 
@@ -71,7 +71,7 @@ describe("Plugin install error presentation", () => {
     );
 
     expect(message).toBe(
-      "PromptHub could not run Git to download the Plugin. Check that Git is available and the source can be reached.",
+      "AgentsHub could not run Git to download the Plugin. Check that Git is available and the source can be reached.",
     );
     expect(message).not.toContain("ENOENT");
   });

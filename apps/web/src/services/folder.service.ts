@@ -1,8 +1,8 @@
-import { FolderDB } from '@prompthub/db';
-import type { CreateFolderDTO, Folder, FolderVisibility, UpdateFolderDTO } from '@prompthub/shared';
+import { FolderDB } from '@agentshub/db';
+import type { CreateFolderDTO, Folder, FolderVisibility, UpdateFolderDTO } from '@agentshub/shared';
 import { getServerDatabase } from '../database.js';
 import { ErrorCode } from '../utils/response.js';
-import { PromptDB } from '@prompthub/db';
+import { PromptDB } from '@agentshub/db';
 import { syncPromptWorkspaceFromDatabase } from './prompt-workspace.js';
 
 export interface FolderActor {

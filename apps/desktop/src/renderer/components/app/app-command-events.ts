@@ -1,7 +1,7 @@
 import type {
   AgentAssetCommand,
   PromptQuickAddMode,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 export const APP_QUICK_ADD_PROMPT_EVENT = "app:quick-add-prompt";
 export const APP_ASSET_WORKFLOW_READY_EVENT = "app:asset-workflow-ready";

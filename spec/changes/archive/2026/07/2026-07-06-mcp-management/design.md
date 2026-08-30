@@ -13,7 +13,7 @@
 
 ## Data Boundary
 
-MCP records are durable user data, not app settings and not SQLite prompt/skill rows. PromptHub stores them in the same `data/` area family as prompts, rules, and skills:
+MCP records are durable user data, not app settings and not SQLite prompt/skill rows. AgentsHub stores them in the same `data/` area family as prompts, rules, and skills:
 
 `<userData>/data/mcp/library.json`
 
@@ -39,7 +39,7 @@ This avoids adding a DB migration while keeping MCP state out of React-only loca
 - Tencent WorkBuddy: JSON `mcpServers` object in global `~/.workbuddy/mcp.json` and project `<projectRoot>/.workbuddy/mcp.json`.
 - CodeBuddy: JSON / JSONC `mcpServers` object in global `~/.codebuddy/.mcp.json` and project `<projectRoot>/.mcp.json`.
 
-First version models apply targets by path and target type. Built-in path helpers cover common global locations; registered PromptHub projects derive workspace targets for OpenCode, Kiro, one default Kilo Code `kilo.json` target, WorkBuddy `.workbuddy/mcp.json`, and CodeBuddy `.mcp.json`. Users can still apply to a custom path through lower-level CLI/API flows.
+First version models apply targets by path and target type. Built-in path helpers cover common global locations; registered AgentsHub projects derive workspace targets for OpenCode, Kiro, one default Kilo Code `kilo.json` target, WorkBuddy `.workbuddy/mcp.json`, and CodeBuddy `.mcp.json`. Users can still apply to a custom path through lower-level CLI/API flows.
 
 ## Safety
 
@@ -48,15 +48,15 @@ First version models apply targets by path and target type. Built-in path helper
 - Preserve unrelated config keys during merge.
 - Create a timestamped backup beside the target file before writing.
 - Write target config files with same-directory temp files followed by rename so a crash does not leave a half-written agent config.
-- Reject same-name target entries by default when the target file already contains an MCP server not recorded in PromptHub's binding for that target. UI flows may ask for confirmation and retry with `force`; CLI users must pass `--force`.
+- Reject same-name target entries by default when the target file already contains an MCP server not recorded in AgentsHub's binding for that target. UI flows may ask for confirmation and retry with `force`; CLI users must pass `--force`.
 - Static health checks may inspect command availability, URL syntax, cwd existence, required env values, and placeholder values.
 - Do not start unknown MCP server processes, call tools, or proxy traffic in this change.
-- Custom source import is static. PromptHub may read metadata files such as `package.json`, `pyproject.toml`, and `Dockerfile`, but it must not install dependencies or execute repository code while creating the MCP record.
-- MCP env values are local MCP-server-level configuration stored in `data/mcp/library.json`. They are projected into each selected agent target during distribution; PromptHub does not mutate the OS process environment or a global machine env store.
-- `.env` import is selective: PromptHub imports only env keys inferred from the selected MCP server or keys explicitly selected by the caller. It must not bulk-import a whole process env or `.env` file.
+- Custom source import is static. AgentsHub may read metadata files such as `package.json`, `pyproject.toml`, and `Dockerfile`, but it must not install dependencies or execute repository code while creating the MCP record.
+- MCP env values are local MCP-server-level configuration stored in `data/mcp/library.json`. They are projected into each selected agent target during distribution; AgentsHub does not mutate the OS process environment or a global machine env store.
+- `.env` import is selective: AgentsHub imports only env keys inferred from the selected MCP server or keys explicitly selected by the caller. It must not bulk-import a whole process env or `.env` file.
 - Required environment variables must also be editable directly in the MCP detail page. `.env` import is a bulk-fill helper, not the primary or only configuration path.
 - Desktop MCP distribution UI treats Settings `disabledPlatformIds` as the single source of truth for visible/enabled agent targets. Disabled platforms are hidden from MCP Agent views, detail distribution panels, batch deploy dialogs, and stale dialog apply actions.
-- Kilo Code is supported as its own MCP target. PromptHub does not alias `kilo` to Kiro; it writes Kilo's `mcp` shape and reads JSON/JSONC config files statically.
+- Kilo Code is supported as its own MCP target. AgentsHub does not alias `kilo` to Kiro; it writes Kilo's `mcp` shape and reads JSON/JSONC config files statically.
 
 ## Market Metadata
 
@@ -93,9 +93,9 @@ similarly named servers remain untouched.
 The MCP module follows the Skill management workbench pattern:
 
 - Library: installed MCP servers in a dense left list, with the selected MCP editor and Agent distribution panel on the right.
-- Market: Skill Store-style source channels. PromptHub Official Store is first and reserved for PromptHub-owned catalog content; third-party/community channels such as MCP Registry must load from their real remote catalog responses rather than bundled placeholder templates.
+- Market: Skill Store-style source channels. AgentsHub Official Store is first and reserved for AgentsHub-owned catalog content; third-party/community channels such as MCP Registry must load from their real remote catalog responses rather than bundled placeholder templates.
 - Agent MCP: global agent config targets only. Project/workspace targets must not appear here.
-- Project MCP: project-level config targets derived from registered PromptHub projects, kept separate from Agent MCP.
+- Project MCP: project-level config targets derived from registered AgentsHub projects, kept separate from Agent MCP.
 
 The selected MCP detail owns the normal distribution workflow. Users can choose a built-in or custom target, preview the generated config, apply only the selected MCP server, and see existing applied targets without leaving the detail panel.
 

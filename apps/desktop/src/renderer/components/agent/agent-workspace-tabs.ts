@@ -2,7 +2,7 @@ import type {
   AgentCapabilityKey,
   AgentCapabilityStatus,
   ManagedAgentSummary,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import type { AgentAssetDomain } from "./use-agent-asset-domain";
 
 export type AgentWorkspaceTabKey =

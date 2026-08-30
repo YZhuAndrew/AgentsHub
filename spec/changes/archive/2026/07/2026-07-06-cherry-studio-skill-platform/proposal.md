@@ -2,7 +2,7 @@
 
 ## Why
 
-Cherry Studio stores agent skills under its application data directory, and users need PromptHub to manage those skills through the same Agent Skill surface as Claude Code, Codex, Cursor, and other built-in platforms.
+Cherry Studio stores agent skills under its application data directory, and users need AgentsHub to manage those skills through the same Agent Skill surface as Claude Code, Codex, Cursor, and other built-in platforms.
 
 ## Scope
 
@@ -15,12 +15,12 @@ Cherry Studio stores agent skills under its application data directory, and user
   - Reuse existing platform settings and agent skill management flows where possible.
 - Out of scope:
   - Managing Cherry Studio non-skill data.
-  - Enabling / disabling a skill for a specific Cherry Studio agent from PromptHub.
+  - Enabling / disabling a skill for a specific Cherry Studio agent from AgentsHub.
 
 ## Risks
 
 - Non-Windows default paths may need user override if Cherry Studio changes its `userData` storage layout.
-- Using a built-in platform entry means Cherry Studio will appear anywhere PromptHub lists built-in agents.
+- Using a built-in platform entry means Cherry Studio will appear anywhere AgentsHub lists built-in agents.
 - Direct SQLite writes can fail while Cherry Studio has its database locked; the integration should surface that failure instead of pretending the folder copy succeeded.
 
 ## Rollback Thinking

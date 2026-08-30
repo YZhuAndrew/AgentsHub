@@ -4,7 +4,7 @@ Archived from historical planning content in `spec/changes/legacy/docs-08-todo/m
 
 ## Summary
 
-Convert PromptHub from a single-package application into a pnpm monorepo that supports multiple product lines and shared packages.
+Convert AgentsHub from a single-package application into a pnpm monorepo that supports multiple product lines and shared packages.
 
 ## Why
 

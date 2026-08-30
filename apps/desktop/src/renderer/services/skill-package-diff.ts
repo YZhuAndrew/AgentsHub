@@ -1,7 +1,7 @@
 import type {
   SkillPackageSnapshot,
   SkillPackageSnapshotFile,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 export type SkillPackageFileDiffStatus = "added" | "modified" | "removed";
 export type SkillPackageFilePreviewKind = "text" | "binary" | "truncated";

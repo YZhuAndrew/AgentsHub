@@ -13,7 +13,7 @@ import type {
   RuleFileDescriptor,
   RuleFileId,
   RuleMissingCleanupResult,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 function isOutOfSyncRule(file: RuleFileContent | null | undefined): boolean {
   return (

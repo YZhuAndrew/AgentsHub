@@ -1,4 +1,4 @@
-# PromptHub Documentation Sync Rules
+# AgentsHub Documentation Sync Rules
 
 ## 基本原则
 

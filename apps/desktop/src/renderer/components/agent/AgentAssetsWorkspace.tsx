@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import type {
   AgentScannedSkill,
   ManagedAgentSummary,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import type { AgentAssetDomain } from "./use-agent-asset-domain";
 import {
   AgentSkillAssetPanel,

@@ -4,7 +4,7 @@ import path from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { closeDatabase } from '@prompthub/db';
+import { closeDatabase } from '@agentshub/db';
 
 import { issueSolvedCaptcha } from '../test-helpers/auth-captcha';
 

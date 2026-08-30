@@ -1,4 +1,4 @@
-import type { Prompt, PromptRelation } from "@prompthub/shared/types";
+import type { Prompt, PromptRelation } from "@agentshub/shared/types";
 import { parsePromptReferences } from "./prompt-description-refs";
 
 /** Marker stored in PromptRelation.note for links derived from `@`-mentions. */

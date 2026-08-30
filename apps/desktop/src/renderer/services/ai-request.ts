@@ -1,4 +1,4 @@
-import type { AITransportResponse } from "@prompthub/shared/types";
+import type { AITransportResponse } from "@agentshub/shared/types";
 
 export interface ResponseLike {
   ok: boolean;

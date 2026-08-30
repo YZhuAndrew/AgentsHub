@@ -2,13 +2,13 @@
 
 ## `FR-PI-001`: Distinct Product Identity
 
-PromptHub MUST expose Pi and Oh My Pi as two built-in Agents with unique ids,
+AgentsHub MUST expose Pi and Oh My Pi as two built-in Agents with unique ids,
 names, executables and default roots.
 
 ### Scenario: Both products are installed
 
 - Given `~/.pi/agent` and `~/.omp/agent` both exist
-- When PromptHub detects built-in Agents
+- When AgentsHub detects built-in Agents
 - Then both `pi` and `oh-my-pi` are returned
 - And neither entry replaces or deduplicates the other
 
@@ -24,21 +24,21 @@ reported as a native Pi Agent capability or execute/install the adapter.
 
 ## `FR-PI-003`: Bounded Read-Only Sessions
 
-PromptHub MUST list and read Pi JSONL sessions from the Pi session root using
+AgentsHub MUST list and read Pi JSONL sessions from the Pi session root using
 the existing bounded, symlink-safe, lazy transcript behavior. Pi results MUST
 retain `agentId: pi`, use the `pi` executable for resume, and never read Oh My
 Pi's default root.
 
 ## `FR-PI-004`: Non-Secret Model Selection
 
-PromptHub MUST inspect and update Pi's `defaultProvider` and `defaultModel`
+AgentsHub MUST inspect and update Pi's `defaultProvider` and `defaultModel`
 selection in `settings.json` without reading or exposing authentication data.
 Writes MUST preserve unrelated JSONC fields, use backup plus atomic
 replacement, detect concurrent changes and verify the persisted result.
 
 ## `FR-PI-005`: Official Pi Identity Asset
 
-PromptHub MUST render Pi with a bundled copy of the official Pi badge rather
+AgentsHub MUST render Pi with a bundled copy of the official Pi badge rather
 than a generic brand fallback. The asset MUST be addressable from the renderer
 platform-assets directory, remain available offline, and have provenance
 recorded in the stable Agent platform reference.
@@ -54,7 +54,7 @@ recorded in the stable Agent platform reference.
 
 ## `FR-PI-006`: Official Oh My Pi Identity Asset
 
-PromptHub MUST render Oh My Pi with the official plugin-connected mark from
+AgentsHub MUST render Oh My Pi with the official plugin-connected mark from
 the upstream repository rather than the generic terminal fallback. The
 bundled transparent mark MUST have a theme-safe dark backing so its light mark
 and orange connector remain legible in both application themes.

@@ -19,7 +19,7 @@ import { useTranslation } from "react-i18next";
 import type {
   AgentCapabilityStatus,
   ManagedAgentSummary,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { AgentUsageBanner } from "./AgentUsageBanner";
 import {
   getAgentCapabilityGuidance,

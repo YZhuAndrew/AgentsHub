@@ -1,5 +1,5 @@
-import type { SkillPlatform } from "@prompthub/shared/constants/platforms";
-import type { BuiltinAgentOverrideConfig } from "@prompthub/shared/types";
+import type { SkillPlatform } from "@agentshub/shared/constants/platforms";
+import type { BuiltinAgentOverrideConfig } from "@agentshub/shared/types";
 
 export const ALL_AGENT_EDIT_PATH_FIELDS = [
   "skillsPath",

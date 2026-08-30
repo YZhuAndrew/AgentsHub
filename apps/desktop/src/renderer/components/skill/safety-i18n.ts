@@ -3,7 +3,7 @@ import type {
   SkillSafetyFinding,
   SkillSafetyLevel,
   SkillSafetyReport,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 function getSeverityCounts(report: SkillSafetyReport) {
   const high = report.findings.filter(

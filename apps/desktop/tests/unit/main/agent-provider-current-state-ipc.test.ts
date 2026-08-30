@@ -18,7 +18,7 @@ describe("Agent Provider current-state IPC", () => {
     const [{ registerAgentProviderCurrentStateIPC }, { IPC_CHANNELS }] =
       await Promise.all([
         import("../../../src/main/ipc/agent-provider-current-state.ipc"),
-        import("@prompthub/shared/constants/ipc-channels"),
+        import("@agentshub/shared/constants/ipc-channels"),
       ]);
     const getCurrentState = vi.fn().mockResolvedValue({
       platformId: "claude",
@@ -79,7 +79,7 @@ describe("Agent Provider current-state IPC", () => {
     const [{ registerAgentProviderCurrentStateIPC }, { IPC_CHANNELS }] =
       await Promise.all([
         import("../../../src/main/ipc/agent-provider-current-state.ipc"),
-        import("@prompthub/shared/constants/ipc-channels"),
+        import("@agentshub/shared/constants/ipc-channels"),
       ]);
     registerAgentProviderCurrentStateIPC({
       getCurrentState: vi

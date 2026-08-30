@@ -6,14 +6,14 @@ import {
   deriveGenerationBatchStatus,
   normalizeGenerationRequest,
   reduceGenerationCounts,
-} from "@prompthub/core/image-generation-workbench";
+} from "@agentshub/core/image-generation-workbench";
 import {
   assertStorageMaintenanceAvailable,
   getRuntimeStorageContext,
   materializeGenerationResourceBundle,
   readContentAddressedObject,
   type ResourceBundleManifest,
-} from "@prompthub/core";
+} from "@agentshub/core";
 import {
   getAssetsDir,
   getGeneratedImagesDir,
@@ -21,7 +21,7 @@ import {
   getImagesDir,
   getLegacyGeneratedImagesDir,
   getUserDataPath,
-} from "@prompthub/core/runtime-paths";
+} from "@agentshub/core/runtime-paths";
 import type {
   CommitGenerationOutputInput,
   CommitGenerationRemoteOutputInput,
@@ -31,9 +31,9 @@ import type {
   GenerationOutputTargetInput,
   GenerationSlotStatus,
   SetGenerationFavoriteInput,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import type Database from "../database/sqlite";
-import { CanonicalResourceDB } from "@prompthub/db";
+import { CanonicalResourceDB } from "@agentshub/db";
 import {
   downloadRemoteImage,
   type RemoteImageDownload,

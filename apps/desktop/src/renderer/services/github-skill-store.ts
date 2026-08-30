@@ -1,18 +1,18 @@
-import { parseSkillMd } from "@prompthub/core/skills/skill-frontmatter";
+import { parseSkillMd } from "@agentshub/core/skills/skill-frontmatter";
 import type {
   GitHubRepoMetadata,
   GitHubTreeEntry,
   GitHubTreeResponse,
   RegistrySkill,
   SkillCategory,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import {
   parseGitHubTreeLocation,
   parseGitRepo,
-} from "@prompthub/shared/utils/git-repo";
+} from "@agentshub/shared/utils/git-repo";
 import {
   buildSkillSourceId,
-} from "@prompthub/shared/utils/skill-identity";
+} from "@agentshub/shared/utils/skill-identity";
 
 export function parseFrontmatter(content: string): {
   name: string;

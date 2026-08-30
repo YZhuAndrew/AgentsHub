@@ -8,11 +8,11 @@ import type {
   AgentProviderSnapshotResult,
   CreateAgentProviderModelMappingInput,
   CreateAgentProviderProfileInput,
-} from "@prompthub/shared/types/agent";
+} from "@agentshub/shared/types/agent";
 import {
   assertAgentProviderPublicConfig,
   normalizeAgentProviderEndpoint,
-} from "@prompthub/shared/utils/agent-provider-config";
+} from "@agentshub/shared/utils/agent-provider-config";
 
 const MAX_PROFILES = 1_000;
 const MAX_MAPPINGS_PER_PROFILE = 100;

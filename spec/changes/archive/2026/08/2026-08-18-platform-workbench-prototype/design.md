@@ -2,7 +2,7 @@
 
 ## Summary
 
-该原型采用“设置页挂载预览”的交付方式，避免直接替换当前 PromptHub 主工作区。
+该原型采用“设置页挂载预览”的交付方式，避免直接替换当前 AgentsHub 主工作区。
 
 ## IA Direction
 
@@ -27,7 +27,7 @@
 ## Visual Strategy
 
 - 复用现有桌面端 glass / wallpaper / card 样式体系
-- 保留 PromptHub 当前深色玻璃感，但降低“功能页感”，增强“工作台”气质
+- 保留 AgentsHub 当前深色玻璃感，但降低“功能页感”，增强“工作台”气质
 - 通过更强的层级、状态卡与分栏布局，展示平台化潜力
 
 ## Verification

@@ -9,10 +9,10 @@
 
 ## Verification
 
-- `pnpm --filter @prompthub/desktop exec vitest run tests/integration/components/main-content-inline-edit.integration.test.tsx`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/integration/components/main-content-inline-edit.integration.test.tsx tests/integration/components/main-content-selection-restore.integration.test.tsx tests/unit/components/sidebar.test.tsx tests/unit/stores/prompt-save-sync.test.ts`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/integration/components/main-content-inline-edit.integration.test.tsx`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/integration/components/main-content-inline-edit.integration.test.tsx tests/integration/components/main-content-selection-restore.integration.test.tsx tests/unit/components/sidebar.test.tsx tests/unit/stores/prompt-save-sync.test.ts`
   - 结果：通过
-- `pnpm --filter @prompthub/desktop lint`
+- `pnpm --filter @agentshub/desktop lint`
   - 结果：通过
 
 ## Synced Docs

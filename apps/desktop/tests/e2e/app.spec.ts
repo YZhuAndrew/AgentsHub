@@ -3,10 +3,10 @@ import path from "path";
 import { test, expect } from "@playwright/test";
 
 import {
-  closePromptHub,
+  closeAgentsHub,
   getE2EStats,
   isAppWindowVisible,
-  launchPromptHub,
+  launchAgentsHub,
   resetE2EStats,
   sendAppCommand,
   setAppSettings,
@@ -16,7 +16,7 @@ import {
 
 test.describe("E2E: Skill smoke", () => {
   test("launches with isolated test profile and opens the seeded skill workflow", async () => {
-    const { app, page, userDataDir } = await launchPromptHub(
+    const { app, page, userDataDir } = await launchAgentsHub(
       "skills-smoke.seed.json",
     );
 
@@ -72,12 +72,12 @@ test.describe("E2E: Skill smoke", () => {
       ).not.toBeVisible();
       await expect(page.getByText("Current Version v1")).toBeVisible();
     } finally {
-      await closePromptHub(app, userDataDir);
+      await closeAgentsHub(app, userDataDir);
     }
   });
 
   test("delays startup WebDAV sync until a hidden launch becomes visible", async () => {
-    const { app, page, userDataDir } = await launchPromptHub(
+    const { app, page, userDataDir } = await launchAgentsHub(
       "background-sync.seed.json",
       {
         env: {
@@ -151,12 +151,12 @@ test.describe("E2E: Skill smoke", () => {
         )
         .toBeGreaterThan(0);
     } finally {
-      await closePromptHub(app, userDataDir);
+      await closeAgentsHub(app, userDataDir);
     }
   });
 
   test("toggles app visibility from the local showApp shortcut", async () => {
-    const { app, page, userDataDir } = await launchPromptHub(
+    const { app, page, userDataDir } = await launchAgentsHub(
       "skills-smoke.seed.json",
     );
 
@@ -179,12 +179,12 @@ test.describe("E2E: Skill smoke", () => {
       await showAppWindow(app);
       await expect.poll(() => isAppWindowVisible(app)).toBe(true);
     } finally {
-      await closePromptHub(app, userDataDir);
+      await closeAgentsHub(app, userDataDir);
     }
   });
 
   test("opens lazy asset and quick-add workflows from main-process app commands", async () => {
-    const { app, page, userDataDir } = await launchPromptHub(null);
+    const { app, page, userDataDir } = await launchAgentsHub(null);
 
     try {
       await setAppLanguage(page, "en");
@@ -217,12 +217,12 @@ test.describe("E2E: Skill smoke", () => {
         page.getByRole("button", { name: "AI Generate Prompt" }),
       ).toHaveAttribute("aria-pressed", "true");
     } finally {
-      await closePromptHub(app, userDataDir);
+      await closeAgentsHub(app, userDataDir);
     }
   });
 
   test("exports seeded prompts into workspace files on startup", async () => {
-    const { app, page, userDataDir } = await launchPromptHub(
+    const { app, page, userDataDir } = await launchAgentsHub(
       "prompt-workspace.seed.json",
     );
 
@@ -243,7 +243,7 @@ test.describe("E2E: Skill smoke", () => {
       expect(raw).toContain('title: "Deploy Checklist"');
       expect(raw).toContain("Review deploy health for {{service}}.");
     } finally {
-      await closePromptHub(app, userDataDir);
+      await closeAgentsHub(app, userDataDir);
     }
   });
 });

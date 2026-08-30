@@ -6,8 +6,8 @@ import {
   createStorageInventory,
   runJournaledStorageRestore,
   writeRuntimeLayoutState,
-} from "@prompthub/core";
-import type { UpgradeBackupRestoreResult } from "@prompthub/shared/types";
+} from "@agentshub/core";
+import type { UpgradeBackupRestoreResult } from "@agentshub/shared/types";
 import Database from "../database/sqlite";
 
 import {

@@ -11,7 +11,7 @@ vi.mock("electron", () => ({
 }));
 
 import { agentApi } from "../../../src/preload/api/agent";
-import { IPC_CHANNELS } from "@prompthub/shared/constants/ipc-channels";
+import { IPC_CHANNELS } from "@agentshub/shared/constants/ipc-channels";
 
 describe("Agent session index preload API", () => {
   beforeEach(() => {

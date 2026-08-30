@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { useSkillPlatform } from "../../../src/renderer/components/skill/use-skill-platform";
 import { installWindowMocks } from "../../helpers/window";
-import type { Skill } from "@prompthub/shared/types";
+import type { Skill } from "@agentshub/shared/types";
 
 function makeSkill(overrides: Partial<Skill> = {}): Skill {
   return {

@@ -1,6 +1,6 @@
 import { Hono } from 'hono';
 import { z } from 'zod';
-import type { SkillSafetyReport, SkillSafetyScanInput } from '@prompthub/shared';
+import type { SkillSafetyReport, SkillSafetyScanInput } from '@agentshub/shared';
 import type { Context } from 'hono';
 import { getAuthUser } from '../middleware/auth.js';
 import { SkillService, SkillServiceError } from '../services/skill.service.js';

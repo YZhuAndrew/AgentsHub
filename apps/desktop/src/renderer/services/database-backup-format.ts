@@ -11,14 +11,14 @@ import type {
   OutputFormatItem,
   PromptVersion,
   RuleBackupRecord,
-} from "@prompthub/shared/types";
-import { parseAgentManagementBackup } from "@prompthub/shared/utils/agent-management-backup";
-import { normalizeSnapshotSkills } from "@prompthub/shared/utils/skill-safety-report";
+} from "@agentshub/shared/types";
+import { parseAgentManagementBackup } from "@agentshub/shared/utils/agent-management-backup";
+import { normalizeSnapshotSkills } from "@agentshub/shared/utils/skill-safety-report";
 import type {
   Skill,
   SkillFileSnapshot,
   SkillVersion,
-} from "@prompthub/shared/types/skill";
+} from "@agentshub/shared/types/skill";
 
 export const DB_BACKUP_VERSION = 1;
 
@@ -849,7 +849,7 @@ function parseEnvelope(text: string): DatabaseBackup {
  * 宽容式文件导入入口。已识别的 AgentsHub 信封（含历史裸 payload）会被解析并
  * 逐条清洗，个别条目损坏不再导致整包拒绝。
  */
-export function parsePromptHubBackupFile(text: string): ParsedBackup {
+export function parseAgentsHubBackupFile(text: string): ParsedBackup {
   const normalized = parseEnvelope(text);
   return sanitizeImportedBackup(normalized);
 }
@@ -864,7 +864,7 @@ export function parsePromptHubBackupFile(text: string): ParsedBackup {
  * 保留严格版本供内部编程式调用（非用户文件）使用。保持原"任何结构异常即整
  * 包拒绝"的语义——程序内传入不合法 payload 通常是 bug 信号，应该尽早抛出。
  */
-export function parsePromptHubBackupFileContent(text: string): DatabaseBackup {
+export function parseAgentsHubBackupFileContent(text: string): DatabaseBackup {
   const normalized = parseEnvelope(text);
   validateImportedBackupShape(normalized);
   return normalized;

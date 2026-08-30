@@ -2,7 +2,7 @@
 
 ## 现象
 
-`pnpm --filter @prompthub/web test`（70 个测试文件）在本机全量运行时间歇失败，
+`pnpm --filter @agentshub/web test`（70 个测试文件）在本机全量运行时间歇失败，
 失败形态随运行变化，单文件单独运行始终通过：
 
 - 形态 A（2026-08-24 两次观察）：14 个文件 / 20 个用例失败，错误为
@@ -43,7 +43,7 @@ env 快照或残留单例，产生「用户名已存在」或「JWT_SECRET 缺�
 2. web 测试统一通过 `vitest` `setupFiles` 或 `globalSetup` 注入 env，禁止依赖
    「import 前 setenv」的隐式顺序。
 3. `getServerDatabase()` 的 `initialized` 标志应能被 `closeDatabase()` 复位
-   （或改由 `@prompthub/db` 提供统一的 open/close 状态查询），保证同文件多用例、
+   （或改由 `@agentshub/db` 提供统一的 open/close 状态查询），保证同文件多用例、
    跨文件的 DATA_ROOT 切换可靠重建。
 
 ## 记录

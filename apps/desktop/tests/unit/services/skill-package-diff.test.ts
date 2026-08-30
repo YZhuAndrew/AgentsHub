@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { SkillPackageSnapshot } from "@prompthub/shared/types";
+import type { SkillPackageSnapshot } from "@agentshub/shared/types";
 import { buildSkillPackageDiff } from "../../../src/renderer/services/skill-package-diff";
 
 function snapshot(

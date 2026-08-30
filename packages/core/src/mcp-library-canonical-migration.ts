@@ -1,6 +1,6 @@
 import fs from "fs";
 
-import type { McpLibraryFile } from "@prompthub/shared/types/mcp";
+import type { McpLibraryFile } from "@agentshub/shared/types/mcp";
 
 import {
   readCanonicalMcpLibrary,

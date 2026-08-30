@@ -114,7 +114,7 @@ When 列表**非虚拟化**且数量稳定 < 50：
 When CI 的 `Bundle budget` 因 `ui-vendor` 或 motion 相关 chunk 失败：
 
 - 默认假设是真实回归
-- 用 `pnpm --filter @prompthub/desktop build:analyze` 找到新进入主入口或意外膨胀的模块
+- 用 `pnpm --filter @agentshub/desktop build:analyze` 找到新进入主入口或意外膨胀的模块
 - 不要绕过预算 step（不要 `continue-on-error`）
 - 真实优化后的体积下降才是收紧 budget 的合法时机
 

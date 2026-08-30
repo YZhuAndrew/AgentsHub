@@ -1,7 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
 
-import type { Skill, SkillVersion } from "@prompthub/shared/types";
+import crypto from "node:crypto";
+
+import type { Skill, SkillVersion } from "@agentshub/shared/types";
 
 import {
   publishCanonicalEntries,
@@ -12,6 +14,7 @@ import {
   createPortableSkillResource,
   materializeSkillResourceBundle,
   readSkillResourceBundle,
+  type ReadSkillResourceResult,
   type SkillPackagePayloadSource,
 } from "./skill-resource-schema";
 import { getCacheDir, getDataDir, getUserDataPath } from "./runtime-paths";
@@ -83,6 +86,76 @@ function collectPackageFiles(
   return files.sort((left, right) => left.path.localeCompare(right.path));
 }
 
+function hashPackageSource(
+  files: readonly SkillPackagePayloadSource[],
+): Array<{ path: string; size: number; sha256: string }> {
+  return files
+    .map((file) => {
+      const content = fs.readFileSync(file.sourcePath);
+      return {
+        path: file.path,
+        size: content.byteLength,
+        sha256: crypto.createHash("sha256").update(content).digest("hex"),
+      };
+    })
+    .sort((left, right) => left.path.localeCompare(right.path));
+}
+
+function portableSkillComparisonKey(skill: Skill): string {
+  // updated_at is row-level bookkeeping that the DB re-stamps on every write,
+  // including no-op updates; on its own it must never force a republish.
+  // updated_at 是行级簿记字段，DB 每次 update 都会刷新（包括 no-op 写入），
+  // 它自身的变化不得触发重发布。
+  const portable = createPortableSkillResource(skill);
+  const comparable: Record<string, unknown> = { ...portable };
+  delete comparable.updated_at;
+  return JSON.stringify(comparable);
+}
+
+function isCanonicalSkillPublicationUnchanged(
+  current: ReadSkillResourceResult,
+  input: {
+    skill: Skill;
+    versions: readonly SkillVersion[];
+    packageFiles: readonly SkillPackagePayloadSource[];
+    packageSourcePath: string | undefined;
+  },
+): boolean {
+  if (
+    portableSkillComparisonKey(current.skill) !==
+    portableSkillComparisonKey(input.skill)
+  ) {
+    return false;
+  }
+  const currentVersions = [...current.versions].sort(
+    (left, right) => left.version - right.version,
+  );
+  const nextVersions = [...input.versions].sort(
+    (left, right) => left.version - right.version,
+  );
+  if (JSON.stringify(currentVersions) !== JSON.stringify(nextVersions)) {
+    return false;
+  }
+  if (input.packageSourcePath === undefined) {
+    // The package payload is carried over from the current bundle, so the
+    // package dimension cannot have changed.
+    // 包载荷直接沿用当前 bundle，包维度不可能发生变化。
+    return true;
+  }
+  // Compare against the normalized packageFiles (paths without the "files/"
+  // bundle prefix, OS metadata already filtered) — the same shape the
+  // collector produces for the next publication.
+  // 与归一化的 packageFiles 比较（去掉 "files/" 前缀、已过滤 OS 元数据），
+  // 与收集器为下一次发布产出的形状一致。
+  const currentPackage = current.packageFiles
+    .map((file) => ({ path: file.path, size: file.size, sha256: file.sha256 }))
+    .sort((left, right) => left.path.localeCompare(right.path));
+  return (
+    JSON.stringify(currentPackage) ===
+    JSON.stringify(hashPackageSource(input.packageFiles))
+  );
+}
+
 export function publishCanonicalSkill(input: {
   skill: Skill;
   versions: readonly SkillVersion[];
@@ -101,6 +174,22 @@ export function publishCanonicalSkill(input: {
         path: file.path,
         sourcePath: file.absolutePath,
       })) ?? []);
+  // Unchanged publications must be skipped: republishing bumps the revision,
+  // rewrites the workspace marker, and any consumer that treats those as
+  // change signals would loop forever (see the canonical sync republish fix).
+  // 内容未变化时必须跳过发布：重发布会推高 revision、重写工作区标记，
+  // 任何把二者当变化信号的消费方都会陷入无限循环。
+  if (
+    current &&
+    isCanonicalSkillPublicationUnchanged(current, {
+      skill: input.skill,
+      versions: input.versions,
+      packageFiles,
+      packageSourcePath: sourcePath,
+    })
+  ) {
+    return;
+  }
   publishCanonicalEntries({
     rootPath: getUserDataPath(),
     operationKey: OPERATION_KEY,

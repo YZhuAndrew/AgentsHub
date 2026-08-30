@@ -25,8 +25,8 @@ Completed.
 ## Verification
 
 - 通过：`pnpm lint`
-- 通过：`pnpm --filter @prompthub/desktop exec vitest run tests/unit/main/updater.test.ts tests/unit/main/updater-install.test.ts tests/unit/components/skill-i18n-smoke.test.tsx`
-- 通过：`pnpm --filter @prompthub/desktop build`
+- 通过：`pnpm --filter @agentshub/desktop exec vitest run tests/unit/main/updater.test.ts tests/unit/main/updater-install.test.ts tests/unit/components/skill-i18n-smoke.test.tsx`
+- 通过：`pnpm --filter @agentshub/desktop build`
 
 ## Tests Added / Updated
 

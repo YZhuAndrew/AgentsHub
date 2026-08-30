@@ -1,7 +1,7 @@
 import { Hono } from "hono";
 import { z } from "zod";
 import rootPackage from "../../../../package.json";
-import { SELF_HOSTED_BACKUP_PROTOCOL_VERSION } from "@prompthub/shared";
+import { SELF_HOSTED_BACKUP_PROTOCOL_VERSION } from "@agentshub/shared";
 import { getAuthUser } from "../middleware/auth.js";
 import {
   DesktopBackupIntegrityError,

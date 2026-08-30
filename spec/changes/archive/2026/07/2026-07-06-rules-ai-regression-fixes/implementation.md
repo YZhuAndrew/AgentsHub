@@ -20,11 +20,11 @@
 
 ## Verification
 
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/main/rules-ipc.test.ts tests/unit/main/rules-workspace.test.ts tests/unit/services/database-backup.test.ts tests/unit/services/ai-transport.test.ts tests/unit/components/ai-settings-legacy.test.tsx`
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/main/updater.test.ts tests/unit/main/updater-install.test.ts`
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/main/ipc-index.test.ts tests/unit/main/rules-workspace.test.ts tests/unit/main/rules-ipc.test.ts tests/unit/main/updater.test.ts tests/unit/main/updater-install.test.ts`
-- `pnpm --filter @prompthub/desktop build`
-- `pnpm --filter @prompthub/desktop lint`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/main/rules-ipc.test.ts tests/unit/main/rules-workspace.test.ts tests/unit/services/database-backup.test.ts tests/unit/services/ai-transport.test.ts tests/unit/components/ai-settings-legacy.test.tsx`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/main/updater.test.ts tests/unit/main/updater-install.test.ts`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/main/ipc-index.test.ts tests/unit/main/rules-workspace.test.ts tests/unit/main/rules-ipc.test.ts tests/unit/main/updater.test.ts tests/unit/main/updater-install.test.ts`
+- `pnpm --filter @agentshub/desktop build`
+- `pnpm --filter @agentshub/desktop lint`
 
 ## Notes
 

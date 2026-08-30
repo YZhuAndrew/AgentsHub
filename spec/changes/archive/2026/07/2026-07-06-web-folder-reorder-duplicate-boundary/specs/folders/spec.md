@@ -29,6 +29,6 @@ the `ids` array must contain at most 500 entries and each id must be at most
 - Given an authenticated user submits a folder reorder payload with more than
   500 ids
 - Or any id exceeds 200 characters
-- When PromptHub validates the request
+- When AgentsHub validates the request
 - Then the API responds with `422 VALIDATION_ERROR`
 - And folder rows are not loaded for the invalid payload

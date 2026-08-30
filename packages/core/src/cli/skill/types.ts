@@ -1,5 +1,5 @@
-import type { SkillDB } from "@prompthub/db";
-import type { SkillPlatform } from "@prompthub/shared/constants/platforms";
+import type { SkillDB } from "@agentshub/db";
+import type { SkillPlatform } from "@agentshub/shared/constants/platforms";
 import type {
   ScannedSkill,
   SkillFileSnapshot,
@@ -7,7 +7,7 @@ import type {
   SkillLocalFileTreeEntry,
   SkillSafetyReport,
   SkillSafetyScanInput,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import type { FetchLike } from "./install";
 
 export interface CliSkillService {
@@ -15,7 +15,7 @@ export interface CliSkillService {
     skillDb: SkillDB,
     skillId: string,
     note?: string,
-  ): Promise<import("@prompthub/shared/types").SkillVersion | null>;
+  ): Promise<import("@agentshub/shared/types").SkillVersion | null>;
   deleteLocalFile(
     skillDb: SkillDB,
     skillId: string,
@@ -28,8 +28,8 @@ export interface CliSkillService {
     versionId: string,
   ): Promise<boolean>;
   detectInstalledPlatforms(): Promise<string[]>;
-  exportAsJson(skill: import("@prompthub/shared/types").Skill): string;
-  exportAsSkillMd(skill: import("@prompthub/shared/types").Skill): string;
+  exportAsJson(skill: import("@agentshub/shared/types").Skill): string;
+  exportAsSkillMd(skill: import("@agentshub/shared/types").Skill): string;
   getSupportedPlatforms(): SkillPlatform[];
   getSkillMdInstallStatus(
     skillName: string,
@@ -94,7 +94,7 @@ export interface CliSkillService {
     skillDb: SkillDB,
     skillId: string,
     version: number,
-  ): Promise<import("@prompthub/shared/types").Skill | null>;
+  ): Promise<import("@agentshub/shared/types").Skill | null>;
   scanLocalPreview(
     customPaths?: string[],
     skillDb?: SkillDB,
@@ -103,17 +103,17 @@ export interface CliSkillService {
   syncFromRepo(
     skillDb: SkillDB,
     skillId: string,
-  ): Promise<import("@prompthub/shared/types").Skill | null>;
+  ): Promise<import("@agentshub/shared/types").Skill | null>;
   updateMetadata(
     skillDb: SkillDB,
     skillId: string,
-    data: import("@prompthub/shared/types").UpdateSkillParams,
-  ): Promise<import("@prompthub/shared/types").Skill | null>;
+    data: import("@agentshub/shared/types").UpdateSkillParams,
+  ): Promise<import("@agentshub/shared/types").Skill | null>;
   checkSourceUpdate(
     skillDb: SkillDB,
     skillId: string,
     options?: { fetchRemote?: boolean },
-  ): Promise<import("@prompthub/shared/types").SkillSourceUpdateCheck>;
+  ): Promise<import("@agentshub/shared/types").SkillSourceUpdateCheck>;
   uninstallSkillMd(
     skillName: string,
     platformId: string,

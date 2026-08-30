@@ -4,7 +4,7 @@
 
 ### FR-WINSTART-001 Windows Upgrade Durability
 
-When PromptHub creates or migrates durable files during Windows startup, every
+When AgentsHub creates or migrates durable files during Windows startup, every
 file passed to `fsync` must have been opened with write permission.
 
 #### Scenario: Existing user upgrades from the stable release
@@ -17,7 +17,7 @@ file passed to `fsync` must have been opened with write permission.
 #### Scenario: Legacy database is recovery evidence
 
 - Given a non-SQLite legacy database file
-- When PromptHub preserves it in an upgrade snapshot
+- When AgentsHub preserves it in an upgrade snapshot
 - Then the copied evidence is durably flushed and hashed
 - And the operation does not use a read-only flush handle
 
@@ -44,7 +44,7 @@ against an isolated `0.5.9` upgrade fixture before uploading Windows artifacts.
 ### FR-WINSTART-003 Same-Version Replacement Publication
 
 After an explicit maintainer decision to reuse the withdrawn
-`v0.6.0-beta.1`, PromptHub MUST replace that exact tag and draft release only
+`v0.6.0-beta.1`, AgentsHub MUST replace that exact tag and draft release only
 from a clean, pushed candidate that has passed the current full release gate.
 The remote tag update MUST compare against the previously observed tag target,
 and the release workflow MUST preserve the existing draft state while replacing
@@ -70,7 +70,7 @@ macOS signing/notarization evidence all match the replacement candidate.
 
 ### NFR-WINSTART-001 Isolation And Cleanup
 
-The packaged startup smoke must not read or write the runner's normal PromptHub
+The packaged startup smoke must not read or write the runner's normal AgentsHub
 profile. It must use a task-owned temporary AppData tree, bounded polling, and
 must terminate and clean up its own process and files.
 
@@ -78,7 +78,7 @@ must terminate and clean up its own process and files.
 
 - Given a packaged Windows process running in CI
 - And the requested AppData root is below `RUNNER_TEMP`
-- When PromptHub starts
+- When AgentsHub starts
 - Then Electron uses that AppData root before normal data-path resolution
 - And the normal runner profile is not selected
 

@@ -33,7 +33,7 @@
 - 未配置 vision-capable chat 模型时，`ImagePromptReverseModal` 显示图片反推专用错误提示，明确引导用户到 AI 模型工作台添加视觉对话模型并配置视觉模型路由；该路径不会调用 AI，也不会创建 Prompt。
 - `image-prompt-reverse-utils.ts` 新增 `buildImagePromptReverseInstruction()`，约束模型返回可保存的 image Prompt JSON 草稿。
 - `buildImagePromptReverseInstruction()` 已强化变量化要求：
-  - 反推的 `userPrompt` 必须使用 3-5 个 PromptHub 变量占位符，例如 `{{subject}}`、`{{style}}`、`{{background}}`、`{{composition}}`、`{{lighting}}`、`{{color_palette}}`、`{{negative_prompt}}`
+  - 反推的 `userPrompt` 必须使用 3-5 个 AgentsHub 变量占位符，例如 `{{subject}}`、`{{style}}`、`{{background}}`、`{{composition}}`、`{{lighting}}`、`{{color_palette}}`、`{{negative_prompt}}`
   - 要求输出可扫描的结构化段落或分号分组，避免只有一整段关键词堆叠
   - 明确不要变量化所有细节，保留可直接生图测试的完整描述
 - 创建图片反推 Prompt 时会从 `draft.userPrompt` 中提取 `{{name}}` / `{{name:default}}` 占位符并写入 `variables`，用于后续智能变量填充。
@@ -45,29 +45,29 @@
 
 ## Verification
 
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/services/ai-defaults.test.ts tests/unit/components/image-prompt-reverse-utils.test.ts tests/unit/components/image-prompt-reverse-modal.test.tsx tests/unit/components/ai-settings-prototype.test.tsx tests/unit/stores/settings-ai-models.test.ts`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/services/ai-defaults.test.ts tests/unit/components/image-prompt-reverse-utils.test.ts tests/unit/components/image-prompt-reverse-modal.test.tsx tests/unit/components/ai-settings-prototype.test.tsx tests/unit/stores/settings-ai-models.test.ts`
   - 结果：通过（29/29）
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/ai-workbench-base-fields.test.tsx tests/unit/components/ai-settings-prototype.test.tsx tests/unit/services/ai-defaults.test.ts tests/unit/components/image-prompt-reverse-utils.test.ts tests/unit/stores/settings-ai-models.test.ts`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/ai-workbench-base-fields.test.tsx tests/unit/components/ai-settings-prototype.test.tsx tests/unit/services/ai-defaults.test.ts tests/unit/components/image-prompt-reverse-utils.test.ts tests/unit/stores/settings-ai-models.test.ts`
   - 结果：通过（30/30），覆盖旧形态 `modelForm` 未携带 `capabilities` 时的兼容渲染。
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/services/ai-defaults.test.ts tests/unit/components/quick-add-utils.test.ts tests/unit/components/image-prompt-reverse-utils.test.ts tests/unit/components/image-prompt-reverse-modal.test.tsx tests/unit/components/ai-settings-prototype.test.tsx tests/unit/components/ai-workbench-base-fields.test.tsx tests/unit/stores/settings-ai-models.test.ts tests/unit/services/settings-snapshot.test.ts`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/services/ai-defaults.test.ts tests/unit/components/quick-add-utils.test.ts tests/unit/components/image-prompt-reverse-utils.test.ts tests/unit/components/image-prompt-reverse-modal.test.tsx tests/unit/components/ai-settings-prototype.test.tsx tests/unit/components/ai-workbench-base-fields.test.tsx tests/unit/stores/settings-ai-models.test.ts tests/unit/services/settings-snapshot.test.ts`
   - 结果：通过（47/47），覆盖模型路由槽位、旧 scenario 配置兼容、AI 配置快照保留 `modelRouteDefaults`。
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/image-prompt-reverse-modal.test.tsx tests/unit/components/image-prompt-reverse-utils.test.ts`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/image-prompt-reverse-modal.test.tsx tests/unit/components/image-prompt-reverse-utils.test.ts`
   - TDD 红灯结果：失败（新增 UI 用例找不到图片反推专用视觉模型错误提示）。
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/image-prompt-reverse-modal.test.tsx tests/unit/components/image-prompt-reverse-utils.test.ts`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/image-prompt-reverse-modal.test.tsx tests/unit/components/image-prompt-reverse-utils.test.ts`
   - 修复后结果：通过（11/11），覆盖无视觉模型、旧版根级文本配置不能兜底、不完整 vision 模型拒绝、错误视觉路由目标回退到 vision-capable chat 模型、未显式配置视觉路由但存在视觉模型、AI 返回不可解析内容、AI 调用失败。
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/services/ai-defaults.test.ts tests/unit/components/quick-add-utils.test.ts tests/unit/components/image-prompt-reverse-utils.test.ts tests/unit/components/image-prompt-reverse-modal.test.tsx tests/unit/components/ai-settings-prototype.test.tsx tests/unit/components/ai-workbench-base-fields.test.tsx tests/unit/stores/settings-ai-models.test.ts tests/unit/services/settings-snapshot.test.ts`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/services/ai-defaults.test.ts tests/unit/components/quick-add-utils.test.ts tests/unit/components/image-prompt-reverse-utils.test.ts tests/unit/components/image-prompt-reverse-modal.test.tsx tests/unit/components/ai-settings-prototype.test.tsx tests/unit/components/ai-workbench-base-fields.test.tsx tests/unit/stores/settings-ai-models.test.ts tests/unit/services/settings-snapshot.test.ts`
   - 结果：通过（53/53），覆盖模型路由、视觉能力过滤、不完整 vision 模型拒绝、旧版配置兼容、未配置视觉模型错误提示、图片反推解析/调用失败、参考图偏好和设置快照。
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop typecheck`
   - 结果：通过
 - `node -e 'for (const f of ["en","zh","zh-TW","ja","fr","de","es"]) JSON.parse(require("fs").readFileSync("apps/desktop/src/renderer/i18n/locales/" + f + ".json", "utf8")); console.log("locale json ok")'`
   - 结果：通过
-- `pnpm --filter @prompthub/desktop exec eslint src/renderer/components/prompt/ImagePromptReverseModal.tsx src/renderer/components/prompt/image-prompt-reverse-utils.ts src/renderer/services/ai-defaults.ts src/renderer/stores/settings.store.ts tests/unit/components/image-prompt-reverse-modal.test.tsx tests/unit/components/image-prompt-reverse-utils.test.ts tests/unit/services/ai-defaults.test.ts`
+- `pnpm --filter @agentshub/desktop exec eslint src/renderer/components/prompt/ImagePromptReverseModal.tsx src/renderer/components/prompt/image-prompt-reverse-utils.ts src/renderer/services/ai-defaults.ts src/renderer/stores/settings.store.ts tests/unit/components/image-prompt-reverse-modal.test.tsx tests/unit/components/image-prompt-reverse-utils.test.ts tests/unit/services/ai-defaults.test.ts`
   - 结果：通过
-- `pnpm --filter @prompthub/desktop exec eslint src/renderer/services/ai-defaults.ts src/renderer/components/prompt/image-prompt-reverse-utils.ts src/renderer/components/settings/AISettingsPrototype.tsx src/renderer/components/settings/ai-workbench/types.ts src/renderer/components/settings/ai-workbench/constants.ts src/renderer/components/settings/ai-workbench/helpers.ts src/renderer/components/settings/ai-workbench/ScenarioDefaultsSection.tsx src/renderer/components/settings/ai-workbench/model-form/BaseFields.tsx src/renderer/components/settings/ai-workbench/EndpointsSection.tsx src/renderer/stores/settings.store.ts tests/unit/services/ai-defaults.test.ts tests/unit/components/image-prompt-reverse-utils.test.ts tests/unit/components/image-prompt-reverse-modal.test.tsx tests/unit/components/ai-settings-prototype.test.tsx tests/unit/stores/settings-ai-models.test.ts`
+- `pnpm --filter @agentshub/desktop exec eslint src/renderer/services/ai-defaults.ts src/renderer/components/prompt/image-prompt-reverse-utils.ts src/renderer/components/settings/AISettingsPrototype.tsx src/renderer/components/settings/ai-workbench/types.ts src/renderer/components/settings/ai-workbench/constants.ts src/renderer/components/settings/ai-workbench/helpers.ts src/renderer/components/settings/ai-workbench/ScenarioDefaultsSection.tsx src/renderer/components/settings/ai-workbench/model-form/BaseFields.tsx src/renderer/components/settings/ai-workbench/EndpointsSection.tsx src/renderer/stores/settings.store.ts tests/unit/services/ai-defaults.test.ts tests/unit/components/image-prompt-reverse-utils.test.ts tests/unit/components/image-prompt-reverse-modal.test.tsx tests/unit/components/ai-settings-prototype.test.tsx tests/unit/stores/settings-ai-models.test.ts`
   - 结果：通过
-- `pnpm --filter @prompthub/desktop exec eslint src/renderer/services/ai-defaults.ts src/renderer/components/prompt/quick-add-utils.ts src/renderer/components/prompt/QuickAddModal.tsx src/renderer/components/prompt/image-prompt-reverse-utils.ts src/renderer/components/prompt/ImagePromptReverseModal.tsx src/renderer/components/prompt/AiTestModal.tsx src/renderer/components/prompt/EditPromptModal.tsx src/renderer/components/prompt/PromptQuickRewriteDialog.tsx src/renderer/components/layout/MainContent.tsx src/renderer/components/settings/AISettingsPrototype.tsx src/renderer/components/settings/ai-workbench/types.ts src/renderer/components/settings/ai-workbench/constants.ts src/renderer/components/settings/ai-workbench/helpers.ts src/renderer/components/settings/ai-workbench/ScenarioDefaultsSection.tsx src/renderer/components/settings/ai-workbench/model-form/BaseFields.tsx src/renderer/components/settings/ai-workbench/EndpointsSection.tsx src/renderer/stores/settings.store.ts src/renderer/services/settings-snapshot.ts src/renderer/services/database-backup-format.ts tests/unit/services/ai-defaults.test.ts tests/unit/components/quick-add-utils.test.ts tests/unit/components/image-prompt-reverse-utils.test.ts tests/unit/components/image-prompt-reverse-modal.test.tsx tests/unit/components/ai-settings-prototype.test.tsx tests/unit/stores/settings-ai-models.test.ts tests/unit/services/settings-snapshot.test.ts`
+- `pnpm --filter @agentshub/desktop exec eslint src/renderer/services/ai-defaults.ts src/renderer/components/prompt/quick-add-utils.ts src/renderer/components/prompt/QuickAddModal.tsx src/renderer/components/prompt/image-prompt-reverse-utils.ts src/renderer/components/prompt/ImagePromptReverseModal.tsx src/renderer/components/prompt/AiTestModal.tsx src/renderer/components/prompt/EditPromptModal.tsx src/renderer/components/prompt/PromptQuickRewriteDialog.tsx src/renderer/components/layout/MainContent.tsx src/renderer/components/settings/AISettingsPrototype.tsx src/renderer/components/settings/ai-workbench/types.ts src/renderer/components/settings/ai-workbench/constants.ts src/renderer/components/settings/ai-workbench/helpers.ts src/renderer/components/settings/ai-workbench/ScenarioDefaultsSection.tsx src/renderer/components/settings/ai-workbench/model-form/BaseFields.tsx src/renderer/components/settings/ai-workbench/EndpointsSection.tsx src/renderer/stores/settings.store.ts src/renderer/services/settings-snapshot.ts src/renderer/services/database-backup-format.ts tests/unit/services/ai-defaults.test.ts tests/unit/components/quick-add-utils.test.ts tests/unit/components/image-prompt-reverse-utils.test.ts tests/unit/components/image-prompt-reverse-modal.test.tsx tests/unit/components/ai-settings-prototype.test.tsx tests/unit/stores/settings-ai-models.test.ts tests/unit/services/settings-snapshot.test.ts`
   - 结果：通过
-- `pnpm --filter @prompthub/desktop test -- --run`
+- `pnpm --filter @agentshub/desktop test -- --run`
   - 结果：失败（1490/1505 通过）。本次新增的 `ai-workbench-base-fields` 兼容性失败已修复并定向复测通过；剩余失败集中在既有 skill / db 测试：
     - `tests/unit/components/top-bar.test.tsx`：distribution view 搜索仍显示 `No results`
     - `tests/unit/components/skill-i18n-smoke.test.tsx`：project deployment action 用例超时
@@ -76,23 +76,23 @@
     - `tests/unit/services/skill-filter*.test.ts` / `skill-stats.test.ts`：deployed/pending 统计期望不匹配
     - `tests/unit/services/skill-platform-sync.test.ts`：结果字段从 `skillName` 变为 `skillId`
     - `tests/unit/main/skill-db-versioning.test.ts`：重复添加 `source_url` column
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/image-prompt-reverse-modal.test.tsx tests/unit/components/image-prompt-reverse-utils.test.ts tests/unit/components/quick-add-utils.test.ts tests/unit/services/renderer-i18n-hardcode-regression.test.ts`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/image-prompt-reverse-modal.test.tsx tests/unit/components/image-prompt-reverse-utils.test.ts tests/unit/components/quick-add-utils.test.ts tests/unit/services/renderer-i18n-hardcode-regression.test.ts`
   - 结果：通过（15/15）
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/image-prompt-reverse-modal.test.tsx`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/image-prompt-reverse-modal.test.tsx`
   - 结果：通过（8/8），覆盖先生成可编辑草稿、草稿确认后创建、复制结果不落盘、参考图偏好、补充说明位于图片上传区下方、中文移除按钮、拖拽高亮、紧凑选项区、占位符自动生成变量、无视觉模型、解析失败和调用失败。
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/image-prompt-reverse-utils.test.ts`
-  - 结果：通过（6/6），覆盖图片反推生产提示词要求少量 PromptHub 变量占位符。
-- `pnpm --filter @prompthub/desktop exec eslint src/renderer/components/prompt/ImagePromptReverseModal.tsx src/renderer/components/prompt/image-prompt-reverse-utils.ts src/renderer/stores/settings.store.ts tests/unit/components/image-prompt-reverse-modal.test.tsx tests/unit/components/image-prompt-reverse-utils.test.ts`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/image-prompt-reverse-utils.test.ts`
+  - 结果：通过（6/6），覆盖图片反推生产提示词要求少量 AgentsHub 变量占位符。
+- `pnpm --filter @agentshub/desktop exec eslint src/renderer/components/prompt/ImagePromptReverseModal.tsx src/renderer/components/prompt/image-prompt-reverse-utils.ts src/renderer/stores/settings.store.ts tests/unit/components/image-prompt-reverse-modal.test.tsx tests/unit/components/image-prompt-reverse-utils.test.ts`
   - 结果：通过
-- `pnpm --filter @prompthub/desktop exec eslint src/renderer/components/prompt/ImagePromptReverseModal.tsx tests/unit/components/image-prompt-reverse-modal.test.tsx`
+- `pnpm --filter @agentshub/desktop exec eslint src/renderer/components/prompt/ImagePromptReverseModal.tsx tests/unit/components/image-prompt-reverse-modal.test.tsx`
   - 结果：通过
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop typecheck`
   - 结果：通过
 - `node -e 'for (const f of ["en","zh","zh-TW","ja","fr","de","es"]) JSON.parse(require("fs").readFileSync("apps/desktop/src/renderer/i18n/locales/" + f + ".json", "utf8")); console.log("locale json ok")'`
   - 结果：通过
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/top-bar.test.tsx`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/top-bar.test.tsx`
   - 结果：失败。失败用例为既有 `uses the regular skill search query in the distribution view`，单独运行同样失败；症状是 distribution view 搜索 `pdf` 显示 `No results` 而非 `1 results`。本次新增的 Prompt 菜单入口用例已通过。
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/top-bar.test.tsx -t "renders the create mode dropdown"`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/top-bar.test.tsx -t "renders the create mode dropdown"`
   - 结果：通过（1/1），验证新建菜单中独立显示图片反推入口。
 
 ## Harness Notes

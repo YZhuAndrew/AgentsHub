@@ -204,7 +204,7 @@ const checks = [
 ];
 
 console.log(
-  `PromptHub large dataset budgets (prompts=${promptCount}, skills=${skillCount}, iterations=${iterations})`,
+  `AgentsHub large dataset budgets (prompts=${promptCount}, skills=${skillCount}, iterations=${iterations})`,
 );
 console.table([
   promptStatsResult,

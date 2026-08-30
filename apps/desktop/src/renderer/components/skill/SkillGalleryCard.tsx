@@ -7,8 +7,8 @@ import {
   TrashIcon,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import type { Skill } from "@prompthub/shared/types";
-import type { SkillPlatform } from "@prompthub/shared/constants/platforms";
+import type { Skill } from "@agentshub/shared/types";
+import type { SkillPlatform } from "@agentshub/shared/constants/platforms";
 import { SkillIcon } from "./SkillIcon";
 import { getRuntimeCapabilities } from "../../runtime";
 import { SkillVariantBadgeList } from "./SkillVariantBadgeList";

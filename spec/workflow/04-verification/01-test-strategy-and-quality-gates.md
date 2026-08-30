@@ -8,7 +8,7 @@ coverage rules, and change-specific commands remain in
 
 ## Risk-Based Layers
 
-| Layer                | Primary risk                                                           | PromptHub baseline                            |
+| Layer                | Primary risk                                                           | AgentsHub baseline                            |
 | -------------------- | ---------------------------------------------------------------------- | --------------------------------------------- |
 | White-box unit       | incorrect branches, guards, normalization, derivation                  | required for changed logic                    |
 | Integration/contract | DB, filesystem, IPC/preload, CLI/API, sync boundaries                  | required when mocks can hide the failure      |

@@ -13,13 +13,13 @@
 ## Verification
 
 - Failure-first check:
-  - `pnpm --filter @prompthub/web test -- --run src/routes/devices.test.ts -t "oversized heartbeat"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/devices.test.ts -t "oversized heartbeat"`
   - Failed because the oversized heartbeat returned `200` and wrote the device.
 - Passing checks:
-  - `pnpm --filter @prompthub/web test -- --run src/routes/devices.test.ts -t "oversized heartbeat"`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/devices.test.ts`
-  - `pnpm --filter @prompthub/web typecheck`
-  - `pnpm --filter @prompthub/web lint`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/devices.test.ts -t "oversized heartbeat"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/devices.test.ts`
+  - `pnpm --filter @agentshub/web typecheck`
+  - `pnpm --filter @agentshub/web lint`
   - `git diff --check -- apps/web/src/routes/devices.ts apps/web/src/routes/devices.test.ts spec/changes/archive/2026/07/2026-07-06-web-device-heartbeat-size-boundary`
 
 ## Synced Docs

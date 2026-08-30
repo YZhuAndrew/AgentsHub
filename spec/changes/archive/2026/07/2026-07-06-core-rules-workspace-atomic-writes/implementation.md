@@ -23,12 +23,12 @@
 
 ## Verification
 
-- Failure-first: `pnpm --filter @prompthub/desktop test -- --run tests/unit/main/rules-workspace.test.ts -t "preserves previous managed content"` failed against the old direct-write implementation with `partial-write` replacing the stable managed file.
-- Failure-first: `pnpm --filter @prompthub/desktop test -- --run tests/unit/main/rules-workspace.test.ts -t "preserves previous versions"` failed against the old import implementation with the previous version history reduced to `[]`.
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/main/rules-workspace.test.ts -t "preserves previous managed content"`
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/main/rules-workspace.test.ts -t "preserves previous versions"`
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/main/rules-workspace.test.ts`
-- `pnpm --filter @prompthub/core typecheck`
-- `pnpm --filter @prompthub/desktop typecheck`
-- `pnpm --filter @prompthub/desktop exec eslint tests/unit/main/rules-workspace.test.ts --max-warnings 0`
+- Failure-first: `pnpm --filter @agentshub/desktop test -- --run tests/unit/main/rules-workspace.test.ts -t "preserves previous managed content"` failed against the old direct-write implementation with `partial-write` replacing the stable managed file.
+- Failure-first: `pnpm --filter @agentshub/desktop test -- --run tests/unit/main/rules-workspace.test.ts -t "preserves previous versions"` failed against the old import implementation with the previous version history reduced to `[]`.
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/main/rules-workspace.test.ts -t "preserves previous managed content"`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/main/rules-workspace.test.ts -t "preserves previous versions"`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/main/rules-workspace.test.ts`
+- `pnpm --filter @agentshub/core typecheck`
+- `pnpm --filter @agentshub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop exec eslint tests/unit/main/rules-workspace.test.ts --max-warnings 0`
 - `git diff --check -- packages/core/src/rules-workspace.ts apps/desktop/tests/unit/main/rules-workspace.test.ts spec/changes/archive/2026/07/2026-07-06-core-rules-workspace-atomic-writes spec/knowledge/behavior/rules-workspace.md`

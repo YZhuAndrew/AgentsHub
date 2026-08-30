@@ -11,7 +11,7 @@
 
 ## Why
 
-PromptHub currently has local Prompt and Skill management, but the remaining
+AgentsHub currently has local Prompt and Skill management, but the remaining
 marketplace requests cover two different asset types and an external SkillHub
 source. A shared source boundary is useful; treating Prompts as Skills or
 guessing a third-party download contract is not.
@@ -30,7 +30,7 @@ guessing a third-party download contract is not.
 - External protocols may change; adapters are independently disableable and
   cached responses have bounded TTLs.
 - Signature verification proves publisher/package integrity, not behavioral
-  safety; PromptHub safety policy remains a separate gate.
+  safety; AgentsHub safety policy remains a separate gate.
 - Imported assets remain ordinary local assets and keep source provenance, so
   disabling a source never removes user data.
 

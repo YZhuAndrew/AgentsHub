@@ -11,7 +11,7 @@ import type {
   AgentProviderAdapterContext,
   AgentProviderModelMapping,
   AgentProviderProfile,
-} from "@prompthub/shared";
+} from "@agentshub/shared";
 import { createAgentCodexProviderAdapter } from "../../../src/main/services/agent-codex-provider-adapter";
 
 const temporaryRoots: string[] = [];

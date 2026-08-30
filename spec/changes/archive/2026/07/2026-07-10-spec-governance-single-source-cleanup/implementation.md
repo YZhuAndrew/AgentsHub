@@ -38,7 +38,7 @@ Completed and converged on 2026-07-10.
 - `.agents/` now contains plugin metadata and reusable skills, with no rule or
   workflow directory.
 - Generic `docs/*` paths inside embedded `spec-init` assets remain generator
-  templates and are explicitly excluded from PromptHub project governance.
+  templates and are explicitly excluded from AgentsHub project governance.
 - Historical release verification commands remain in release records as
   evidence; they are not current instruction sources.
 

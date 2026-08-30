@@ -46,7 +46,7 @@ Normalization:
 | `remote-zip`     | release package URL                             | Download zip to temp, validate package                                                       |
 | `content-url`    | raw `SKILL.md` URL only                         | Treat as a single-file package; package fingerprint equals the normalized entry content hash |
 | `local-linked`   | external local folder import                    | Local folder is My Skills source; remote update only if explicit remote metadata also exists |
-| `managed-copy`   | PromptHub managed repo                          | Local managed repo is current package; source metadata decides whether remote exists         |
+| `managed-copy`   | AgentsHub managed repo                          | Local managed repo is current package; source metadata decides whether remote exists         |
 | `project-scan`   | project `.agents/skills` snapshot               | Scan-only until imported                                                                     |
 | `agent-scan`     | platform directory snapshot                     | Scan-only until imported                                                                     |
 | `backup-restore` | restored source metadata                        | Use restored metadata; no name collapse                                                      |
@@ -59,7 +59,7 @@ Project and agent install rows remain scan snapshots:
 
 - symlink target may reflect My Skills changes automatically
 - copied target does not update automatically
-- external target is not owned by PromptHub
+- external target is not owned by AgentsHub
 - built-in platform Skill is protected by platform metadata
 
 After My Skills updates, project/agent copy targets can become stale. That status belongs to distribution scan, and is tracked separately from My Skills source update status.
@@ -220,7 +220,7 @@ The existing `shouldIgnoreSkillDirectoryEntry()` behavior is the design baseline
 ### Must Ignore
 
 - VCS: `.git/`
-- PromptHub internals: `.prompthub/`
+- AgentsHub internals: `.prompthub/`
 - dependencies: `node_modules/`
 - Python caches: `__pycache__/`, `.pytest_cache/`, `.mypy_cache/`, `.ruff_cache/`
 - JS/build caches: `.vitest/`, `.vite/`, `.parcel-cache/`, `.turbo/`, `.next/`, `.nuxt/`, `.svelte-kit/`
@@ -303,10 +303,10 @@ optional remote source metadata (only if user imported from or bound to a remote
 Rules:
 
 - The external folder is read directly for `L`.
-- PromptHub never writes a managed copy unless the user converts import mode.
+- AgentsHub never writes a managed copy unless the user converts import mode.
 - If no remote metadata exists, source update check returns `no-source` after local sync.
 - If remote metadata exists, remote check compares external local `L` against baseline `B` and remote `R`.
-- **v1 Constraint**: To protect external files, PromptHub blocks direct remote update overwrites to external linked folders. The UI must prompt the user to convert to a PromptHub managed copy before applying the remote update, or instruct the user to manually pull/update the external folder in their editor or VCS tool. v1 must not write remote contents into the external path.
+- **v1 Constraint**: To protect external files, AgentsHub blocks direct remote update overwrites to external linked folders. The UI must prompt the user to convert to a AgentsHub managed copy before applying the remote update, or instruct the user to manually pull/update the external folder in their editor or VCS tool. v1 must not write remote contents into the external path.
 
 ## `DES-SU-009` Safe Apply And Rollback
 

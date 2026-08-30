@@ -16,7 +16,7 @@ import type {
   McpCreateFromSourceResult,
   McpCreateSourceKind,
   McpServerDraft,
-} from "@prompthub/shared/types/mcp";
+} from "@agentshub/shared/types/mcp";
 import { McpServerForm } from "./McpServerForm";
 import { textAreaClass, textInputClass } from "./mcp-form-utils";
 

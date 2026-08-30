@@ -4,7 +4,7 @@
 
 Store installation and update previews currently require the configured AI
 safety model to succeed. An expired or invalid model token blocks installation
-before PromptHub reaches its mandatory local package preflight, even though the
+before AgentsHub reaches its mandatory local package preflight, even though the
 package lifecycle already supports safe preflight-only operation when no AI
 model is configured.
 

@@ -19,7 +19,7 @@
 - [x] Mark external symlink Agent Skill installs and expose a separate action for opening the symlink source target.
 - [x] Clarify symlink Agent Skill detail source cards so the agent shortcut path and source Skill path are shown separately.
 - [x] Mark Cherry Studio platform built-in Skills, show a dedicated badge, and prevent Agent Skill deletion for those built-ins.
-- [x] Mark non-PromptHub Agent Skill folders, including copied external folders, as external installs instead of PromptHub copy/symlink installs.
+- [x] Mark non-AgentsHub Agent Skill folders, including copied external folders, as external installs instead of AgentsHub copy/symlink installs.
 - [x] Convert Agent Skill header stat badges into filters for all, managed, unmanaged, copy, and symlink views.
 - [x] Remove Agent-only name fallback matching and use the shared Skill scan status matrix with Project Skills.
 - [x] Normalize current-version persisted custom Agent settings during renderer settings hydration.

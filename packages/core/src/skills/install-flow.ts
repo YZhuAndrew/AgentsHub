@@ -1,7 +1,7 @@
 import fs from "fs/promises";
 import path from "path";
 
-import type { SkillDB } from "@prompthub/db";
+import type { SkillDB } from "@agentshub/db";
 
 export interface SkillInstallFlowDeps {
   fetchRemoteContent(sourceUrl: string): Promise<string>;

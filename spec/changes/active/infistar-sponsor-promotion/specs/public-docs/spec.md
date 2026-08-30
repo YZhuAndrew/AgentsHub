@@ -4,7 +4,7 @@
 
 ### `FR-INFISTAR-001`: Visible current sponsor entry
 
-PromptHub's sponsor sections MUST identify Infistar.ai as a current sponsor and
+AgentsHub's sponsor sections MUST identify Infistar.ai as a current sponsor and
 model-service support partner and MUST provide the supplied affiliate
 registration URL. In each README locale, the campaign block MUST appear after
 the contents and before the download section so the offer is visible without
@@ -45,7 +45,7 @@ same banner, approved copy, and registration URL before the download section.
 ### `AC-INFISTAR-002`: Public copy remains exact
 
 When the campaign is rendered from any public sponsor surface, no translated
-table, affiliate disclosure, qualification, or other PromptHub-authored copy is
+table, affiliate disclosure, qualification, or other AgentsHub-authored copy is
 inserted into the sponsor-provided material.
 
 ### `AC-INFISTAR-003`: Partner inventory expands

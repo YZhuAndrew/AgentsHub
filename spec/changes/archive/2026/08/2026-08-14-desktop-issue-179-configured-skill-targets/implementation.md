@@ -18,7 +18,7 @@ does not keep the local implementation change active.
 
 ## Verification
 
-- `pnpm --filter @prompthub/desktop test -- tests/unit/services/platform-visibility.test.ts tests/unit/services/platform-visibility-integration.test.ts tests/unit/main/skill-installer-platform.test.ts tests/unit/main/skill-installer-utils.test.ts tests/unit/components/skill-batch-deploy-dialog.test.tsx tests/unit/components/sidebar.test.tsx tests/unit/components/skill-agents-view.test.tsx tests/unit/components/skill-list-view-actions.test.tsx --run`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/services/platform-visibility.test.ts tests/unit/services/platform-visibility-integration.test.ts tests/unit/main/skill-installer-platform.test.ts tests/unit/main/skill-installer-utils.test.ts tests/unit/components/skill-batch-deploy-dialog.test.tsx tests/unit/components/sidebar.test.tsx tests/unit/components/skill-agents-view.test.tsx tests/unit/components/skill-list-view-actions.test.tsx --run`
 - `pnpm typecheck`
 - `git diff --check`
 

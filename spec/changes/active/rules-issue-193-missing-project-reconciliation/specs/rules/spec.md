@@ -4,7 +4,7 @@
 
 ### `FR-RULE193-001`: Rescan persists target disappearance
 
-PromptHub MUST reconcile each registered project rule against its canonical
+AgentsHub MUST reconcile each registered project rule against its canonical
 target path during a forced scan and persist `target-missing` when the file no
 longer exists.
 
@@ -18,12 +18,12 @@ longer exists.
 
 ### `FR-RULE193-002`: Missing targets remain recoverable and explicit
 
-PromptHub MUST retain the managed Rule body and version history for a missing
+AgentsHub MUST retain the managed Rule body and version history for a missing
 target and MUST render the record as missing instead of normal/synced.
 
 #### Scenario: Missing record is selected
 
-- **GIVEN** a project target is missing but PromptHub has managed content
+- **GIVEN** a project target is missing but AgentsHub has managed content
 - **WHEN** the record is viewed
 - **THEN** the UI identifies the missing source path
 - **AND** the managed content and versions remain readable
@@ -31,7 +31,7 @@ target and MUST render the record as missing instead of normal/synced.
 
 ### `FR-RULE193-003`: Cleanup is explicit and scoped
 
-PromptHub MUST provide confirmation-gated cleanup for selected missing project
+AgentsHub MUST provide confirmation-gated cleanup for selected missing project
 records. Cleanup MUST NOT remove global rules, present project records,
 unselected missing records, or external project files.
 

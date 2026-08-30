@@ -1,4 +1,4 @@
-import type { ManagedAgentSummary } from "@prompthub/shared/types";
+import type { ManagedAgentSummary } from "@agentshub/shared/types";
 
 /**
  * Normalize adapter/plugin target ids to their agent platform id.

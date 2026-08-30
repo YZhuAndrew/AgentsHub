@@ -1,4 +1,4 @@
-# PromptHub Testing Standards
+# AgentsHub Testing Standards
 
 ## 基本原则
 
@@ -68,7 +68,7 @@ UI 流程背后的业务逻辑不能只靠端到端操作兜底。以下逻辑�
 - Performance：验证关键路径与长列表 / 大数据量场景
 - Security：验证鉴权、权限、输入校验与敏感信息处理
 
-## PromptHub 项目要求
+## AgentsHub 项目要求
 
 - 修改需求或行为前，先检查 `spec/workflow/04-verification/README.md` 是否需要同步。
 - 引入新风险路径时，要把回归策略写进 verification 或当前 change 工作区。
@@ -89,7 +89,7 @@ UI 流程背后的业务逻辑不能只靠端到端操作兜底。以下逻辑�
 - Skill package 边界测试必须覆盖：真实或等价本地 Git fixture、完整目录 inventory、`.git`/`.prompthub` 过滤、软链接过滤、路径穿越、缺失 `SKILL.md`、多 Skill 歧义、同 slug 不同 source、安装失败回滚、大量文件压力、文件树/安全扫描下游消费。
 - UI 可见变更必须记录真实操作步骤和观察结果；涉及桌面界面时，不能只用 `git diff --check` 或单元测试代替验收。
 - 复用是验收项：同一类 Skill / Plugin / MCP / Agent / Store / Settings UI 不能随意重复造一套样式或逻辑。
-- PromptHub 已有的长期测试标准以 `AGENTS.md` 为主，本文件作为项目内规则入口补充。
+- AgentsHub 已有的长期测试标准以 `AGENTS.md` 为主，本文件作为项目内规则入口补充。
 
 ## 当前主要真相源
 

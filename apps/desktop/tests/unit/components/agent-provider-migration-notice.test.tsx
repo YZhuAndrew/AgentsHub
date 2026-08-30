@@ -1,7 +1,7 @@
 import { fireEvent, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { AgentProviderMigrationPreview } from "@prompthub/shared";
+import type { AgentProviderMigrationPreview } from "@agentshub/shared";
 import { AgentProviderMigrationNotice } from "../../../src/renderer/components/agent/AgentProviderMigrationNotice";
 import { renderWithI18n } from "../../helpers/i18n";
 import { installWindowMocks } from "../../helpers/window";

@@ -2,7 +2,7 @@
 
 ## Why
 
-PromptHub's pull-request quality workflow currently verifies the desktop app
+AgentsHub's pull-request quality workflow currently verifies the desktop app
 regardless of the files changed, while CLI, mobile, shared packages, and the
 Cloudflare Worker do not have an equivalent path-aware gate. The active change
 inventory also contains completed work that should already be archived.

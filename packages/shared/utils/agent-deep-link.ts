@@ -1,19 +1,19 @@
-import { getAgentPlatformCapabilityInventory } from "@prompthub/shared/constants/agent-platform-capabilities";
-import { getPlatformById } from "@prompthub/shared/constants/platforms";
+import { getAgentPlatformCapabilityInventory } from "@agentshub/shared/constants/agent-platform-capabilities";
+import { getPlatformById } from "@agentshub/shared/constants/platforms";
 import type {
   AgentDeepLinkCommand,
   AgentDeepLinkErrorCode,
-} from "@prompthub/shared/types/app-command";
+} from "@agentshub/shared/types/app-command";
 import type {
   AgentProviderProfileExport,
   CreateAgentProviderModelMappingInput,
   CreateAgentProviderProfileInput,
-} from "@prompthub/shared/types/agent";
+} from "@agentshub/shared/types/agent";
 import {
   assertAgentProviderPublicConfig,
   isAgentProviderSensitiveKey,
   normalizeAgentProviderEndpoint,
-} from "@prompthub/shared/utils/agent-provider-config";
+} from "@agentshub/shared/utils/agent-provider-config";
 
 export const AGENT_DEEP_LINK_MAX_RAW_LENGTH = 16 * 1024;
 export const AGENT_DEEP_LINK_MAX_DECODED_LENGTH = 12 * 1024;

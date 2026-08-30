@@ -1,4 +1,4 @@
-!define PROMPTHUB_INSTALL_STATE_KEY "Software\\PromptHub\\InstallerState"
+!define PROMPTHUB_INSTALL_STATE_KEY "Software\\AgentsHub\\InstallerState"
 
 !macro customInit
   ReadRegStr $R0 HKCU "${INSTALL_REGISTRY_KEY}" InstallLocation

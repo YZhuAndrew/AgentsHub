@@ -1,6 +1,6 @@
-# PromptHub Issue Management Rules
+# AgentsHub Issue Management Rules
 
-本规则定义 PromptHub 如何记录未解决问题、技术债、GitHub issue 状态和归档文档。
+本规则定义 AgentsHub 如何记录未解决问题、技术债、GitHub issue 状态和归档文档。
 
 ## 基本原则
 

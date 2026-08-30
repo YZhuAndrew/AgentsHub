@@ -4,7 +4,7 @@
 
 ### FR-SUT-001 Accurate Legacy Reconciliation
 
-When an installed Skill has a legacy package fingerprint but its installed entry content matches the current remote entry content, PromptHub MUST initialize a v1 package baseline from the current local package instead of comparing incompatible fingerprint algorithms and reporting an update.
+When an installed Skill has a legacy package fingerprint but its installed entry content matches the current remote entry content, AgentsHub MUST initialize a v1 package baseline from the current local package instead of comparing incompatible fingerprint algorithms and reporting an update.
 
 ### FR-SUT-002 Structured Safety Review
 

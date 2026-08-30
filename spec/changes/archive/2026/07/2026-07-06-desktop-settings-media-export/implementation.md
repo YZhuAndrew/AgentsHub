@@ -24,7 +24,7 @@
 - 把设置页中的背景图预览改成了实际应用界面的缩略版：抽出了共享的背景层组件，复用真实的 image + blanket + wallpaper shell 结构，避免出现“预览一套、实际一套”的效果偏差。
 - 修正了图片模式玻璃材质职责：背景图透明度与模糊仍只由设置滑块控制，但侧边栏、toolbar、surface、prompt list pane 与排序菜单恢复为独立的默认 glass blur / tint token，避免 UI 壳层退化为纯透明薄片。
 - 将默认玻璃材质进一步收口到主左侧菜单栏：设置页左导航不再接入 `.app-left-rail-glass`，避免设置区也吃到默认 blur；同时把 `Sidebar` 底部 `标签` 区从 `panel-strong` 降回普通 `panel` 材质，避免该区域在有背景图时显得过白。预览缩略图仍保留左栏玻璃层级，用来对应实际主菜单栏效果。
-- `AboutSettings` 底部版权文案更新为 `AGPL-3.0 License © 2026 PromptHub`，与当前发布年份一致。
+- `AboutSettings` 底部版权文案更新为 `AGPL-3.0 License © 2026 AgentsHub`，与当前发布年份一致。
 - `settings.store` 新增背景图文件名、透明度、虚化状态，补齐 `persist` version `5` migration、rehydrate 和 CSS 变量同步。
 - Skill 导出主入口从详情视图收敛为 `SKILL.md` + `ZIP`，`ZIP` 通过新的 `skill:exportZip` 主进程 handler 直接从本地仓库打包整个目录。
 - Skill ZIP 导出修正为按原始字节读取本地仓库文件，避免图片或其他二进制资源在导出时被文本占位符破坏。
@@ -47,14 +47,14 @@
 - `pnpm test -- --run tests/unit/main/skill-installer.test.ts tests/unit/components/skill-detail-utils.test.ts tests/unit/components/skill-i18n-smoke.test.tsx tests/unit/components/data-settings.test.tsx tests/unit/stores/settings-background-image.test.ts`
 - `pnpm build`
 - 本轮增量验证：`pnpm lint`
-- 本轮增量验证：`pnpm --filter @prompthub/desktop test -- --run tests/unit/stores/settings-background-image.test.ts`
+- 本轮增量验证：`pnpm --filter @agentshub/desktop test -- --run tests/unit/stores/settings-background-image.test.ts`
 - 本轮增量验证：`pnpm exec eslint src/main/services/skill-installer.ts`
 - 本轮增量验证：`pnpm exec eslint src/renderer/components/layout/TopBar.tsx tests/unit/components/top-bar.test.tsx`
 - 本轮增量验证：`pnpm test -- tests/unit/components/top-bar.test.tsx --run`
 - 本轮增量验证：`pnpm test -- --run tests/unit/stores/settings-background-image.test.ts tests/unit/components/local-image.test.tsx tests/unit/components/appearance-settings.test.tsx tests/unit/main/image-ipc.test.ts`
-- 本轮增量验证：`pnpm --filter @prompthub/desktop test -- --run tests/unit/components/settings-page.test.tsx tests/unit/components/data-settings.test.tsx tests/unit/components/about-settings.test.tsx`
-- 本轮增量验证：`pnpm --filter @prompthub/desktop test -- --run tests/unit/components/skill-settings.test.tsx tests/unit/components/use-skill-platform.test.ts`
-- 本轮增量验证：`pnpm --filter @prompthub/desktop test -- --run tests/unit/services/issue-version-label.test.ts`
+- 本轮增量验证：`pnpm --filter @agentshub/desktop test -- --run tests/unit/components/settings-page.test.tsx tests/unit/components/data-settings.test.tsx tests/unit/components/about-settings.test.tsx`
+- 本轮增量验证：`pnpm --filter @agentshub/desktop test -- --run tests/unit/components/skill-settings.test.tsx tests/unit/components/use-skill-platform.test.ts`
+- 本轮增量验证：`pnpm --filter @agentshub/desktop test -- --run tests/unit/services/issue-version-label.test.ts`
 - 本轮增量验证：`pnpm typecheck`
 - 本轮增量验证：`pnpm test -- --run`
 - 本轮增量验证：`pnpm build`

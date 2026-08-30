@@ -1,1 +1,1 @@
-export * from "@prompthub/core/agent-management/agent-root-config";
+export * from "@agentshub/core/agent-management/agent-root-config";

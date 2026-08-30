@@ -1,4 +1,4 @@
-import type { SyncProviderKind } from "@prompthub/shared/types";
+import type { SyncProviderKind } from "@agentshub/shared/types";
 import { Select } from "../../ui/Select";
 import { useDataSettingsControllerContext } from "./useDataSettingsController";
 

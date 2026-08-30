@@ -1,6 +1,6 @@
 import { ipcRenderer } from "electron";
-import { IPC_CHANNELS } from "@prompthub/shared/constants/ipc-channels";
-import type { PromptVersion } from "@prompthub/shared/types";
+import { IPC_CHANNELS } from "@agentshub/shared/constants/ipc-channels";
+import type { PromptVersion } from "@agentshub/shared/types";
 
 export const versionApi = {
   getAll: (promptId: string) =>

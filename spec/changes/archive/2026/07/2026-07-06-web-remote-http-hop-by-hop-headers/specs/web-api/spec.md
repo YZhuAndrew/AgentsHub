@@ -12,7 +12,7 @@ headers to upstream hosts.
 - Given a Web feature calls the shared remote HTTP helper with `Connection`,
   `Keep-Alive`, `Proxy-Authorization`, `TE`, `Trailer`, `Transfer-Encoding`, or
   `Upgrade` headers
-- When PromptHub opens the upstream request
+- When AgentsHub opens the upstream request
 - Then those headers are not passed to the Node HTTP client
 - And safe end-to-end headers are preserved
-- And PromptHub still sets `Host` from the validated upstream URL
+- And AgentsHub still sets `Host` from the validated upstream URL

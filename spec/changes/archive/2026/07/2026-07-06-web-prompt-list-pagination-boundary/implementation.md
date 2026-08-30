@@ -12,14 +12,14 @@
 ## Verification
 
 - Failure-first check:
-  - `pnpm --filter @prompthub/web test -- --run src/routes/prompts.test.ts -t "filtered prompt totals"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/prompts.test.ts -t "filtered prompt totals"`
   - Failed because `pagination.total` returned `2` for three matching prompts
     when `limit=2`.
 - Passing checks:
-  - `pnpm --filter @prompthub/web test -- --run src/routes/prompts.test.ts -t "filtered prompt totals"`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/prompts.test.ts`
-  - `pnpm --filter @prompthub/web typecheck`
-  - `pnpm --filter @prompthub/web lint`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/prompts.test.ts -t "filtered prompt totals"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/prompts.test.ts`
+  - `pnpm --filter @agentshub/web typecheck`
+  - `pnpm --filter @agentshub/web lint`
   - `git diff --check -- apps/web/src/routes/prompts.ts apps/web/src/services/prompt.service.ts apps/web/src/routes/prompts.test.ts spec/changes/archive/2026/07/2026-07-06-web-prompt-list-pagination-boundary`
 
 ## Synced Docs

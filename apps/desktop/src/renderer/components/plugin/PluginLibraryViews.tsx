@@ -13,7 +13,7 @@ import type {
   PluginLibraryEntry,
   PluginSourceUpdateCheck,
   PluginTargetCompatibility,
-} from "@prompthub/shared/types/plugin";
+} from "@agentshub/shared/types/plugin";
 import { CardStatusBadge } from "../ui/CardStatusBadge";
 import { Modal } from "../ui/Modal";
 import { PlatformIcon } from "../ui/PlatformIcon";

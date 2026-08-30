@@ -15,7 +15,7 @@ import {
 import { ConfirmDialog } from '../ui/ConfirmDialog';
 import { deletePromptVersion, getPromptVersions } from '../../services/database';
 import { scheduleAllSaveSync } from '../../services/webdav-save-sync';
-import type { Prompt, PromptVersion, Variable } from '@prompthub/shared/types';
+import type { Prompt, PromptVersion, Variable } from '@agentshub/shared/types';
 import { parsePromptVariables } from './prompt-modal-utils';
 
 interface VersionHistoryModalProps {

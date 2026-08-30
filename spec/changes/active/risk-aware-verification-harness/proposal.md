@@ -30,7 +30,7 @@ cross-surface contract or a second user-visible action entry point.
 
 ## Outcome
 
-PromptHub will have one typed verification registry used by local commands and
+AgentsHub will have one typed verification registry used by local commands and
 CI. The registry will select checks from changed paths and dependency fan-out,
 run independent work with bounded concurrency, serialize conflicting resources,
 enforce timeouts and cleanup, and expose explicit contract, integration,

@@ -25,11 +25,11 @@ Complete locally; pending release.
 
 ## Verification
 
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/main/database-migration-locks.test.ts`:
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/main/database-migration-locks.test.ts`:
   5/5 passed.
 - `pnpm --filter @prompthub/cli exec vitest run tests/database-concurrency.test.ts`:
   16/16 passed.
-- `pnpm --filter @prompthub/db typecheck`: passed.
-- `pnpm --filter @prompthub/desktop typecheck`: passed.
+- `pnpm --filter @agentshub/db typecheck`: passed.
+- `pnpm --filter @agentshub/desktop typecheck`: passed.
 - `pnpm verify:release:quick`: passed all 18 stages in 289.0 seconds,
   including the CLI full test suite at 83/83.

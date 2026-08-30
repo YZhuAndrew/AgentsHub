@@ -1,10 +1,10 @@
-# PromptHub Workflow Implementation
+# AgentsHub Workflow Implementation
 
-`spec/workflow/03-implementation/README.md` 是 PromptHub 当前项目级 implementation 主入口，对齐锁定的 `spec-init` 基线（`f83def1`）中的 workflow/implementation 边界，回答“先做什么、后做什么”。
+`spec/workflow/03-implementation/README.md` 是 AgentsHub 当前项目级 implementation 主入口，对齐锁定的 `spec-init` 基线（`f83def1`）中的 workflow/implementation 边界，回答“先做什么、后做什么”。
 
 ## 当前实施方式
 
-PromptHub 当前不把项目级实施节奏集中写在一个总计划文件里，而是按 change 维护执行节奏：
+AgentsHub 当前不把项目级实施节奏集中写在一个总计划文件里，而是按 change 维护执行节奏：
 
 - `spec/changes/active/<change-key>/tasks.md`
 - `spec/changes/active/<change-key>/implementation.md`

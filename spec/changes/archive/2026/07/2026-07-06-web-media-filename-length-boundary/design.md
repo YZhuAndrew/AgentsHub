@@ -9,7 +9,7 @@ join the name into the per-user media directory. Add a byte-length check there
 so every caller receives the same validation result.
 
 The selected limit is 240 UTF-8 bytes. It leaves room below common 255-byte path
-segment limits while keeping PromptHub-generated UUID media names unaffected.
+segment limits while keeping AgentsHub-generated UUID media names unaffected.
 
 ## Affected Areas
 

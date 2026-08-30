@@ -1,4 +1,4 @@
-import type { ScannedSkill, Skill } from "@prompthub/shared/types";
+import type { ScannedSkill, Skill } from "@agentshub/shared/types";
 
 export function normalizeProjectPathForComparison(value: string): string {
   return value.replace(/\\/g, "/").replace(/\/+$/, "").toLowerCase();

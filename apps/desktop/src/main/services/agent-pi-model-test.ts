@@ -1,7 +1,7 @@
 import path from "node:path";
 import { parse as parseJsonc, type ParseError } from "jsonc-parser";
 
-import type { AgentProviderModelTestResult } from "@prompthub/shared/types";
+import type { AgentProviderModelTestResult } from "@agentshub/shared/types";
 import { inspectPiModelCatalog } from "./agent-pi-model-catalog";
 import { fileExists, readTextConfig } from "./agent-model-config-io";
 import {

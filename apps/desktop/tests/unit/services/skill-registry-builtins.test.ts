@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { BUILTIN_SKILL_REGISTRY } from "@prompthub/shared/constants/skill-registry";
+import { BUILTIN_SKILL_REGISTRY } from "@agentshub/shared/constants/skill-registry";
 
 describe("built-in skill registry", () => {
   it("ships a package-aware skill creator", () => {

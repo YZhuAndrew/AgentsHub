@@ -24,14 +24,14 @@
 
 Verification:
 
-- `pnpm --filter @prompthub/desktop test -- tests/unit/components/column-resizer.test.tsx --run`: 9 tests passed.
-- `pnpm --filter @prompthub/desktop test -- tests/unit/components/prompt-card-layout.test.tsx tests/unit/components/prompt-drag-utils.test.ts --run`: 6 tests passed.
-- `pnpm --filter @prompthub/desktop typecheck`: passed.
-- `pnpm --filter @prompthub/desktop test -- tests/unit/services/prompt-filter.test.ts --run`: 6 tests passed.
-- `pnpm --filter @prompthub/desktop test -- tests/unit/components/prompt-drag-utils.test.ts --run`: 4 tests passed.
-- `pnpm --filter @prompthub/desktop test -- tests/unit/components/prompt-list-header.test.tsx --run`: 8 tests passed.
-- `pnpm --filter @prompthub/desktop test -- tests/unit/components/top-bar.test.tsx --run`: 24 tests passed.
-- `pnpm --filter @prompthub/desktop test -- tests/unit/components/prompt-copy-utils.test.ts --run`: 11 tests passed.
+- `pnpm --filter @agentshub/desktop test -- tests/unit/components/column-resizer.test.tsx --run`: 9 tests passed.
+- `pnpm --filter @agentshub/desktop test -- tests/unit/components/prompt-card-layout.test.tsx tests/unit/components/prompt-drag-utils.test.ts --run`: 6 tests passed.
+- `pnpm --filter @agentshub/desktop typecheck`: passed.
+- `pnpm --filter @agentshub/desktop test -- tests/unit/services/prompt-filter.test.ts --run`: 6 tests passed.
+- `pnpm --filter @agentshub/desktop test -- tests/unit/components/prompt-drag-utils.test.ts --run`: 4 tests passed.
+- `pnpm --filter @agentshub/desktop test -- tests/unit/components/prompt-list-header.test.tsx --run`: 8 tests passed.
+- `pnpm --filter @agentshub/desktop test -- tests/unit/components/top-bar.test.tsx --run`: 24 tests passed.
+- `pnpm --filter @agentshub/desktop test -- tests/unit/components/prompt-copy-utils.test.ts --run`: 11 tests passed.
 
 ## 2026-06-26 Prompt Node Creation And Indent Follow-up
 
@@ -52,14 +52,14 @@ Verification:
 
 Verification:
 
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/prompt-list-header.test.tsx tests/unit/components/prompt-card-layout.test.tsx tests/unit/components/top-bar.test.tsx --run`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/services/prompt-filter.test.ts tests/unit/components/prompt-drag-utils.test.ts tests/unit/components/prompt-table-view.test.tsx tests/unit/components/prompt-list-header.test.tsx tests/unit/components/prompt-card-layout.test.tsx tests/unit/components/top-bar.test.tsx --run`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/prompt-list-header.test.tsx tests/unit/components/prompt-card-layout.test.tsx tests/unit/components/top-bar.test.tsx --run`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/services/prompt-filter.test.ts tests/unit/components/prompt-drag-utils.test.ts tests/unit/components/prompt-table-view.test.tsx tests/unit/components/prompt-list-header.test.tsx tests/unit/components/prompt-card-layout.test.tsx tests/unit/components/top-bar.test.tsx --run`
 - `node -e 'for (const f of ["en","zh","zh-TW","ja","fr","de","es"]) JSON.parse(require("fs").readFileSync("apps/desktop/src/renderer/i18n/locales/"+f+".json","utf8")); console.log("locales ok")'`
 - `pnpm --dir apps/desktop exec eslint src/renderer/components/layout/TopBar.tsx src/renderer/components/layout/MainContent.tsx tests/unit/components/top-bar.test.tsx tests/unit/components/prompt-list-header.test.tsx tests/unit/components/prompt-card-layout.test.tsx --max-warnings 0`
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop typecheck`
 - `git diff --check`
 - `pnpm --dir apps/desktop test:run tests/integration/components/main-content-inline-edit.integration.test.tsx`
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop typecheck`
 
 ## 2026-06-22 Child Count Sorting Follow-up
 
@@ -79,10 +79,10 @@ Verification:
 
 Verification:
 
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/services/prompt-filter.test.ts tests/unit/components/prompt-list-header.test.tsx`
-- `pnpm --filter @prompthub/desktop typecheck`
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/components/skill-quick-install.test.tsx tests/unit/components/prompt-drag-utils.test.ts tests/unit/services/prompt-filter.test.ts tests/unit/components/prompt-list-header.test.tsx`
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/services/prompt-filter.test.ts tests/unit/components/prompt-list-header.test.tsx`
+- `pnpm --filter @agentshub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/components/skill-quick-install.test.tsx tests/unit/components/prompt-drag-utils.test.ts tests/unit/services/prompt-filter.test.ts tests/unit/components/prompt-list-header.test.tsx`
+- `pnpm --filter @agentshub/desktop typecheck`
 - `git diff --check`
 
 ## 2026-06-15 Follow-up
@@ -114,10 +114,10 @@ Verification:
 
 Verification:
 
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/prompt-card-layout.test.tsx --run`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/prompt-card-layout.test.tsx tests/unit/components/prompt-table-view.test.tsx tests/unit/components/prompt-drag-utils.test.ts --run`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/prompt-card-layout.test.tsx --run`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/prompt-card-layout.test.tsx tests/unit/components/prompt-table-view.test.tsx tests/unit/components/prompt-drag-utils.test.ts --run`
 - `pnpm --dir apps/desktop exec eslint src/renderer/components/layout/MainContent.tsx tests/unit/components/prompt-card-layout.test.tsx --max-warnings 0`
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop typecheck`
 
 ## 2026-06-16 Relationship Action Polish Follow-up
 
@@ -141,10 +141,10 @@ Verification:
 Verification:
 
 - `node -e 'for (const f of ["en","zh","zh-TW","ja","fr","de","es"]) JSON.parse(require("fs").readFileSync("apps/desktop/src/renderer/i18n/locales/"+f+".json","utf8")); console.log("locales ok")'`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/prompt-detail-modal.test.tsx tests/unit/components/prompt-relationship-panel.test.tsx --run`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/prompt-detail-metadata.test.tsx --run`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/prompt-detail-modal.test.tsx tests/unit/components/prompt-relationship-panel.test.tsx --run`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/prompt-detail-metadata.test.tsx --run`
 - `pnpm --dir apps/desktop exec eslint src/renderer/components/layout/MainContent.tsx src/renderer/components/prompt/PromptDetailModal.tsx src/renderer/components/prompt/PromptRelationshipPanel.tsx tests/unit/components/prompt-detail-modal.test.tsx tests/unit/components/prompt-relationship-panel.test.tsx --max-warnings 0`
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop typecheck`
 
 ## 2026-06-15 Graph Usability Follow-up
 
@@ -162,8 +162,8 @@ Verification:
 
 Verification:
 
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/prompt-graph-view.test.tsx --run`
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/prompt-graph-view.test.tsx --run`
+- `pnpm --filter @agentshub/desktop typecheck`
 
 ## 2026-06-15 Animated Graph Follow-up
 
@@ -180,9 +180,9 @@ Verification:
 
 Verification:
 
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/prompt-graph-view.test.tsx --run`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/prompt-graph-view.test.tsx tests/unit/components/sidebar.test.tsx tests/unit/components/prompt-detail-modal.test.tsx tests/unit/components/prompt-card-layout.test.tsx tests/unit/components/prompt-list-header.test.tsx --run`
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/prompt-graph-view.test.tsx --run`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/prompt-graph-view.test.tsx tests/unit/components/sidebar.test.tsx tests/unit/components/prompt-detail-modal.test.tsx tests/unit/components/prompt-card-layout.test.tsx tests/unit/components/prompt-list-header.test.tsx --run`
+- `pnpm --filter @agentshub/desktop typecheck`
 - `pnpm --dir apps/desktop exec eslint src/renderer/components/prompt/PromptGraphView.tsx src/renderer/components/prompt/prompt-graph-layout.ts tests/unit/components/prompt-graph-view.test.tsx --max-warnings 0`
 
 ## 2026-06-15 Obsidian Graph Visual Follow-up
@@ -201,17 +201,17 @@ Verification:
 
 Verification:
 
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/prompt-graph-view.test.tsx --run`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/prompt-graph-view.test.tsx tests/unit/components/sidebar.test.tsx tests/unit/components/prompt-detail-modal.test.tsx tests/unit/components/prompt-card-layout.test.tsx tests/unit/components/prompt-list-header.test.tsx --run`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/prompt-graph-view.test.tsx --run`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/prompt-graph-view.test.tsx tests/unit/components/sidebar.test.tsx tests/unit/components/prompt-detail-modal.test.tsx tests/unit/components/prompt-card-layout.test.tsx tests/unit/components/prompt-list-header.test.tsx --run`
 - `pnpm --dir apps/desktop exec eslint src/renderer/components/prompt/PromptGraphView.tsx src/renderer/components/prompt/prompt-graph-layout.ts tests/unit/components/prompt-graph-view.test.tsx --max-warnings 0`
-- `pnpm --filter @prompthub/desktop typecheck` is currently blocked by an
+- `pnpm --filter @agentshub/desktop typecheck` is currently blocked by an
   unrelated dirty MCP change in `src/renderer/components/mcp/McpManager.tsx`
   (`Property 'trim' does not exist on type 'never'`).
 
 Verification:
 
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/prompt-detail-modal.test.tsx tests/unit/components/sidebar.test.tsx tests/unit/components/prompt-graph-view.test.tsx tests/unit/components/prompt-card-layout.test.tsx --run`
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/prompt-detail-modal.test.tsx tests/unit/components/sidebar.test.tsx tests/unit/components/prompt-graph-view.test.tsx tests/unit/components/prompt-card-layout.test.tsx --run`
+- `pnpm --filter @agentshub/desktop typecheck`
 
 ## Shipped
 
@@ -235,13 +235,13 @@ Verification:
 
 ## Verification
 
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/main/prompt-db.test.ts tests/unit/main/prompt-relation-db.test.ts --run`: 62 tests passed.
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/prompt-table-view.test.tsx --run`: 11 tests passed.
-- `pnpm --filter @prompthub/desktop typecheck`: passed.
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/prompt-table-view.test.tsx tests/unit/components/prompt-drag-utils.test.ts --run`: 15 tests passed.
-- `pnpm --filter @prompthub/desktop typecheck`: passed.
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/prompt-relationship-panel.test.tsx tests/unit/components/prompt-detail-modal.test.tsx --run`: 13 tests passed.
-- `pnpm --filter @prompthub/desktop typecheck`: passed.
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/main/prompt-db.test.ts tests/unit/main/prompt-relation-db.test.ts --run`: 62 tests passed.
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/prompt-table-view.test.tsx --run`: 11 tests passed.
+- `pnpm --filter @agentshub/desktop typecheck`: passed.
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/prompt-table-view.test.tsx tests/unit/components/prompt-drag-utils.test.ts --run`: 15 tests passed.
+- `pnpm --filter @agentshub/desktop typecheck`: passed.
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/prompt-relationship-panel.test.tsx tests/unit/components/prompt-detail-modal.test.tsx --run`: 13 tests passed.
+- `pnpm --filter @agentshub/desktop typecheck`: passed.
 
 ## Notes
 

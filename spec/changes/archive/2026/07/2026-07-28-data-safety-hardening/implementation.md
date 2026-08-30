@@ -26,9 +26,9 @@ submitted and converged with the release record.
 
 ## Verification
 
-- `pnpm --filter @prompthub/desktop test -- tests/unit/main/upgrade-backup.test.ts tests/unit/main/backup-ipc.test.ts tests/unit/services/backup-orchestrator.test.ts --run` — 3 files, 41 tests passed after the empty-baseline refinement.
-- `pnpm --filter @prompthub/desktop typecheck` — passed after the empty-baseline refinement.
-- `pnpm --filter @prompthub/desktop lint` — passed after final convergence.
+- `pnpm --filter @agentshub/desktop test -- tests/unit/main/upgrade-backup.test.ts tests/unit/main/backup-ipc.test.ts tests/unit/services/backup-orchestrator.test.ts --run` — 3 files, 41 tests passed after the empty-baseline refinement.
+- `pnpm --filter @agentshub/desktop typecheck` — passed after the empty-baseline refinement.
+- `pnpm --filter @agentshub/desktop lint` — passed after final convergence.
 - `node --experimental-strip-types scripts/verify-release.mts --profile quick` — passed all 18 release-harness stages before the final empty-baseline refinement; included 3,412 Desktop tests, 367 Web tests, 114 CLI tests, 10 Cloudflare tests, lint, typechecks, and builds.
 - `node scripts/check-file-line-limits.mjs` — passed after final convergence.
 - `git diff --check` — passed after final convergence.

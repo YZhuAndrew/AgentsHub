@@ -1,5 +1,5 @@
 import { ipcRenderer } from "electron";
-import { IPC_CHANNELS } from "@prompthub/shared/constants";
+import { IPC_CHANNELS } from "@agentshub/shared/constants";
 import type {
   CommitGenerationOutputInput,
   CommitGenerationRemoteOutputInput,
@@ -8,7 +8,7 @@ import type {
   GenerationBatchManifest,
   GenerationOutputTargetInput,
   SetGenerationFavoriteInput,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 export const generationApi = {
   list: () =>

@@ -16,7 +16,7 @@ import type {
   PluginDistributeMode,
   PluginLibraryEntry,
   PluginTargetCompatibility,
-} from "@prompthub/shared/types/plugin";
+} from "@agentshub/shared/types/plugin";
 import { Spinner } from "../ui/Spinner";
 import { Textarea } from "../ui";
 import {

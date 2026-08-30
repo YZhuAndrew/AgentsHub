@@ -2,19 +2,19 @@
 title: Overview
 ---
 
-# PromptHub
+# AgentsHub
 
 An open-source AI Prompt & Skill management tool. Manage your prompts and SKILL.md skills, one-click install to Claude Code, Cursor, Windsurf, Codex, Qoder, CodeBuddy and 15+ mainstream AI coding tools.
 
 ## Key Features
 
-### 🧩 Skill Management (v0.8.3)
+### 🧩 Skill Management (v0.8.4)
 
 Built-in store with 20+ curated AI agent skills. One-click install to 15+ platforms. Local scan discovers existing SKILL.md files. Supports Symlink/copy modes, per-platform target directory overrides, AI translation, and tag filtering.
 
 ### Local-First
 
-PromptHub keeps your data on your own machine with workspace files as the source of truth and SQLite as the local index. It works offline by default, and your prompts stay private unless you explicitly sync or export them.
+AgentsHub keeps your data on your own machine with workspace files as the source of truth and SQLite as the local index. It works offline by default, and your prompts stay private unless you explicitly sync or export them.
 
 ### Professional Editor
 
@@ -58,7 +58,7 @@ Export to JSON, YAML, or CSV. Easily integrate into your workflow or codebase.
 
 ## License
 
-PromptHub is licensed under [AGPL-3.0](https://github.com/legeling/PromptHub/blob/main/LICENSE).
+AgentsHub is licensed under [AGPL-3.0](https://github.com/legeling/PromptHub/blob/main/LICENSE).
 
 ## Contributing
 

@@ -3,9 +3,9 @@ import { persist } from "zustand/middleware";
 import type {
   BuiltinAgentOverrideConfig,
   Settings,
-} from "@prompthub/shared/types";
-import type { AIProtocol } from "@prompthub/shared/types";
-import { normalizeNetworkProxySettings } from "@prompthub/shared/utils/network-proxy";
+} from "@agentshub/shared/types";
+import type { AIProtocol } from "@agentshub/shared/types";
+import { normalizeNetworkProxySettings } from "@agentshub/shared/utils/network-proxy";
 import {
   normalizeBuiltinAgentOverrides,
   normalizeCustomAgents,

@@ -45,7 +45,7 @@ not load or rewrite the entire tenant workspace for a single list or mutation.
 
 ### `FR-SAAS-007`: Browser And Desktop Share Contracts, Not Storage
 
-The official browser client may reuse PromptHub UI and shared types, but it MUST
+The official browser client may reuse AgentsHub UI and shared types, but it MUST
 call official tenant APIs. It MUST NOT mount a user's local filesystem, share a
 desktop SQLite file, or reuse self-hosted physical paths as official SaaS paths.
 

@@ -1,6 +1,6 @@
-# PromptHub Web — 自部署网页版实施计划
+# AgentsHub Web — 自部署网页版实施计划
 
-> 目标：将 `apps/web` 落地为 **可自部署、可浏览器访问、具备完整 PromptHub 核心能力** 的网页版产品，而不是单纯的 API 服务。
+> 目标：将 `apps/web` 落地为 **可自部署、可浏览器访问、具备完整 AgentsHub 核心能力** 的网页版产品，而不是单纯的 API 服务。
 
 ---
 
@@ -24,7 +24,7 @@
 - monorepo 改造完成
 - `packages/db` / `packages/shared` 已提取
 - `apps/server` 已重命名为 `apps/web`
-- `@prompthub/server` 已更名为 `@prompthub/web`
+- `@prompthub/server` 已更名为 `@agentshub/web`
 - auth API 已实现
 - prompts API 已实现
 - Prompt 数据层已补齐 `videos / systemPromptEn / userPromptEn / lastAiResponse`
@@ -48,7 +48,7 @@
 #### A1. 修复运行时阻塞
 
 - 修复 `node-sqlite3-wasm` 在 `apps/web` Node ESM 环境下的导出兼容问题
-- 验证：`pnpm --filter @prompthub/web start` 可成功启动
+- 验证：`pnpm --filter @agentshub/web start` 可成功启动
 - 增加最小健康检查 smoke
 
 #### A2. 补齐核心 API
@@ -259,7 +259,7 @@
 
 从现在开始，命名和实现都要围绕：
 
-> `apps/web` = **自部署网页版 PromptHub**
+> `apps/web` = **自部署网页版 AgentsHub**
 
 而不是“server side helper”。
 

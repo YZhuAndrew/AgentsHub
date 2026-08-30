@@ -7,7 +7,7 @@ import type {
   SkillVersion,
   SkillFileSnapshot,
   SkillSafetyReport,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 interface SkillRow {
   id: string;

@@ -1,12 +1,12 @@
 import { ipcMain } from "electron";
-import { IPC_CHANNELS } from "@prompthub/shared/constants";
+import { IPC_CHANNELS } from "@agentshub/shared/constants";
 import { FolderDB } from "../database/folder";
 import { PromptDB } from "../database/prompt";
 import type {
   CreateFolderDTO,
   Folder,
   UpdateFolderDTO,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { syncPromptWorkspaceFromDatabase } from "../services/prompt-workspace";
 
 /**

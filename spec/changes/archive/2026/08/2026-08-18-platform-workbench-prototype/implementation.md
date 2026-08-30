@@ -6,7 +6,7 @@ In progress.
 
 ## Goal
 
-在不替换当前主界面的前提下，提供一版可在应用内直接预览的“平台工作台” UI 原型，用于评估 PromptHub 从 `Prompt + Skill` 工具演进为多资源管理平台时的信息架构与视觉方向。
+在不替换当前主界面的前提下，提供一版可在应用内直接预览的“平台工作台” UI 原型，用于评估 AgentsHub 从 `Prompt + Skill` 工具演进为多资源管理平台时的信息架构与视觉方向。
 
 ## Shipped In This Iteration
 

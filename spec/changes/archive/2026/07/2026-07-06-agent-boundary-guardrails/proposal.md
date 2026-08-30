@@ -2,7 +2,7 @@
 
 ## Why
 
-PromptHub has accumulated clear architectural boundaries, but a new AI agent can still miss them because some root instructions are stale and several important constraints live only in scattered docs or chat history. The most visible risk is broad, unscoped implementation: database schema changes, data layout changes, IPC additions, and feature edits can be made without first checking the current boundary record.
+AgentsHub has accumulated clear architectural boundaries, but a new AI agent can still miss them because some root instructions are stale and several important constraints live only in scattered docs or chat history. The most visible risk is broad, unscoped implementation: database schema changes, data layout changes, IPC additions, and feature edits can be made without first checking the current boundary record.
 
 ## Scope
 

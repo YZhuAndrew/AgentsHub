@@ -69,7 +69,7 @@ test("core storage performance remains an isolated release gate", () => {
   assert.equal(performanceCheck.resourceGroup, "test-heavy");
   assert.deepEqual(performanceCheck.command.args, [
     "--filter",
-    "@prompthub/core",
+    "@agentshub/core",
     "test:performance",
   ]);
 });

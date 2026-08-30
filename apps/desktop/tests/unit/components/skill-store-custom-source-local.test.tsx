@@ -16,8 +16,8 @@ import { SkillStoreSourceForm } from "../../../src/renderer/components/skill/Ski
 import { useSkillStore } from "../../../src/renderer/stores/skill.store";
 import { renderWithI18n } from "../../helpers/i18n";
 import { installWindowMocks } from "../../helpers/window";
-import type { RegistrySkill } from "@prompthub/shared/types";
-import { buildSkillSourceId } from "@prompthub/shared/utils/skill-identity";
+import type { RegistrySkill } from "@agentshub/shared/types";
+import { buildSkillSourceId } from "@agentshub/shared/utils/skill-identity";
 
 const { showToast } = vi.hoisted(() => ({
   showToast: vi.fn(),

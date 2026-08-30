@@ -26,7 +26,7 @@ profile. Before delete, all of these assertions pass:
 
 The delete confirmation then states:
 
-`Only removes this skill from the PromptHub library. Source files are preserved.`
+`Only removes this skill from the AgentsHub library. Source files are preserved.`
 
 After confirmation, the Skill row and version rows are deleted, but the
 pre-delete managed `local_repo_path` no longer exists. The focused command
@@ -39,7 +39,7 @@ that those states survive until delete.
 
 ## Root Cause
 
-The implementation and stable regression matrix agree that PromptHub-owned
+The implementation and stable regression matrix agree that AgentsHub-owned
 managed storage is deleted, while the confirmation copy describes every Skill
 as if it had an external source directory:
 
@@ -64,8 +64,8 @@ Delete removes the only owned copy or merely detaches an external source.
 
 ## Confirmed Product Decision
 
-Manually created and copied PromptHub Skills are PromptHub-owned packages.
-Deleting them removes the PromptHub record, managed package, version history,
+Manually created and copied AgentsHub Skills are AgentsHub-owned packages.
+Deleting them removes the AgentsHub record, managed package, version history,
 canonical bundle, and canonical workspace. A linked external source remains
 user-owned and must stay untouched.
 
@@ -76,7 +76,7 @@ promising that every source directory is preserved.
 ## Resolution
 
 The detail and batch dialogs now use one ownership-accurate contract across all
-seven locales: deleting a Skill removes its PromptHub record, managed package,
+seven locales: deleting a Skill removes its AgentsHub record, managed package,
 and version history, while linked external source folders are preserved.
 Distribution-specific copy and symlink policy remains separate.
 
@@ -105,7 +105,7 @@ T-AGENT-221`, with stable operation contract `OP-013` and defect record
 - Manual-created managed Skill: delete removes the DB row, versions, canonical
   bundle, canonical workspace, and selected distributions, while preserving
   unrelated Agent files.
-- Linked external Skill: delete removes PromptHub metadata and selected
+- Linked external Skill: delete removes AgentsHub metadata and selected
   distributions but preserves the external source directory byte-for-byte.
 - Copy and symlink distributions follow their independent confirmation policy.
 - Cancel leaves every DB row and file unchanged.

@@ -3,8 +3,8 @@ import { describe, expect, it } from "vitest";
 import {
   DB_BACKUP_VERSION,
   hasMeaningfulBackupContent,
-  parsePromptHubBackupFile,
-  parsePromptHubBackupFileContent,
+  parseAgentsHubBackupFile,
+  parseAgentsHubBackupFileContent,
 } from "../../../src/renderer/services/database-backup-format";
 
 describe("database-backup-format", () => {
@@ -17,7 +17,7 @@ describe("database-backup-format", () => {
       scannedAt: 1,
       checkedFileCount: 1,
     };
-    const backup = parsePromptHubBackupFileContent(
+    const backup = parseAgentsHubBackupFileContent(
       JSON.stringify({
         exportedAt: "2026-07-30T00:00:00.000Z",
         prompts: [],
@@ -61,7 +61,7 @@ describe("database-backup-format", () => {
   });
 
   it("parses a full backup envelope into a normalized backup payload", () => {
-    const backup = parsePromptHubBackupFileContent(
+    const backup = parseAgentsHubBackupFileContent(
       JSON.stringify({
         exportedAt: "2026-04-07T00:00:00.000Z",
         kind: "prompthub-backup",
@@ -82,7 +82,7 @@ describe("database-backup-format", () => {
   });
 
   it("treats a session preference-only Agent section as meaningful backup content", () => {
-    const backup = parsePromptHubBackupFileContent(
+    const backup = parseAgentsHubBackupFileContent(
       JSON.stringify({
         exportedAt: "2026-07-29T00:00:00.000Z",
         kind: "prompthub-backup",
@@ -112,7 +112,7 @@ describe("database-backup-format", () => {
   });
 
   it("parses a selective export envelope into an importable normalized backup payload", () => {
-    const backup = parsePromptHubBackupFileContent(
+    const backup = parseAgentsHubBackupFileContent(
       JSON.stringify({
         exportedAt: "2026-04-07T00:00:00.000Z",
         kind: "prompthub-export",
@@ -153,7 +153,7 @@ describe("database-backup-format", () => {
   });
 
   it("normalizes a legacy raw backup object with missing optional collections", () => {
-    const backup = parsePromptHubBackupFileContent(
+    const backup = parseAgentsHubBackupFileContent(
       JSON.stringify({
         exportedAt: "2026-04-07T00:00:00.000Z",
         prompts: [],
@@ -167,7 +167,7 @@ describe("database-backup-format", () => {
 
   it("rejects arbitrary JSON that is not a AgentsHub backup/export file", () => {
     expect(() =>
-      parsePromptHubBackupFileContent(
+      parseAgentsHubBackupFileContent(
         JSON.stringify({ hello: "world", random: [1, 2, 3] }),
       ),
     ).toThrow(
@@ -177,7 +177,7 @@ describe("database-backup-format", () => {
 
   it("rejects malformed prompt payloads in strict mode instead of normalizing them to an empty restore", () => {
     expect(() =>
-      parsePromptHubBackupFileContent(
+      parseAgentsHubBackupFileContent(
         JSON.stringify({
           exportedAt: "2026-04-07T00:00:00.000Z",
           prompts: [{ id: "prompt-1" }],
@@ -205,7 +205,7 @@ describe("database-backup-format", () => {
     };
     const badPrompt = { id: "prompt-bad" }; // missing required fields
 
-    const { backup, skipped } = parsePromptHubBackupFile(
+    const { backup, skipped } = parseAgentsHubBackupFile(
       JSON.stringify({
         kind: "prompthub-backup",
         exportedAt: "2026-04-07T00:00:00.000Z",
@@ -257,7 +257,7 @@ describe("database-backup-format", () => {
       createdAt: "2026-04-07T00:00:00.000Z",
     };
 
-    const { backup, skipped } = parsePromptHubBackupFile(
+    const { backup, skipped } = parseAgentsHubBackupFile(
       JSON.stringify({
         kind: "prompthub-backup",
         exportedAt: "2026-04-07T00:00:00.000Z",
@@ -279,7 +279,7 @@ describe("database-backup-format", () => {
   });
 
   it("lenient parser returns all-zero skipped counts when the payload is fully valid", () => {
-    const { backup, skipped } = parsePromptHubBackupFile(
+    const { backup, skipped } = parseAgentsHubBackupFile(
       JSON.stringify({
         kind: "prompthub-backup",
         exportedAt: "2026-04-07T00:00:00.000Z",
@@ -320,7 +320,7 @@ describe("database-backup-format", () => {
       updatedAt: "2026-04-07T00:00:00.000Z",
     };
 
-    const { backup, skipped } = parsePromptHubBackupFile(
+    const { backup, skipped } = parseAgentsHubBackupFile(
       JSON.stringify({
         kind: "prompthub-backup",
         exportedAt: "2026-04-07T00:00:00.000Z",
@@ -397,7 +397,7 @@ describe("database-backup-format", () => {
         updatedAt: "2026-04-07T00:00:00.000Z",
       },
     ];
-    const { backup, skipped } = parsePromptHubBackupFile(
+    const { backup, skipped } = parseAgentsHubBackupFile(
       JSON.stringify({
         kind: "prompthub-backup",
         exportedAt: "2026-04-07T00:00:00.000Z",
@@ -438,7 +438,7 @@ describe("database-backup-format", () => {
   });
 
   it("lenient parser clears invalid folder parent references instead of keeping broken links", () => {
-    const { backup, skipped } = parsePromptHubBackupFile(
+    const { backup, skipped } = parseAgentsHubBackupFile(
       JSON.stringify({
         kind: "prompthub-backup",
         exportedAt: "2026-04-07T00:00:00.000Z",
@@ -465,7 +465,7 @@ describe("database-backup-format", () => {
   });
 
   it("lenient parser clears prompt folder references that point to missing folders", () => {
-    const { backup, skipped } = parsePromptHubBackupFile(
+    const { backup, skipped } = parseAgentsHubBackupFile(
       JSON.stringify({
         kind: "prompthub-backup",
         exportedAt: "2026-04-07T00:00:00.000Z",

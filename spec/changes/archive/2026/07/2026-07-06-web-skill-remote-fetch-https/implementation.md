@@ -28,28 +28,28 @@
 ## Verification
 
 - Failure-first check:
-  - `pnpm --filter @prompthub/web test -- --run src/routes/skills.test.ts -t "non-HTTPS remote skill"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/skills.test.ts -t "non-HTTPS remote skill"`
   - Failed because the HTTP URL returned `200` through a mocked remote fetch.
 - Passing checks:
-  - `pnpm --filter @prompthub/web test -- --run src/routes/skills.test.ts -t "non-HTTPS remote skill"`
-  - `pnpm --filter @prompthub/web test -- --run src/services/skill.service.test.ts`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/skills.test.ts src/services/skill.service.test.ts`
-  - `pnpm --filter @prompthub/web typecheck`
-  - `pnpm --filter @prompthub/web lint`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/skills.test.ts -t "non-HTTPS remote skill"`
+  - `pnpm --filter @agentshub/web test -- --run src/services/skill.service.test.ts`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/skills.test.ts src/services/skill.service.test.ts`
+  - `pnpm --filter @agentshub/web typecheck`
+  - `pnpm --filter @agentshub/web lint`
   - `git diff --check -- apps/web/src/routes/skills.ts apps/web/src/routes/skills.test.ts apps/web/src/services/skill.service.ts apps/web/src/services/skill.service.test.ts spec/changes/archive/2026/07/2026-07-06-web-skill-remote-fetch-https`
 
 Follow-up verification:
 
 - Failure-first check:
-  - `pnpm --filter @prompthub/web test -- --run src/routes/skills.test.ts -t "defaults normal user remote skill imports"` failed with `403` because a non-admin import without explicit visibility inherited the shared default.
+  - `pnpm --filter @agentshub/web test -- --run src/routes/skills.test.ts -t "defaults normal user remote skill imports"` failed with `403` because a non-admin import without explicit visibility inherited the shared default.
 - Passing checks:
-  - `pnpm --filter @prompthub/web test -- --run src/routes/skills.test.ts -t "defaults normal user remote skill imports"`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/skills.test.ts -t "fetches remote skill content"`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/skills.test.ts -t "non-HTTPS remote skill"`
-  - `pnpm --filter @prompthub/web test -- --run src/services/skill.service.test.ts`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/skills.test.ts`
-  - `pnpm --filter @prompthub/web typecheck`
-  - `pnpm --filter @prompthub/web lint`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/skills.test.ts -t "defaults normal user remote skill imports"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/skills.test.ts -t "fetches remote skill content"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/skills.test.ts -t "non-HTTPS remote skill"`
+  - `pnpm --filter @agentshub/web test -- --run src/services/skill.service.test.ts`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/skills.test.ts`
+  - `pnpm --filter @agentshub/web typecheck`
+  - `pnpm --filter @agentshub/web lint`
   - `git diff --check -- apps/web/src/services/skill.service.ts apps/web/src/services/skill.service.test.ts apps/web/src/routes/skills.test.ts`
 
 ## Synced Docs

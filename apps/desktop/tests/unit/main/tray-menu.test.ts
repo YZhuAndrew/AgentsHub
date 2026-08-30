@@ -8,7 +8,7 @@ import type {
   AgentUsageMetric,
   AgentUsageQuota,
   AppCommand,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import type { AgentUsageTrayEntry } from "../../../src/main/services/agent-usage-tray-projection";
 import {
   buildTrayMenuTemplate,
@@ -388,10 +388,10 @@ describe("tray asset menu", () => {
     const quickAddMenu = getSubmenu(template, labels.quickAddPrompt);
     clickItem(quickAddMenu, labels.analyzePrompt);
     clickItem(quickAddMenu, labels.generatePrompt);
-    clickItem(template, labels.showPromptHub);
+    clickItem(template, labels.showAgentsHub);
     clickItem(template, labels.checkUpdates);
     clickItem(template, labels.settings);
-    clickItem(template, labels.quitPromptHub);
+    clickItem(template, labels.quitAgentsHub);
 
     expect(onCommand.mock.calls.map(([command]) => command)).toEqual([
       { type: "prompt:quick-add", mode: "analyze" },
@@ -422,10 +422,10 @@ describe("tray asset menu", () => {
       isWindowVisible: false,
     });
 
-    expect(visible.some((entry) => entry.label === labels.hidePromptHub)).toBe(
+    expect(visible.some((entry) => entry.label === labels.hideAgentsHub)).toBe(
       true,
     );
-    expect(hidden.some((entry) => entry.label === labels.showPromptHub)).toBe(
+    expect(hidden.some((entry) => entry.label === labels.showAgentsHub)).toBe(
       true,
     );
   });

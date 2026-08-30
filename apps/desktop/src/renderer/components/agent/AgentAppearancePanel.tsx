@@ -21,7 +21,7 @@ import type {
   AgentDesktopThemeSummary,
   ManagedAgentSummary,
   UpdateAgentPetInput,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { AgentAppearancePreview } from "./AgentAppearancePreview";
 import { AgentPetWorkspace } from "./AgentPetWorkspace";
 import { useAgentAppearance } from "./use-agent-appearance";

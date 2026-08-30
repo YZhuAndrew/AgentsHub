@@ -2,9 +2,9 @@ import type {
   AgentCapabilityStatus,
   AgentPlatformCapabilityDeclaration,
   AgentPlatformCapabilityInventory,
-} from "@prompthub/shared/types/agent";
-import { AGENT_PLATFORM_CAPABILITY_KEYS } from "@prompthub/shared/types/agent";
-import type { SkillPlatform } from "@prompthub/shared/constants/platforms";
+} from "@agentshub/shared/types/agent";
+import { AGENT_PLATFORM_CAPABILITY_KEYS } from "@agentshub/shared/types/agent";
+import type { SkillPlatform } from "@agentshub/shared/constants/platforms";
 
 export { AGENT_PLATFORM_CAPABILITY_KEYS };
 

@@ -78,7 +78,7 @@ query predicate. Stable cursor pagination uses indexed tuples such as
 updates one bounded resource set in a transaction and emits a change/audit event
 through an outbox; it never rewrites an entire tenant snapshot.
 
-The official SaaS browser may reuse the authenticated PromptHub renderer, but
+The official SaaS browser may reuse the authenticated AgentsHub renderer, but
 its transport adapter calls official APIs. `apps/web` local SQLite paths and
 `apps/web-cloudflare` snapshot persistence are not imported as the production
 official storage implementation.
@@ -189,7 +189,7 @@ future connected Desktop workspace
 
 The local physical target and future-domain rules are owned by
 `database-migration-safety` `DES-DATA-012` and `DES-DATA-013`. In particular,
-all PromptHub-owned local assets are recoverable from canonical records below
+all AgentsHub-owned local assets are recoverable from canonical records below
 `data/`; SaaS account, tenant, entitlement, and live workspace records do not
 move into that local tree merely because the same account owns them.
 
@@ -209,7 +209,7 @@ Prefixes, credentials, retention jobs, quotas, and APIs are separate even when
 the deployment uses the same physical object-storage provider. The relational
 implementation must support transactions, tenant-scoped indexes, ordered
 migrations, PITR evidence, and bounded cursor pagination; the design does not
-lock PromptHub to one hosting vendor.
+lock AgentsHub to one hosting vendor.
 
 ## `DES-CLD-011`: Extensible Asset And Protocol Evolution
 

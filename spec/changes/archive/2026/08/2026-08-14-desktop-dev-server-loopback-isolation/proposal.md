@@ -9,15 +9,15 @@
 ## Problem
 
 The Desktop Vite server currently binds through `localhost`. On macOS, another
-application can already own `127.0.0.1:5173` while PromptHub successfully binds
+application can already own `127.0.0.1:5173` while AgentsHub successfully binds
 `[::1]:5173`. Electron then loads `http://localhost:5173`, so separate document,
 module, and HMR connections can resolve to different applications. The observed
-result is a PromptHub renderer error-boundary screen even though the database and
+result is a AgentsHub renderer error-boundary screen even though the database and
 Electron main process remain healthy.
 
 ## Scope
 
-- Pin the PromptHub Desktop development server to IPv4 loopback.
+- Pin the AgentsHub Desktop development server to IPv4 loopback.
 - Let Vite select the next free port when the preferred port is occupied.
 - Keep the main-process fallback URL on the same loopback family.
 - Add a regression guard for the development lifecycle configuration.

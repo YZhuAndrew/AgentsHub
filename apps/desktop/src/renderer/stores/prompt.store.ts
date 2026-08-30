@@ -10,7 +10,7 @@ import type {
   PromptRelation,
   UpdatePromptDTO,
   UpdatePromptRelationDTO,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import * as db from "../services/database";
 import { promptToSummary } from "../services/database";
 import { scheduleAllSaveSync } from "../services/webdav-save-sync";

@@ -6,13 +6,13 @@ import { fileURLToPath } from "url";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { runCli } from "@prompthub/core";
+import { runCli } from "@agentshub/core";
 import {
   acquireDatabaseClientLease,
   inspectDatabaseClientLock,
   recoverDatabaseClientLock,
-} from "@prompthub/db/database-client-lock";
-import { closeDatabase, initDatabase, PromptDB } from "@prompthub/db";
+} from "@agentshub/db/database-client-lock";
+import { closeDatabase, initDatabase, PromptDB } from "@agentshub/db";
 
 function createFixture(): { root: string; dbPath: string } {
   const root = fs.mkdtempSync(

@@ -39,7 +39,7 @@
 - [x] Hide generic category chips for skills.sh and ClawHub until those stores
       expose reliable category facets.
 - [x] Add skills.sh source-specific browse filters for Trending, Hot, Official,
-      Audits, and selected official Topic pages instead of using PromptHub
+      Audits, and selected official Topic pages instead of using AgentsHub
       inferred categories.
 - [x] Key skills.sh cache/search by `filter:query` so source-specific filters
       and search results cannot reuse stale entries from another view.

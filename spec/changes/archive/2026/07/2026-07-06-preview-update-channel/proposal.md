@@ -2,11 +2,11 @@
 
 ## Summary
 
-Add a guarded preview-update channel for PromptHub Desktop so users can explicitly opt into pre-release builds from settings, while stable users continue receiving only normal releases.
+Add a guarded preview-update channel for AgentsHub Desktop so users can explicitly opt into pre-release builds from settings, while stable users continue receiving only normal releases.
 
 ## Why
 
-- PromptHub needs two release tracks: stable and preview.
+- AgentsHub needs two release tracks: stable and preview.
 - Pre-release builds may be unstable and should never be delivered silently to stable users.
 - Users need clear warnings, backup guidance, and explicit consent before joining the preview track.
 

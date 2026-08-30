@@ -39,7 +39,7 @@
 - Desktop WebDAV 同步独立流程：`apps/desktop/src/renderer/services/webdav.ts`
 - 共享设置 provider 枚举与现实能力不一致：`packages/shared/types/settings.ts`
 
-- 当前环境执行 `pnpm --filter @prompthub/web test -- src/routes/sync.test.ts --run` 失败，原因为 `ipaddr.js` 依赖解析失败（测试环境问题），非本设计文档引入。
+- 当前环境执行 `pnpm --filter @agentshub/web test -- src/routes/sync.test.ts --run` 失败，原因为 `ipaddr.js` 依赖解析失败（测试环境问题），非本设计文档引入。
 - 本次改动后执行文件级错误检查通过：
 	- `apps/desktop/src/renderer/services/backup-orchestrator.ts`
 	- `apps/desktop/src/renderer/components/settings/DataSettings.tsx`
@@ -60,27 +60,27 @@
 	- `apps/desktop/tests/unit/services/backup-orchestrator.test.ts`
 	- 覆盖：手动备份委托、升级前备份、WebDAV auto sync 委托、self-hosted auto sync push/pull 分支与错误分支。
 - 测试执行通过：
-	- `pnpm --filter @prompthub/desktop test -- tests/unit/services/backup-orchestrator.test.ts --run`
+	- `pnpm --filter @agentshub/desktop test -- tests/unit/services/backup-orchestrator.test.ts --run`
 	- 结果：`1 passed, 7 tests passed`
 - Web 路由回归验证：
-	- 执行 `pnpm --filter @prompthub/web test -- src/routes/sync.test.ts --run`
+	- 执行 `pnpm --filter @agentshub/web test -- src/routes/sync.test.ts --run`
 	- 结果仍失败，错误为既有环境依赖解析问题：`Failed to load url ipaddr.js`（发生在 `src/utils/remote-http.ts`），非本次 orchestrator 接线逻辑导致。
 - 新增 Web orchestrator 单元测试并通过：
 	- `apps/web/src/services/sync-orchestrator.test.ts`
-	- 执行 `pnpm --filter @prompthub/web test -- src/services/sync-orchestrator.test.ts --run`
+	- 执行 `pnpm --filter @agentshub/web test -- src/services/sync-orchestrator.test.ts --run`
 	- 结果：`1 passed, 4 tests passed`
 - 本轮改动后再次回归：
-	- 执行 `pnpm --filter @prompthub/web test -- src/services/sync-orchestrator.test.ts --run`
+	- 执行 `pnpm --filter @agentshub/web test -- src/services/sync-orchestrator.test.ts --run`
 	- 结果：`1 passed, 4 tests passed`
 - 新增并扩展 Web sync 路由测试覆盖：
 	- `apps/web/src/routes/sync.test.ts`
 	- 覆盖统一 `summary` 契约、push/pull 计数字段、`self-hosted`/`s3` provider 配置与状态映射。
 - 解决 web sync 路由测试环境阻塞：
-	- 安装缺失依赖 `ipaddr.js`（`pnpm --filter @prompthub/web add ipaddr.js@^2.2.0`）。
-	- 重新执行 `pnpm --filter @prompthub/web test -- src/routes/sync.test.ts --run`。
+	- 安装缺失依赖 `ipaddr.js`（`pnpm --filter @agentshub/web add ipaddr.js@^2.2.0`）。
+	- 重新执行 `pnpm --filter @agentshub/web test -- src/routes/sync.test.ts --run`。
 	- 结果：`1 passed, 5 tests passed`。
 - 端到端回归（Web smoke）执行通过：
-	- 执行 `pnpm --filter @prompthub/web test:smoke`
+	- 执行 `pnpm --filter @agentshub/web test:smoke`
 	- 结果：`Smoke passed`
 
 ## Synced Docs

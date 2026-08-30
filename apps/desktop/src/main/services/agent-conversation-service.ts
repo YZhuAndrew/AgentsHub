@@ -18,7 +18,7 @@ import type {
   CreateAgentConversationHandoffInput,
   UpdateAgentConversationHandoffInput,
   UpsertAgentConversationMetadataInput,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 export interface AgentConversationRepository {
   listMetadata(

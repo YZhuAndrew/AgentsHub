@@ -6,7 +6,7 @@ import type {
   Prompt,
   PromptRelation,
   PromptSummary,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import type { TFunction } from "i18next";
 import { FolderIcon } from "lucide-react";
 import { usePromptDetail } from "../../hooks/usePromptDetail";

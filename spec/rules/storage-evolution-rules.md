@@ -1,6 +1,6 @@
 # Storage Evolution Rules
 
-These rules apply whenever PromptHub adds or changes durable data, a filesystem
+These rules apply whenever AgentsHub adds or changes durable data, a filesystem
 layout, SQLite/D1/server schema, renderer persistence, export/backup format,
 sync protocol, recovery behavior, or cloud object lifecycle.
 
@@ -9,7 +9,7 @@ sync protocol, recovery behavior, or cloud object lifecycle.
 - Every persistent value must have one declared authority, owner, physical
   class, retention policy, reload behavior, migration path, rollback behavior,
   and verification layer before implementation.
-- PromptHub-owned local user assets must have a versioned canonical
+- AgentsHub-owned local user assets must have a versioned canonical
   representation below `data/`. The local SQLite catalog, renderer storage,
   cache, external Agent projection, and adjacent backup file must not be their
   only copy.

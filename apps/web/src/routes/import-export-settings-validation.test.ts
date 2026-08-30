@@ -3,8 +3,8 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { strToU8, zipSync } from "fflate";
-import { closeDatabase } from "@prompthub/db";
-import { DEFAULT_SETTINGS } from "@prompthub/shared";
+import { closeDatabase } from "@agentshub/db";
+import { DEFAULT_SETTINGS } from "@agentshub/shared";
 
 import {
   ENV_KEYS,
@@ -166,7 +166,7 @@ describe("web import/export routes", () => {
   );
 
   it(
-    "imports PromptHub backup/export envelopes and restores embedded media payloads",
+    "imports AgentsHub backup/export envelopes and restores embedded media payloads",
     async () => {
       const dataDir = fs.mkdtempSync(
         path.join(os.tmpdir(), "prompthub-web-import-export-test-"),

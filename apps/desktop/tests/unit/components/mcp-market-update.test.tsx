@@ -7,7 +7,7 @@ import type {
   McpMarketTemplate,
   McpMarketUpdateCheck,
   McpServerConfig,
-} from "@prompthub/shared/types/mcp";
+} from "@agentshub/shared/types/mcp";
 import { renderWithI18n } from "../../helpers/i18n";
 
 const template: McpMarketTemplate = {

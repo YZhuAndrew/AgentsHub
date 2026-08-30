@@ -6,7 +6,7 @@ import type {
   PluginLibraryFile,
   PluginPackageHealthCheck,
   PluginPackageHealthFinding,
-} from "@prompthub/shared/types/plugin";
+} from "@agentshub/shared/types/plugin";
 
 import {
   CorePluginError,

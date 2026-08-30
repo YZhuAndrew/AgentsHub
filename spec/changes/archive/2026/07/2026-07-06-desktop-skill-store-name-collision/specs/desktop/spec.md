@@ -79,7 +79,7 @@ Skill 商店在加载远端 source 时，必须允许不同 source、不同 bran
 
 #### Scenario: Existing user upgrades with historical managed repo directories
 
-- Given 用户已经在当前版本下使用 PromptHub 管理多个 skill
+- Given 用户已经在当前版本下使用 AgentsHub 管理多个 skill
 - And 这些 skill 已经存在历史本地目录、备份脚本或平台软链接
 - When 用户升级到支持同名变体的新版本
 - Then 系统必须继续读取历史目录
@@ -90,22 +90,22 @@ Skill 商店在加载远端 source 时，必须允许不同 source、不同 bran
 
 外部平台安装目录应优先保持与平台原生 skill 逻辑名兼容；同逻辑名的多个变体在平台侧一次只应激活一个版本。
 
-#### Scenario: Two same-name variants exist in PromptHub but platform already has one active
+#### Scenario: Two same-name variants exist in AgentsHub but platform already has one active
 
-- Given PromptHub 本地库中同时存在两个逻辑名相同的 skill 变体
+- Given AgentsHub 本地库中同时存在两个逻辑名相同的 skill 变体
 - And 外部平台当前已经激活其中一个变体
 - When 用户尝试把另一个变体安装到同一平台
 - Then 系统应提示这是一次“切换平台当前激活版本”
 - And 用户确认后，平台目录应切换到新的变体
-- And PromptHub 本地库中的两个变体都必须继续保留
+- And AgentsHub 本地库中的两个变体都必须继续保留
 
 ### Requirement: User-Created Skills Must Enter The Same Variant Model As Imported Skills
 
-用户在 PromptHub 内直接创建 skill 时，系统必须把它纳入同一套逻辑 skill / variant 模型，而不是创建一类无法演进的“特殊本地条目”。
+用户在 AgentsHub 内直接创建 skill 时，系统必须把它纳入同一套逻辑 skill / variant 模型，而不是创建一类无法演进的“特殊本地条目”。
 
-#### Scenario: User creates a new skill inside PromptHub
+#### Scenario: User creates a new skill inside AgentsHub
 
-- Given 用户在 PromptHub 内新建一个名为 `writer` 的 skill
+- Given 用户在 AgentsHub 内新建一个名为 `writer` 的 skill
 - When 系统创建本地 repo 与元数据
 - Then 系统必须为其创建一个本地 authored variant
 - And 该 variant 必须具备稳定的来源元数据
@@ -190,23 +190,23 @@ Skill 商店在加载远端 source 时，必须允许不同 source、不同 bran
 
 ### Requirement: Delete From My Skills Must Have Consistent Repo Ownership Semantics
 
-当用户从 `My Skills` 删除一个 skill 时，系统必须明确且一致地处理 PromptHub managed repo 容器，而不是只删除数据库记录导致 repo 残留。
+当用户从 `My Skills` 删除一个 skill 时，系统必须明确且一致地处理 AgentsHub managed repo 容器，而不是只删除数据库记录导致 repo 残留。
 
-#### Scenario: Delete removes PromptHub-managed variant container
+#### Scenario: Delete removes AgentsHub-managed variant container
 
-- Given 某个 skill 已经进入 PromptHub managed repo 容器
-- And 该容器由 PromptHub 自己创建并托管
+- Given 某个 skill 已经进入 AgentsHub managed repo 容器
+- And 该容器由 AgentsHub 自己创建并托管
 - When 用户从 `My Skills` 删除该 skill
 - Then 系统必须删除对应的数据库记录
-- And 必须删除该实例对应的 PromptHub managed repo 容器或其 materialized repo 内容
+- And 必须删除该实例对应的 AgentsHub managed repo 容器或其 materialized repo 内容
 - And 不得在 `skills/<instance-key>/repo/` 下残留孤儿 `SKILL.md`
 
 #### Scenario: Delete does not remove external original source directory
 
 - Given 某个 skill 最初来自外部本地目录或 Git 仓库
-- And PromptHub 当前只托管其内部 variant 容器
+- And AgentsHub 当前只托管其内部 variant 容器
 - When 用户删除该 skill
-- Then 系统只能删除 PromptHub 自己托管的数据
+- Then 系统只能删除 AgentsHub 自己托管的数据
 - And 不得删除用户原始外部目录或原始远端仓库
 
 ### Requirement: Duplicate Detection Must Compare The Full Skill Directory

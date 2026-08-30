@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import type {
   AgentProviderImportPreview,
   AgentProviderProfilePublic,
-} from "@prompthub/shared";
+} from "@agentshub/shared";
 import { createAgentProviderOfficialProfileService } from "../../../src/main/services/agent-provider-official-profile-service";
 
 function currentPreview(

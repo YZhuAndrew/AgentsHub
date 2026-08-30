@@ -1,7 +1,7 @@
 import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, it, expect, vi } from "vitest";
-import type { Skill } from "@prompthub/shared/types";
+import type { Skill } from "@agentshub/shared/types";
 import { SkillBatchTagDialog } from "../../../src/renderer/components/skill/SkillBatchTagDialog";
 import { renderWithI18n } from "../../helpers/i18n";
 

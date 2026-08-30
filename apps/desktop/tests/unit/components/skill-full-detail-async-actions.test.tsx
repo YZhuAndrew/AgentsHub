@@ -6,7 +6,7 @@ import type {
   ScannedSkill,
   Skill,
   SkillProject,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { SkillFullDetailPage } from "../../../src/renderer/components/skill/SkillFullDetailPage";
 import type { RegistrySkillUpdateCheck } from "../../../src/renderer/services/skill-store-update";
 import { renderWithI18n } from "../../helpers/i18n";

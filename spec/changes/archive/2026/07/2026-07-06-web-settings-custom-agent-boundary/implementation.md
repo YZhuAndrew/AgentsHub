@@ -11,11 +11,11 @@
 ## Verification
 
 - Failure-first check:
-  - `pnpm --filter @prompthub/web test -- --run src/routes/settings.test.ts -t "custom agent settings"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/settings.test.ts -t "custom agent settings"`
   - Failed before the fix because a 33-agent payload returned `200`.
 - Passing checks:
-  - `pnpm --filter @prompthub/web test -- --run src/routes/settings.test.ts -t "custom agent settings"`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/settings.test.ts`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/settings.test.ts -t "custom agent settings"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/settings.test.ts`
 
 ## Synced Docs
 

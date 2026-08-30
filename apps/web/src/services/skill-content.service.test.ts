@@ -166,7 +166,7 @@ export API_TOKEN=secret
 name: "Remote Helper"
 description: 'A tool: with colon'
 version: 2.1.0
-author: PromptHub
+author: AgentsHub
 tags: ["dev", 'ops', review]
 ---
 
@@ -178,7 +178,7 @@ Run the workflow.
         name: 'Remote Helper',
         description: 'A tool: with colon',
         version: '2.1.0',
-        author: 'PromptHub',
+        author: 'AgentsHub',
         tags: ['dev', 'ops', 'review'],
         body: '## Usage\nRun the workflow.',
         raw: `---
@@ -186,7 +186,7 @@ Run the workflow.
 name: "Remote Helper"
 description: 'A tool: with colon'
 version: 2.1.0
-author: PromptHub
+author: AgentsHub
 tags: ["dev", 'ops', review]
 ---
 

@@ -10,8 +10,8 @@ import type {
   PluginPackageSource,
   PluginSemanticClassification,
   PluginSourceKind,
-} from "@prompthub/shared/types/plugin";
-import { PLUGIN_INVENTORY_KEYS } from "@prompthub/shared/types/plugin";
+} from "@agentshub/shared/types/plugin";
+import { PLUGIN_INVENTORY_KEYS } from "@agentshub/shared/types/plugin";
 
 import {
   getCacheDir,

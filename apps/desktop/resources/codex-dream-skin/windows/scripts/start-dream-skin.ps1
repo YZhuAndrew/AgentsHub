@@ -23,7 +23,7 @@ try {
   $StateRoot = if ($env:PROMPTHUB_DREAM_SKIN_STATE_ROOT) {
     [System.IO.Path]::GetFullPath($env:PROMPTHUB_DREAM_SKIN_STATE_ROOT)
   } else {
-    Join-Path $env:LOCALAPPDATA 'PromptHub\CodexDreamSkinRuntime'
+    Join-Path $env:LOCALAPPDATA 'AgentsHub\CodexDreamSkinRuntime'
   }
   $themePaths = Get-DreamSkinThemePaths -StateRoot $StateRoot
   Ensure-DreamSkinManagedDirectory -Path $themePaths.Root -Root $themePaths.Root

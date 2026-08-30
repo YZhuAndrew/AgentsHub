@@ -1,7 +1,7 @@
 import type { FormEvent } from "react";
 import { fireEvent, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import type { Prompt } from "@prompthub/shared/types";
+import type { Prompt } from "@agentshub/shared/types";
 import { CreatePromptModal } from "../../../src/renderer/components/prompt/CreatePromptModal";
 import { ToastProvider } from "../../../src/renderer/components/ui/Toast";
 import { useFolderStore } from "../../../src/renderer/stores/folder.store";

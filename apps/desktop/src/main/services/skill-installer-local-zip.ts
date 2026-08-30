@@ -1,6 +1,6 @@
 import * as fs from "fs/promises";
 import * as path from "path";
-import type { SkillPackageSnapshot } from "@prompthub/shared/types";
+import type { SkillPackageSnapshot } from "@agentshub/shared/types";
 import { extractSkillZipArchive } from "./skill-archive-extractor";
 import {
   resolveSingleSkillDirFromRepo,

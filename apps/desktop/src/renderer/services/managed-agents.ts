@@ -2,4 +2,4 @@ export {
   buildManagedAgents,
   filterManagedAgents,
   sortManagedAgents,
-} from "@prompthub/core/agent-management/agent-query";
+} from "@agentshub/core/agent-management/agent-query";

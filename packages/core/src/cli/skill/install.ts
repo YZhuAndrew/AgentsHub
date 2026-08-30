@@ -3,12 +3,12 @@ import { randomUUID } from "crypto";
 import fs from "fs/promises";
 import path from "path";
 
-import type { SkillDB } from "@prompthub/db";
-import type { ScannedSkill, SkillManifest } from "@prompthub/shared/types";
+import type { SkillDB } from "@agentshub/db";
+import type { ScannedSkill, SkillManifest } from "@agentshub/shared/types";
 import {
   computeSkillPackageFingerprintV1Sync,
   SKILL_PACKAGE_FINGERPRINT_ALGORITHM,
-} from "@prompthub/shared/utils/skill-source-update";
+} from "@agentshub/shared/utils/skill-source-update";
 import { getSkillsDir } from "../../runtime-paths";
 import { assertSkillPackageEntriesSafe } from "../../skills/package-policy";
 import {

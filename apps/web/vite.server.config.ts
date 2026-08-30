@@ -7,20 +7,20 @@ const currentDir = path.dirname(fileURLToPath(import.meta.url));
 export default defineConfig({
   resolve: {
     alias: {
-      '@prompthub/shared/utils': path.resolve(
+      '@agentshub/shared/utils': path.resolve(
         currentDir,
         '../../packages/shared/utils',
       ),
-      '@prompthub/shared/constants': path.resolve(
+      '@agentshub/shared/constants': path.resolve(
         currentDir,
         '../../packages/shared/constants',
       ),
-      '@prompthub/shared/types': path.resolve(
+      '@agentshub/shared/types': path.resolve(
         currentDir,
         '../../packages/shared/types',
       ),
-      '@prompthub/shared': path.resolve(currentDir, '../../packages/shared/types/index.ts'),
-      '@prompthub/db': path.resolve(currentDir, '../../packages/db/src/index.ts'),
+      '@agentshub/shared': path.resolve(currentDir, '../../packages/shared/types/index.ts'),
+      '@agentshub/db': path.resolve(currentDir, '../../packages/db/src/index.ts'),
     },
   },
   build: {

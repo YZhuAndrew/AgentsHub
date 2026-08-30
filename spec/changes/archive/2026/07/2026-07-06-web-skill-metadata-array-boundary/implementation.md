@@ -19,19 +19,19 @@ Implemented.
 
 ## Verification
 
-- `pnpm --filter @prompthub/web test -- --run src/routes/skills.test.ts -t "rejects malformed skill metadata arrays"`
-- `pnpm --filter @prompthub/web test -- --run src/routes/skills.test.ts -t "persists valid skill metadata arrays"`
+- `pnpm --filter @agentshub/web test -- --run src/routes/skills.test.ts -t "rejects malformed skill metadata arrays"`
+- `pnpm --filter @agentshub/web test -- --run src/routes/skills.test.ts -t "persists valid skill metadata arrays"`
 - Failure-first check:
-  - `pnpm --filter @prompthub/web test -- --run src/routes/skills.test.ts -t "remote skill imports with malformed parsed metadata"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/skills.test.ts -t "remote skill imports with malformed parsed metadata"`
   - Failed because the remote import returned `201` and persisted a skill with
     an overlong parsed tag.
-- `pnpm --filter @prompthub/web test -- --run src/routes/skills.test.ts -t "remote skill imports with malformed parsed metadata"`
-- `pnpm --filter @prompthub/web test -- --run src/routes/skills.test.ts -t "metadata arrays"`
-- `pnpm --filter @prompthub/web test -- --run src/routes/skills.test.ts -t "fetches remote skill content"`
-- `pnpm --filter @prompthub/web test -- --run src/routes/skills.test.ts`
-- `pnpm --filter @prompthub/web test -- --run src/services/skill.service.test.ts`
-- `pnpm --filter @prompthub/web typecheck`
-- `pnpm --filter @prompthub/web lint`
+- `pnpm --filter @agentshub/web test -- --run src/routes/skills.test.ts -t "remote skill imports with malformed parsed metadata"`
+- `pnpm --filter @agentshub/web test -- --run src/routes/skills.test.ts -t "metadata arrays"`
+- `pnpm --filter @agentshub/web test -- --run src/routes/skills.test.ts -t "fetches remote skill content"`
+- `pnpm --filter @agentshub/web test -- --run src/routes/skills.test.ts`
+- `pnpm --filter @agentshub/web test -- --run src/services/skill.service.test.ts`
+- `pnpm --filter @agentshub/web typecheck`
+- `pnpm --filter @agentshub/web lint`
 - `git diff --check -- apps/web/src/routes/skills.ts apps/web/src/routes/skills.test.ts spec/changes/archive/2026/07/2026-07-06-web-skill-metadata-array-boundary`
 
 ## Follow-up

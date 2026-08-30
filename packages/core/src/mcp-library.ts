@@ -4,9 +4,9 @@ import path from "path";
 import {
   BUILTIN_MCP_MARKET_SOURCES,
   BUILTIN_MCP_MARKET_TEMPLATES,
-} from "@prompthub/shared/constants/mcp-market";
-import { type McpServerConfig } from "@prompthub/shared/types/mcp";
-import { MCP_REDACTED_VALUE } from "@prompthub/shared/utils/mcp-config";
+} from "@agentshub/shared/constants/mcp-market";
+import { type McpServerConfig } from "@agentshub/shared/types/mcp";
+import { MCP_REDACTED_VALUE } from "@agentshub/shared/utils/mcp-config";
 import {
   type McpEnvImportResult,
   type McpCreateFromSourceRequest,
@@ -31,7 +31,7 @@ import {
   type McpTargetSyncOptions,
   type McpTargetSyncStatus,
   type McpTargetStatusEntry,
-} from "@prompthub/shared/types/mcp";
+} from "@agentshub/shared/types/mcp";
 import {
   buildMcpConfigPreview,
   computeMcpTargetEntryDigest,
@@ -48,7 +48,7 @@ import {
   redactMcpServerConfig,
   removeCodexMcpTomlServers,
   removeMcpServersFromJson,
-} from "@prompthub/shared/utils/mcp-config";
+} from "@agentshub/shared/utils/mcp-config";
 
 import {
   getConfigDir,
@@ -935,7 +935,7 @@ export class CoreMcpLibraryService {
 
   /**
    * Remove named MCP server entries from an agent target config file. This is
-   * used for external Agent MCP entries that do not exist in PromptHub's local
+   * used for external Agent MCP entries that do not exist in AgentsHub's local
    * library and therefore cannot be addressed by server id.
    */
   removeNamesFromTarget(target: McpRemoveTargetNames): McpRemoveResult {

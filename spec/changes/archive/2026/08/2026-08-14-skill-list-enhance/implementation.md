@@ -44,7 +44,7 @@ Added to all locales (`en`, `zh`, `zh-TW`, `ja`, `fr`, `de`, `es`): `skill.listC
 
 ## Verification
 
-- `pnpm --filter @prompthub/desktop typecheck` — all changed files pass (only the pre-existing, unrelated `startupModule` error in `settings-general-actions.ts` from the separate `startup-behavior-settings` change remains).
+- `pnpm --filter @agentshub/desktop typecheck` — all changed files pass (only the pre-existing, unrelated `startupModule` error in `settings-general-actions.ts` from the separate `startup-behavior-settings` change remains).
 - `pnpm lint` (root) — pass; file-size limit pass (`SkillManager.tsx` 1465 ≤ 1500 after extraction); ESLint 0 warnings.
 - Locale JSON validity + key parity verified across all 7 locales.
 - Focused tests (all pass, 81 total across 10 files):

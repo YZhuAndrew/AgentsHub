@@ -17,24 +17,24 @@
 ## Verification
 
 - Red:
-  `PATH="/opt/homebrew/bin:$PATH" /opt/homebrew/bin/pnpm --filter @prompthub/desktop exec vitest run tests/unit/main/skill-installer-utils.test.ts -t "LOCALAPPDATA|Hermes Agent root"`
+  `PATH="/opt/homebrew/bin:$PATH" /opt/homebrew/bin/pnpm --filter @agentshub/desktop exec vitest run tests/unit/main/skill-installer-utils.test.ts -t "LOCALAPPDATA|Hermes Agent root"`
   failed with Hermes resolving to `C:\Users\TestUser\.hermes` and
   `%LOCALAPPDATA%` remaining unexpanded.
 - Red:
-  `PATH="/opt/homebrew/bin:$PATH" /opt/homebrew/bin/pnpm --filter @prompthub/desktop exec vitest run tests/unit/main/shell-open-path.test.ts -t "LOCALAPPDATA"`
+  `PATH="/opt/homebrew/bin:$PATH" /opt/homebrew/bin/pnpm --filter @agentshub/desktop exec vitest run tests/unit/main/shell-open-path.test.ts -t "LOCALAPPDATA"`
   failed because `expandShellOpenPath()` returned `%LOCALAPPDATA%\hermes`.
 - Green:
-  `PATH="/opt/homebrew/bin:$PATH" /opt/homebrew/bin/pnpm --filter @prompthub/desktop exec vitest run tests/unit/main/skill-installer-utils.test.ts tests/unit/main/shell-open-path.test.ts tests/unit/renderer/agent-root-paths.test.ts -t "LOCALAPPDATA|Hermes Agent root|Hermes Agent Windows Native"`
+  `PATH="/opt/homebrew/bin:$PATH" /opt/homebrew/bin/pnpm --filter @agentshub/desktop exec vitest run tests/unit/main/skill-installer-utils.test.ts tests/unit/main/shell-open-path.test.ts tests/unit/renderer/agent-root-paths.test.ts -t "LOCALAPPDATA|Hermes Agent root|Hermes Agent Windows Native"`
   passed, 5 matching tests.
 
 - Green final:
-  `PATH="/opt/homebrew/bin:$PATH" /opt/homebrew/bin/pnpm --filter @prompthub/desktop exec vitest run tests/unit/main/skill-installer-utils.test.ts tests/unit/main/shell-open-path.test.ts tests/unit/renderer/agent-root-paths.test.ts`
+  `PATH="/opt/homebrew/bin:$PATH" /opt/homebrew/bin/pnpm --filter @agentshub/desktop exec vitest run tests/unit/main/skill-installer-utils.test.ts tests/unit/main/shell-open-path.test.ts tests/unit/renderer/agent-root-paths.test.ts`
   passed, 3 files / 83 tests. Existing stderr in
   `skill-installer-utils.test.ts` is from tests that intentionally exercise DB
   read and malformed JSON failures.
-- `PATH="/opt/homebrew/bin:$PATH" /opt/homebrew/bin/pnpm --filter @prompthub/desktop exec eslint src/main/services/skill-installer-utils.ts src/main/shell-open-path.ts src/main/index.ts tests/unit/main/skill-installer-utils.test.ts tests/unit/main/shell-open-path.test.ts tests/unit/renderer/agent-root-paths.test.ts --max-warnings 0`
+- `PATH="/opt/homebrew/bin:$PATH" /opt/homebrew/bin/pnpm --filter @agentshub/desktop exec eslint src/main/services/skill-installer-utils.ts src/main/shell-open-path.ts src/main/index.ts tests/unit/main/skill-installer-utils.test.ts tests/unit/main/shell-open-path.test.ts tests/unit/renderer/agent-root-paths.test.ts --max-warnings 0`
   passed.
-- `PATH="/opt/homebrew/bin:$PATH" /opt/homebrew/bin/pnpm --filter @prompthub/desktop exec tsc --noEmit --pretty false`
+- `PATH="/opt/homebrew/bin:$PATH" /opt/homebrew/bin/pnpm --filter @agentshub/desktop exec tsc --noEmit --pretty false`
   passed.
 - `PATH="/opt/homebrew/bin:$PATH" apps/desktop/node_modules/.bin/tsc -p packages/shared/tsconfig.json --noEmit --pretty false`
   passed.

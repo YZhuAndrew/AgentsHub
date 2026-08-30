@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import type { SyncSnapshot } from "@prompthub/shared/types/sync";
+import type { SyncSnapshot } from "@agentshub/shared/types/sync";
 
 import {
   deletePromptVersionById,

@@ -2,14 +2,14 @@ import path from "node:path";
 import { applyEdits, modify } from "jsonc-parser";
 import { parse as parseJsonc, type ParseError } from "jsonc-parser";
 
-import { normalizeAgentProviderEndpoint } from "@prompthub/shared/utils/agent-provider-config";
+import { normalizeAgentProviderEndpoint } from "@agentshub/shared/utils/agent-provider-config";
 import type {
   AgentPiCustomModelInput,
   AgentPiCustomModelUpdateInput,
   AgentPiCustomProviderInput,
   AgentPiCustomProviderUpdateInput,
   AgentPiWriteResult,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 import { fileExists, readTextConfig } from "./agent-model-config-io";
 import {

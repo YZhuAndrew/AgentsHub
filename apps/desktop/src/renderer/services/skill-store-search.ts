@@ -21,7 +21,7 @@
  *
  */
 
-import type { RegistrySkill, SkillCategory } from "@prompthub/shared/types";
+import type { RegistrySkill, SkillCategory } from "@agentshub/shared/types";
 
 /**
  * Normalize a free-form search term so that users typing natural

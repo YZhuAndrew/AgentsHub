@@ -5,8 +5,8 @@ import type {
   AgentProviderModelMapping,
   AgentProviderProfile,
   AgentProviderSnapshot,
-} from "@prompthub/shared";
-import { parseAgentManagementBackup } from "@prompthub/shared/utils/agent-management-backup";
+} from "@agentshub/shared";
+import { parseAgentManagementBackup } from "@agentshub/shared/utils/agent-management-backup";
 
 interface AgentManagementBackupStorage {
   listProfiles(options: { includeArchived: boolean }): AgentProviderProfile[];

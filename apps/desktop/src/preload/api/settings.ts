@@ -1,10 +1,10 @@
 import { ipcRenderer } from "electron";
-import { IPC_CHANNELS } from "@prompthub/shared/constants/ipc-channels";
-import type { Settings } from "@prompthub/shared/types";
+import { IPC_CHANNELS } from "@agentshub/shared/constants/ipc-channels";
+import type { Settings } from "@agentshub/shared/types";
 import type {
   MarketplaceSourceRecord,
   RendererPersistenceMigrationInput,
-} from "@prompthub/core";
+} from "@agentshub/core";
 
 export const settingsApi = {
   get: () => ipcRenderer.invoke(IPC_CHANNELS.SETTINGS_GET),

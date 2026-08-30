@@ -1,10 +1,10 @@
 import { createHash } from "crypto";
-import type { SkillPackageSnapshot } from "@prompthub/shared/types";
+import type { SkillPackageSnapshot } from "@agentshub/shared/types";
 import {
   MAX_SKILL_PACKAGE_DIFF_TEXT_FILE_BYTES,
   MAX_SKILL_PACKAGE_DIFF_TOTAL_TEXT_BYTES,
-} from "@prompthub/shared/constants/skill-package";
-import { computeSkillPackageFingerprintV1Sync } from "@prompthub/shared/utils/skill-source-update";
+} from "@agentshub/shared/constants/skill-package";
+import { computeSkillPackageFingerprintV1Sync } from "@agentshub/shared/utils/skill-source-update";
 import { readLocalRepoFileBuffersByPath } from "./skill-installer-repo";
 import { validateMaterializedSkillPackage } from "./skill-package-validation";
 

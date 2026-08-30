@@ -9,11 +9,11 @@ import {
   computeMcpMarketTemplateFingerprint,
   prepareMcpMarketTemplateUpdate,
   reconcileMcpMarketTemplate,
-} from "@prompthub/core/mcp-market-reconciliation";
+} from "@agentshub/core/mcp-market-reconciliation";
 import type {
   McpMarketTemplate,
   McpServerConfig,
-} from "@prompthub/shared/types/mcp";
+} from "@agentshub/shared/types/mcp";
 
 const template: McpMarketTemplate = {
   id: "registry:review",

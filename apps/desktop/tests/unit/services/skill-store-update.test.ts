@@ -7,7 +7,7 @@ import {
   hasRegistrySkillVersionChanged,
 } from "../../../src/renderer/services/skill-store-update";
 import { createSkillFixture } from "../../fixtures/skills";
-import type { RegistrySkill } from "@prompthub/shared/types";
+import type { RegistrySkill } from "@agentshub/shared/types";
 
 const registrySkill: RegistrySkill = {
   slug: "writer",

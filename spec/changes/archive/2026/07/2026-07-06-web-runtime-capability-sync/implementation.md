@@ -18,7 +18,7 @@ Complete for the current active checklist.
 - `apps/web/src/client/index.css` 不再定义全局 `:root`、`body`、基础字号和通用表单样式，避免覆盖桌面版主题 token 和页面视觉。
 - `apps/web/src/client/main.tsx` 已先加载桌面全局样式，再加载 Web 登录/初始化页样式；进入工作区后由桌面 renderer 的样式主导。
 - `apps/web/src/client/desktop-runtime-capabilities.test.ts` 覆盖 Web runtime 的桌面页面入口必须保持可见。
-- `apps/web/vite.config.ts` 与 `apps/web/vitest.config.ts` 已补齐 `@prompthub/shared/constants` alias，避免 Web 复用 shared constants 时只解析到 types 子目录。
+- `apps/web/vite.config.ts` 与 `apps/web/vitest.config.ts` 已补齐 `@agentshub/shared/constants` alias，避免 Web 复用 shared constants 时只解析到 types 子目录。
 - `apps/web/src/client/pages/Login.tsx`、`apps/web/src/client/pages/Setup.tsx`、`apps/web/src/client/index.css` 已优化验证码区域布局：图片框固定高度、缩小 padding、刷新按钮更紧凑、验证码输入框使用独立轻量样式。
 - Web 工作区产品边界已补充为“备份 / 临时浏览工作区”，不承诺替代桌面端本机 Skill / Rules / Agent 分发、软链接或平台配置替换能力。
 - `apps/web/src/client/desktop/install-bridge.ts` 已把 Prompt/Folder/Version direct restore bridge 从空实现改为真实 Web API 调用，覆盖 `folder.insertDirect`、`prompt.insertDirect`、`version.insertDirect`、`version.delete`、`prompt.syncWorkspace`。
@@ -30,7 +30,7 @@ Complete for the current active checklist.
 - `apps/desktop/src/renderer/components/skill/SkillProjectsView.tsx` 已优化项目 Skill 列表视觉约束：顶部工具区使用固定主操作按钮和图标按钮，列表卡片使用固定内容列 / 操作列，卡片描述区保留稳定高度，并将单列断点收窄到 760px。列表卡片内的打开、查看、导入、分发、删除操作统一为 40px 图标按钮并固定在右下角，避免文字按钮撑乱布局。
 - `apps/desktop/src/renderer/components/skill/SkillProjectsView.tsx` 已在打开/返回项目 Skill 详情时显式保持 `projects` 视图并清空旧 `selectedSkillId`，避免从收藏等筛选状态进入后返回到错误页签。
 - `apps/desktop/tests/unit/components/skill-projects-view.test.tsx` 已补充项目 Skill 卡片布局断言，锁定固定卡片栅格、操作列对齐和主要按钮尺寸；同时覆盖旧收藏状态下打开/返回项目 Skill 详情仍停留在项目 Skill 视图。
-- `apps/desktop/src/renderer/components/skill/SkillManager.tsx` 已移除我的 Skill 顶部旧“扫描本地”图标入口，避免它与库刷新按钮并列造成语义混淆；顶部现在只保留库刷新按钮，用于重新加载 PromptHub Skill 库和平台分发状态，并使用独立 `isRefreshingLibrary` 状态和成功 / 失败 toast，避免被全局 `isLoading` 误触发成无限旋转。
+- `apps/desktop/src/renderer/components/skill/SkillManager.tsx` 已移除我的 Skill 顶部旧“扫描本地”图标入口，避免它与库刷新按钮并列造成语义混淆；顶部现在只保留库刷新按钮，用于重新加载 AgentsHub Skill 库和平台分发状态，并使用独立 `isRefreshingLibrary` 状态和成功 / 失败 toast，避免被全局 `isLoading` 误触发成无限旋转。
 - 本地 Skill 导入统一进入新建 Skill 的“扫描本地”分流：从 Agent 导入跳转 Agent Skill 管理页；选择路径并导入必须先由用户选定 `xxx/skills` 根目录，再执行 `scanLocalPreview([path])`。导入预览弹窗内重扫保留 30 秒超时和错误提示，避免底层路径访问卡住时无限转圈。
 - `apps/desktop/src/renderer/components/skill/SkillScanPreview.tsx` 已让重扫结果显式区分成功/失败：成功后清空选择，失败时保留当前选择并停止加载。
 - `apps/desktop/src/renderer/i18n/locales/*.json` 已补齐扫描失败、扫描超时、刷新语义说明的 7 语言翻译 key。
@@ -71,23 +71,23 @@ Complete for the current active checklist.
 
 ## Verification
 
-- `pnpm --filter @prompthub/web exec vitest run src/client/pages/DesktopWorkspace.test.tsx src/client/desktop/install-bridge.test.ts` passed: 2 files, 4 tests.
-- `pnpm --filter @prompthub/web exec vitest run src/client/desktop-runtime-capabilities.test.ts src/client/pages/DesktopWorkspace.test.tsx src/client/desktop/install-bridge.test.ts` passed: 3 files, 6 tests.
-- `pnpm --filter @prompthub/web exec vitest run src/services/skill-content.service.test.ts` passed: 1 file, 9 tests.
-- `pnpm --filter @prompthub/web lint` passed.
-- `pnpm --filter @prompthub/web typecheck` passed.
-- `pnpm --filter @prompthub/web build` passed.
-- `pnpm --filter @prompthub/web exec vitest run src/client/pages/Login.test.tsx src/client/pages/Setup.test.tsx` passed: 2 files, 9 tests.
-- `pnpm --filter @prompthub/web exec vitest run tests/integration/docker-runtime-deps.integration.test.ts` passed with network access for npm registry.
+- `pnpm --filter @agentshub/web exec vitest run src/client/pages/DesktopWorkspace.test.tsx src/client/desktop/install-bridge.test.ts` passed: 2 files, 4 tests.
+- `pnpm --filter @agentshub/web exec vitest run src/client/desktop-runtime-capabilities.test.ts src/client/pages/DesktopWorkspace.test.tsx src/client/desktop/install-bridge.test.ts` passed: 3 files, 6 tests.
+- `pnpm --filter @agentshub/web exec vitest run src/services/skill-content.service.test.ts` passed: 1 file, 9 tests.
+- `pnpm --filter @agentshub/web lint` passed.
+- `pnpm --filter @agentshub/web typecheck` passed.
+- `pnpm --filter @agentshub/web build` passed.
+- `pnpm --filter @agentshub/web exec vitest run src/client/pages/Login.test.tsx src/client/pages/Setup.test.tsx` passed: 2 files, 9 tests.
+- `pnpm --filter @agentshub/web exec vitest run tests/integration/docker-runtime-deps.integration.test.ts` passed with network access for npm registry.
 - `pnpm verify:web` passed with network access for npm registry: 37 test files, 177 tests, plus production client/server build.
-- `pnpm --filter @prompthub/web exec vitest run src/client/desktop/install-bridge.test.ts src/routes/prompts.test.ts` passed: 2 files, 10 tests.
-- `pnpm --filter @prompthub/web typecheck` passed.
-- `pnpm --filter @prompthub/desktop test -- tests/unit/services/self-hosted-sync.test.ts --run` passed: 1 file, 9 tests.
+- `pnpm --filter @agentshub/web exec vitest run src/client/desktop/install-bridge.test.ts src/routes/prompts.test.ts` passed: 2 files, 10 tests.
+- `pnpm --filter @agentshub/web typecheck` passed.
+- `pnpm --filter @agentshub/desktop test -- tests/unit/services/self-hosted-sync.test.ts --run` passed: 1 file, 9 tests.
 - `pnpm exec playwright test tests/e2e/self-hosted-sync.spec.ts --reporter=line` passed from `apps/desktop`: 2 tests.
-- `pnpm --filter @prompthub/web-cloudflare test` passed: 5 files, 7 tests.
-- `pnpm --filter @prompthub/web-cloudflare typecheck` passed.
-- `pnpm --filter @prompthub/web-cloudflare lint` passed.
-- `pnpm --filter @prompthub/web build` passed and regenerated `apps/web/dist/client`, which is the asset directory referenced by `apps/web-cloudflare/wrangler.jsonc`.
+- `pnpm --filter @agentshub/web-cloudflare test` passed: 5 files, 7 tests.
+- `pnpm --filter @agentshub/web-cloudflare typecheck` passed.
+- `pnpm --filter @agentshub/web-cloudflare lint` passed.
+- `pnpm --filter @agentshub/web build` passed and regenerated `apps/web/dist/client`, which is the asset directory referenced by `apps/web-cloudflare/wrangler.jsonc`.
 - `pnpm test -- tests/unit/components/skill-projects-view.test.tsx --run` passed from `apps/desktop`: 1 file, 17 tests.
 - `pnpm test -- tests/unit/components/skill-agents-view.test.tsx --run` passed from `apps/desktop`: 1 file, 9 tests.
 - `pnpm test -- tests/unit/components/create-skill-modal.test.tsx --run` passed from `apps/desktop`: 1 file, 10 tests.
@@ -95,25 +95,25 @@ Complete for the current active checklist.
 - `pnpm test -- tests/unit/components/sidebar.test.tsx --run` passed from `apps/desktop`: 1 file, 21 tests.
 - `pnpm test -- tests/unit/main/shell-open-path.test.ts --run` passed from `apps/desktop`: 1 file, 3 tests.
 - `pnpm typecheck` passed from `apps/desktop`.
-- `pnpm --filter @prompthub/web test -- src/client/desktop-runtime-capabilities.test.ts src/client/desktop/install-bridge.test.ts` passed: 2 files, 6 tests.
-- `pnpm --filter @prompthub/web typecheck` passed.
+- `pnpm --filter @agentshub/web test -- src/client/desktop-runtime-capabilities.test.ts src/client/desktop/install-bridge.test.ts` passed: 2 files, 6 tests.
+- `pnpm --filter @agentshub/web typecheck` passed.
 - `git diff --check` passed.
 - `pnpm --dir apps/desktop exec vitest run tests/unit/components/skill-i18n-smoke.test.tsx` passed: 1 file, 21 tests.
 - `pnpm --dir apps/desktop exec vitest run tests/unit/components/create-skill-modal.test.tsx` passed: 1 file, 10 tests.
-- `pnpm --filter @prompthub/web test -- --run src/routes/import-export.test.ts` passed: 1 file, 21 tests.
-- `pnpm --filter @prompthub/web test -- --run src/routes/sync.test.ts` passed: 1 file, 20 tests.
+- `pnpm --filter @agentshub/web test -- --run src/routes/import-export.test.ts` passed: 1 file, 21 tests.
+- `pnpm --filter @agentshub/web test -- --run src/routes/sync.test.ts` passed: 1 file, 20 tests.
 - Failure-first:
-  `pnpm --filter @prompthub/web test -- --run src/client/desktop/install-bridge.test.ts -t "unsupported openPath"`
+  `pnpm --filter @agentshub/web test -- --run src/client/desktop/install-bridge.test.ts -t "unsupported openPath"`
   initially failed because `openPath("/tmp/project")` returned `{ success: true }`
   while opening nothing in the browser runtime.
-- `pnpm --filter @prompthub/web test -- --run src/client/desktop/install-bridge.test.ts` passed: 1 file, 8 tests.
-- `pnpm --filter @prompthub/web typecheck` passed.
+- `pnpm --filter @agentshub/web test -- --run src/client/desktop/install-bridge.test.ts` passed: 1 file, 8 tests.
+- `pnpm --filter @agentshub/web typecheck` passed.
 - Failure-first:
-  `pnpm --filter @prompthub/web test -- --run src/client/desktop/install-bridge.test.ts -t "cleans up hidden file inputs"`
+  `pnpm --filter @agentshub/web test -- --run src/client/desktop/install-bridge.test.ts -t "cleans up hidden file inputs"`
   initially failed because a blocked `input.click()` rejected `selectImage()`
   instead of behaving like a canceled file picker and cleaning up the hidden
   input.
-- `pnpm --filter @prompthub/web test -- --run src/client/desktop/install-bridge.test.ts` passed: 1 file, 9 tests.
+- `pnpm --filter @agentshub/web test -- --run src/client/desktop/install-bridge.test.ts` passed: 1 file, 9 tests.
 
 ## Boundary Update
 

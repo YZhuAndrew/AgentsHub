@@ -75,7 +75,7 @@ export const IPC_CHANNELS = {
   SETTINGS_RENDERER_PERSISTENCE_IDB_DONE:
     "settings:rendererPersistence:idbDone",
 
-  // PromptHub Cloud account and Store
+  // AgentsHub Cloud account and Store
   CLOUD_AUTH_GET_STATE: "cloud:auth:getState",
   CLOUD_AUTH_LOGIN: "cloud:auth:login",
   CLOUD_AUTH_LOGOUT: "cloud:auth:logout",

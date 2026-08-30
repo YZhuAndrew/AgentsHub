@@ -2,7 +2,7 @@
 
 ## Why
 
-Prompt AI testing currently sends only text messages. Multimodal chat models can inspect images, but users cannot attach local images when testing a prompt, so image-understanding prompts cannot be validated inside PromptHub.
+Prompt AI testing currently sends only text messages. Multimodal chat models can inspect images, but users cannot attach local images when testing a prompt, so image-understanding prompts cannot be validated inside AgentsHub.
 
 ## Scope
 

@@ -11,11 +11,11 @@
 
 ## Verification
 
-- `pnpm --filter @prompthub/web test -- --run src/routes/folders.test.ts -t "duplicate folder ids"` failed before the fix with `expected 200 to be 422`.
-- `pnpm --filter @prompthub/web test -- --run src/routes/folders.test.ts -t "oversized folder reorder payloads"` failed before the follow-up fix with `expected 404 to be 422`.
-- `pnpm --filter @prompthub/web test -- --run src/routes/folders.test.ts -t "duplicate folder ids"`
-- `pnpm --filter @prompthub/web test -- --run src/routes/folders.test.ts -t "oversized folder reorder payloads"`
-- `pnpm --filter @prompthub/web test -- --run src/routes/folders.test.ts`
+- `pnpm --filter @agentshub/web test -- --run src/routes/folders.test.ts -t "duplicate folder ids"` failed before the fix with `expected 200 to be 422`.
+- `pnpm --filter @agentshub/web test -- --run src/routes/folders.test.ts -t "oversized folder reorder payloads"` failed before the follow-up fix with `expected 404 to be 422`.
+- `pnpm --filter @agentshub/web test -- --run src/routes/folders.test.ts -t "duplicate folder ids"`
+- `pnpm --filter @agentshub/web test -- --run src/routes/folders.test.ts -t "oversized folder reorder payloads"`
+- `pnpm --filter @agentshub/web test -- --run src/routes/folders.test.ts`
 
 ## Synced Docs
 

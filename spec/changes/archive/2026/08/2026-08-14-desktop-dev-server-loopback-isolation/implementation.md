@@ -6,13 +6,13 @@
 - Status: completed
 
 The 2026-08-18 lifecycle review found the prior parallel typecheck blocker
-resolved in the current branch and no retained PromptHub development process or
+resolved in the current branch and no retained AgentsHub development process or
 change-owned worktree edit. The historical runtime verification below remains
 the acceptance evidence.
 
 ## Evidence
 
-- Reproduced with an unrelated process on `127.0.0.1:5173` and PromptHub Vite on
+- Reproduced with an unrelated process on `127.0.0.1:5173` and AgentsHub Vite on
   `[::1]:5173` while Electron used `http://localhost:5173`.
 - The Electron main process and database initialization remained healthy; only
   the renderer entered the recovery boundary.
@@ -31,12 +31,12 @@ the acceptance evidence.
 
 - Red phase: the focused lifecycle regression failed before the configuration
   change because no explicit IPv4 host was present.
-- Passed: `pnpm --filter @prompthub/desktop test -- tests/unit/main/dev-server-url.test.ts tests/unit/main/electron-dev-lifecycle.test.ts --run` (5 tests).
-- Passed: `pnpm --filter @prompthub/desktop typecheck`.
+- Passed: `pnpm --filter @agentshub/desktop test -- tests/unit/main/dev-server-url.test.ts tests/unit/main/electron-dev-lifecycle.test.ts --run` (5 tests).
+- Passed: `pnpm --filter @agentshub/desktop typecheck`.
 - Passed: focused V8 coverage for `src/main/dev-server-url.ts` at 100% statements,
   branches, functions, and lines.
 - Runtime collision check: the unrelated process remained on
-  `127.0.0.1:5173`; PromptHub moved to `127.0.0.1:5174`, Electron restarted once,
+  `127.0.0.1:5173`; AgentsHub moved to `127.0.0.1:5174`, Electron restarted once,
   and the normal Agent workspace rendered instead of the recovery boundary.
 - The configuration contract test covers every changed branch in this
   development-only boundary. Runtime measurement replaces instrumentation for
@@ -46,7 +46,7 @@ the acceptance evidence.
 ## Resource Check
 
 - No foreign process was stopped or modified.
-- The configuration reload ended the previous PromptHub development process. A
+- The configuration reload ended the previous AgentsHub development process. A
   single controlled replacement was started on `127.0.0.1:5174` and retained so
   the repaired application remains available for interactive verification.
 - The temporary verification screenshot was removed after inspection.

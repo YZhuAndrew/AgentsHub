@@ -1,4 +1,4 @@
-import type { AIProtocol, PromptType } from "@prompthub/shared/types";
+import type { AIProtocol, PromptType } from "@agentshub/shared/types";
 
 export interface ChatImageAttachment {
   name?: string;

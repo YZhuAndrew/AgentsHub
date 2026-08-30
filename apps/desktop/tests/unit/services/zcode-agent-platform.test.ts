@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 
-import { getPluginTargetMatrix } from "@prompthub/core";
-import { KNOWN_RULE_FILE_TEMPLATES } from "@prompthub/shared/constants/rules";
-import { getPlatformById } from "@prompthub/shared/constants/platforms";
-import { BUILTIN_SKILL_REGISTRY } from "@prompthub/shared/constants/skill-registry";
+import { getPluginTargetMatrix } from "@agentshub/core";
+import { KNOWN_RULE_FILE_TEMPLATES } from "@agentshub/shared/constants/rules";
+import { getPlatformById } from "@agentshub/shared/constants/platforms";
+import { BUILTIN_SKILL_REGISTRY } from "@agentshub/shared/constants/skill-registry";
 
 describe("ZCode Agent platform support", () => {
   it("keeps documented Skills, Rules, and MCP metadata in one platform identity", () => {

@@ -3,7 +3,7 @@ import type {
   RuleFileDescriptor,
   RuleRewriteRequest,
   RuleVersionSnapshot,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 import {
   ensureNoUnknownOptions,

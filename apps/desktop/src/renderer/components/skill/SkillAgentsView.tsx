@@ -16,8 +16,8 @@ import type {
   AgentScannedSkill,
   Skill,
   SkillInstallMode,
-} from "@prompthub/shared/types";
-import type { SkillPlatform } from "@prompthub/shared/constants/platforms";
+} from "@agentshub/shared/types";
+import type { SkillPlatform } from "@agentshub/shared/constants/platforms";
 import { useSettingsStore } from "../../stores/settings.store";
 import { useSkillStore } from "../../stores/skill.store";
 import { useUIStore } from "../../stores/ui.store";

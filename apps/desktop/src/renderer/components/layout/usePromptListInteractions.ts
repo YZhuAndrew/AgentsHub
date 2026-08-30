@@ -4,7 +4,7 @@ import type {
   DragEvent as ReactDragEvent,
   SetStateAction,
 } from "react";
-import type { PromptSummary } from "@prompthub/shared/types";
+import type { PromptSummary } from "@agentshub/shared/types";
 import {
   getPromptDropPosition,
   getPromptMoveTarget,

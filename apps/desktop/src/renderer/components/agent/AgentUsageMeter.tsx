@@ -3,7 +3,7 @@ import { BadgeCheckIcon } from "lucide-react";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
-import type { AgentUsageMetric } from "@prompthub/shared/types";
+import type { AgentUsageMetric } from "@agentshub/shared/types";
 import {
   getAgentUsageTone,
   getAgentUsageVisual,

@@ -4,7 +4,7 @@
 
 ### `FR-<DOMAIN>-001`: <Observable requirement>
 
-PromptHub MUST <observable behavior>.
+AgentsHub MUST <observable behavior>.
 
 #### Scenario: <Primary behavior>
 

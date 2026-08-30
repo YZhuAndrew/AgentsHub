@@ -6,7 +6,7 @@ import type {
   AgentSessionEntry,
   AgentSessionListResult,
   AgentSessionMetadata,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import type { NativeCommandRunner } from "./native-command";
 import {
   boundedSessionText,

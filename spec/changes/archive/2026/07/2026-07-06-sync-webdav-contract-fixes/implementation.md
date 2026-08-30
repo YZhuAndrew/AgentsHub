@@ -64,68 +64,68 @@
 
 ## Verification
 
-- `pnpm --filter @prompthub/web lint`
-- `pnpm --filter @prompthub/web exec tsc --noEmit`
-- `pnpm --filter @prompthub/web test -- src/services/sync-orchestrator.test.ts --run`
-- `pnpm --filter @prompthub/web test -- src/routes/sync.test.ts --run`
-- `pnpm --filter @prompthub/web test -- src/client/api/endpoints.test.ts --run`
-- `pnpm --filter @prompthub/web build`
+- `pnpm --filter @agentshub/web lint`
+- `pnpm --filter @agentshub/web exec tsc --noEmit`
+- `pnpm --filter @agentshub/web test -- src/services/sync-orchestrator.test.ts --run`
+- `pnpm --filter @agentshub/web test -- src/routes/sync.test.ts --run`
+- `pnpm --filter @agentshub/web test -- src/client/api/endpoints.test.ts --run`
+- `pnpm --filter @agentshub/web build`
 
 Follow-up verification:
 
 - Failure first:
-  - `pnpm --filter @prompthub/web test -- --run src/routes/sync.test.ts -t "accepts extended sync providers"` failed because the inherited HTTP endpoint was accepted with `200`.
+  - `pnpm --filter @agentshub/web test -- --run src/routes/sync.test.ts -t "accepts extended sync providers"` failed because the inherited HTTP endpoint was accepted with `200`.
 - Passing:
-  - `pnpm --filter @prompthub/web test -- --run src/routes/sync.test.ts -t "accepts extended sync providers"`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/sync.test.ts src/services/webdav.server.test.ts src/services/sync-orchestrator.test.ts`
-  - `pnpm --filter @prompthub/web typecheck`
-  - `pnpm --filter @prompthub/web lint`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/sync.test.ts -t "accepts extended sync providers"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/sync.test.ts src/services/webdav.server.test.ts src/services/sync-orchestrator.test.ts`
+  - `pnpm --filter @agentshub/web typecheck`
+  - `pnpm --filter @agentshub/web lint`
 
 Imported settings follow-up verification:
 
 - Failure first:
-  - `pnpm --filter @prompthub/web test -- --run src/routes/import-export.test.ts -t "rejects imported WebDAV settings"` failed because `/api/import` accepted the insecure endpoint with `201`.
-  - `pnpm --filter @prompthub/web test -- --run src/routes/sync.test.ts -t "rejects sync imports with insecure WebDAV settings"` failed because `/api/sync/data` accepted the insecure endpoint with `200`.
+  - `pnpm --filter @agentshub/web test -- --run src/routes/import-export.test.ts -t "rejects imported WebDAV settings"` failed because `/api/import` accepted the insecure endpoint with `201`.
+  - `pnpm --filter @agentshub/web test -- --run src/routes/sync.test.ts -t "rejects sync imports with insecure WebDAV settings"` failed because `/api/sync/data` accepted the insecure endpoint with `200`.
 - Passing:
-  - `pnpm --filter @prompthub/web test -- --run src/routes/import-export.test.ts -t "rejects imported WebDAV settings"`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/sync.test.ts -t "rejects sync imports with insecure WebDAV settings"`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/import-export.test.ts src/routes/sync.test.ts src/services/sync-orchestrator.test.ts src/services/webdav.server.test.ts`
-  - `pnpm --filter @prompthub/web typecheck`
-  - `pnpm --filter @prompthub/web lint`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/import-export.test.ts -t "rejects imported WebDAV settings"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/sync.test.ts -t "rejects sync imports with insecure WebDAV settings"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/import-export.test.ts src/routes/sync.test.ts src/services/sync-orchestrator.test.ts src/services/webdav.server.test.ts`
+  - `pnpm --filter @agentshub/web typecheck`
+  - `pnpm --filter @agentshub/web lint`
 
 Sync settings field-bound verification:
 
 - Failure first:
-  - `pnpm --filter @prompthub/web test -- --run src/routes/sync.test.ts -t "rejects oversized sync config fields"` failed because `/api/sync/config` accepted oversized sync settings with `200`.
-  - `pnpm --filter @prompthub/web test -- --run src/routes/settings.test.ts -t "validates malformed settings updates"` failed because `/api/settings` accepted oversized sync settings with `200`.
+  - `pnpm --filter @agentshub/web test -- --run src/routes/sync.test.ts -t "rejects oversized sync config fields"` failed because `/api/sync/config` accepted oversized sync settings with `200`.
+  - `pnpm --filter @agentshub/web test -- --run src/routes/settings.test.ts -t "validates malformed settings updates"` failed because `/api/settings` accepted oversized sync settings with `200`.
 - Passing:
-  - `pnpm --filter @prompthub/web test -- --run src/routes/sync.test.ts -t "rejects oversized sync config fields"`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/settings.test.ts -t "validates malformed settings updates"`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/import-export.test.ts -t "rejects imported WebDAV settings with oversized fields"`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/sync.test.ts -t "rejects sync imports with oversized WebDAV settings fields"`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/sync.test.ts src/routes/settings.test.ts src/routes/import-export.test.ts`
-  - `pnpm --filter @prompthub/web typecheck`
-  - `pnpm --filter @prompthub/web lint`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/sync.test.ts -t "rejects oversized sync config fields"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/settings.test.ts -t "validates malformed settings updates"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/import-export.test.ts -t "rejects imported WebDAV settings with oversized fields"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/sync.test.ts -t "rejects sync imports with oversized WebDAV settings fields"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/sync.test.ts src/routes/settings.test.ts src/routes/import-export.test.ts`
+  - `pnpm --filter @agentshub/web typecheck`
+  - `pnpm --filter @agentshub/web lint`
   - `git diff --check -- apps/web/src/routes/sync.ts apps/web/src/routes/sync.test.ts apps/web/src/routes/settings.ts apps/web/src/routes/settings.test.ts apps/web/src/routes/import-export.test.ts apps/web/src/services/sync-snapshot.ts apps/web/src/services/sync-settings-validation.ts spec/changes/archive/2026/07/2026-07-06-sync-webdav-contract-fixes`
 
 WebDAV manifest integrity verification:
 
 - Passing:
-  - `pnpm --filter @prompthub/web test -- --run src/services/sync-orchestrator.test.ts`
+  - `pnpm --filter @agentshub/web test -- --run src/services/sync-orchestrator.test.ts`
   - `git diff --check -- apps/web/src/services/sync-orchestrator.ts apps/web/src/services/sync-orchestrator.test.ts spec/knowledge/behavior/sync.md`
 
 WebDAV endpoint base URL verification:
 
 - Failure first:
-  - `pnpm --filter @prompthub/web test -- --run src/services/webdav.server.test.ts` failed because `https://...?...` and `https://...#...` endpoints were accepted.
-  - `pnpm --filter @prompthub/web test -- --run src/routes/sync.test.ts -t "accepts extended sync providers"` failed because WebDAV-only endpoint validation rejected a self-hosted `http://` endpoint.
+  - `pnpm --filter @agentshub/web test -- --run src/services/webdav.server.test.ts` failed because `https://...?...` and `https://...#...` endpoints were accepted.
+  - `pnpm --filter @agentshub/web test -- --run src/routes/sync.test.ts -t "accepts extended sync providers"` failed because WebDAV-only endpoint validation rejected a self-hosted `http://` endpoint.
 - Passing:
-  - `pnpm --filter @prompthub/web test -- --run src/services/webdav.server.test.ts`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/sync.test.ts -t "serves manifest"`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/sync.test.ts -t "accepts extended sync providers"`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/settings.test.ts -t "validates malformed settings updates"`
-  - `pnpm --filter @prompthub/web typecheck`
-  - `pnpm --filter @prompthub/web lint`
+  - `pnpm --filter @agentshub/web test -- --run src/services/webdav.server.test.ts`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/sync.test.ts -t "serves manifest"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/sync.test.ts -t "accepts extended sync providers"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/settings.test.ts -t "validates malformed settings updates"`
+  - `pnpm --filter @agentshub/web typecheck`
+  - `pnpm --filter @agentshub/web lint`
 
 ## Follow-up
 

@@ -5,28 +5,28 @@ import * as path from "path";
 import {
   sanitizeSkillPackageDiagnostic,
   sanitizeSkillPackageSourceUrl,
-} from "@prompthub/core/skills/package-operation";
+} from "@agentshub/core/skills/package-operation";
 import fsPromises from "fs/promises";
 import { getDatabase, initDatabase } from "../database";
 import { readGithubTokenSetting } from "../settings/settings-readers";
-import { parseGitRepo } from "@prompthub/shared/utils/git-repo";
+import { parseGitRepo } from "@agentshub/shared/utils/git-repo";
 import {
   isPrivateAddress,
   resolveGithubCloneDnsHint,
   resolvePublicAddress,
 } from "./skill-installer-remote";
-import type { MCPServerConfig } from "@prompthub/shared/types/skill";
+import type { MCPServerConfig } from "@agentshub/shared/types/skill";
 import {
   getPlatformById,
   getPlatformMcpRelativePath,
   getPlatformPluginsRelativePath,
   normalizeLegacySkillPathToRootTemplate,
   type SkillPlatform,
-} from "@prompthub/shared/constants/platforms";
+} from "@agentshub/shared/constants/platforms";
 import type {
   BuiltinAgentOverrideConfig,
   CustomAgentConfig,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 export function validateMCPServerConfig(
   config: unknown,

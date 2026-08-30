@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { RegistrySkill, Skill } from "@prompthub/shared/types";
-import { SKILL_PACKAGE_FINGERPRINT_ALGORITHM } from "@prompthub/shared/utils/skill-source-update";
+import type { RegistrySkill, Skill } from "@agentshub/shared/types";
+import { SKILL_PACKAGE_FINGERPRINT_ALGORITHM } from "@agentshub/shared/utils/skill-source-update";
 import { getSkillsWithStoreUpdates } from "../../../src/renderer/services/skill-library-update-status";
 import { createSkillFixture } from "../../fixtures/skills";
 

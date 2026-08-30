@@ -9,7 +9,7 @@ Messages, and Google Generative AI as distinct first-class protocols.
 
 #### Scenario: Provider uses any supported protocol
 
-- Given a PromptHub provider uses one of the four canonical protocols
+- Given a AgentsHub provider uses one of the four canonical protocols
 - When the user imports it for an Agent
 - Then the protocol remains explicit through preview, persistence, activation,
   testing, and diagnostics
@@ -18,7 +18,7 @@ Messages, and Google Generative AI as distinct first-class protocols.
 
 ### `FR-PROTOCOL-002`: Direct And Bridged Routes Stay Distinct
 
-PromptHub MUST use the Agent's native writer when the selected protocol is
+AgentsHub MUST use the Agent's native writer when the selected protocol is
 supported directly, and MUST use an explicit local bridge route when it is not.
 
 #### Scenario: Agent lacks the upstream protocol
@@ -26,7 +26,7 @@ supported directly, and MUST use an explicit local bridge route when it is not.
 - Given a provider uses Anthropic Messages
 - And the selected Agent only emits OpenAI Responses natively
 - When the user previews the import
-- Then PromptHub identifies the route as bridged
+- Then AgentsHub identifies the route as bridged
 - And the import cannot be activated until the bridge runtime is available and
   its preview has been confirmed
 
@@ -57,7 +57,7 @@ native Agent files.
 - Given a bridged profile is active
 - When the bridge process or listener exits
 - Then the route becomes unavailable with a bounded diagnostic
-- And PromptHub does not fall back to an unreviewed provider or protocol
+- And AgentsHub does not fall back to an unreviewed provider or protocol
 - And all owned ports, streams, connections, and temporary files are released
 
 ## Modified Requirements

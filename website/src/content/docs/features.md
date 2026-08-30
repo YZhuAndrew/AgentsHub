@@ -4,7 +4,7 @@ title: 核心功能
 
 # 核心功能
 
-PromptHub 是一款功能丰富的 AI Prompt 管理工具。本页详细介绍各项核心功能。
+AgentsHub 是一款功能丰富的 AI Prompt 管理工具。本页详细介绍各项核心功能。
 
 ## Prompt 管理
 
@@ -37,7 +37,7 @@ PromptHub 是一款功能丰富的 AI Prompt 管理工具。本页详细介绍�
 ![画廊视图](/imgs/2-gallery-view.png)
 ![列表视图](/imgs/3-list-view.png)
 
-PromptHub 提供三种视图模式（卡片、画廊、列表），适配不同的使用场景。
+AgentsHub 提供三种视图模式（卡片、画廊、列表），适配不同的使用场景。
 
 ## 变量模板
 
@@ -67,7 +67,7 @@ PromptHub 提供三种视图模式（卡片、画廊、列表），适配不同�
 
 ![双语对照](/imgs/6-double-language.png)
 
-PromptHub 支持为同一个 Prompt 维护中英文两个版本：
+AgentsHub 支持为同一个 Prompt 维护中英文两个版本：
 
 - **一键切换**：在详情页快速切换中英文版本
 - **智能适配**：复制或进行 AI 测试时，自动使用当前显示的语言版本
@@ -183,7 +183,7 @@ PromptHub 支持为同一个 Prompt 维护中英文两个版本：
 
 ## 高级设置
 
-PromptHub 提供了丰富的自定义选项，你可以根据自己的习惯进行配置：
+AgentsHub 提供了丰富的自定义选项，你可以根据自己的习惯进行配置：
 
 ### 个性化显示
 
@@ -216,7 +216,7 @@ PromptHub 提供了丰富的自定义选项，你可以根据自己的习惯进�
 
 ## 快捷键参考
 
-为了提高效率，PromptHub 提供了丰富的全局和本地快捷键支持。
+为了提高效率，AgentsHub 提供了丰富的全局和本地快捷键支持。
 
 ### 常用快捷键
 
@@ -231,7 +231,7 @@ PromptHub 提供了丰富的自定义选项，你可以根据自己的习惯进�
 
 ## 技能管理
 
-PromptHub v0.4.0 起新增 Skill 技能管理模块，帮助你管理和分发 AI 代理技能（SKILL.md）。
+AgentsHub v0.4.0 起新增 Skill 技能管理模块，帮助你管理和分发 AI 代理技能（SKILL.md）。
 
 ### 技能商店
 

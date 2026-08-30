@@ -9,9 +9,9 @@ Implementation landed.
 - 已把 `spec-init` skill 整理到 `.agents/skills/spec-init/`
 - 已更新 `README.md` 与 `spec/README.md`
 - 已新增 `spec-init` 风格的项目级入口目录
-- 已更新 `AGENTS.md`，把文档工作流改成 `spec-init` 边界 + PromptHub 现有 change flow 的混合模型
+- 已更新 `AGENTS.md`，把文档工作流改成 `spec-init` 边界 + AgentsHub 现有 change flow 的混合模型
 - 已按最新 `spec-init` 升级补齐 `spec/workflow/*` 与 `spec/knowledge/*`，并把 `verification` 命名显式落位
-- 已新增根级 `spec-init.topology.yml`，显式声明 PromptHub 的文档语义到 `spec/` 路由
+- 已新增根级 `spec-init.topology.yml`，显式声明 AgentsHub 的文档语义到 `spec/` 路由
 - 已新增 `spec/rules/document-routing-rules.md`，作为目录语义和路由规则的项目内真相源
 - 已完成第一阶段内容迁移：旧 `spec/domains/`、`spec/architecture/`、`spec/logic/`、`spec/assets/` 中的稳定内容已迁入 `spec/knowledge/*` 与 `spec/releases/`
 - `spec/workflow/*` 已升级为项目级唯一主入口，并移除了根目录重复的 `00-intake` ~ `05-tasks` 目录

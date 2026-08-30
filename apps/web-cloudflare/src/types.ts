@@ -1,4 +1,4 @@
-import type { SyncSnapshot } from "@prompthub/shared/types/sync";
+import type { SyncSnapshot } from "@agentshub/shared/types/sync";
 
 export interface Env {
   DB: D1Database;

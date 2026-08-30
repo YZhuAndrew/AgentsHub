@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import type { Prompt } from "@prompthub/shared/types";
+import type { Prompt } from "@agentshub/shared/types";
 
 import { PromptWorkspaceVariableDialogs } from "../../../src/renderer/components/layout/PromptWorkspaceVariableDialogs";
 import type { PromptWorkspaceDialogsProps } from "../../../src/renderer/components/layout/prompt-workspace-dialog-types";

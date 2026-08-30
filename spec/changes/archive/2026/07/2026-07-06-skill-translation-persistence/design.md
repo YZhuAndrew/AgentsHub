@@ -24,7 +24,7 @@
 - Filesystem / sync:
 - sidecar 文件位于 `.prompthub/translations/`。
 - stale 判断仅基于原始 `SKILL.md` fingerprint。
-- `.prompthub/` 属于 PromptHub 内部目录，默认不参与文件树展示、ZIP 导出、技能扫描和平台分发。
+- `.prompthub/` 属于 AgentsHub 内部目录，默认不参与文件树展示、ZIP 导出、技能扫描和平台分发。
 - UI / UX:
 - `SkillFullDetailPage` 默认在原始文档与翻译 sidecar 间切换。
 - 翻译结果按“完整文档”渲染，不再单独翻译描述区。

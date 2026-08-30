@@ -17,7 +17,7 @@ between two concepts:
   in `prompt_relations`
 
 Older databases may still contain legacy graph kinds such as `variant_of`,
-`depends_on`, and `next_step`. PromptHub can render those labels for
+`depends_on`, and `next_step`. AgentsHub can render those labels for
 compatibility, but new UI-created relations should be saved as `related_to`.
 
 The tree relation `grouped_under` is intentionally not duplicated in

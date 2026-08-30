@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { SKILL_PLATFORMS } from "@prompthub/shared/constants/platforms";
+import { SKILL_PLATFORMS } from "@agentshub/shared/constants/platforms";
 import {
   SHARED_SKILL_DISTRIBUTION_TARGETS,
   getSkillDistributionTargets,
-} from "@prompthub/shared/constants/skill-distribution-targets";
+} from "@agentshub/shared/constants/skill-distribution-targets";
 
 test("projects the shared target without registering a pseudo-agent", () => {
   assert.equal(

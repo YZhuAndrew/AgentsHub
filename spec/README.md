@@ -1,8 +1,8 @@
-# PromptHub Spec System
+# AgentsHub Spec System
 
-`spec/` 是 PromptHub 内部 SSD / spec 系统的唯一归属。所有内部需求、稳定真相文档、delta specs、规则、发布记录、问题追踪、历史变更与模板都放在这里；`docs/` 只保留对外说明文档。
+`spec/` 是 AgentsHub 内部 SSD / spec 系统的唯一归属。所有内部需求、稳定真相文档、delta specs、规则、发布记录、问题追踪、历史变更与模板都放在这里；`docs/` 只保留对外说明文档。
 
-PromptHub 当前采用的是一套 **固定版本 `spec-init` 边界 + OpenSpec 风格变更流** 的混合体系：
+AgentsHub 当前采用的是一套 **固定版本 `spec-init` 边界 + OpenSpec 风格变更流** 的混合体系：
 
 - 用 `spec-init` 的文档边界来区分 `workflow / knowledge / changes / records`
 - 用 `spec/changes/active/<change-key>/specs/<domain>/spec.md` 承载活跃 delta specs
@@ -12,14 +12,14 @@ PromptHub 当前采用的是一套 **固定版本 `spec-init` 边界 + OpenSpec 
 - 项目级文档分类更清楚
 - 现有 change-based workflow 不需要推翻重来
 - agent 可以按 `spec-init` 的边界理解文档职责
-- 工程实现仍然可以按 PromptHub 现有的 `active change -> sync to stable docs` 节奏推进
+- 工程实现仍然可以按 AgentsHub 现有的 `active change -> sync to stable docs` 节奏推进
 
 当前内嵌 `spec-init` 基线：
 
 - Repository: `https://github.com/legeling/spec-init`
 - Revision: `f83def11e7b3e1753cd6f32eacdf09b72b3b29ae`
 - Date: 2026-06-30
-- PromptHub profile: `.agents/skills/spec-init/references/prompthub-profile.md`
+- AgentsHub profile: `.agents/skills/spec-init/references/prompthub-profile.md`
 
 ## 当前采用的双层体系
 
@@ -47,7 +47,7 @@ PromptHub 当前采用的是一套 **固定版本 `spec-init` 边界 + OpenSpec 
 - `spec/workflow/*` 与 `spec/knowledge/*` 是当前主入口
 - 根目录下不再保留重复的 `00-intake` ~ `05-tasks` 目录
 
-### 2. PromptHub 当前稳定真相源与变更流
+### 2. AgentsHub 当前稳定真相源与变更流
 
 - `spec/workflow/*`：项目级背景、需求、设计、实施、验证与任务入口
 - `spec/knowledge/context/`：长期稳定的背景、术语、角色、产品边界
@@ -59,11 +59,11 @@ PromptHub 当前采用的是一套 **固定版本 `spec-init` 边界 + OpenSpec 
 - `spec/changes/archive/`：完成或放弃的 change
 - `spec/changes/legacy/`：历史内部文档保留
 
-这些目录定义“PromptHub 把文档存放在哪里、如何随变更演进”。
+这些目录定义“AgentsHub 把文档存放在哪里、如何随变更演进”。
 
 ## 与 `spec-init` 的关系
 
-PromptHub 项目内已内置 `spec-init` skill：
+AgentsHub 项目内已内置 `spec-init` skill：
 
 - 本地路径：`.agents/skills/spec-init/`
 - 上游仓库：`git@github.com:legeling/spec-init.git`
@@ -136,7 +136,7 @@ spec/
 - 其他长期目录使用语义化 kebab-case，不靠数字前缀排序。
 - `spec/changes/active/<change-key>/` 使用语义化 change key；`FR / DES / TEST / T` 编号写在文件内容里。
 
-### PromptHub 当前长期真相源
+### AgentsHub 当前长期真相源
 
 - `spec/workflow/*`：项目级 source of truth，回答为什么做、要交付什么、怎么做、怎么验证、现在做什么
 - `spec/knowledge/context/`：长期稳定的术语、角色、实体与产品边界
@@ -168,7 +168,7 @@ spec/
 
 治理校验：
 
-- `pnpm spec:test`：验证 scaffold、提交规则、PromptHub profile 和 change inventory 行为
+- `pnpm spec:test`：验证 scaffold、提交规则、AgentsHub profile 和 change inventory 行为
 - `pnpm spec:index`：刷新 `spec/changes/index.md`
 - `pnpm spec:index:check`：检查 change inventory 是否与目录一致
 
@@ -176,7 +176,7 @@ spec/
 
 - 用 `spec-init` 的边界判断“内容该写进什么类型的文档”
 - 长期稳定真相优先沉淀到 `spec/workflow/*`、`spec/knowledge/*`、`spec/rules/`、`spec/releases/`、`spec/adr/`
-- 用 PromptHub 当前的 `spec/changes/active/` 体系承载非 trivial 变更
+- 用 AgentsHub 当前的 `spec/changes/active/` 体系承载非 trivial 变更
 - 变更落地后再同步回长期稳定真相源
 
 ## 当前稳定入口

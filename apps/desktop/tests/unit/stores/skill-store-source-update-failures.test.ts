@@ -15,9 +15,9 @@ import {
   useSkillStore,
 } from "../../../src/renderer/stores/skill.store";
 import { useSettingsStore } from "../../../src/renderer/stores/settings.store";
-import { buildSkillSourceId } from "@prompthub/shared/utils/skill-identity";
-import { SKILL_PACKAGE_FINGERPRINT_ALGORITHM } from "@prompthub/shared/utils/skill-source-update";
-import type { RegistrySkill } from "@prompthub/shared/types";
+import { buildSkillSourceId } from "@agentshub/shared/utils/skill-identity";
+import { SKILL_PACKAGE_FINGERPRINT_ALGORITHM } from "@agentshub/shared/utils/skill-source-update";
+import type { RegistrySkill } from "@agentshub/shared/types";
 import { createSkillFixture } from "../../fixtures/skills";
 import { installWindowMocks } from "../../helpers/window";
 
@@ -711,7 +711,7 @@ describe("skill store", () => {
               filePath: "/workspace/.claude/skills/writer/SKILL.md",
               localPath: "/workspace/.claude/skills/writer",
               installMode: "symlink",
-              isPromptHubManagedLink: true,
+              isAgentsHubManagedLink: true,
               platforms: ["project"],
             },
           ],

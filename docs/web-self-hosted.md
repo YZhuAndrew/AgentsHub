@@ -1,10 +1,10 @@
-# PromptHub Web Self-Hosted
+# AgentsHub Web Self-Hosted
 
-`apps/web` is the lightweight self-hosted web edition of PromptHub.
+`apps/web` is the lightweight self-hosted web edition of AgentsHub.
 
-It is intended for personal use, home lab deployments, or small single-instance setups where users want browser access to their local-first PromptHub workspace without relying on the official cloud product.
+It is intended for personal use, home lab deployments, or small single-instance setups where users want browser access to their local-first AgentsHub workspace without relying on the official cloud product.
 
-It is not the hosted commercial PromptHub Cloud stack. Keep the boundary clear:
+It is not the hosted commercial AgentsHub Cloud stack. Keep the boundary clear:
 
 - `apps/web`: self-hosted, simple auth, workspace files + SQLite index, user-managed deployment
 - `prompthub-cloud`: official hosted SaaS, team/billing/multi-tenant/cloud operations
@@ -32,11 +32,11 @@ It should not grow cloud-only features such as:
 
 ## Desktop Backup Source
 
-PromptHub Desktop can use this self-hosted web workspace as a personal backup and restore target.
+AgentsHub Desktop can use this self-hosted web workspace as a personal backup and restore target.
 
 In desktop `Settings -> Data`, configure:
 
-- self-hosted PromptHub URL
+- self-hosted AgentsHub URL
 - username
 - password
 
@@ -116,14 +116,14 @@ Important variables:
   config files. Generate one with `openssl rand -hex 32`, keep it stable, and
   back it up separately from `DATA_ROOT`; losing it makes existing encrypted
   credentials and config rollback backups unreadable.
-- `DATA_ROOT`: root directory for all PromptHub data (default: `./`). The app writes `data/`, `config/`, `logs/`, and `backups/` under this path.
+- `DATA_ROOT`: root directory for all AgentsHub data (default: `./`). The app writes `data/`, `config/`, `logs/`, and `backups/` under this path.
 - `ALLOW_REGISTRATION=false`: keep this disabled; the first admin is created only through `/setup`
 - `AUTH_CAPTCHA_ENABLED=true`: keep image captcha enabled by default. For trusted private/LAN personal deployments, set `AUTH_CAPTCHA_ENABLED=false` to remove setup/login captcha.
 - `TRUST_PROXY_HEADERS=false`: keep this disabled unless your reverse proxy strips client-supplied forwarding headers and writes trusted `X-Forwarded-For` / `X-Real-IP` values.
 
 ### Auth Captcha
 
-PromptHub Web requires an image captcha on setup and login by default. This is the recommended setting for any public or internet-reachable deployment:
+AgentsHub Web requires an image captcha on setup and login by default. This is the recommended setting for any public or internet-reachable deployment:
 
 ```env
 AUTH_CAPTCHA_ENABLED=true
@@ -152,7 +152,7 @@ Default ports:
 
 ```bash
 pnpm build:web
-pnpm --filter @prompthub/web start
+pnpm --filter @agentshub/web start
 ```
 
 Useful root-level commands:
@@ -167,7 +167,7 @@ Useful root-level commands:
 
 `apps/web` already includes a production `Dockerfile` and ready-to-use compose files.
 
-When a `v<version>` release tag is built in CI, PromptHub also publishes a
+When a `v<version>` release tag is built in CI, AgentsHub also publishes a
 container image to GHCR:
 
 - `ghcr.io/legeling/prompthub-web:<version>`
@@ -206,7 +206,7 @@ Default access URL:
 
 - `http://localhost:3871`
 
-The compose file mounts PromptHub-managed data roots so your database, workspace files, and uploaded media stay outside the container.
+The compose file mounts AgentsHub-managed data roots so your database, workspace files, and uploaded media stay outside the container.
 
 Each mounted `DATA_ROOT` must be used by one Web server process at a time. The
 self-hosted entry point can recover a legacy SQLite lock left by a crashed or

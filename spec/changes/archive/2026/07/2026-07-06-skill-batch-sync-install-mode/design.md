@@ -17,7 +17,7 @@ The install mode boundary is:
 - Selecting copy must call `installMd` and must not call `installMdSymlink`.
 - Selecting symlink must call `installMdSymlink` and must not call `installMd`.
 - Symlink failure may fall back to copy only through a structured result with `requestedMode: "symlink"` and `effectiveMode: "copy"`.
-- PromptHub-managed `data/Skills` repositories are backup source data and must always be real directories/files, never symlink roots.
+- AgentsHub-managed `data/Skills` repositories are backup source data and must always be real directories/files, never symlink roots.
 - Symlink mode is allowed only for distribution targets, such as platform, project, and agent Skill directories.
 - Existing managed repo symlinks must be materialized into real directories before normal repo reads/writes continue.
 

@@ -2,7 +2,7 @@ import type {
   BuiltinAgentOverrideConfig,
   CustomAgentConfig,
   ManagedAgentFilter,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 import {
   AgentSettingsError,

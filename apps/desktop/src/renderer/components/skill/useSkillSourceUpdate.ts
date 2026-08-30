@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
-import type { Skill, SkillUpdateSafetyReview } from "@prompthub/shared/types";
+import type { Skill, SkillUpdateSafetyReview } from "@agentshub/shared/types";
 import type {
   RegistrySkillUpdateCheck,
   RegistrySkillUpdateStatus,

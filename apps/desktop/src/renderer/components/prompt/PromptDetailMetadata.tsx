@@ -8,7 +8,7 @@ import {
   MessageSquareTextIcon,
 } from "lucide-react";
 import type { useTranslation } from "react-i18next";
-import type { Prompt, PromptSummary } from "@prompthub/shared/types";
+import type { Prompt, PromptSummary } from "@agentshub/shared/types";
 import { Select, type SelectOption } from "../ui/Select";
 
 interface PromptDetailMetadataProps {

@@ -2,26 +2,26 @@
 
 ## FR-ZCODE-001 Built-in platform identity
 
-PromptHub MUST expose 智谱 ZCode as a built-in Agent platform with a stable
+AgentsHub MUST expose 智谱 ZCode as a built-in Agent platform with a stable
 `zcode` identifier, the default `~/.zcode` root, and its documented Skills and
 global instruction paths.
 
 ## FR-ZCODE-002 Native MCP projection
 
-PromptHub MUST expose ZCode global and project MCP targets. It MUST project
+AgentsHub MUST expose ZCode global and project MCP targets. It MUST project
 servers into ZCode's nested `mcp.servers` JSON shape, preserve unrelated
 configuration, and preserve the disabled state represented by `enable: false`
 when importing an existing target file.
 
 ## FR-ZCODE-003 Rules integration
 
-PromptHub MUST expose the documented user-level `~/.zcode/AGENTS.md` file in
+AgentsHub MUST expose the documented user-level `~/.zcode/AGENTS.md` file in
 the Rules workspace without claiming support for every ZCode workspace
 context file.
 
 ## FR-ZCODE-004 Evidence-boundary behavior
 
-PromptHub MUST NOT enable native Plugin distribution for ZCode until a stable
+AgentsHub MUST NOT enable native Plugin distribution for ZCode until a stable
 local Plugin package marker and install path are confirmed. The unsupported
 boundary MUST remain explicit in the platform documentation and Plugin target
 matrix when applicable.

@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { XIcon, FolderIcon, TrashIcon, LockIcon, AlertTriangleIcon, ChevronRightIcon, Folder as FolderIconLucide, FolderOpen, BookOpen, Code, Database, FileText, Image, Music, Video, Archive, Package, Briefcase, GraduationCap, Palette, Rocket, Heart, Star, Zap, Coffee, Home, Settings, BookMarked, Bug, Calendar, Camera, CheckCircle, Circle, Cloud, Cpu, CreditCard, Crown, Flame, Gamepad2, Gift, Globe, Hammer, Headphones, Inbox, Key, Layers, Lightbulb, Mail, Map, MessageSquare, Monitor, Moon, Newspaper, PenTool, Phone, Pizza, Plane, Play, Search, Shield, ShoppingCart, Smartphone, Sparkles, Sun, Tag, Target, Terminal, Trash2, Trophy, Truck, Tv, Upload, Users, Wallet, Watch, Wrench } from 'lucide-react';
 import { useFolderStore, buildFolderTree, FolderTreeNode, canSetParent, canCreateInParent, getFolderPath, MAX_FOLDER_DEPTH } from '../../stores/folder.store';
 import { usePromptStore } from '../../stores/prompt.store';
-import type { Folder } from '@prompthub/shared/types';
+import type { Folder } from '@agentshub/shared/types';
 import { useToast } from '../ui/Toast';
 import { useTranslation } from 'react-i18next';
 import { renderFolderIcon } from '../layout/folderIconHelper';

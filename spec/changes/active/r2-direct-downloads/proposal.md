@@ -6,7 +6,7 @@ Today every download link in `README.md`, the 6 locale README variants, and the
 marketing site (`apps/web` Astro pages, generated from
 `website/src/generated/release.ts`) points at GitHub Releases with a path that
 includes the literal version number, e.g.
-`https://github.com/legeling/PromptHub/releases/latest/download/PromptHub-0.5.6-arm64.dmg`.
+`https://github.com/legeling/PromptHub/releases/latest/download/AgentsHub-0.5.6-arm64.dmg`.
 That works, but it has three downsides:
 
 - README and website have to be re-edited at every release just to bump the

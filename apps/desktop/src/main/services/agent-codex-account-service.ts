@@ -6,7 +6,7 @@ import type {
   AgentCodexAccountActivationResult,
   AgentCodexAccountSummary,
   ImportAgentCodexAccountRequest,
-} from "@prompthub/shared";
+} from "@agentshub/shared";
 
 const MAX_ACCOUNTS = 32;
 const MAX_AUTH_BYTES = 256 * 1024;

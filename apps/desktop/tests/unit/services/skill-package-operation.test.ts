@@ -3,7 +3,7 @@ import type {
   RegistrySkill,
   SkillPackageOperationRequest,
   SkillPackageOperationResult,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { installWindowMocks } from "../../helpers/window";
 
 const BASE_SKILL: RegistrySkill = {

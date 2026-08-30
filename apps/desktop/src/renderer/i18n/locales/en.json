@@ -988,7 +988,8 @@
       "cachedStale": "Cached quota · refresh failed",
       "cachedUpdating": "Cached quota · updating",
       "showAllMetrics": "Show {{count}} more",
-      "showFewerMetrics": "Show fewer"    },
+      "showFewerMetrics": "Show fewer"
+    },
     "overview": "Overview",
     "providerAndModel": "Provider & Model",
     "appearanceTab": "Appearance",
@@ -1312,7 +1313,7 @@
         "apiKey": "API key",
         "envKey": "Environment variable name",
         "envKeyInvalid": "Invalid environment variable name",
-        "secretWriteOnly": "Saved to Pi's auth.json with owner-only permissions. PromptHub never reads it back.",
+        "secretWriteOnly": "Saved to Pi's auth.json with owner-only permissions. AgentsHub never reads it back.",
         "required": "Required",
         "create": "Create",
         "saveCredential": "Save credential"
@@ -1438,7 +1439,7 @@
     "conflictDiffCount": "{{added}} added · {{removed}} removed",
     "conflictNoDiff": "No line differences",
     "conflictLines": "lines",
-    "conflictAgentsHubVersion": "AgentsHub",
+    "conflictAgentsHubVersion": "AgentsHub managed version",
     "conflictExternalVersion": "External file version",
     "conflictUseManaged": "Keep AgentsHub",
     "conflictUseTarget": "Keep external file version",
@@ -1464,8 +1465,7 @@
     "versionShowLess": "Show less",
     "versionSelectToCompare": "Select a snapshot to compare with the current draft.",
     "loadingSidebar": "Loading rules sidebar",
-    "conflictPromptHubVersion": "PromptHub managed version",
-    "conflictManagedSourceHint": "PromptHub internal copy",
+    "conflictManagedSourceHint": "AgentsHub internal copy",
     "conflictExternalSourceHint": "File on disk"
   },
   "folder": {
@@ -2684,8 +2684,7 @@
     "disabled": "Disabled",
     "enable": "Enable",
     "disable": "Disable",
-    "continueEditing": "Continue editing",
-    "reloadPromptHub": "Reload AgentsHub"
+    "continueEditing": "Continue editing"
   },
   "skill": {
     "title": "Skill",
@@ -3405,7 +3404,8 @@
     "confirmDeleteMultiple": "Are you sure you want to delete {{count}} selected skills?",
     "deleteHint": "Deletes this Skill's AgentsHub record, managed package, and version history. Linked external source folders are preserved. Platform copy installations are deleted from platform skill folders; symlink installations remove only the link.",
     "deleteSourceOnlyHint": "Deletes this Skill's AgentsHub record, managed package, and version history. Linked external source folders are preserved.",
-    "deleteDistributedHint": "Deletes this Skill's AgentsHub record, managed package, and version history. Linked external source folders are preserved. Distributed symlinks will be removed because they point back to AgentsHub.",    "deleteSymlinkInstallationsHint": "Symlink distributions will be deleted directly.",
+    "deleteDistributedHint": "Deletes this Skill's AgentsHub record, managed package, and version history. Linked external source folders are preserved. Distributed symlinks will be removed because they point back to AgentsHub.",
+    "deleteSymlinkInstallationsHint": "Symlink distributions will be deleted directly.",
     "deleteCopyInstallationsLabel": "Also delete copied distributions",
     "deleteCopyInstallationsHelp": "Leave unchecked to keep copied Agent or project folders as detached copies.",
     "refreshTranslation": "Refresh Translation",
@@ -3563,8 +3563,21 @@
     "selectSkill": "Select {{name}}",
     "noDeployablePlatforms": "No deployable Agent targets available.",
     "addSkillToAgent": "Add Skill",
-    "loadingPromptHubCloudStore": "Loading PromptHub Cloud Store releases...",
-    "formatPromptHubCloudPackage": "PromptHub Store package v1"
+    "skillsShFilter": {
+      "all": "All",
+      "trending": "Trending",
+      "hot": "Hot",
+      "official": "Official",
+      "audits": "Audits",
+      "react": "React",
+      "nextjs": "Next.js",
+      "design": "Design & UI",
+      "mobile": "Mobile",
+      "agentWorkflows": "Agent Workflows",
+      "databases": "Databases",
+      "testing": "Testing",
+      "marketing": "Marketing"
+    }
   },
   "error": {
     "sha512Desc": "SHA512 checksum mismatch.\nThis is usually caused by CDN cache inconsistencies or network issues.\nThe file may have been downloaded successfully. You can try to install it manually."
@@ -4046,7 +4059,6 @@
     "saveEnvValues": "Save env",
     "savingEnvValues": "Saving...",
     "envValue": "env value",
-    "managedByPromptHub": "Managed in PromptHub",
     "agentMcpFilterAll": "{{count}} MCP",
     "agentMcpFilterManaged": "{{count}} managed",
     "agentMcpFilterExternal": "{{count}} external",
@@ -4460,8 +4472,8 @@
     "installSourceError": "Plugin source is unavailable or access was denied. Check the repository address and permissions, then try again.",
     "installPackageError": "The Plugin package failed validation. Its manifest, size, or file paths are invalid; choose another source or report the store item.",
     "installDuplicateError": "This Plugin is already installed. Open My Plugins to manage it.",
-    "installStorageError": "PromptHub could not save the Plugin locally. Check disk space and folder permissions, then try again.",
-    "installGitError": "PromptHub could not run Git to download the Plugin. Check that Git is available and the source can be reached.",
+    "installStorageError": "AgentsHub could not save the Plugin locally. Check disk space and folder permissions, then try again.",
+    "installGitError": "AgentsHub could not run Git to download the Plugin. Check that Git is available and the source can be reached.",
     "installUnexpectedError": "Could not complete this Plugin operation. Reason: {{reason}}. Review the reason and try again.",
     "installRefreshError": "The Plugin operation finished, but the list could not be refreshed. Refresh the page to verify the current status.",
     "batchInstallFirstFailure": "{{summary}}. First failure: {{reason}}",

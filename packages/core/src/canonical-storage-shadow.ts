@@ -10,19 +10,19 @@ import {
   SkillDB,
   cleanupOwnedTemporaryDatabase,
   type CanonicalResourceRecord,
-} from "@prompthub/db";
-import type { GenerationBatchManifest, Prompt } from "@prompthub/shared/types";
+} from "@agentshub/db";
+import type { GenerationBatchManifest, Prompt } from "@agentshub/shared/types";
 import type {
   AgentProviderModelMapping,
   AgentProviderProfile,
-} from "@prompthub/shared/types/agent";
-import type { McpLibraryFile } from "@prompthub/shared/types/mcp";
+} from "@agentshub/shared/types/agent";
+import type { McpLibraryFile } from "@agentshub/shared/types/mcp";
 import type {
   PluginLibraryEntry,
   PluginVersion,
-} from "@prompthub/shared/types/plugin";
-import type { RuleFileContent } from "@prompthub/shared/types/rules";
-import type { Skill, SkillVersion } from "@prompthub/shared/types/skill";
+} from "@agentshub/shared/types/plugin";
+import type { RuleFileContent } from "@agentshub/shared/types/rules";
+import type { Skill, SkillVersion } from "@agentshub/shared/types/skill";
 
 import {
   createMcpBindingConfigDocument,

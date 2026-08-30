@@ -13,12 +13,12 @@ import {
   createAgentModelProviderAdapter,
 } from "../../../src/main/services/agent-model-provider-adapter";
 import { getPlatformRootDir } from "../../../src/main/services/skill-installer-utils";
-import { getAgentPlatformCapabilityInventory } from "@prompthub/shared/constants/agent-platform-capabilities";
-import { getPlatformById } from "@prompthub/shared/constants/platforms";
+import { getAgentPlatformCapabilityInventory } from "@agentshub/shared/constants/agent-platform-capabilities";
+import { getPlatformById } from "@agentshub/shared/constants/platforms";
 import type {
   AgentProviderAdapterContext,
   AgentProviderProfile,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 const temporaryRoots: string[] = [];
 

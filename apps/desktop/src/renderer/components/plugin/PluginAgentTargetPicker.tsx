@@ -13,7 +13,7 @@ import type {
   PluginLibraryEntry,
   PluginTargetCompatibility,
   PluginTargetStatus,
-} from "@prompthub/shared/types/plugin";
+} from "@agentshub/shared/types/plugin";
 import { Modal } from "../ui/Modal";
 import { PlatformIcon } from "../ui/PlatformIcon";
 import { useToast } from "../ui/Toast";
@@ -378,20 +378,34 @@ export function PluginAgentTargetPicker({
     enabledTargets.length > 0 &&
     selectedTargetIds.size === enabledTargets.length;
 
+  // initialTargetIds/targetMatrix often arrive as freshly built arrays (e.g.
+  // inline literals in the parent). Reapplying on every identity change would
+  // both clobber the user's in-dialog selection and, with an inline
+  // `initialTargetIds ?? []`, form an effect → setState → render loop. Only
+  // reapply when the effective target id set actually changes, and re-arm on
+  // close so reopening reapplies.
+  // initialTargetIds/targetMatrix 常以每次新建的数组传入（如父组件内联字面量）。
+  // 按身份重复应用既会覆盖用户在弹窗内的选择，配合内联 `initialTargetIds ?? []`
+  // 更会形成 effect → setState → 渲染死循环。仅在有效目标集合真正变化时重新
+  // 应用，关闭时复位以便下次打开重新应用。
+  const appliedInitialTargetsSignatureRef = useRef<string | null>(null);
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen) {
+      appliedInitialTargetsSignatureRef.current = null;
+      return;
+    }
     const validTargetIds = new Set(
       targetMatrix
         .filter((target) => target.enabled)
         .map((target) => target.id),
     );
-    setSelectedTargetIds(
-      new Set(
-        (initialTargetIds ?? EMPTY_TARGET_IDS).filter((id) =>
-          validTargetIds.has(id),
-        ),
-      ),
+    const nextTargetIds = (initialTargetIds ?? EMPTY_TARGET_IDS).filter((id) =>
+      validTargetIds.has(id),
     );
+    const signature = [...nextTargetIds].sort().join("\u0000");
+    if (appliedInitialTargetsSignatureRef.current === signature) return;
+    appliedInitialTargetsSignatureRef.current = signature;
+    setSelectedTargetIds(new Set(nextTargetIds));
   }, [initialTargetIds, isOpen, targetMatrix]);
 
   const toggleTarget = (target: PluginTargetCompatibility) => {

@@ -1,9 +1,9 @@
 import type {
   AgentUsageQueryOptions,
   AgentUsageQuota,
-} from "@prompthub/shared/types";
-import { getAgentPlatformCapabilityInventory } from "@prompthub/shared/constants/agent-platform-capabilities";
-import { SKILL_PLATFORMS } from "@prompthub/shared/constants/platforms";
+} from "@agentshub/shared/types";
+import { getAgentPlatformCapabilityInventory } from "@agentshub/shared/constants/agent-platform-capabilities";
+import { SKILL_PLATFORMS } from "@agentshub/shared/constants/platforms";
 
 const PREFERRED_USAGE_ORDER = [
   "claude",

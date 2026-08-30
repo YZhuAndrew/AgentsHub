@@ -1,7 +1,7 @@
 import path from "node:path";
 
-import type { SkillPlatform } from "@prompthub/shared/constants/platforms";
-import type { AgentLaunchResult } from "@prompthub/shared/types";
+import type { SkillPlatform } from "@agentshub/shared/constants/platforms";
+import type { AgentLaunchResult } from "@agentshub/shared/types";
 
 interface AgentLaunchDependencies {
   platform: NodeJS.Platform;

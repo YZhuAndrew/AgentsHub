@@ -14,7 +14,7 @@
 - Pane hierarchy matches the approved direction: application rail, complete Agent list, and selected Agent detail remain visually distinct.
 - The generic `Assets` tab is absent. Skills, MCP, Rules, and Plugins are direct top-level tabs with stable placement.
 - Header, tab strip, page canvas, summary band, path table, and inventory panels use separate opaque surfaces instead of stacked translucent gray layers.
-- Overview summaries use restrained green, blue, cyan, and violet accents while preserving the existing PromptHub theme tokens.
+- Overview summaries use restrained green, blue, cyan, and violet accents while preserving the existing AgentsHub theme tokens.
 - Skills and MCP pages use domain-specific accents, direct headings, counts, resolved paths, scoped refresh actions, and real empty/list states.
 - The Agent Rules tab reuses the established Rules editor surface rather than
   adding a second inventory or styling system. Selection remains scoped to the

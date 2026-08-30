@@ -14,7 +14,7 @@ import type {
   AgentModelConfiguration,
   AgentPiThinkingLevel,
   UpdateAgentModelResult,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 import { inspectPiModelCatalog } from "./agent-pi-model-catalog";
 import {

@@ -2,20 +2,20 @@
 
 ## ADDED Requirements
 
-### Requirement: PromptHub profile for project-local spec-init
+### Requirement: AgentsHub profile for project-local spec-init
 
-When `spec-init` is used inside the PromptHub repository, it MUST route internal SSD documents to the existing `spec/` topology and MUST NOT create parallel internal `docs/workflow/*` or `docs/changes/*` records.
+When `spec-init` is used inside the AgentsHub repository, it MUST route internal SSD documents to the existing `spec/` topology and MUST NOT create parallel internal `docs/workflow/*` or `docs/changes/*` records.
 
-#### Scenario: Updating PromptHub internal specs
+#### Scenario: Updating AgentsHub internal specs
 
-Given an agent is using `.agents/skills/spec-init` inside PromptHub
+Given an agent is using `.agents/skills/spec-init` inside AgentsHub
 When the work touches internal requirements, design, verification, issues, rules, releases, or active changes
 Then the agent reads `AGENTS.md`, `spec/README.md`, and `spec/rules/document-routing-rules.md`
 And it writes internal records under `spec/`.
 
 ### Requirement: Active change guidance
 
-For non-trivial PromptHub work, `spec-init` MUST direct agents to create or update `spec/changes/active/<change-key>/` with `proposal.md`, `specs/<domain>/spec.md`, `design.md`, `tasks.md`, and `implementation.md`.
+For non-trivial AgentsHub work, `spec-init` MUST direct agents to create or update `spec/changes/active/<change-key>/` with `proposal.md`, `specs/<domain>/spec.md`, `design.md`, `tasks.md`, and `implementation.md`.
 
 #### Scenario: Recording a workflow-affecting change
 
@@ -25,7 +25,7 @@ Then it records the change in an active change folder with implementation and ve
 
 ### Requirement: Separate remote issue state from local delivery state
 
-`spec-init` MUST preserve PromptHub's distinction between GitHub remote issue snapshots and local implementation status.
+`spec-init` MUST preserve AgentsHub's distinction between GitHub remote issue snapshots and local implementation status.
 
 #### Scenario: Local implementation before release
 

@@ -2,7 +2,7 @@
 
 ## `FR-SQLDR-001`: Accept generated SQLite backups at the backup drop target
 
-On desktop, dropping a PromptHub-generated SQLite database or database backup
+On desktop, dropping a AgentsHub-generated SQLite database or database backup
 must inspect it as a recovery candidate instead of parsing it as an exported
 archive. A valid candidate must open the existing recovery preview and require
 explicit confirmation before restore.
@@ -17,14 +17,14 @@ Manual recovery scans must include the active database basename and generated
 ## `FR-SQLDR-003`: Reject unsafe or ineffective candidates
 
 Symlinks, corrupt or unrecognized SQLite files, files smaller than a SQLite
-page, and databases containing no recoverable PromptHub business records must
+page, and databases containing no recoverable AgentsHub business records must
 not be offered for restore. A valid database that is temporarily locked must
 remain discoverable so the user can inspect any durable files beside it.
 
 ## `FR-SQLDR-004`: Honor durable data in manually selected directories
 
 A manual historical scan must surface the selected directory when it contains
-durable PromptHub data under `data/` or `config/`, including Rules, MCP,
+durable AgentsHub data under `data/` or `config/`, including Rules, MCP,
 Plugins, media, and future business-data directories, even if SQLite is absent,
 empty, or temporarily locked. Cache, logs, backups, and symlink targets must
 not make an otherwise empty directory recoverable.

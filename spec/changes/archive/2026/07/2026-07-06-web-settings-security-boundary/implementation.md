@@ -30,51 +30,51 @@
 ## Verification
 
 - Failure-first check before implementation:
-  - `pnpm --filter @prompthub/web test -- --run src/routes/settings.test.ts -t "security state"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/settings.test.ts -t "security state"`
   - Failed because the security settings update returned `200`.
-  - `pnpm --filter @prompthub/web test -- --run src/routes/settings.test.ts -t "supported live preference"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/settings.test.ts -t "supported live preference"`
   - Failed because the strict schema rejected supported shared preference
     fields with `422`.
-  - `pnpm --filter @prompthub/web test -- --run src/routes/settings.test.ts -t "clears defaultFolderId"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/settings.test.ts -t "clears defaultFolderId"`
   - Failed because the route returned `200` but the old `defaultFolderId`
     remained persisted.
-  - `pnpm --filter @prompthub/web test -- --run src/routes/import-export.test.ts -t "round-trips data"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/import-export.test.ts -t "round-trips data"`
   - Failed after the live settings schema was tightened because the regression
     still attempted to create `settings.security` through `PUT /api/settings`.
-  - `pnpm --filter @prompthub/web test -- --run src/routes/settings.test.ts -t "malformed settings updates"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/settings.test.ts -t "malformed settings updates"`
   - Failed because malformed persisted preference metadata returned `200`.
-  - `pnpm --filter @prompthub/web test -- --run src/routes/import-export.test.ts -t "malformed persisted preference fields"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/import-export.test.ts -t "malformed persisted preference fields"`
   - Failed because import accepted the malformed settings metadata with `201`.
-  - `pnpm --filter @prompthub/web test -- --run src/routes/sync.test.ts -t "malformed persisted settings preference fields"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/sync.test.ts -t "malformed persisted settings preference fields"`
   - Failed because sync import accepted the malformed settings metadata with
     `200`.
 - Passing checks after implementation:
-  - `pnpm --filter @prompthub/web test -- --run src/routes/settings.test.ts -t "security state"`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/settings.test.ts -t "supported live preference"`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/settings.test.ts -t "clears defaultFolderId"`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/settings.test.ts -t "malformed settings updates"`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/settings.test.ts`
-  - `pnpm --filter @prompthub/web test -- --run src/services/settings.service.test.ts`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/import-export.test.ts -t "round-trips data"`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/import-export.test.ts -t "malformed persisted preference fields"`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/import-export.test.ts`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/sync.test.ts -t "malformed persisted settings preference fields"`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/sync.test.ts`
-  - `pnpm --filter @prompthub/web typecheck`
-  - `pnpm --filter @prompthub/web lint`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/settings.test.ts -t "security state"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/settings.test.ts -t "supported live preference"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/settings.test.ts -t "clears defaultFolderId"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/settings.test.ts -t "malformed settings updates"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/settings.test.ts`
+  - `pnpm --filter @agentshub/web test -- --run src/services/settings.service.test.ts`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/import-export.test.ts -t "round-trips data"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/import-export.test.ts -t "malformed persisted preference fields"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/import-export.test.ts`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/sync.test.ts -t "malformed persisted settings preference fields"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/sync.test.ts`
+  - `pnpm --filter @agentshub/web typecheck`
+  - `pnpm --filter @agentshub/web lint`
   - `git diff --check -- apps/web/src/routes/settings.ts apps/web/src/routes/settings.test.ts apps/web/src/routes/import-export.test.ts apps/web/src/routes/sync.test.ts apps/web/src/services/sync-snapshot.ts apps/web/src/services/settings-validation.ts spec/changes/archive/2026/07/2026-07-06-web-settings-security-boundary`
 - Failure-first check:
-  - `pnpm --filter @prompthub/web test -- --run src/routes/settings.test.ts -t "malformed settings updates"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/settings.test.ts -t "malformed settings updates"`
   - Failed because `backgroundImageBlur: 51` did not produce a
     `backgroundImageBlur` validation error.
 - Passing checks:
-  - `pnpm --filter @prompthub/web test -- --run src/routes/settings.test.ts -t "malformed settings updates"`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/import-export.test.ts -t "malformed persisted preference fields"`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/sync.test.ts -t "malformed persisted settings preference fields"`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/settings.test.ts`
-  - `pnpm --filter @prompthub/web test -- --run src/services/settings.service.test.ts`
-  - `pnpm --filter @prompthub/web typecheck`
-  - `pnpm --filter @prompthub/web lint`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/settings.test.ts -t "malformed settings updates"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/import-export.test.ts -t "malformed persisted preference fields"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/sync.test.ts -t "malformed persisted settings preference fields"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/settings.test.ts`
+  - `pnpm --filter @agentshub/web test -- --run src/services/settings.service.test.ts`
+  - `pnpm --filter @agentshub/web typecheck`
+  - `pnpm --filter @agentshub/web lint`
   - `git diff --check -- apps/web/src/routes/settings.test.ts apps/web/src/services/settings-validation.ts spec/changes/archive/2026/07/2026-07-06-web-settings-security-boundary`
 
 ## Synced Docs

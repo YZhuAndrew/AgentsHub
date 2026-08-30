@@ -6,7 +6,7 @@ import type {
   RecoveryDataSource,
   RecoveryPreviewItem,
   RecoveryPreviewResult,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import {
   AlertTriangle,
   CheckCircle2,

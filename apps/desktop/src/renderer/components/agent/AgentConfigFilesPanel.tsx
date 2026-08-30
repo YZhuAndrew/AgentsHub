@@ -2,7 +2,7 @@ import { useCallback, useState } from "react";
 import { FileCogIcon, FolderOpenIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
-import type { ManagedAgentSummary } from "@prompthub/shared/types";
+import type { ManagedAgentSummary } from "@agentshub/shared/types";
 import { isWebRuntime } from "../../runtime";
 import { SkillFileEditor } from "../skill/SkillFileEditor";
 

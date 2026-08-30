@@ -1,13 +1,13 @@
 import path from "node:path";
 
-import type { AgentSessionIndexDB } from "@prompthub/db";
+import type { AgentSessionIndexDB } from "@agentshub/db";
 import type {
   AgentSessionDetail,
   AgentSessionIndexPublicState,
   AgentSessionIndexRecord,
   AgentSessionListResult,
   AgentSessionMetadata,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 const MAX_PAGE_SIZE = 200;
 const MAX_OFFSET = 10_000;

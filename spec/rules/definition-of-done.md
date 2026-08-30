@@ -1,4 +1,4 @@
-# PromptHub Definition of Done
+# AgentsHub Definition of Done
 
 在把任务标记为完成之前，至少确认以下事项：
 

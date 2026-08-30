@@ -6,7 +6,7 @@ import {
   type AgentAssetDomainAdapter,
   type AgentAssetKind,
   type AgentAssetTargetState,
-} from "@prompthub/core/agent-management/asset-aggregation";
+} from "@agentshub/core/agent-management/asset-aggregation";
 
 import { getSkillScanStatus } from "./skill-scan-status";
 import { useMcpStore } from "../stores/mcp.store";

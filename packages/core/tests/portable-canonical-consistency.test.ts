@@ -9,7 +9,7 @@ import type {
   PluginLibraryEntry,
   RuleFileContent,
   Skill,
-} from "@prompthub/shared";
+} from "@agentshub/shared";
 
 import {
   assertPortableLogicalMatchesCanonicalStorage,
@@ -273,7 +273,7 @@ describe("portable canonical consistency", () => {
       platformIcon: "folder",
       platformDescription: "Project rules",
       name: "AGENTS.md",
-      description: "PromptHub project rules",
+      description: "AgentsHub project rules",
       path: "/projects/prompthub/AGENTS.md",
       projectRootPath: "/projects/prompthub",
       exists: true,

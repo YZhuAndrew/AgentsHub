@@ -12,7 +12,7 @@ import type {
   AgentProviderActivationPlan,
   AgentProviderComparableValue,
   AgentProviderFieldResolution,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { Button, Modal } from "../ui";
 
 function displayValue(value: AgentProviderComparableValue | undefined): string {

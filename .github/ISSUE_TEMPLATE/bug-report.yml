@@ -1,5 +1,5 @@
 name: "Bug Report"
-description: "Report a reproducible bug in PromptHub."
+description: "Report a reproducible bug in AgentsHub."
 title: "[Bug]: "
 labels: ["bug", "needs-triage"]
 body:
@@ -13,7 +13,7 @@ body:
     id: area
     attributes:
       label: "Area"
-      description: "Which part of PromptHub is affected?"
+      description: "Which part of AgentsHub is affected?"
       options:
         - "Desktop app"
         - "Self-hosted web"
@@ -46,7 +46,7 @@ body:
     id: version
     attributes:
       label: "Version"
-      description: "App version, web tag, or commit if known. PromptHub will turn this into a version label automatically."
+      description: "App version, web tag, or commit if known. AgentsHub will turn this into a version label automatically."
       placeholder: "e.g. 0.5.5, v0.5.5, main@abc1234"
     validations:
       required: true

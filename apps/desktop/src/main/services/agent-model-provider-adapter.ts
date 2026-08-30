@@ -5,7 +5,7 @@ import path from "node:path";
 import {
   reconcileAgentProviderState,
   type AgentProviderAdapter,
-} from "@prompthub/core";
+} from "@agentshub/core";
 import type {
   AgentModelConfiguration,
   AgentProviderActivationInput,
@@ -18,7 +18,7 @@ import type {
   AgentProviderRollbackResult,
   AgentProviderVerification,
   UpdateAgentModelResult,
-} from "@prompthub/shared";
+} from "@agentshub/shared";
 
 import {
   atomicWrite,

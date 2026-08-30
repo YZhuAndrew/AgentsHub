@@ -1,6 +1,6 @@
-# PromptHub Releases (R2 bucket)
+# AgentsHub Releases (R2 bucket)
 
-This Cloudflare R2 bucket hosts the **stable** PromptHub desktop release
+This Cloudflare R2 bucket hosts the **stable** AgentsHub desktop release
 artifacts so the README and the marketing site can link to fixed-domain
 download URLs without bouncing through a GitHub Releases page.
 
@@ -10,16 +10,16 @@ download URLs without bouncing through a GitHub Releases page.
 prompthub-releases/
 ├── README.md                      ← this file
 ├── latest/                        ← always points at the current stable build
-│   ├── PromptHub-arm64.dmg
-│   ├── PromptHub-x64.dmg
-│   ├── PromptHub-Setup-x64.exe
-│   ├── PromptHub-Setup-arm64.exe
-│   ├── PromptHub-x64.AppImage
-│   ├── PromptHub-amd64.deb
+│   ├── AgentsHub-arm64.dmg
+│   ├── AgentsHub-x64.dmg
+│   ├── AgentsHub-Setup-x64.exe
+│   ├── AgentsHub-Setup-arm64.exe
+│   ├── AgentsHub-x64.AppImage
+│   ├── AgentsHub-amd64.deb
 │   ├── checksums.txt
 │   └── latest.json                ← { "version": "0.5.6", "released_at": "..." }
 ├── v0.5.6/                        ← per-version archive
-│   ├── PromptHub-0.5.6-arm64.dmg
+│   ├── AgentsHub-0.5.6-arm64.dmg
 │   ├── ... (same set, version-suffixed filenames)
 │   └── checksums.txt
 └── cli/

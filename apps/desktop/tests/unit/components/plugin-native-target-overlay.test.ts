@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type {
   PluginLibraryEntry,
   PluginTargetCompatibility,
-} from "@prompthub/shared/types/plugin";
+} from "@agentshub/shared/types/plugin";
 
 import { getPluginTargetMatrixForEntry } from "../../../src/renderer/components/plugin/plugin-detail-utils";
 

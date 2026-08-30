@@ -1,7 +1,7 @@
 import path from "node:path";
 import { describe, expect, it, vi } from "vitest";
 
-import type { AgentUsageQuota } from "@prompthub/shared/types";
+import type { AgentUsageQuota } from "@agentshub/shared/types";
 import type { AntigravityLocalUsageResult } from "../../../src/main/services/agent-usage-antigravity-local";
 import { createAgentUsageService } from "../../../src/main/services/agent-usage-service";
 import type { KimiOAuthTokenService } from "../../../src/main/services/kimi-oauth-token-service";

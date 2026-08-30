@@ -8,7 +8,7 @@ import type {
   SkillPackageOperationSource,
   SkillUpdateSafetyReview,
   Skill,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import type { TFunction } from "i18next";
 import {
   isLocalRegistrySkill,

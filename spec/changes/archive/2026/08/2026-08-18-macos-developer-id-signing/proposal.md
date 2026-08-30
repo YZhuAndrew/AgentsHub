@@ -2,7 +2,7 @@
 
 ## Why
 
-PromptHub's macOS desktop release artifacts should launch without Gatekeeper workarounds. The project already publishes DMG and ZIP artifacts through GitHub Actions, but the desktop builder configuration still disabled Hardened Runtime and signing identity discovery. This change establishes the release boundary for Developer ID signing and Apple notarization.
+AgentsHub's macOS desktop release artifacts should launch without Gatekeeper workarounds. The project already publishes DMG and ZIP artifacts through GitHub Actions, but the desktop builder configuration still disabled Hardened Runtime and signing identity discovery. This change establishes the release boundary for Developer ID signing and Apple notarization.
 
 ## Scope
 
@@ -25,7 +25,7 @@ PromptHub's macOS desktop release artifacts should launch without Gatekeeper wor
 - Missing or malformed GitHub secrets will now fail macOS release jobs early.
 - Entitlements may need to be expanded if a future native dependency requires additional Hardened Runtime exceptions.
 - Apple notarization availability can delay release jobs.
-- The Developer ID certificate is team-scoped and reusable across apps, so it must be treated as a high-value credential rather than a PromptHub-only file.
+- The Developer ID certificate is team-scoped and reusable across apps, so it must be treated as a high-value credential rather than a AgentsHub-only file.
 
 ## Rollback Thinking
 

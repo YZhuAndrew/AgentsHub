@@ -1,7 +1,7 @@
 import os from "node:os";
 import path from "node:path";
 
-import type { AgentSessionIndexDB } from "@prompthub/db";
+import type { AgentSessionIndexDB } from "@agentshub/db";
 import type { AgentSessionIndexOperations } from "../ipc/agent-session-index.ipc";
 import { createAgentSessionIndexService } from "./agent-session-index-service";
 import { createAgentSessionService } from "./agent-session-service";

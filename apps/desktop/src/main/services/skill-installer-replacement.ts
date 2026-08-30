@@ -1,6 +1,6 @@
 import * as fs from "fs/promises";
 import path from "path";
-import type { Skill } from "@prompthub/shared/types";
+import type { Skill } from "@agentshub/shared/types";
 import {
   fileExists,
   getErrorCode,

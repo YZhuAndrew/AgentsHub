@@ -9,9 +9,9 @@ import {
   createCliSkillService,
   resetRuntimePaths,
   runCli,
-} from "@prompthub/core";
-import type { SkillSafetyReport } from "@prompthub/shared/types";
-import { SKILL_PACKAGE_FINGERPRINT_ALGORITHM } from "@prompthub/shared/utils/skill-source-update";
+} from "@agentshub/core";
+import type { SkillSafetyReport } from "@agentshub/shared/types";
+import { SKILL_PACKAGE_FINGERPRINT_ALGORITHM } from "@agentshub/shared/utils/skill-source-update";
 
 import { execCli, makeTempRoot, withDataDir } from "./helpers/cli-harness";
 

@@ -3,7 +3,7 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { Folder, Prompt, PromptVersion } from "@prompthub/shared/types";
+import type { Folder, Prompt, PromptVersion } from "@agentshub/shared/types";
 
 const DONE_KEY = "prompthub:idb-migration-done";
 

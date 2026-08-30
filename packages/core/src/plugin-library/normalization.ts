@@ -4,7 +4,7 @@ import type {
   SkillSafetyFinding,
   SkillSafetyLevel,
   SkillSafetyReport,
-} from "@prompthub/shared/types/skill";
+} from "@agentshub/shared/types/skill";
 import type {
   PluginAuthor,
   PluginInventorySummary,
@@ -16,8 +16,8 @@ import type {
   PluginTrustLevel,
   PluginVersion,
   PluginVersionFile,
-} from "@prompthub/shared/types/plugin";
-import { PLUGIN_INVENTORY_KEYS } from "@prompthub/shared/types/plugin";
+} from "@agentshub/shared/types/plugin";
+import { PLUGIN_INVENTORY_KEYS } from "@agentshub/shared/types/plugin";
 
 import {
   type PluginMarketCacheFile,

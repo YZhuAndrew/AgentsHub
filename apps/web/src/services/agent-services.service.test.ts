@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { AgentInventoryItem } from "@prompthub/shared/types";
+import type { AgentInventoryItem } from "@agentshub/shared/types";
 import { AgentServicesService } from "./agent-services.service.js";
 
 const agent = {

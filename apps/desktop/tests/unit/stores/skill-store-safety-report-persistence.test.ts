@@ -5,7 +5,7 @@ vi.mock("../../../src/renderer/services/webdav-save-sync", () => ({
 }));
 
 import { useSkillStore } from "../../../src/renderer/stores/skill.store";
-import type { SkillSafetyReport } from "@prompthub/shared/types";
+import type { SkillSafetyReport } from "@agentshub/shared/types";
 import { createSkillFixture } from "../../fixtures/skills";
 import { installWindowMocks } from "../../helpers/window";
 

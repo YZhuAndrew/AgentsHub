@@ -19,7 +19,7 @@ We add a new script (not a normal e2e test) that:
 
 The script lives under `apps/desktop/scripts/capture-screenshots.mts` so it is
 TypeScript-sourced (consistent with `check-bundle-budget.mts`) and runs via
-`pnpm --filter @prompthub/desktop screenshots`.
+`pnpm --filter @agentshub/desktop screenshots`.
 
 ## Surface plan
 
@@ -67,7 +67,7 @@ launch.)
 ## Script flow
 
 ```ts
-const { app, page, userDataDir } = await launchPromptHub("screenshots.seed.json");
+const { app, page, userDataDir } = await launchAgentsHub("screenshots.seed.json");
 
 await page.setViewportSize({ width: 1440, height: 900 });
 await setAppLanguage(page, "en");

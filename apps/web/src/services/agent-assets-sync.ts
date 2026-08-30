@@ -6,7 +6,7 @@ import type {
   McpLibraryFile,
   PluginLibraryFile,
   PluginPackageSnapshot,
-} from '@prompthub/shared';
+} from '@agentshub/shared';
 import { getDataDir } from '../runtime-paths.js';
 
 export interface AgentAssetsSnapshot {

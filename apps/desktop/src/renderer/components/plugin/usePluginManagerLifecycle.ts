@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import type { PluginMarketEntry } from "@prompthub/shared/types/plugin";
+import type { PluginMarketEntry } from "@agentshub/shared/types/plugin";
 import type { PluginManagerBindings } from "./usePluginManagerBindings";
 import type { PluginManagerState } from "./usePluginManagerState";
 import type { usePluginSourceImport } from "./usePluginSourceImport";

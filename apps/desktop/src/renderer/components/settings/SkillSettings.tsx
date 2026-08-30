@@ -18,14 +18,14 @@ import type {
   AgentAssetConfig,
   BuiltinAgentOverrideConfig,
   CustomAgentConfig,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import {
   SKILL_PLATFORMS,
   getAgentPlatformFamily,
   getPlatformRootTemplate,
   type AgentPlatformFamily,
   type SkillPlatform,
-} from "@prompthub/shared/constants/platforms";
+} from "@agentshub/shared/constants/platforms";
 import { useSettingsStore } from "../../stores/settings.store";
 import { isPlatformEnabled } from "../../services/platform-visibility";
 import {

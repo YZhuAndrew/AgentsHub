@@ -8,17 +8,17 @@ import * as path from "path";
 import {
   SHARED_AGENT_SKILLS_TARGET_ID,
   sharedSkillDistributionService,
-} from "@prompthub/core";
+} from "@agentshub/core";
 import {
   SKILL_PLATFORMS,
   type SkillPlatform,
-} from "@prompthub/shared/constants/platforms";
+} from "@agentshub/shared/constants/platforms";
 import type {
   Skill,
   SkillPlatformInstallStatus,
   SkillPlatformInstallStatusMap,
   SkillPlatformInstallResult,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import {
   fileExists,
   getErrorCode,

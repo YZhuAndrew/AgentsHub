@@ -14,7 +14,7 @@ passed to `fsync`.
 ## DES-WINSTART-002 Packaged Upgrade Smoke
 
 Add a bounded Node script invoked only by the Windows x64 release matrix after
-electron-builder produces `dist/win-unpacked/PromptHub.exe`.
+electron-builder produces `dist/win-unpacked/AgentsHub.exe`.
 
 The script must itself load under Node's `--experimental-strip-types` runner.
 It may import runtime JavaScript dependencies, but it must not import package
@@ -55,7 +55,7 @@ the launched process tree, waits up to five seconds for the child close event,
 then retries the same task-owned directory only for Node's transient Windows
 recursive-removal errors. The retry budget is 20 attempts at 250 ms intervals;
 non-transient and exhausted failures remain fatal. It never changes system
-proxy, runner-global PromptHub data, or existing processes.
+proxy, runner-global AgentsHub data, or existing processes.
 
 ## DES-WINSTART-004 Leased Same-Tag Draft Replacement
 

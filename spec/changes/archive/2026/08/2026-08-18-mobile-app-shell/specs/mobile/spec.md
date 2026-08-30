@@ -4,7 +4,7 @@
 
 ### MOBILE-FR-001: Mobile Workspace Entry
 
-PromptHub shall provide a mobile workspace app under `apps/mobile` that can be developed independently from the desktop Electron renderer.
+AgentsHub shall provide a mobile workspace app under `apps/mobile` that can be developed independently from the desktop Electron renderer.
 
 #### Scenario: Developer starts the mobile shell
 

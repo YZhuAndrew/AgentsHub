@@ -10,12 +10,12 @@ import {
   TrashIcon,
 } from "lucide-react";
 
-import type { McpTargetPreset } from "@prompthub/core";
+import type { McpTargetPreset } from "@agentshub/core";
 import type {
   McpServerConfig,
   McpTargetStatusEntry,
-} from "@prompthub/shared/types/mcp";
-import type { ManagedAgentSummary } from "@prompthub/shared/types";
+} from "@agentshub/shared/types/mcp";
+import type { ManagedAgentSummary } from "@agentshub/shared/types";
 import { AgentMcpEntryDetail } from "../mcp/AgentMcpEntryDetail";
 import { McpLibraryDeployDialog } from "../mcp/McpLibraryDeployDialog";
 import {

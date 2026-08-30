@@ -7,7 +7,7 @@ import {
   ShieldCheckIcon,
   ShieldIcon,
 } from "lucide-react";
-import type { SkillSafetyReport } from "@prompthub/shared/types";
+import type { SkillSafetyReport } from "@agentshub/shared/types";
 import type { SkillDetailTab } from "./skill-detail-types";
 
 interface SkillDetailTabsProps {

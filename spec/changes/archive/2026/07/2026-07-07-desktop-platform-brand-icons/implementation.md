@@ -23,8 +23,8 @@
 
 ## Verification
 
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/platform-icon.test.tsx`
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/platform-icon.test.tsx`
+- `pnpm --filter @agentshub/desktop typecheck`
 - `git diff --check`
 - `file apps/desktop/src/renderer/assets/platforms/qclaw.png apps/desktop/src/renderer/assets/platforms/workbuddy.svg apps/desktop/src/renderer/assets/platforms/trae.png`
 

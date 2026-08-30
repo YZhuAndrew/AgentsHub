@@ -344,7 +344,7 @@ export function assertDatabaseCompatibility(dbPath: string): void {
     const userVersion = readUserVersion(database);
     if (userVersion > CURRENT_DATABASE_SCHEMA_VERSION) {
       throw new Error(
-        `PromptHub data uses a newer database schema version (${userVersion})`,
+        `AgentsHub data uses a newer database schema version (${userVersion})`,
       );
     }
     validateMigrationHistory(database, userVersion);

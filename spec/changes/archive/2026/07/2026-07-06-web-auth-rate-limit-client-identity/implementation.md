@@ -16,14 +16,14 @@
 ## Verification
 
 - Failure-first check:
-  - `pnpm --filter @prompthub/web test -- --run src/routes/auth.test.ts -t "spoofed forwarded headers"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/auth.test.ts -t "spoofed forwarded headers"`
   - Failed because the sixth invalid login with a new `x-forwarded-for` value
     returned `401` instead of the expected `429`.
 - Passing checks:
-  - `pnpm --filter @prompthub/web test -- --run src/routes/auth.test.ts -t "forwarded headers|spoofed forwarded headers"`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/auth.test.ts`
-  - `pnpm --filter @prompthub/web typecheck`
-  - `pnpm --filter @prompthub/web lint`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/auth.test.ts -t "forwarded headers|spoofed forwarded headers"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/auth.test.ts`
+  - `pnpm --filter @agentshub/web typecheck`
+  - `pnpm --filter @agentshub/web lint`
   - `git diff --check -- apps/web/src/config.ts apps/web/src/services/auth-rate-limit.ts apps/web/src/routes/auth.test.ts apps/web/.env.example docs/web-self-hosted.md spec/changes/archive/2026/07/2026-07-06-web-auth-rate-limit-client-identity`
 
 ## Synced Docs

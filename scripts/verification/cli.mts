@@ -341,7 +341,7 @@ function printCheckList(options: CliOptions, selection: Selection): void {
 
 function printRunHeader(options: CliOptions, selection: Selection): void {
   if (options.format !== "human" || options.quiet) return;
-  console.log(`PromptHub verification profile: ${options.profile}`);
+  console.log(`AgentsHub verification profile: ${options.profile}`);
   console.log(
     `Surfaces: ${[...selection.selectedSurfaces].sort().join(", ")}${
       selection.fallbackToAll ? " (safe fallback)" : ""

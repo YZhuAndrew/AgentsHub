@@ -1,6 +1,6 @@
 import { ipcMain } from "electron";
 import { zipSync } from "fflate";
-import { IPC_CHANNELS } from "@prompthub/shared/constants";
+import { IPC_CHANNELS } from "@agentshub/shared/constants";
 import { SkillInstaller } from "../../services/skill-installer";
 import { isInternalSkillRepoEntry } from "../../services/skill-installer-repo";
 import { ensureLocalRepoPath } from "./shared";
@@ -13,8 +13,8 @@ import type {
   SkillDeleteOptions,
   SkillSafetyScanInput,
   UpdateSkillParams,
-} from "@prompthub/shared/types";
-import { parseGitRepo } from "@prompthub/shared/utils/git-repo";
+} from "@agentshub/shared/types";
+import { parseGitRepo } from "@agentshub/shared/utils/git-repo";
 import type { SkillIPCContext } from "./shared";
 import { readCurrentFilesSnapshot } from "./shared";
 
@@ -243,7 +243,7 @@ export function registerSkillCrudHandlers({ db }: SkillIPCContext): void {
         try {
           const managedContainerPath =
             await SkillInstaller.getManagedContainerPathForSkill(skill);
-          // PromptHub owns managed containers; linked external sources stay untouched.
+          // AgentsHub owns managed containers; linked external sources stay untouched.
           if (await SkillInstaller.isManagedRepoPath(managedContainerPath)) {
             await SkillInstaller.deleteManagedVariantContainer(skill);
           }

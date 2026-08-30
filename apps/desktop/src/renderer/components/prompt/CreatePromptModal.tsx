@@ -22,7 +22,7 @@ import { useSettingsStore } from "../../stores/settings.store";
 import { useTranslation } from "react-i18next";
 import { useToast } from "../ui/Toast";
 import { renderFolderIcon } from "../layout/folderIconHelper";
-import type { Prompt } from "@prompthub/shared/types";
+import type { Prompt } from "@agentshub/shared/types";
 import {
   buildPromptPayload,
   mergePromptTagCatalog,

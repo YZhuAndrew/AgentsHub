@@ -427,8 +427,8 @@
 
 ## Verification
 
-- [x] `pnpm --filter @prompthub/desktop test -- --run` passes (0 failures)
-- [x] `pnpm --filter @prompthub/desktop lint` passes
+- [x] `pnpm --filter @agentshub/desktop test -- --run` passes (0 failures)
+- [x] `pnpm --filter @agentshub/desktop lint` passes
 - [x] File-level component test count ≥ 65 (current 102, target ≥65)
 - [x] Renderer title-backed button scan reports 0 buttons with `title` and no
       explicit `aria-label` / `aria-labelledby`

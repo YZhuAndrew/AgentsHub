@@ -3,12 +3,12 @@ import {
   getPlatformMcpRelativePath,
   getPlatformPluginsRelativePath,
   type SkillPlatform,
-} from "@prompthub/shared/constants/platforms";
+} from "@agentshub/shared/constants/platforms";
 import type {
   AgentAssetConfig,
   BuiltinAgentOverrideConfig,
   CustomAgentConfig,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 function joinRootPath(rootPath: string, relativePath: string): string {
   const normalizedRoot = rootPath.trim().replace(/[\\/]+$/, "");

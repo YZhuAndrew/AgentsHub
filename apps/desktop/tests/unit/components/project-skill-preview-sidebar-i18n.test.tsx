@@ -2,7 +2,7 @@ import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
-import type { Skill } from "@prompthub/shared/types";
+import type { Skill } from "@agentshub/shared/types";
 import { ProjectSkillPreviewSidebar } from "../../../src/renderer/components/skill/ProjectSkillPreviewSidebar";
 import { createTestI18n, renderWithI18n } from "../../helpers/i18n";
 

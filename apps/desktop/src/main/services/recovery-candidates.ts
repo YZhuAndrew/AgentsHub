@@ -9,7 +9,7 @@ import type {
   RecoveryPreviewItem,
   RecoveryPreviewResult,
   UpgradeBackupEntry,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 import DatabaseAdapter from "../database/sqlite";
 import type { RecoverableDatabase } from "../database";

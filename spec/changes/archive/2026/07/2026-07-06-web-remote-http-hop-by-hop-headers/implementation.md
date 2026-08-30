@@ -12,15 +12,15 @@
 ## Verification
 
 - Failure-first check:
-  - `pnpm --filter @prompthub/web test -- --run src/utils/remote-http.test.ts -t "hop-by-hop request headers"`
+  - `pnpm --filter @agentshub/web test -- --run src/utils/remote-http.test.ts -t "hop-by-hop request headers"`
   - Failed because `Connection`, `Keep-Alive`, `Proxy-Authorization`, `TE`,
     `Trailer`, `Transfer-Encoding`, and `Upgrade` were forwarded to
     `https.request`.
 - Passing checks:
-  - `pnpm --filter @prompthub/web test -- --run src/utils/remote-http.test.ts -t "hop-by-hop request headers"`
-  - `pnpm --filter @prompthub/web test -- --run src/utils/remote-http.test.ts`
-  - `pnpm --filter @prompthub/web test -- --run src/utils/remote-http.test.ts src/services/webdav.server.test.ts src/routes/ai.test.ts src/routes/media.test.ts src/services/skill.service.test.ts`
-  - `pnpm --filter @prompthub/web typecheck`
+  - `pnpm --filter @agentshub/web test -- --run src/utils/remote-http.test.ts -t "hop-by-hop request headers"`
+  - `pnpm --filter @agentshub/web test -- --run src/utils/remote-http.test.ts`
+  - `pnpm --filter @agentshub/web test -- --run src/utils/remote-http.test.ts src/services/webdav.server.test.ts src/routes/ai.test.ts src/routes/media.test.ts src/services/skill.service.test.ts`
+  - `pnpm --filter @agentshub/web typecheck`
 
 ## Synced Docs
 

@@ -25,15 +25,15 @@ export const ui = {
       desc: "Prompt 管理 · 技能商店 · 多平台安装 · 版本控制 · 多模型测试 —— 管理 Prompt 与 SKILL.md，一键安装到 15+ AI 编程工具。",
       download: "下载客户端",
       github: "开源协议",
-      imgAlt: "PromptHub 精美界面预览",
+      imgAlt: "AgentsHub 精美界面预览",
     },
     seo: {
-      title: "PromptHub - 开源 AI Prompt 与 Skill 管理工具",
+      title: "AgentsHub - 开源 AI Prompt 与 Skill 管理工具",
       description:
-        "PromptHub 是一款开源、本地优先的 AI Prompt 与 Skill 管理工具。内建技能商店，支持一键安装 SKILL.md 到 Claude Code、Cursor、Windsurf、Qoder、CodeBuddy 等 15+ 平台。版本控制、多模型测试、WebDAV 同步，隐私优先。",
+        "AgentsHub 是一款开源、本地优先的 AI Prompt 与 Skill 管理工具。内建技能商店，支持一键安装 SKILL.md 到 Claude Code、Cursor、Windsurf、Qoder、CodeBuddy 等 15+ 平台。版本控制、多模型测试、WebDAV 同步，隐私优先。",
       keywords:
-        "PromptHub, Prompt管理, Skill管理, SKILL.md, AI技能, 开源, 本地优先, Claude Code, Cursor, Windsurf, 版本控制, 大模型工具",
-      author: "PromptHub Team",
+        "AgentsHub, Prompt管理, Skill管理, SKILL.md, AI技能, 开源, 本地优先, Claude Code, Cursor, Windsurf, 版本控制, 大模型工具",
+      author: "AgentsHub Team",
     },
     features: {
       titleStart: "为",
@@ -148,8 +148,8 @@ export const ui = {
       title: "常见问题",
       items: [
         {
-          q: "PromptHub 是完全免费的吗？",
-          a: "是的，PromptHub 是一款完全开源且免费的软件。我们遵循 AGPL-3.0 协议，你可以在 GitHub 上查看所有源代码。",
+          q: "AgentsHub 是完全免费的吗？",
+          a: "是的，AgentsHub 是一款完全开源且免费的软件。我们遵循 AGPL-3.0 协议，你可以在 GitHub 上查看所有源代码。",
         },
         {
           q: "数据存储在哪里？",
@@ -170,12 +170,12 @@ export const ui = {
       github: "GitHub 仓库",
       issues: "报告问题",
       releases: "版本历史",
-      desc: "PromptHub 是由社区驱动的开源项目。加入我们，一起打造更好、更隐私的 AI 工具。",
+      desc: "AgentsHub 是由社区驱动的开源项目。加入我们，一起打造更好、更隐私的 AI 工具。",
     },
     backers: {
       badge: "致谢捐赠者",
       title: "感谢支持者",
-      subtitle: "感谢支持 PromptHub 开发的贡献者，你的认可支持我们继续前行。",
+      subtitle: "感谢支持 AgentsHub 开发的贡献者，你的认可支持我们继续前行。",
       becomeTitle: "成为支持者",
       becomeDesc: "支持开源，获得致谢",
       list: [
@@ -194,7 +194,7 @@ export const ui = {
       ],
     },
     footer: {
-      rights: "PromptHub. Open source under AGPL-3.0.",
+      rights: "AgentsHub. Open source under AGPL-3.0.",
       issues: "反馈问题",
     },
   },
@@ -215,14 +215,14 @@ export const ui = {
       desc: "Prompt Management · Skill Store · Multi-Platform Install · Version Control · Multi-Model Arena — Manage prompts & SKILL.md, one-click install to 15+ AI coding tools.",
       download: "Download Free",
       github: "Source Code",
-      imgAlt: "PromptHub Interface Preview",
+      imgAlt: "AgentsHub Interface Preview",
     },
     seo: {
-      title: "PromptHub - Open Source AI Prompt & Skill Manager",
+      title: "AgentsHub - Open Source AI Prompt & Skill Manager",
       description:
-        "PromptHub is an open-source, local-first AI Prompt & Skill management tool. Built-in skill store with one-click install to Claude Code, Cursor, Windsurf, Codex, Qoder, CodeBuddy and 15+ platforms. Version control, multi-model testing, WebDAV sync. Privacy first.",
+        "AgentsHub is an open-source, local-first AI Prompt & Skill management tool. Built-in skill store with one-click install to Claude Code, Cursor, Windsurf, Codex, Qoder, CodeBuddy and 15+ platforms. Version control, multi-model testing, WebDAV sync. Privacy first.",
       keywords:
-        "PromptHub, Prompt Management, Skill Management, SKILL.md, AI Skills, Open Source, Local-first, Claude Code, Cursor, Windsurf, Version Control, LLM Testing",
+        "AgentsHub, Prompt Management, Skill Management, SKILL.md, AI Skills, Open Source, Local-first, Claude Code, Cursor, Windsurf, Version Control, LLM Testing",
     },
     features: {
       titleStart: "Designed for",
@@ -337,8 +337,8 @@ export const ui = {
       title: "Common Questions",
       items: [
         {
-          q: "Is PromptHub completely free?",
-          a: "Yes, PromptHub is 100% open-source and free to use. Licensed under AGPL-3.0.",
+          q: "Is AgentsHub completely free?",
+          a: "Yes, AgentsHub is 100% open-source and free to use. Licensed under AGPL-3.0.",
         },
         {
           q: "Where is my data stored?",
@@ -359,13 +359,13 @@ export const ui = {
       github: "GitHub Repo",
       issues: "Issues",
       releases: "Changelog",
-      desc: "PromptHub is built by the community. Join us in shaping the future of privacy-focused AI tools.",
+      desc: "AgentsHub is built by the community. Join us in shaping the future of privacy-focused AI tools.",
     },
     backers: {
       badge: "Special Thanks",
       title: "Backers Arena",
       subtitle:
-        "Heartfelt thanks to those who support the development of PromptHub.",
+        "Heartfelt thanks to those who support the development of AgentsHub.",
       becomeTitle: "Become a Backer",
       becomeDesc: "Support Open Source",
       list: [
@@ -384,7 +384,7 @@ export const ui = {
       ],
     },
     footer: {
-      rights: "PromptHub. Open source under AGPL-3.0.",
+      rights: "AgentsHub. Open source under AGPL-3.0.",
       issues: "Issues",
     },
   },

@@ -2,7 +2,7 @@
 
 ## Why
 
-PromptHub 当前在 macOS 上对所有安装来源统一暴露应用内更新入口，但实际存在两条不同的升级路径：
+AgentsHub 当前在 macOS 上对所有安装来源统一暴露应用内更新入口，但实际存在两条不同的升级路径：
 
 - 通过 DMG 手动安装的用户，应继续走应用内检查更新 -> 下载 DMG -> 手动覆盖安装。
 - 通过 Homebrew Cask 安装的用户，应优先走 `brew upgrade --cask prompthub`，不应混用应用内 DMG 更新。

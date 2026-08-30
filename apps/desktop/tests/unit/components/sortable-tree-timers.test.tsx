@@ -2,7 +2,7 @@ import { act, render } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { SortableTree } from "../../../src/renderer/components/layout/tree/SortableTree";
-import type { Folder } from "@prompthub/shared/types";
+import type { Folder } from "@agentshub/shared/types";
 
 const dndContextProps = vi.hoisted(() => ({
   current: null as null | {

@@ -107,8 +107,8 @@
 ## Required Commands
 
 - Focused failing test first, then focused implementation suites.
-- `pnpm --filter @prompthub/desktop typecheck`
-- `pnpm --filter @prompthub/desktop lint`
+- `pnpm --filter @agentshub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop lint`
 - `pnpm lint:file-size`
 - Touched-module coverage with 100% changed branch/condition coverage.
 - `pnpm verify:release:quick`

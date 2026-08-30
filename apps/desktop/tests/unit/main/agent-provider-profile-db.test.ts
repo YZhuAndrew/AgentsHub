@@ -11,7 +11,7 @@ import {
   closeDatabase,
   initDatabase,
   listDatabaseSafetyPoints,
-} from "@prompthub/db";
+} from "@agentshub/db";
 import Database from "../../../src/main/database/sqlite";
 import { SCHEMA } from "../../../src/main/database/schema";
 

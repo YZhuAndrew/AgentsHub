@@ -3,7 +3,7 @@ import type {
   McpMarketSource,
   McpMarketTemplate,
   McpTransport,
-} from "@prompthub/shared/types/mcp";
+} from "@agentshub/shared/types/mcp";
 
 export interface McpRemoteStoreResult {
   nextCursor?: string | null;

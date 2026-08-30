@@ -3,7 +3,7 @@ import path from "path";
 
 import { afterEach, describe, expect, it } from "vitest";
 
-import { closeDatabase, resetRuntimePaths } from "@prompthub/core";
+import { closeDatabase, resetRuntimePaths } from "@agentshub/core";
 
 import {
   execCli,

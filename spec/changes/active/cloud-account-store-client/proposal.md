@@ -2,7 +2,7 @@
 
 ## 目的
 
-PromptHub Cloud 已具备账号、公开 Store release、安装意图和结果回传接口，但桌面端仍把商店当作本地/第三方 registry 使用，用户无法在桌面端登录 Cloud、浏览同一份已发布内容、查看更新差异后确认安装，也无法把安装结果回传给 Cloud。
+AgentsHub Cloud 已具备账号、公开 Store release、安装意图和结果回传接口，但桌面端仍把商店当作本地/第三方 registry 使用，用户无法在桌面端登录 Cloud、浏览同一份已发布内容、查看更新差异后确认安装，也无法把安装结果回传给 Cloud。
 
 本变更补齐桌面端到 Cloud 的最小真实闭环，并保持本地 Skill 数据仍由桌面端 SQLite 与 Skill repo 负责。
 
@@ -10,7 +10,7 @@ PromptHub Cloud 已具备账号、公开 Store release、安装意图和结果�
 
 - Cloud 桌面登录、当前账号读取、注销和禁用/删除状态错误。
 - Electron 主进程安全保存 Cloud 会话凭证；renderer 不接触 token。
-- 复用现有 Skill Store UI 增加 PromptHub Cloud 来源。
+- 复用现有 Skill Store UI 增加 AgentsHub Cloud 来源。
 - Cloud feed/detail/package 映射为现有 `RegistrySkill`。
 - 安装和更新先取得 package、展示版本/文件差异和安全扫描结果，再由用户明确确认。
 - 安装意图、started、succeeded/failed 状态回传和安装历史读取。

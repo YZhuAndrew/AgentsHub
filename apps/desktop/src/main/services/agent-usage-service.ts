@@ -8,7 +8,7 @@ import { parse as parseToml } from "smol-toml";
 import type {
   AgentUsageMetric,
   AgentUsageQuota,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import {
   createAntigravityLocalUsageClient,
   type AntigravityLocalUsageClient,

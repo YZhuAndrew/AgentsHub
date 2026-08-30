@@ -10,7 +10,7 @@
 - [x] 写 `apps/desktop/scripts/check-bundle-budget.mts`
 - [x] 写 `apps/desktop/bundle-budget.json`（初版宽松基线）
 - [x] `.gitignore` 增加 `apps/desktop/dist-stats/`
-- [x] 本地跑一次 `pnpm --filter @prompthub/desktop build:analyze` 并确认 treemap 可读
+- [x] 本地跑一次 `pnpm --filter @agentshub/desktop build:analyze` 并确认 treemap 可读
 - [x] 把 P1 的实测基线（主入口 gzip、各 vendor chunk）记录到 `implementation.md`
 
 ## P2 — 设置页拆分
@@ -70,7 +70,7 @@
 - [x] 全局 grep `from 'lucide-react'`，确认全是命名 import
 - [x] 复核 `tailwind.config.js` 的 `content` 字段覆盖 `packages/core`、`packages/shared`、`packages/db` 中的 React 用法（结论：这些 package 没有 React/JSX，无需扫描）
 - [x] 在 `bundle-budget.json` 写明"guardrail，不是 ratchet"策略；不主动收紧，留 5–10% 余量
-- [x] 把 `pnpm --filter @prompthub/desktop bundle:budget` 接到 `.github/workflows/quality.yml` 中 `Build` 之后
+- [x] 把 `pnpm --filter @agentshub/desktop bundle:budget` 接到 `.github/workflows/quality.yml` 中 `Build` 之后
 - [x] 跑全套：`pnpm lint && pnpm typecheck && pnpm build && pnpm bundle:budget`
 
 ## P7 — 启动入口瘦身（2026-06-06 follow-up）

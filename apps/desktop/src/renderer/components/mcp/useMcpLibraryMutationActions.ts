@@ -1,4 +1,4 @@
-import type { McpServerConfig } from "@prompthub/shared/types/mcp";
+import type { McpServerConfig } from "@agentshub/shared/types/mcp";
 import { updateMcpTags, type McpBatchTagMode } from "./batch-utils";
 import type { McpErrorReporter } from "./mcp-manager-action-utils";
 import type { McpManagerBindings } from "./useMcpManagerBindings";

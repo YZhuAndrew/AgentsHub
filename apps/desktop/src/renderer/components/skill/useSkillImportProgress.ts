@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { SkillImportProgressDetail } from "@prompthub/shared/types";
+import type { SkillImportProgressDetail } from "@agentshub/shared/types";
 
 /** Renderer-side batch counter (which skill out of how many). */
 export interface SkillImportBatchProgress {

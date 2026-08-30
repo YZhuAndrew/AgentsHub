@@ -11,7 +11,7 @@
 `trae-work-cn` (TRAE Work CN) was modeled with an isolated default root
 `~/.trae-work-cn`, distinct from `trae-cn` (TRAE IDE CN) at `~/.trae-cn`. The
 user confirmed that, in reality, TRAE Work CN shares the TRAE IDE CN data
-directory `~/.trae-cn`. The isolated root was a PromptHub-inferred convention,
+directory `~/.trae-cn`. The isolated root was a AgentsHub-inferred convention,
 not a product-confirmed path, so it was incorrect.
 
 ## Scope

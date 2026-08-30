@@ -2,7 +2,7 @@ import { useId, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Loader2Icon, TagsIcon } from "lucide-react";
 import { Modal } from "../ui";
-import type { Skill } from "@prompthub/shared/types";
+import type { Skill } from "@agentshub/shared/types";
 import {
   collectSkillTags,
   updateSkillTags,

@@ -15,7 +15,7 @@ import {
   recordCurrentDatabaseMigration,
   recordCurrentLegacySchemaMigrations,
   type Database,
-} from "@prompthub/db";
+} from "@agentshub/db";
 
 import {
   collectPromptCanonicalGraph,

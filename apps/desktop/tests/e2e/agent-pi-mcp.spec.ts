@@ -6,11 +6,11 @@ import path from "path";
 import {
   writeCanonicalStorageAuthority,
   writeRuntimeLayoutState,
-} from "@prompthub/core";
+} from "@agentshub/core";
 
 import {
-  closePromptHub,
-  launchPromptHub,
+  closeAgentsHub,
+  launchAgentsHub,
   sendAppCommand,
   setAppLanguage,
 } from "./helpers/electron";
@@ -39,7 +39,7 @@ test("enables Pi's compatible MCP workspace without creating config eagerly", as
     "utf8",
   );
 
-  const { app, page } = await launchPromptHub(null, {
+  const { app, page } = await launchAgentsHub(null, {
     userDataDir,
     env: { HOME: homeDir, USERPROFILE: homeDir },
   });
@@ -67,7 +67,7 @@ test("enables Pi's compatible MCP workspace without creating config eagerly", as
       animations: "disabled",
     });
   } finally {
-    await closePromptHub(app, userDataDir);
+    await closeAgentsHub(app, userDataDir);
   }
 });
 
@@ -110,7 +110,7 @@ test("imports and removes an external Pi MCP without leaking its secret or coupl
     userDataDir,
     env: { HOME: homeDir, USERPROFILE: homeDir },
   };
-  let activeApp = (await launchPromptHub(null, launchOptions)).app;
+  let activeApp = (await launchAgentsHub(null, launchOptions)).app;
 
   try {
     let page = await activeApp.firstWindow();
@@ -208,8 +208,8 @@ test("imports and removes an external Pi MCP without leaking its secret or coupl
     ).toBeVisible();
     expect(fs.existsSync(bundlePath)).toBe(false);
 
-    await closePromptHub(activeApp, userDataDir, { preserveUserDataDir: true });
-    const relaunched = await launchPromptHub(null, launchOptions);
+    await closeAgentsHub(activeApp, userDataDir, { preserveUserDataDir: true });
+    const relaunched = await launchAgentsHub(null, launchOptions);
     activeApp = relaunched.app;
     page = relaunched.page;
     await expect
@@ -223,6 +223,6 @@ test("imports and removes an external Pi MCP without leaking its secret or coupl
     expect(finalNative.keep).toEqual({ untouched: true });
     expect(finalNative.mcpServers[EXTERNAL_SERVER_NAME]).toBeUndefined();
   } finally {
-    await closePromptHub(activeApp, userDataDir);
+    await closeAgentsHub(activeApp, userDataDir);
   }
 });

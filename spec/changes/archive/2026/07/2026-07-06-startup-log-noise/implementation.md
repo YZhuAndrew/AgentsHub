@@ -16,24 +16,24 @@
 
 ## Verification
 
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/main/database-migration-locks.test.ts tests/unit/main/devtools-policy.test.ts`
-- `pnpm --filter @prompthub/desktop typecheck`
-- `pnpm --filter @prompthub/desktop build`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/main/database-migration-locks.test.ts tests/unit/main/devtools-policy.test.ts`
+- `pnpm --filter @agentshub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop build`
 - `git diff --check -- packages/db/src/init.ts apps/desktop/src/main/index.ts apps/desktop/vite.config.ts apps/desktop/vite.web.config.ts apps/desktop/tests/unit/main/database-migration-locks.test.ts apps/desktop/tests/unit/main/devtools-policy.test.ts spec/changes/archive/2026/07/2026-07-06-startup-log-noise`
 - `rg -n "console\\.log\\(|AI Test - Stream|Image Prompt\\. Using model|Stream UI" apps/desktop/src/renderer/components/layout/MainContent.tsx`
 - `rg -n "console\\.log\\(|sync completed|Will sync|App initialized|Retrying database initialization|Migrated legacy IndexedDB" apps/desktop/src/renderer/App.tsx`（only the debug-gated helper calls remain）
-- `pnpm --filter @prompthub/desktop test -- tests/unit/services/ai.test.ts --run -t "Gemini routing"`
-- `pnpm --filter @prompthub/desktop test -- tests/unit/services/ai.test.ts --run`
-- `pnpm --filter @prompthub/desktop test -- tests/unit/services/ai-transport.test.ts --run`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/services/ai.test.ts --run -t "Gemini routing"`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/services/ai.test.ts --run`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/services/ai-transport.test.ts --run`
 - `rg -n "console\\.log\\(|AI Stream|Starting stream response|Stream mode|Response received|Found URL|Found base64|Full response" apps/desktop/src/renderer/services/ai.ts apps/desktop/tests/unit/services/ai.test.ts`
-- `pnpm --filter @prompthub/desktop test -- tests/unit/services/database.test.ts --run`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/services/database.test.ts --run`
 - `rg -n "console\\.log\\(" apps/desktop/src/renderer/services/database.ts apps/desktop/tests/unit/services/database.test.ts`
-- `pnpm --filter @prompthub/desktop test -- tests/unit/components/column-resizer.test.tsx --run`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/components/column-resizer.test.tsx --run`
 - `rg -n "console\\.(warn|debug|log)\\(|ColumnResizer:" apps/desktop/src/renderer/components/ui/ColumnResizer.tsx`
-- `pnpm --filter @prompthub/desktop typecheck`
-- `pnpm --filter @prompthub/desktop lint`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/services/skills-sh-store.test.ts`
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop lint`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/services/skills-sh-store.test.ts`
+- `pnpm --filter @agentshub/desktop typecheck`
 
 ## Notes
 

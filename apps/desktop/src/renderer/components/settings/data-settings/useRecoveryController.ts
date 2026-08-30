@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import type { RecoveryCandidate } from "@prompthub/shared/types";
+import type { RecoveryCandidate } from "@agentshub/shared/types";
 import { useToast } from "../../ui/Toast";
 import {
   getErrorMessage,

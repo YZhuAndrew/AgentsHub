@@ -17,7 +17,7 @@ import ja from "../../../src/renderer/i18n/locales/ja.json";
 import fr from "../../../src/renderer/i18n/locales/fr.json";
 import de from "../../../src/renderer/i18n/locales/de.json";
 import es from "../../../src/renderer/i18n/locales/es.json";
-import type { ScannedSkill, Skill } from "@prompthub/shared/types";
+import type { ScannedSkill, Skill } from "@agentshub/shared/types";
 import { SkillFullDetailPage } from "../../../src/renderer/components/skill/SkillFullDetailPage";
 import { SkillManager } from "../../../src/renderer/components/skill/SkillManager";
 import { SkillPlatformPanel } from "../../../src/renderer/components/skill/SkillPlatformPanel";

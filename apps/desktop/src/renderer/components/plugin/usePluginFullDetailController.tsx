@@ -24,8 +24,8 @@ import type {
   PluginLibraryEntry,
   PluginSourceUpdateCheck,
   PluginTargetCompatibility,
-} from "@prompthub/shared/types/plugin";
-import type { SkillSafetyReport } from "@prompthub/shared/types";
+} from "@agentshub/shared/types/plugin";
+import type { SkillSafetyReport } from "@agentshub/shared/types";
 import { PlatformIcon } from "../ui/PlatformIcon";
 import { useToast } from "../ui/Toast";
 import { UnsavedChangesDialog } from "../ui/UnsavedChangesDialog";

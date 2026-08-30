@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
-import { closeDatabase } from '@prompthub/db';
+import { closeDatabase } from '@agentshub/db';
 
 const ENV_KEYS = [
   'PORT',

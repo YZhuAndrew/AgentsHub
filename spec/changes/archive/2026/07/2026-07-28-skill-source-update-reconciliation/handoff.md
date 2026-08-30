@@ -46,7 +46,7 @@ The design intentionally separates:
 - source identity from display name
 - source origin from project/agent install mode
 - source update from downstream copy redistribution
-- linked local source from PromptHub-managed copy import
+- linked local source from AgentsHub-managed copy import
 
 ## Self-Review Findings
 
@@ -68,7 +68,7 @@ The design no longer includes `source-moved` in `SkillSourceUpdateStatus`. Canon
 
 ### Finding 4: `baseline-missing` UX Is Defined For v1
 
-The user-facing title is “无法确定修改历史 (Unable to reconcile history)”. The dialog explains that PromptHub cannot safely determine whether local files were edited after an older-version upgrade, and offers:
+The user-facing title is “无法确定修改历史 (Unable to reconcile history)”. The dialog explains that AgentsHub cannot safely determine whether local files were edited after an older-version upgrade, and offers:
 
 - “保留本地修改并建立基准” / Keep local changes as new baseline.
 - “重置为来源版本（覆盖本地）” / Reset from remote source.
@@ -80,15 +80,15 @@ The design removes `downstream-stale` from `SkillSourceUpdateStatus`. Downstream
 
 ### Finding 6: Linked Local Source Update Boundary Is v1-Blocking
 
-For linked imports, the external folder is the content source of truth. Updating from a remote source into that external folder is materially different from updating a PromptHub-managed copy.
+For linked imports, the external folder is the content source of truth. Updating from a remote source into that external folder is materially different from updating a AgentsHub-managed copy.
 
-The design now blocks direct remote overwrite for `local-linked` external folders in v1. The UI must direct users to convert to a PromptHub managed copy before updating, or manually pull/update in their external editor or VCS tool.
+The design now blocks direct remote overwrite for `local-linked` external folders in v1. The UI must direct users to convert to a AgentsHub managed copy before updating, or manually pull/update in their external editor or VCS tool.
 
 ### Finding 7: Symlink Handling In Package Fingerprint Is Ambiguous
 
 The design says symlink entries can be represented as `symlink:<relativePath>:<target>` if allowed, otherwise excluded with a safety finding.
 
-Review what PromptHub should do for Skill packages containing symlinks:
+Review what AgentsHub should do for Skill packages containing symlinks:
 
 - include symlink metadata in fingerprint;
 - reject packages with symlinks from remote sources;

@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import type { Database, SkillDB } from '@prompthub/db';
-import type { Skill, SkillFileSnapshot, SkillVersion } from '@prompthub/shared';
+import type { Database, SkillDB } from '@agentshub/db';
+import type { Skill, SkillFileSnapshot, SkillVersion } from '@agentshub/shared';
 import { getSkillsDir } from '../runtime-paths.js';
 
 const SKILL_FILE_NAME = 'SKILL.md';

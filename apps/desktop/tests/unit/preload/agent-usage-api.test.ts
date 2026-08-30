@@ -18,7 +18,7 @@ describe("Agent usage preload API", () => {
   it("forwards only the typed refresh option through the usage channel", async () => {
     const [{ agentApi }, { IPC_CHANNELS }] = await Promise.all([
       import("../../../src/preload/api/agent"),
-      import("@prompthub/shared/constants/ipc-channels"),
+      import("@agentshub/shared/constants/ipc-channels"),
     ]);
 
     await agentApi.getUsage("codex", { forceRefresh: true });

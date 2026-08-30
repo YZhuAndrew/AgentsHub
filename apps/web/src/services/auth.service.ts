@@ -1,7 +1,7 @@
 import { createHash, randomUUID } from 'node:crypto';
 import bcryptjs from 'bcryptjs';
 import { SignJWT, jwtVerify } from 'jose';
-import type { Database } from '@prompthub/db';
+import type { Database } from '@agentshub/db';
 import { getServerDatabase } from '../database.js';
 import { config } from '../config.js';
 import { ErrorCode } from '../utils/response.js';

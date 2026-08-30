@@ -9,7 +9,7 @@ import type {
   AgentProviderModelTestResult,
   AgentProviderRollbackResult,
   AgentProviderVerification,
-} from "@prompthub/shared";
+} from "@agentshub/shared";
 
 export interface AgentProviderAdapter {
   readonly platformId: string;

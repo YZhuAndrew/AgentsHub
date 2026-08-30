@@ -135,7 +135,7 @@ safety-point remediations remain owned by `database-migration-safety`.
   migration, empty cleanup, canonical precedence, Plugin history presence and
   absence, and MCP secret extraction.
 - Canonical MCP, Plugin, and complete storage-shadow verification passed: 3
-  files, 30 tests. `@prompthub/core` TypeScript checking and the Desktop
+  files, 30 tests. `@agentshub/core` TypeScript checking and the Desktop
   production Vite build passed. The build retained only the existing non-blocking
   `fflate` static/dynamic import chunk warning.
 - The compatibility migration orchestration now lives in a small shared module
@@ -191,7 +191,7 @@ safety-point remediations remain owned by `database-migration-safety`.
   The only failures were an MCP legacy-file growth guard and a stale generated
   change index.
 - After extracting migration orchestration and regenerating the index,
-  `pnpm lint:file-size`, `pnpm spec:test`, `@prompthub/core` typecheck, and the
+  `pnpm lint:file-size`, `pnpm spec:test`, `@agentshub/core` typecheck, and the
   30 focused canonical MCP/Plugin/storage-shadow tests passed. Unaffected release
   checks were not repeated.
 
@@ -367,13 +367,13 @@ action was selected in the renderer.
 
 ### Managed Skill symlink migration repair
 
-- Fourteen Codex Skill links were confirmed as PromptHub activation records
+- Fourteen Codex Skill links were confirmed as AgentsHub activation records
   whose stored targets use the removed legacy
   `data/skills/<name--hash>/repo` layout. Every corresponding Skill id has a
   complete current canonical workspace; the content was not deleted, but the
   downstream links were not rebound after migration.
 - Startup now joins the bounded platform activation file to the current Skill
-  id/name inventory, accepts only the exact legacy PromptHub target shape, and
+  id/name inventory, accepts only the exact legacy AgentsHub target shape, and
   atomically renames a same-directory staged link over the superseded link.
   External dangling links, mismatched activation records, unsafe workspaces,
   non-link content, concurrent replacement, malformed or oversized state, and

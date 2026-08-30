@@ -1,13 +1,13 @@
 import { lstat, open, opendir, realpath } from "node:fs/promises";
 import path from "node:path";
 
-import { parseSkillMd } from "@prompthub/core/skills/skill-frontmatter";
+import { parseSkillMd } from "@agentshub/core/skills/skill-frontmatter";
 import type {
   AgentDefinitionEntry,
   AgentDefinitionKind,
   AgentDefinitionListResult,
   AgentDefinitionScope,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 export interface QwenDefinitionLimits {
   maxDepth: number;

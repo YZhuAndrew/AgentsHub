@@ -2,14 +2,14 @@ import path from "path";
 import type { Readable } from "stream";
 
 import { PromptDB, SkillDB } from "../database";
-import type { SkillPlatform } from "@prompthub/shared/constants/platforms";
+import type { SkillPlatform } from "@agentshub/shared/constants/platforms";
 import type {
   Prompt,
   RuleFileDescriptor,
   RuleFileId,
   Skill,
-} from "@prompthub/shared/types";
-import { isRuleFileId } from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
+import { isRuleFileId } from "@agentshub/shared/types";
 import { coreRulesWorkspaceService } from "../rules-workspace-default";
 import {
   CliError,
@@ -46,7 +46,7 @@ export async function skillTableRows(
 }
 
 export function skillVersionTableRows(
-  versions: import("@prompthub/shared/types").SkillVersion[],
+  versions: import("@agentshub/shared/types").SkillVersion[],
 ): Array<Record<string, unknown>> {
   return versions.map((version) => ({
     id: version.id,

@@ -3,7 +3,7 @@
 ## `DES-SQLDR-001`: SQLite Recovery Routing And Validation
 
 - Renderer Data settings classifies dropped files as export archives or
-  potential PromptHub SQLite backups.
+  potential AgentsHub SQLite backups.
 - The preload `getPathForFile` bridge supplies the user-selected local path.
 - Main-process recovery scanning validates SQLite content and returns the
   shared typed `RecoveryCandidate` contract with a structured durable-content

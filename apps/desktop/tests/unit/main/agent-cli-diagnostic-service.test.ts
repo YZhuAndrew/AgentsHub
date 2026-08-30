@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-import type { SkillPlatform } from "@prompthub/shared/constants/platforms";
+import type { SkillPlatform } from "@agentshub/shared/constants/platforms";
 import { diagnoseAgentCli } from "../../../src/main/services/agent-cli-diagnostic-service";
 
 const platform: SkillPlatform = {

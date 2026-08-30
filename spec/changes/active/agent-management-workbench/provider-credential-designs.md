@@ -26,7 +26,7 @@ The forward sequence is:
 If step 2 fails, only secret state is restored because SQLite is unchanged. If
 step 3 fails after SQLite changed, compensation first rewrites the prior
 Profile and mappings using the updated optimistic timestamp. Only after that
-database compensation succeeds may PromptHub clear the replacement reference
+database compensation succeeds may AgentsHub clear the replacement reference
 and restore the prior secret. If database compensation fails, the replacement
 secret is intentionally retained because SQLite still points at it; clearing it
 would convert a recoverable orphaned legacy secret into an unusable active
@@ -37,7 +37,7 @@ operations. Time and memory are `O(m + s)`, where `m` is the bounded mapping
 count and `s` is the bounded secret size; no scan, network request, or
 unbounded retry is added. The approach reuses CC Switch's proven
 write/compensate/verify workflow shape while remaining an independent
-PromptHub implementation with stricter secret separation.
+AgentsHub implementation with stricter secret separation.
 
 ## `DES-AGENT-051`: Public Endpoint Credential Boundary
 
@@ -94,7 +94,7 @@ weaker second sensitive-key list.
 Write validation occurs before the insert or update, so rejection leaves no
 partial row. Read validation makes older or externally modified unsafe rows
 fail closed with `AGENT_PROVIDER_PUBLIC_CONFIG_INVALID`; the stable error never
-contains the rejected value. PromptHub does not silently rewrite those rows or
+contains the rejected value. AgentsHub does not silently rewrite those rows or
 move a discovered value into secure storage without a separately approved,
 backup-backed credential migration.
 

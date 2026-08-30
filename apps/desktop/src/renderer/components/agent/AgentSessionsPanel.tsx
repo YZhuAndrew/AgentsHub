@@ -26,7 +26,7 @@ import type {
   AgentSessionMetadata,
   ManagedAgentSummary,
   SkillProject,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { AgentConversationMarkdown } from "./AgentConversationMarkdown";
 import { AgentConversationActions } from "./AgentConversationActions";
 import { useAgentSessionIndex } from "./use-agent-session-index";

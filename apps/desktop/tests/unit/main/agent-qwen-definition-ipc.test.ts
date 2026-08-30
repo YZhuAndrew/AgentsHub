@@ -38,7 +38,7 @@ async function setup(db = database({})) {
   const [{ registerAgentQwenDefinitionIPC }, { IPC_CHANNELS }] =
     await Promise.all([
       import("../../../src/main/ipc/agent-qwen-definition.ipc"),
-      import("@prompthub/shared/constants/ipc-channels"),
+      import("@agentshub/shared/constants/ipc-channels"),
     ]);
   registerAgentQwenDefinitionIPC(db as never);
   return {

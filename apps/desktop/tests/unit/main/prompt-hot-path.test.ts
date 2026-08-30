@@ -8,7 +8,7 @@ import {
   SCHEMA_INDEXES,
 } from "../../../src/main/database/schema";
 import DatabaseAdapter from "../../../src/main/database/sqlite";
-import { closeDatabase, initDatabase } from "@prompthub/db";
+import { closeDatabase, initDatabase } from "@agentshub/db";
 
 /**
  * Hot-path behavior for the prompts table:

@@ -2,8 +2,8 @@ import type {
   McpMarketSource,
   PluginMarketSource,
   SkillStoreSource,
-} from "@prompthub/shared/types";
-import { parseGitRepo } from "@prompthub/shared/utils/git-repo";
+} from "@agentshub/shared/types";
+import { parseGitRepo } from "@agentshub/shared/utils/git-repo";
 import {
   normalizeGitStoreSourceInput,
   validateStoreSourceInput,

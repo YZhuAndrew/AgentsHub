@@ -9,7 +9,7 @@
 ## Why
 
 The Windows canonical second-launch investigation exposed a broader resource
-lifecycle pattern. PromptHub opens SQLite through `node-sqlite3-wasm`, whose
+lifecycle pattern. AgentsHub opens SQLite through `node-sqlite3-wasm`, whose
 writer lock is an adjacent `<database>.lock` directory. Several task-owned
 temporary database cleanup paths remove SQLite files and common sidecars but do
 not remove that lock directory after a failed close. Separate Agent session

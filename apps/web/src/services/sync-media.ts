@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import type { Prompt } from '@prompthub/shared';
+import type { Prompt } from '@agentshub/shared';
 import { writeFileAtomicSync } from './atomic-file-sync.js';
 import { decodeMediaBase64 } from './media-base64.js';
 import { normalizeMediaFileName } from './media-filename.js';

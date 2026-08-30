@@ -4,7 +4,7 @@
 
 ### `FR-CC-001`: Bounded success output
 
-PromptHub CLI MUST accept `--quiet`, `--summary`, and `--full` as global options. Success output is summarized by default for Skill commands that otherwise include Skill bodies or complete file snapshots; explicit content-reading and export commands retain their payload semantics.
+AgentsHub CLI MUST accept `--quiet`, `--summary`, and `--full` as global options. Success output is summarized by default for Skill commands that otherwise include Skill bodies or complete file snapshots; explicit content-reading and export commands retain their payload semantics.
 
 #### Scenario: Agent imports or snapshots a Skill
 
@@ -21,7 +21,7 @@ PromptHub CLI MUST accept `--quiet`, `--summary`, and `--full` as global options
 
 ### `FR-CC-002`: Intent-oriented Skill command names
 
-PromptHub CLI MUST expose `skill import`, `skill distribute`, and `skill undistribute` as the preferred command names while retaining `install`, `install-md`, and `uninstall-md` as compatible aliases.
+AgentsHub CLI MUST expose `skill import`, `skill distribute`, and `skill undistribute` as the preferred command names while retaining `install`, `install-md`, and `uninstall-md` as compatible aliases.
 
 ## Verification
 

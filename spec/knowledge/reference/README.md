@@ -1,4 +1,4 @@
-# PromptHub Knowledge Reference
+# AgentsHub Knowledge Reference
 
 `spec/knowledge/reference/` 对齐最新 `spec-init` 的 knowledge/reference 边界，用于沉淀 schema、样例、协议、固定参考资料和素材索引。
 
@@ -16,14 +16,14 @@
 
 - `spec/knowledge/reference/codex-extension-surfaces.md`
   - Skill / Plugin / MCP server / App 的概念边界
-  - PromptHub 对插件、子资产和 Agent Assistant 调用的建模规则
+  - AgentsHub 对插件、子资产和 Agent Assistant 调用的建模规则
   - 插件来源、静态扫描和安全基线
 
 ### Plugin Agent 适配矩阵
 
 - `spec/knowledge/reference/plugin-agent-adapter-matrix.md`
   - Native / Adapter / RuntimeOnly / Composite / Pending 分类
-  - 各 Agent 的插件包 marker、安装入口和 PromptHub 需要生成的目标格式
+  - 各 Agent 的插件包 marker、安装入口和 AgentsHub 需要生成的目标格式
   - 首版启用与置灰规则
   - 官方文档和官方仓库证据链接
 

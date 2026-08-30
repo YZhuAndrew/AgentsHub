@@ -1,4 +1,4 @@
-import type { McpTargetPreset } from "@prompthub/core";
+import type { McpTargetPreset } from "@agentshub/core";
 import type {
   McpEnvImportResult,
   McpHealthCheckResult,
@@ -7,7 +7,7 @@ import type {
   McpTargetStatusEntry,
   McpTargetSyncApplyResult,
   McpTargetSyncCheck,
-} from "@prompthub/shared/types/mcp";
+} from "@agentshub/shared/types/mcp";
 import { McpFullDetailPage } from "./McpFullDetailPage";
 import { McpPlatformPanel } from "./McpPlatformPanel";
 import { McpViewTransition } from "./mcp-manager-utils";

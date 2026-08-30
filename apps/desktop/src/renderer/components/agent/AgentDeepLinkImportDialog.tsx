@@ -2,8 +2,8 @@ import { useRef, useState } from "react";
 import { AlertTriangle, Download, KeyRound, ShieldCheck } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
-import { getPlatformById } from "@prompthub/shared/constants/platforms";
-import type { AgentDeepLinkCommand } from "@prompthub/shared/types";
+import { getPlatformById } from "@agentshub/shared/constants/platforms";
+import type { AgentDeepLinkCommand } from "@agentshub/shared/types";
 
 import { useAgentProviderStore } from "../../stores/agent-provider.store";
 import { Modal } from "../ui/Modal";

@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
-import type { RuleVersionSnapshot } from "@prompthub/shared/types";
+import type { RuleVersionSnapshot } from "@agentshub/shared/types";
 import { generateTextDiff } from "../skill/detail-utils";
 import { Button } from "../ui/Button";
 import { Modal } from "../ui/Modal";

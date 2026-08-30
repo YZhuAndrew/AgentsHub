@@ -11,7 +11,7 @@ import { useTranslation } from "react-i18next";
 import type {
   AgentUsageQuota,
   ManagedAgentSummary,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import {
   buildAgentUsagePresentation,
   getAgentUsageVisual,

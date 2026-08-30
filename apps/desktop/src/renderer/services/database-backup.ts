@@ -1,10 +1,10 @@
-import type { PromptVersion, RuleBackupRecord } from "@prompthub/shared/types";
+import type { PromptVersion, RuleBackupRecord } from "@agentshub/shared/types";
 import type {
   Skill,
   SkillFileSnapshot,
   SkillLocalFileEntry,
   SkillVersion,
-} from "@prompthub/shared/types/skill";
+} from "@agentshub/shared/types/skill";
 import {
   getAllFolders,
   getAllPrompts,
@@ -17,8 +17,8 @@ import {
   createEmptySkippedStats,
   hasMeaningfulBackupContent,
   normalizeImportedBackup,
-  parsePromptHubBackupFile,
-  parsePromptHubBackupFileContent,
+  parseAgentsHubBackupFile,
+  parseAgentsHubBackupFileContent,
 } from "./database-backup-format";
 import type {
   DatabaseBackup,
@@ -433,7 +433,7 @@ async function readBackupFileText(file: File): Promise<string> {
   return file.text();
 }
 
-function parsePromptHubFileKind(text: string): ImportPreviewSummary["kind"] {
+function parseAgentsHubFileKind(text: string): ImportPreviewSummary["kind"] {
   const parsed = JSON.parse(text) as unknown;
   if (
     parsed &&
@@ -450,8 +450,8 @@ export async function previewImportFile(
   file: File,
 ): Promise<{ backup: DatabaseBackup; summary: ImportPreviewSummary }> {
   const text = await readBackupFileText(file);
-  const kind = parsePromptHubFileKind(text);
-  const parsed: ParsedBackup = parsePromptHubBackupFile(text);
+  const kind = parseAgentsHubFileKind(text);
+  const parsed: ParsedBackup = parseAgentsHubBackupFile(text);
   const { backup, skipped } = parsed;
 
   const summary: ImportPreviewSummary = {
@@ -763,7 +763,7 @@ export async function importDatabase(backup: DatabaseBackup): Promise<void> {
 
   // Never clear local data unless the imported payload has already passed the
   // same structural validation as file-based imports.
-  parsePromptHubBackupFileContent(
+  parseAgentsHubBackupFileContent(
     JSON.stringify({
       kind: "prompthub-backup",
       exportedAt: normalizedBackup.exportedAt,
@@ -1248,7 +1248,7 @@ export async function restoreFromFile(file: File): Promise<ImportSkippedStats> {
     }
   }
   const text = await readBackupFileText(file);
-  const { backup, skipped } = parsePromptHubBackupFile(text);
+  const { backup, skipped } = parseAgentsHubBackupFile(text);
   const restorePortableLogicalBackup =
     window.electron?.restorePortableLogicalBackup;
   if (restorePortableLogicalBackup) {

@@ -3,7 +3,7 @@ import type {
   CustomAgentConfig,
   Settings,
   SyncProviderKind,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import {
   normalizeBuiltinAgentOverrides,
   normalizeCustomAgentDraft,

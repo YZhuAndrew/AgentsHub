@@ -4,9 +4,9 @@ import { describe, it } from "node:test";
 import {
   AGENT_PROVIDER_PRESETS,
   getAgentProviderPresets,
-} from "@prompthub/shared/constants/provider-presets";
-import { assertAgentProviderPreset } from "@prompthub/shared/utils/provider-preset";
-import type { AgentProviderPreset } from "@prompthub/shared/types/provider-preset";
+} from "@agentshub/shared/constants/provider-presets";
+import { assertAgentProviderPreset } from "@agentshub/shared/utils/provider-preset";
+import type { AgentProviderPreset } from "@agentshub/shared/types/provider-preset";
 
 function validPreset(
   overrides: Partial<AgentProviderPreset> = {},

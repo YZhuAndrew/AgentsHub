@@ -2,7 +2,7 @@ import type {
   UpgradeBackupCreateResult,
   UpgradeBackupEntry,
   UpgradeBackupRestoreResult,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 export async function listUpgradeBackups(): Promise<UpgradeBackupEntry[]> {
   if (!window.api?.upgradeBackup?.list) {

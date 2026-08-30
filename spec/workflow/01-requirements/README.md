@@ -1,28 +1,28 @@
-# PromptHub Workflow Requirements
+# AgentsHub Workflow Requirements
 
-`spec/workflow/01-requirements/README.md` 是 PromptHub 当前项目级 requirements 主入口，对齐锁定的 `spec-init` 基线（`f83def1`）中的 workflow/requirements 边界，回答“PromptHub 要交付什么”。
+`spec/workflow/01-requirements/README.md` 是 AgentsHub 当前项目级 requirements 主入口，对齐锁定的 `spec-init` 基线（`f83def1`）中的 workflow/requirements 边界，回答“AgentsHub 要交付什么”。
 
 ## 项目级需求轮廓
 
 ### FR-001 统一管理 AI 工作流资产
 
-PromptHub 必须让用户在同一工作区中管理 Prompt、Skill、Rules 与项目级 AI 资产，而不是依赖多个工具目录分散维护。
+AgentsHub 必须让用户在同一工作区中管理 Prompt、Skill、Rules 与项目级 AI 资产，而不是依赖多个工具目录分散维护。
 
 ### FR-002 本地优先 + 可恢复
 
-PromptHub 必须默认以本地优先方式保存用户数据，并提供同步、备份、恢复、迁移与版本历史能力。
+AgentsHub 必须默认以本地优先方式保存用户数据，并提供同步、备份、恢复、迁移与版本历史能力。
 
 ### FR-003 支持多平台 Skill 分发
 
-PromptHub 必须支持把同一份 Skill 分发到多个 AI 工具平台，并允许用户控制平台目录、分发模式和项目级目标。
+AgentsHub 必须支持把同一份 Skill 分发到多个 AI 工具平台，并允许用户控制平台目录、分发模式和项目级目标。
 
 ### FR-004 支持桌面端与自部署 Web 协同
 
-PromptHub 必须支持桌面端作为主工作区，同时允许 Web 作为浏览器访问入口和同步目标。
+AgentsHub 必须支持桌面端作为主工作区，同时允许 Web 作为浏览器访问入口和同步目标。
 
 ### FR-005 文档与实现必须可追踪
 
-PromptHub 的非 trivial 变更必须留下可追踪的内部 spec / design / tasks / implementation 记录，而不是只留在聊天记录或代码 diff 中。
+AgentsHub 的非 trivial 变更必须留下可追踪的内部 spec / design / tasks / implementation 记录，而不是只留在聊天记录或代码 diff 中。
 
 ## 非功能需求轮廓
 
@@ -36,7 +36,7 @@ PromptHub 的非 trivial 变更必须留下可追踪的内部 spec / design / ta
 
 ### NFR-003 文档体系可演进
 
-内部 `spec/` 体系必须允许长期演进，并能兼容 `spec-init` 文档边界与现有 PromptHub change workflow。
+内部 `spec/` 体系必须允许长期演进，并能兼容 `spec-init` 文档边界与现有 AgentsHub change workflow。
 
 ## 当前稳定需求真相源
 

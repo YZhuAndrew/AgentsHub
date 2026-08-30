@@ -14,7 +14,7 @@
 - Web Skill 目录命名保持现状 `${slug}__${id}/`，格式 `skill.json + SKILL.md + versions/` 不变。
 - Web 同步用推土机式 `rmSync(promptsDir) + 重写`（无 `.trash/` 保护需要）。
 - 一步到位不分阶段；防数据丢失优先。
-- Web 测试命令：`pnpm --filter @prompthub/web test`。
+- Web 测试命令：`pnpm --filter @agentshub/web test`。
 
 ## 已完成 ✅
 
@@ -38,7 +38,7 @@
     - `apps/web/src/routes/media.test.ts`
 12. ❌ 更新 `README.md`（第 248–265 行）、`apps/web/README.md`（第 195–219 行）、`apps/web/docker-compose*.yml` 卷挂载（`./data:/app/data` → `DATA_ROOT` 新挂载点）
 13. ❌ 在 `spec/architecture/data-layout-v0.5.5-zh.md` 7.1 In Scope 给 Web 打钩
-14. ❌ `pnpm --filter @prompthub/web test` + 根 `pnpm lint`
+14. ❌ `pnpm --filter @agentshub/web test` + 根 `pnpm lint`
 15. ❌ 等用户明确许可后再 commit
 
 ## 关键参考

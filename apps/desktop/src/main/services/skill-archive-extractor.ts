@@ -1,14 +1,14 @@
 import * as fs from "fs/promises";
 import path from "path";
 import { unzipSync, type UnzipFileInfo } from "fflate";
-import { shouldIgnoreSkillDirectoryEntry } from "@prompthub/shared/utils/skill-identity";
+import { shouldIgnoreSkillDirectoryEntry } from "@agentshub/shared/utils/skill-identity";
 import {
   MAX_SKILL_PACKAGE_DEPTH,
   MAX_SKILL_PACKAGE_FILE_BYTES,
   MAX_SKILL_PACKAGE_FILES,
   MAX_SKILL_PACKAGE_PATH_LENGTH,
   MAX_SKILL_PACKAGE_TOTAL_BYTES,
-} from "@prompthub/shared/constants/skill-package";
+} from "@agentshub/shared/constants/skill-package";
 import { isPathWithin } from "./skill-installer-internal";
 
 type ArchiveBudget = { fileCount: number; totalBytes: number };

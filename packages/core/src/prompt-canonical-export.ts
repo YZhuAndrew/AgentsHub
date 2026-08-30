@@ -8,14 +8,14 @@ import {
   PromptRelationDB,
   type Database,
   type PromptDB,
-} from "@prompthub/db";
+} from "@agentshub/db";
 import type {
   Folder,
   OutputFormatItem,
   Prompt,
   PromptRelation,
   PromptVersion,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 import {
   PROMPT_RESOURCE_SCHEMA_VERSION,

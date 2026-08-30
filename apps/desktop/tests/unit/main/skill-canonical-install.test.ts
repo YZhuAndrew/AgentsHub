@@ -45,13 +45,13 @@ vi.mock("../../../src/main/services/skill-installer-utils", async (
   };
 });
 
-import { writeCanonicalStorageAuthority } from "@prompthub/core";
-import { closeDatabase, initDatabase } from "@prompthub/db";
-import { CanonicalSkillDB } from "@prompthub/core";
+import { writeCanonicalStorageAuthority } from "@agentshub/core";
+import { closeDatabase, initDatabase } from "@agentshub/db";
+import { CanonicalSkillDB } from "@agentshub/core";
 import type {
   RegistrySkill,
   SkillPackageOperationRequest,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { configureRuntimePaths, refreshRuntimeStorageContext } from "../../../src/main/runtime-paths";
 import {
   createDesktopSkillPackageLifecycleDependencies,

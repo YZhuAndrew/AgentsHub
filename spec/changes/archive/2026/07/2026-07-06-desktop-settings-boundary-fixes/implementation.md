@@ -12,13 +12,13 @@
 
 ## Verification
 
-- `pnpm --filter @prompthub/desktop lint`
-- `pnpm --filter @prompthub/desktop cli:build`
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/main/github-token-setting.test.ts tests/unit/main/settings-startup.test.ts tests/unit/stores/settings-github-token.test.ts tests/unit/stores/settings-startup.test.ts tests/unit/main/skill-installer.test.ts`
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/stores/settings-github-token.test.ts -t "same-version persisted tokens"` first reproduced the hydration leak, then passed after the merge scrub.
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/stores/settings-github-token.test.ts`
-- `pnpm --filter @prompthub/desktop typecheck`
-- `pnpm --filter @prompthub/desktop lint`
+- `pnpm --filter @agentshub/desktop lint`
+- `pnpm --filter @agentshub/desktop cli:build`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/main/github-token-setting.test.ts tests/unit/main/settings-startup.test.ts tests/unit/stores/settings-github-token.test.ts tests/unit/stores/settings-startup.test.ts tests/unit/main/skill-installer.test.ts`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/stores/settings-github-token.test.ts -t "same-version persisted tokens"` first reproduced the hydration leak, then passed after the merge scrub.
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/stores/settings-github-token.test.ts`
+- `pnpm --filter @agentshub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop lint`
 - `git diff --check -- apps/desktop/src/renderer/stores/settings.store.ts apps/desktop/tests/unit/stores/settings-github-token.test.ts spec/changes/archive/2026/07/2026-07-06-desktop-settings-boundary-fixes spec/issues/active/quality.md`
 
 ## 2026-06-10 same-version shortcut mode hydration
@@ -32,10 +32,10 @@
   - 新增 `normalizeShortcutModes()`，只保留已知 action，非法 mode 回退到该 action 的默认值。
   - `persist.merge` 与 `migrate` 都复用该 normalizer，初始化也复用同一默认常量。
 - 验证：
-  - `pnpm --filter @prompthub/desktop test -- --run tests/unit/stores/settings-shortcuts.test.ts`
-  - `pnpm --filter @prompthub/desktop test -- --run tests/unit/components/shortcuts-settings.test.tsx`
-  - `pnpm --filter @prompthub/desktop typecheck`
-  - `pnpm --filter @prompthub/desktop lint`
+  - `pnpm --filter @agentshub/desktop test -- --run tests/unit/stores/settings-shortcuts.test.ts`
+  - `pnpm --filter @agentshub/desktop test -- --run tests/unit/components/shortcuts-settings.test.tsx`
+  - `pnpm --filter @agentshub/desktop typecheck`
+  - `pnpm --filter @agentshub/desktop lint`
   - `git diff --check -- apps/desktop/src/renderer/stores/settings.store.ts apps/desktop/tests/unit/stores/settings-shortcuts.test.ts apps/desktop/tests/unit/components/shortcuts-settings.test.tsx spec/changes/archive/2026/07/2026-07-06-desktop-settings-boundary-fixes spec/issues/active/quality.md`
 
 ## 2026-06-10 same-version appearance settings hydration
@@ -52,11 +52,11 @@
   - 非法 theme mode 回 `system`，非法 font size 回 `medium`，非法 motion preference
     回 `standard`，非法 language 走既有语言归一化并回 `en`。
 - 验证：
-  - `pnpm --filter @prompthub/desktop test -- --run tests/unit/stores/settings-appearance.test.ts`
-  - `pnpm --filter @prompthub/desktop test -- --run tests/unit/stores/settings-language.test.ts`
-  - `pnpm --filter @prompthub/desktop test -- --run tests/unit/components/appearance-settings.test.tsx`
-  - `pnpm --filter @prompthub/desktop typecheck`
-  - `pnpm --filter @prompthub/desktop lint`
+  - `pnpm --filter @agentshub/desktop test -- --run tests/unit/stores/settings-appearance.test.ts`
+  - `pnpm --filter @agentshub/desktop test -- --run tests/unit/stores/settings-language.test.ts`
+  - `pnpm --filter @agentshub/desktop test -- --run tests/unit/components/appearance-settings.test.tsx`
+  - `pnpm --filter @agentshub/desktop typecheck`
+  - `pnpm --filter @agentshub/desktop lint`
   - `git diff --check -- apps/desktop/src/renderer/stores/settings.store.ts apps/desktop/tests/unit/stores/settings-appearance.test.ts apps/desktop/tests/unit/stores/settings-language.test.ts apps/desktop/tests/unit/components/appearance-settings.test.tsx spec/changes/archive/2026/07/2026-07-06-desktop-settings-boundary-fixes spec/issues/active/quality.md`
 
 ## 2026-06-10 same-version prompt workflow hydration
@@ -73,12 +73,12 @@
     `setCloseAction()` / `addSourceHistory()` 与 `merge` / `migrate` 复用对应规范化逻辑。
   - `sourceHistory` 现在只保留非空字符串，trim、去重，并限制最多 20 条。
 - 验证：
-  - `pnpm --filter @prompthub/desktop test -- --run tests/unit/stores/settings-prompt-workflow.test.ts`
-  - `pnpm --filter @prompthub/desktop test -- --run tests/unit/components/prompt-modal-structure.test.tsx -t "source suggestion"`
-  - `pnpm --filter @prompthub/desktop test -- --run tests/unit/components/top-bar.test.tsx`
-  - `pnpm --filter @prompthub/desktop test -- --run tests/unit/components/ai-settings-legacy.test.tsx -t "translation"`
-  - `pnpm --filter @prompthub/desktop typecheck`
-  - `pnpm --filter @prompthub/desktop lint`
+  - `pnpm --filter @agentshub/desktop test -- --run tests/unit/stores/settings-prompt-workflow.test.ts`
+  - `pnpm --filter @agentshub/desktop test -- --run tests/unit/components/prompt-modal-structure.test.tsx -t "source suggestion"`
+  - `pnpm --filter @agentshub/desktop test -- --run tests/unit/components/top-bar.test.tsx`
+  - `pnpm --filter @agentshub/desktop test -- --run tests/unit/components/ai-settings-legacy.test.tsx -t "translation"`
+  - `pnpm --filter @agentshub/desktop typecheck`
+  - `pnpm --filter @agentshub/desktop lint`
   - `git diff --check -- apps/desktop/src/renderer/stores/settings.store.ts apps/desktop/tests/unit/stores/settings-prompt-workflow.test.ts apps/desktop/tests/unit/components/prompt-modal-structure.test.tsx apps/desktop/tests/unit/components/top-bar.test.tsx apps/desktop/tests/unit/components/ai-settings-legacy.test.tsx spec/changes/archive/2026/07/2026-07-06-desktop-settings-boundary-fixes spec/issues/active/quality.md`
 
 ## 2026-06-10 main-process shortcut mode normalization
@@ -93,9 +93,9 @@
     action，非法 mode 回退到默认值。
   - IPC 保存前也写入规范化后的 modes，避免坏配置继续留在主进程配置文件中。
 - 验证：
-  - `pnpm --filter @prompthub/desktop test -- --run tests/unit/main/shortcuts.test.ts`
-  - `pnpm --filter @prompthub/desktop typecheck`
-  - `pnpm --filter @prompthub/desktop lint`
+  - `pnpm --filter @agentshub/desktop test -- --run tests/unit/main/shortcuts.test.ts`
+  - `pnpm --filter @agentshub/desktop typecheck`
+  - `pnpm --filter @agentshub/desktop lint`
   - `git diff --check -- apps/desktop/src/main/shortcuts.ts apps/desktop/tests/unit/main/shortcuts.test.ts spec/changes/archive/2026/07/2026-07-06-desktop-settings-boundary-fixes spec/issues/active/quality.md`
 
 ## Follow-up

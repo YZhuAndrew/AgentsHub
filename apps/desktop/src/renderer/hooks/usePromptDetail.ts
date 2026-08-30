@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { Prompt } from "@prompthub/shared/types";
+import type { Prompt } from "@agentshub/shared/types";
 import { usePromptStore } from "../stores/prompt.store";
 
 interface UsePromptDetailResult {

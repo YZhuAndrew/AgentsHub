@@ -1,5 +1,5 @@
-import type { RegistrySkill, UpdateSkillParams } from "@prompthub/shared/types";
-import { SKILL_PACKAGE_FINGERPRINT_ALGORITHM } from "@prompthub/shared/utils/skill-source-update";
+import type { RegistrySkill, UpdateSkillParams } from "@agentshub/shared/types";
+import { SKILL_PACKAGE_FINGERPRINT_ALGORITHM } from "@agentshub/shared/utils/skill-source-update";
 import { getRegistrySkillSourceResolverKind } from "../../services/skill-source-resolver";
 
 export function buildSourceBaselineFields(options: {

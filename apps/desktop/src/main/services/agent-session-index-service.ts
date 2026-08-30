@@ -1,6 +1,6 @@
 import path from "node:path";
 
-import { AgentSessionIndexDB } from "@prompthub/db";
+import { AgentSessionIndexDB } from "@agentshub/db";
 import type {
   AgentSessionDetail,
   AgentSessionDetailPageInput,
@@ -9,7 +9,7 @@ import type {
   AgentSessionMetadata,
   AgentSessionScanCommitResult,
   AgentSessionSource,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import type {
   AgentSessionIndexScanOptions,
   AgentSessionIndexScanProgress,

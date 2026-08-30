@@ -2,7 +2,7 @@ import { fireEvent, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { FormEvent } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import type { Skill } from "@prompthub/shared/types";
+import type { Skill } from "@agentshub/shared/types";
 
 import { EditSkillModal } from "../../../src/renderer/components/skill/EditSkillModal";
 import { useSettingsStore } from "../../../src/renderer/stores/settings.store";

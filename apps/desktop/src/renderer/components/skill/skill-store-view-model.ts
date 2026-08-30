@@ -1,6 +1,6 @@
 import type { TFunction } from "i18next";
-import { SKILL_CATEGORIES } from "@prompthub/shared/constants/skill-categories";
-import type { SkillCategory, SkillStoreSource } from "@prompthub/shared/types";
+import { SKILL_CATEGORIES } from "@agentshub/shared/constants/skill-categories";
+import type { SkillCategory, SkillStoreSource } from "@agentshub/shared/types";
 
 import { formatStoreSourceHint } from "./skill-store-presentation";
 

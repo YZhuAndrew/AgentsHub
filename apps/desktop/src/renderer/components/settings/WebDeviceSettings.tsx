@@ -11,7 +11,7 @@ import { useTranslation } from "react-i18next";
 import type {
   DeviceManagementSettings,
   Settings,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { getWebContext, logoutWebSession } from "../../runtime";
 import { Select } from "../ui/Select";
 import { SettingItem, SettingSection, ToggleSwitch } from "./shared";

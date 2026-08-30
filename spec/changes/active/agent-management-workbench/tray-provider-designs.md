@@ -97,5 +97,5 @@ main-process-owned and bounded.
   redundant switch action.
 - Not reused: source code, Tauri commands, SQLite schema, credential storage,
   proxy/failover state and branded assets.
-- PromptHub ownership: shared contracts, Electron IPC, verified native
+- AgentsHub ownership: shared contracts, Electron IPC, verified native
   projection, renderer store and Provider workspace.

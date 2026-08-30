@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { ScannedSkill, Skill } from "@prompthub/shared/types";
+import type { ScannedSkill, Skill } from "@agentshub/shared/types";
 import { getProjectTargetDirsRequiringDeployment } from "../../../src/renderer/services/project-skill-targets";
 
 function librarySkill(overrides: Partial<Skill> = {}): Skill {

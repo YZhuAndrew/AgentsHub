@@ -20,8 +20,8 @@
 
 ## Verification
 
-- `pnpm --filter @prompthub/web typecheck`
-- `pnpm --filter @prompthub/web test -- --run src/routes/auth.test.ts src/routes/ai.test.ts src/routes/media.test.ts src/routes/sync.test.ts src/routes/import-export.test.ts`
-- `pnpm --filter @prompthub/web test -- --run src/routes/import-export.test.ts -t "streamed multipart imports"`
-- `pnpm --filter @prompthub/web lint`
+- `pnpm --filter @agentshub/web typecheck`
+- `pnpm --filter @agentshub/web test -- --run src/routes/auth.test.ts src/routes/ai.test.ts src/routes/media.test.ts src/routes/sync.test.ts src/routes/import-export.test.ts`
+- `pnpm --filter @agentshub/web test -- --run src/routes/import-export.test.ts -t "streamed multipart imports"`
+- `pnpm --filter @agentshub/web lint`
 - `git diff --check`

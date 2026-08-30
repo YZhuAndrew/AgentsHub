@@ -48,10 +48,10 @@
 
 ## Verification
 
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/services/ai.test.ts tests/unit/components/prompt-modal-structure.test.tsx`
-- `pnpm --filter @prompthub/desktop exec eslint src/renderer/components/prompt/EditPromptModal.tsx src/renderer/services/ai.ts tests/unit/services/ai.test.ts tests/unit/components/prompt-modal-structure.test.tsx`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/services/ai.test.ts tests/unit/components/prompt-quick-rewrite-dialog.test.tsx tests/unit/components/prompt-detail-modal.test.tsx tests/unit/components/prompt-modal-structure.test.tsx`
-- `pnpm --filter @prompthub/desktop exec eslint src/renderer/components/prompt/PromptQuickRewriteDialog.tsx src/renderer/components/prompt/PromptDetailModal.tsx src/renderer/components/layout/MainContent.tsx src/renderer/services/ai.ts tests/unit/components/prompt-quick-rewrite-dialog.test.tsx tests/unit/components/prompt-detail-modal.test.tsx tests/unit/components/prompt-modal-structure.test.tsx tests/unit/services/ai.test.ts`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/services/ai.test.ts tests/unit/components/prompt-modal-structure.test.tsx`
+- `pnpm --filter @agentshub/desktop exec eslint src/renderer/components/prompt/EditPromptModal.tsx src/renderer/services/ai.ts tests/unit/services/ai.test.ts tests/unit/components/prompt-modal-structure.test.tsx`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/services/ai.test.ts tests/unit/components/prompt-quick-rewrite-dialog.test.tsx tests/unit/components/prompt-detail-modal.test.tsx tests/unit/components/prompt-modal-structure.test.tsx`
+- `pnpm --filter @agentshub/desktop exec eslint src/renderer/components/prompt/PromptQuickRewriteDialog.tsx src/renderer/components/prompt/PromptDetailModal.tsx src/renderer/components/layout/MainContent.tsx src/renderer/services/ai.ts tests/unit/components/prompt-quick-rewrite-dialog.test.tsx tests/unit/components/prompt-detail-modal.test.tsx tests/unit/components/prompt-modal-structure.test.tsx tests/unit/services/ai.test.ts`
 
 ## Test Coverage Added
 
@@ -80,10 +80,10 @@
 
 ## Verification (Latest)
 
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/prompt-quick-rewrite-trigger.test.tsx tests/integration/components/main-content-context-move.integration.test.tsx`
-- `pnpm --filter @prompthub/desktop exec eslint tests/unit/components/prompt-quick-rewrite-trigger.test.tsx tests/integration/components/main-content-context-move.integration.test.tsx`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/services/ai.test.ts tests/unit/components/prompt-quick-rewrite-dialog.test.tsx tests/unit/components/prompt-quick-rewrite-trigger.test.tsx tests/unit/components/prompt-detail-modal.test.tsx tests/unit/components/prompt-modal-structure.test.tsx tests/integration/components/main-content-context-move.integration.test.tsx`
-- `pnpm --filter @prompthub/desktop exec eslint src/renderer/components/prompt/PromptQuickRewriteDialog.tsx src/renderer/components/prompt/PromptQuickRewriteTrigger.tsx src/renderer/components/prompt/PromptDetailModal.tsx src/renderer/components/layout/MainContent.tsx src/renderer/services/ai.ts tests/unit/services/ai.test.ts tests/unit/components/prompt-quick-rewrite-dialog.test.tsx tests/unit/components/prompt-quick-rewrite-trigger.test.tsx tests/unit/components/prompt-detail-modal.test.tsx tests/unit/components/prompt-modal-structure.test.tsx tests/integration/components/main-content-context-move.integration.test.tsx`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/prompt-quick-rewrite-trigger.test.tsx tests/integration/components/main-content-context-move.integration.test.tsx`
+- `pnpm --filter @agentshub/desktop exec eslint tests/unit/components/prompt-quick-rewrite-trigger.test.tsx tests/integration/components/main-content-context-move.integration.test.tsx`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/services/ai.test.ts tests/unit/components/prompt-quick-rewrite-dialog.test.tsx tests/unit/components/prompt-quick-rewrite-trigger.test.tsx tests/unit/components/prompt-detail-modal.test.tsx tests/unit/components/prompt-modal-structure.test.tsx tests/integration/components/main-content-context-move.integration.test.tsx`
+- `pnpm --filter @agentshub/desktop exec eslint src/renderer/components/prompt/PromptQuickRewriteDialog.tsx src/renderer/components/prompt/PromptQuickRewriteTrigger.tsx src/renderer/components/prompt/PromptDetailModal.tsx src/renderer/components/layout/MainContent.tsx src/renderer/services/ai.ts tests/unit/services/ai.test.ts tests/unit/components/prompt-quick-rewrite-dialog.test.tsx tests/unit/components/prompt-quick-rewrite-trigger.test.tsx tests/unit/components/prompt-detail-modal.test.tsx tests/unit/components/prompt-modal-structure.test.tsx tests/integration/components/main-content-context-move.integration.test.tsx`
 
 ## Follow-up
 

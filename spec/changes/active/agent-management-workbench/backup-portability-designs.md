@@ -103,7 +103,7 @@ not close `T-AGENT-023` or the broader `TEST-AGENT-014` compatibility gate.
 ## `DES-AGENT-055`: Agent-Aware Selective And Full ZIP Export
 
 The existing selective export contract gains one optional `agents` scope bit.
-When enabled, the embedded PromptHub export payload includes the validated
+When enabled, the embedded AgentsHub export payload includes the validated
 `agentManagement` section from `DES-AGENT-054`; when disabled, the export
 MUST neither query the Agent main-process backup service nor include the
 section.
@@ -152,7 +152,7 @@ restoring a stale path.
 
 An unknown or currently unsupported platform is returned as one bounded
 unresolved preference key. Restore does not create a placeholder path or
-adapter. Current PromptHub exports only preferences whose platform is
+adapter. Current AgentsHub exports only preferences whose platform is
 resolvable, so this branch exists for forward compatibility and explicit
 repair reporting rather than as a second persistent source.
 

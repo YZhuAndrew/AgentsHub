@@ -5,7 +5,7 @@ import { isDeepStrictEqual } from "node:util";
 import {
   AgentProviderProfileDB as BaseAgentProviderProfileDB,
   type DatabaseAdapter,
-} from "@prompthub/db";
+} from "@agentshub/db";
 import type {
   AgentManagementBackup,
   AgentProviderModelMapping,
@@ -14,7 +14,7 @@ import type {
   CreateAgentProviderProfileInput,
   UpdateAgentProviderProfileInput,
   UpsertAgentProviderModelMappingInput,
-} from "@prompthub/shared";
+} from "@agentshub/shared";
 
 import {
   publishCanonicalEntries,

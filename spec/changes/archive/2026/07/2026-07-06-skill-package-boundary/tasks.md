@@ -14,7 +14,7 @@
 - [x] Implement package-level install/sync path for custom Git/Gitea sources.
 - [x] Upgrade manual Skill creation so blank instructions produce a package-aware starter `SKILL.md`.
 - [x] Add built-in Skill guidance for authoring good package-style Skills.
-- [x] Add built-in PromptHub CLI operator Skill.
+- [x] Add built-in AgentsHub CLI operator Skill.
 - [x] Verify safety scan and file browser consume managed package directories after install.
 - [x] Fix installed custom Gitea safety scans so internal source provenance does not block managed local package scanning.
 - [x] Add safety scan regression tests for installed managed packages with internal Gitea source URLs and pre-install blocked source behavior.

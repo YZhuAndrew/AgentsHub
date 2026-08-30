@@ -1,14 +1,14 @@
 import { describe, expect, it } from "vitest";
 
-import { getAgentPlatformCapabilityInventory } from "@prompthub/shared/constants/agent-platform-capabilities";
+import { getAgentPlatformCapabilityInventory } from "@agentshub/shared/constants/agent-platform-capabilities";
 import {
   getPlatformById,
   getPlatformGlobalRuleTemplate,
-} from "@prompthub/shared/constants/platforms";
+} from "@agentshub/shared/constants/platforms";
 import {
   KNOWN_RULE_FILE_TEMPLATES,
   RULE_PLATFORM_ORDER,
-} from "@prompthub/shared/constants/rules";
+} from "@agentshub/shared/constants/rules";
 
 const expectedEntries = [
   {

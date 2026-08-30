@@ -10,11 +10,11 @@ import {
   SquareIcon,
   XIcon,
 } from "lucide-react";
-import type { McpTargetPreset } from "@prompthub/core";
+import type { McpTargetPreset } from "@agentshub/core";
 import type {
   McpServerConfig,
   McpTargetStatusEntry,
-} from "@prompthub/shared/types/mcp";
+} from "@agentshub/shared/types/mcp";
 import { isServerOnPreset } from "./mcp-form-utils";
 import { useToast } from "../ui/Toast";
 

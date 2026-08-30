@@ -1,7 +1,7 @@
 import { fireEvent, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { ManagedAgentSummary } from "@prompthub/shared/types";
+import type { ManagedAgentSummary } from "@agentshub/shared/types";
 import { AgentMcpAssetPanel } from "../../../src/renderer/components/agent/AgentMcpAssetPanel";
 import { AgentPluginAssetPanel } from "../../../src/renderer/components/agent/AgentPluginAssetPanel";
 import { useMcpStore } from "../../../src/renderer/stores/mcp.store";

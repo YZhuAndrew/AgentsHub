@@ -17,13 +17,13 @@
 ## Verification
 
 - `TEST-UPLOCK-001` stale registered owner and real SQLite image:
-  - Command: `pnpm --filter @prompthub/desktop exec vitest run tests/unit/main/upgrade-backup-startup.test.ts tests/unit/main/upgrade-backup.test.ts`
+  - Command: `pnpm --filter @agentshub/desktop exec vitest run tests/unit/main/upgrade-backup-startup.test.ts tests/unit/main/upgrade-backup.test.ts`
   - Result: 36 tests passed.
 - `TEST-UPLOCK-002` live owner preservation:
   - Command: same focused Vitest invocation.
   - Result: passed; lock remained and marker did not advance.
 - Desktop typecheck:
-  - Command: `pnpm --filter @prompthub/desktop typecheck`
+  - Command: `pnpm --filter @agentshub/desktop typecheck`
   - Result: passed.
 - Real user-data development cold start:
   - Command: `pnpm electron:dev`

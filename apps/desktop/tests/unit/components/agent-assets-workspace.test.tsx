@@ -7,7 +7,7 @@ import type {
   PluginLibraryEntry,
   ScannedSkill,
   Skill,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { AgentAssetsWorkspace } from "../../../src/renderer/components/agent/AgentAssetsWorkspace";
 import { useMcpStore } from "../../../src/renderer/stores/mcp.store";
 import { usePluginStore } from "../../../src/renderer/stores/plugin.store";
@@ -1064,7 +1064,7 @@ describe("AgentAssetsWorkspace", () => {
             name: `skill-${suffix}`,
             localPath: `~/.claude/skills/skill-${suffix}`,
             installMode: index === 999 ? "symlink" : "copy",
-            isPromptHubManagedLink: index === 999,
+            isAgentsHubManagedLink: index === 999,
           });
         }),
         [],
@@ -1113,7 +1113,7 @@ describe("AgentAssetsWorkspace", () => {
           name: "link-one",
           localPath: "~/.claude/skills/link-one",
           installMode: "symlink",
-          isPromptHubManagedLink: true,
+          isAgentsHubManagedLink: true,
           symlinkTargetPath: "/managed/storage/link-one",
         }),
         createAgentSkill({
@@ -1205,7 +1205,7 @@ describe("AgentAssetsWorkspace", () => {
           name: "link-one",
           localPath: "~/.claude/skills/link-one",
           installMode: "symlink",
-          isPromptHubManagedLink: true,
+          isAgentsHubManagedLink: true,
           symlinkTargetPath: "/managed/storage/link-one",
         }),
       ]);

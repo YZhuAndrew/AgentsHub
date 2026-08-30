@@ -30,30 +30,30 @@
 
 ## Verification
 
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/main/skill-installer-utils.test.ts tests/unit/components/use-skill-platform.test.ts`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/main/skill-installer-utils.test.ts tests/unit/components/use-skill-platform.test.ts`
   - Passed: 62 tests.
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/main/skill-installer-platform.test.ts tests/unit/main/skill-installer.test.ts tests/unit/components/skill-settings.test.tsx`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/main/skill-installer-platform.test.ts tests/unit/main/skill-installer.test.ts tests/unit/components/skill-settings.test.tsx`
   - Passed: 175 tests.
-- `pnpm --filter @prompthub/desktop lint`
+- `pnpm --filter @agentshub/desktop lint`
   - Passed.
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop typecheck`
   - Passed after fixing the existing AI Workbench capability helper type mismatch.
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/services/ai-defaults.test.ts tests/unit/main/skill-installer-utils.test.ts tests/unit/components/use-skill-platform.test.ts tests/unit/main/skill-installer-platform.test.ts tests/unit/main/skill-installer.test.ts tests/unit/components/skill-settings.test.tsx`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/services/ai-defaults.test.ts tests/unit/main/skill-installer-utils.test.ts tests/unit/components/use-skill-platform.test.ts tests/unit/main/skill-installer-platform.test.ts tests/unit/main/skill-installer.test.ts tests/unit/components/skill-settings.test.tsx`
   - Passed: 244 tests.
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/main/cherry-studio-skill-platform.test.ts tests/unit/main/skill-installer-platform.test.ts`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/main/cherry-studio-skill-platform.test.ts tests/unit/main/skill-installer-platform.test.ts`
   - Passed: 19 tests.
   - Uses real temp SQLite and real filesystem fixtures for Cherry Studio registry behavior.
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/ai-workbench-base-fields.test.tsx`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/ai-workbench-base-fields.test.tsx`
   - Passed: 6 tests after fixing the capability checkbox handler.
-- `pnpm --filter @prompthub/desktop test -- --run`
+- `pnpm --filter @agentshub/desktop test -- --run`
   - First rerun failed on `tests/unit/components/ai-workbench-base-fields.test.tsx`, exposing the stale checkbox-handler issue above.
   - Final rerun passed: 187 files, 1604 tests.
-- `pnpm --filter @prompthub/desktop lint`
+- `pnpm --filter @agentshub/desktop lint`
   - Passed after final changes.
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop typecheck`
   - Passed after final changes.
 
 ## Follow-Ups
 
 - Replace the Lucide fallback with a dedicated Cherry Studio icon asset if the project later adds one.
-- If PromptHub later needs per-agent Cherry Studio enable / disable management, it should write `agent_skill` and create / remove the per-workspace symlink using the same rules as Cherry Studio's `SkillService.toggle()`.
+- If AgentsHub later needs per-agent Cherry Studio enable / disable management, it should write `agent_skill` and create / remove the per-workspace symlink using the same rules as Cherry Studio's `SkillService.toggle()`.

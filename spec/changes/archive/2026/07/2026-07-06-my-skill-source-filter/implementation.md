@@ -13,9 +13,9 @@
 ## Verification
 
 - Passed:
-  `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-i18n-smoke.test.tsx`
+  `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-i18n-smoke.test.tsx`
   - 1 file passed
   - 22 tests passed
-- Passed: `pnpm --filter @prompthub/desktop typecheck`
+- Passed: `pnpm --filter @agentshub/desktop typecheck`
 - Passed:
-  `pnpm --filter @prompthub/desktop exec eslint src/renderer/components/skill/SkillManager.tsx tests/unit/components/skill-i18n-smoke.test.tsx`
+  `pnpm --filter @agentshub/desktop exec eslint src/renderer/components/skill/SkillManager.tsx tests/unit/components/skill-i18n-smoke.test.tsx`

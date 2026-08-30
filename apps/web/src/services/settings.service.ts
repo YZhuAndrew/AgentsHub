@@ -1,6 +1,6 @@
 import fs from 'node:fs';
-import type { Settings } from '@prompthub/shared';
-import { DEFAULT_SETTINGS } from '@prompthub/shared';
+import type { Settings } from '@agentshub/shared';
+import { DEFAULT_SETTINGS } from '@agentshub/shared';
 import { getServerDatabase } from '../database.js';
 import { getSettingsDir, getUserSettingsPath } from '../runtime-paths.js';
 import { writeJsonFileAtomic } from './atomic-json-file.js';

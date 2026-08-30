@@ -4,7 +4,7 @@
 
 ## Added
 
-- 桌面端构建产物应有 bundle 可视化报告：执行 `pnpm --filter @prompthub/desktop build:analyze`（新增脚本）后会在 `apps/desktop/dist-stats/` 下生成 treemap 报告。
+- 桌面端构建产物应有 bundle 可视化报告：执行 `pnpm --filter @agentshub/desktop build:analyze`（新增脚本）后会在 `apps/desktop/dist-stats/` 下生成 treemap 报告。
 - 桌面端构建应有体积预算脚本（`apps/desktop/scripts/check-bundle-budget.mts`）；脚本读取 vite 构建产物的体积，与 `bundle-budget.json` 中的阈值比较，超过阈值时以非 0 退出。
 - 桌面端 4 个长列表渲染路径应使用虚拟化（基于 `@tanstack/react-virtual`）：
   - 技能列表视图（`SkillListView`）。
@@ -43,4 +43,4 @@
 - 用户上次停留在 My Skills 或从 Prompt 切换到 Skills 时，即使自动同步已开启且远程源不可达，也不得产生 `skill:fetchRemoteContent` 请求风暴；已有远程缓存仍可用于显示更新提示。
 - 用户切换到 Skills、Agents 或其他会读取平台路径的模块时，主进程不得重复删除、复制和校验全部 canonical Skill 工作区。
 - 用户进入"设置 → 数据与同步"，再进入子面板（例如 WebDAV）时，对应代码应通过二级 chunk 异步加载，而不是设置页首次打开时一次性载入全部子面板。
-- 开发者执行 `pnpm --filter @prompthub/desktop build`，并执行 bundle 预算脚本时，应得到明确通过 / 失败信号；预算变更必须随对应 PR 一并提交。
+- 开发者执行 `pnpm --filter @agentshub/desktop build`，并执行 bundle 预算脚本时，应得到明确通过 / 失败信号；预算变更必须随对应 PR 一并提交。

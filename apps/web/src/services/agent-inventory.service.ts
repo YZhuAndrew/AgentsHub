@@ -3,8 +3,8 @@ import {
   buildCliManagedAgentInventory,
   normalizeAgentIdentityPreferences,
   type AgentManagementSettings,
-} from "@prompthub/core";
-import { SKILL_PLATFORMS } from "@prompthub/shared/constants/platforms";
+} from "@agentshub/core";
+import { SKILL_PLATFORMS } from "@agentshub/shared/constants/platforms";
 import type {
   AgentCapabilityKey,
   AgentInventoryCapabilities,
@@ -12,7 +12,7 @@ import type {
   AgentInventoryResponse,
   ManagedAgentCapability,
   Settings,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 const PATH_CACHE_TTL_MS = 5_000;
 const PATH_CACHE_MAX_ENTRIES = 256;

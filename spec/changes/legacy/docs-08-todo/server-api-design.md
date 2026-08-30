@@ -1,4 +1,4 @@
-# PromptHub Web — REST API Design
+# AgentsHub Web — REST API Design
 
 > **Status**: Draft v1
 > **Target**: `apps/web` (Hono + SQLite)
@@ -491,10 +491,10 @@ apps/web/
 |---------|---------|
 | `hono` | HTTP framework |
 | `@hono/node-server` | Node.js adapter for Hono |
-| `@prompthub/db` | Database layer (shared with desktop) |
-| `@prompthub/shared` | Types and constants |
+| `@agentshub/db` | Database layer (shared with desktop) |
+| `@agentshub/shared` | Types and constants |
 | `jose` | JWT generation/verification (no native deps) |
 | `bcryptjs` | Password hashing (pure JS, no native deps) |
 | `zod` | Request body validation |
 | `dotenv` | Environment variable loading |
-| `uuid` | ID generation (already in @prompthub/db) |
+| `uuid` | ID generation (already in @agentshub/db) |

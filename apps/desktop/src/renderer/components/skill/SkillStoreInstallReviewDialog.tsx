@@ -15,7 +15,7 @@ import type {
   CloudStoreDiff,
   RegistrySkill,
   SkillSafetyReport,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { generateTextDiff } from "./detail-utils";
 
 interface SkillStoreInstallReviewDialogProps {

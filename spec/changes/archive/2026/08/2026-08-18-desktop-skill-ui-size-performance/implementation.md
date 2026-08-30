@@ -21,9 +21,9 @@
 - `TEST-DSUP-002`, `TEST-DSUP-003`, `TEST-DSUP-004`:
   - Command: focused Vitest run covering 9 files / 69 tests across file editor, store source/catalog, detail Markdown/timers/install state, and Skill UI integration.
   - Result: 9 files / 69 tests passed.
-  - Command: `pnpm --filter @prompthub/desktop typecheck`
+  - Command: `pnpm --filter @agentshub/desktop typecheck`
   - Result: passed.
-  - Command: `pnpm --filter @prompthub/desktop lint`
+  - Command: `pnpm --filter @agentshub/desktop lint`
   - Result: passed with zero warnings.
   - Command: targeted `git diff --check`.
   - Result: passed.

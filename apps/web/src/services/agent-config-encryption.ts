@@ -1,6 +1,6 @@
 import { createCipheriv, createDecipheriv, randomBytes } from "node:crypto";
 
-import type { AgentConfigEncryption } from "@prompthub/core";
+import type { AgentConfigEncryption } from "@agentshub/core";
 
 const KEY_BYTES = 32;
 const NONCE_BYTES = 12;

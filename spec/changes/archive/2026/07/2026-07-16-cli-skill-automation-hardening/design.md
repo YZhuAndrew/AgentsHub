@@ -2,7 +2,7 @@
 
 ## `DES-CR-001`: Legacy command classification
 
-`apps/desktop/src/main/services/cli-installer.ts` resolves command paths separately from version execution. A small classifier reads only bounded regular files and recognizes the retired `PromptHub.app ... --cli` wrapper. Recognized wrappers are never executed. A successful npm/pnpm install removes the exact recognized file afterward; failure leaves it untouched. Direct `--cli` invocation is intercepted at the first `app.whenReady()` branch and exits before updater registration, database initialization, migrations, or window creation.
+`apps/desktop/src/main/services/cli-installer.ts` resolves command paths separately from version execution. A small classifier reads only bounded regular files and recognizes the retired `AgentsHub.app ... --cli` wrapper. Recognized wrappers are never executed. A successful npm/pnpm install removes the exact recognized file afterward; failure leaves it untouched. Direct `--cli` invocation is intercepted at the first `app.whenReady()` branch and exits before updater registration, database initialization, migrations, or window creation.
 
 ## `DES-CR-002`: Explicit database doctor
 

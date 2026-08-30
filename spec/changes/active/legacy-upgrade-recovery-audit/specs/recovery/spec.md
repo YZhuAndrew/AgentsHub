@@ -12,16 +12,16 @@ ordered Prompt-version chain.
 
 ### `FR-LEGACYREC-002`: Windows legacy-path discovery for #89
 
-When current data resolves to the roaming PromptHub directory and valid legacy
-data remains under an allowlisted Windows install `data` directory, PromptHub
+When current data resolves to the roaming AgentsHub directory and valid legacy
+data remains under an allowlisted Windows install `data` directory, AgentsHub
 MUST expose the legacy location as a recovery candidate. Discovery, preview,
 cancellation, and a failed validation MUST NOT create, move, replace, or delete
-files in either location. PromptHub MUST NOT select a source only because it is
+files in either location. AgentsHub MUST NOT select a source only because it is
 newer by filesystem modification time.
 
 ### `FR-LEGACYREC-003`: Backup and rollback compatibility for #97
 
-PromptHub MUST distinguish a v0.5.1 portable JSON backup from a v0.5.2 automatic
+AgentsHub MUST distinguish a v0.5.1 portable JSON backup from a v0.5.2 automatic
 upgrade snapshot and route each through its supported importer or restore
 boundary. A valid artifact MUST preserve all supported records after restart.
 An unknown, corrupt, partial, oversized, linked, or incompatible artifact MUST
@@ -171,9 +171,9 @@ candidate MUST remain unchanged rather than selecting an approximate backup.
 
 ### `FR-LEGACYREC-011`: Preserve managed Skill symlink distributions
 
-When canonical Skill migration replaces a legacy PromptHub-managed repository
+When canonical Skill migration replaces a legacy AgentsHub-managed repository
 path with an id-based materialized workspace, existing Agent Skill symlinks
-created by PromptHub MUST remain usable. After canonical workspaces are
+created by AgentsHub MUST remain usable. After canonical workspaces are
 materialized and before Agent Skill discovery, startup MUST reconcile a
 symlink only when the platform activation record identifies the same current
 Skill id and name and the link's stored target has the exact legacy
@@ -199,7 +199,7 @@ directory or load a complete database or media archive into memory.
 ## Acceptance And Verification
 
 - `TEST-LEGACYREC-089`: reproduce the v0.4.7/v0.4.8 Windows path transition
-  with legacy data under `LocalAppData\\Programs\\PromptHub\\data`, a separate
+  with legacy data under `LocalAppData\\Programs\\AgentsHub\\data`, a separate
   current roaming path, cancellation, explicit selection, restart, and failure
   rollback.
 - `TEST-LEGACYREC-097`: import a v0.5.1 portable backup and restore a v0.5.2

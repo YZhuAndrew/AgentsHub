@@ -1,9 +1,9 @@
-import { classifyGenerationError } from "@prompthub/core/image-generation-workbench";
+import { classifyGenerationError } from "@agentshub/core/image-generation-workbench";
 import type {
   CreateGenerationBatchInput,
   GenerationBatchManifest,
   GenerationReferenceImage,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import type { AIModelConfig } from "../stores/settings/settings-types";
 import { generateImage, type ImageReferenceAttachment } from "./ai";
 

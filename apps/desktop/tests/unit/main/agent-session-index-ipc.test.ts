@@ -25,7 +25,7 @@ async function setup(overrides: Record<string, ReturnType<typeof vi.fn>> = {}) {
   const [{ registerAgentSessionIndexIPC }, { IPC_CHANNELS }] =
     await Promise.all([
       import("../../../src/main/ipc/agent-session-index.ipc"),
-      import("@prompthub/shared/constants/ipc-channels"),
+      import("@agentshub/shared/constants/ipc-channels"),
     ]);
   const service = {
     getState: vi.fn(() => ({

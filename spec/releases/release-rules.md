@@ -2,7 +2,7 @@
 
 ## Purpose
 
-本规范定义 PromptHub 发布流程、发布门禁与文档同步的稳定真相源。
+本规范定义 AgentsHub 发布流程、发布门禁与文档同步的稳定真相源。
 
 ## Stable Requirements
 

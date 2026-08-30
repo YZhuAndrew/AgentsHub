@@ -97,7 +97,7 @@ storage-authority or converter boundary.
 - Defined a process-immutable root/layout context and explicit product topology
   instead of claiming one physical layout across Desktop, Web, mobile, and D1.
 - Defined the final local durable asset topology: `data/` reconstructs all
-  PromptHub-owned user assets, versions, relations, and media; configuration,
+  AgentsHub-owned user assets, versions, relations, and media; configuration,
   secrets, recovery artifacts, cache, and logs retain separate owners.
 - Defined independent root, domain schema, resource revision, catalog,
   portable, protocol, and encryption version axes so future asset domains do

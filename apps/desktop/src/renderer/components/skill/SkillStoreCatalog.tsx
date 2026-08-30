@@ -1,6 +1,6 @@
 import { memo, useEffect, useMemo, useRef, useState } from "react";
 import { useVirtualizer, type VirtualItem } from "@tanstack/react-virtual";
-import type { RegistrySkill } from "@prompthub/shared/types";
+import type { RegistrySkill } from "@agentshub/shared/types";
 import { SkillStoreCard } from "./SkillStoreCard";
 import { getRegistrySkillSelectionId } from "./skill-store-identifiers";
 

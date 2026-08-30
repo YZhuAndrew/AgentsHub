@@ -30,8 +30,8 @@ import { ContextMenu, type ContextMenuItem } from "../ui/ContextMenu";
 import type { SelectOption } from "../ui/Select";
 import { Spinner } from "../ui/Spinner";
 import { useToast } from "../ui/Toast";
-import type { Skill, ScannedSkill } from "@prompthub/shared/types";
-import type { SkillPlatform } from "@prompthub/shared/constants/platforms";
+import type { Skill, ScannedSkill } from "@agentshub/shared/types";
+import type { SkillPlatform } from "@agentshub/shared/constants/platforms";
 import { updateSkillTags, type SkillBatchTagMode } from "./batch-utils";
 import { filterVisibleSkills } from "../../services/skill-filter";
 import {

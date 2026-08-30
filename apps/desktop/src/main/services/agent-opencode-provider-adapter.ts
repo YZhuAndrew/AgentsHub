@@ -5,7 +5,7 @@ import path from "node:path";
 import {
   reconcileAgentProviderState,
   type AgentProviderAdapter,
-} from "@prompthub/core";
+} from "@agentshub/core";
 import type {
   AgentProviderActivationInput,
   AgentProviderActivationPlan,
@@ -20,7 +20,7 @@ import type {
   AgentProviderProfile,
   AgentProviderRollbackResult,
   AgentProviderVerification,
-} from "@prompthub/shared";
+} from "@agentshub/shared";
 
 import {
   createEncryptedConfigBackup,

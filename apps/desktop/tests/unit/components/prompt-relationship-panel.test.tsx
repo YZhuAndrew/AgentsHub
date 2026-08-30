@@ -1,6 +1,6 @@
 import { act, fireEvent, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import type { Prompt, PromptRelation } from "@prompthub/shared/types";
+import type { Prompt, PromptRelation } from "@agentshub/shared/types";
 
 import { PromptRelationshipPanel } from "../../../src/renderer/components/prompt/PromptRelationshipPanel";
 import { renderWithI18n } from "../../helpers/i18n";

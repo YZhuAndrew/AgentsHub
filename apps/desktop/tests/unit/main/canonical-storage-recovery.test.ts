@@ -3,7 +3,7 @@
  */
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import path from "node:path";
-import type { ExtractedMcpSecret } from "@prompthub/core";
+import type { ExtractedMcpSecret } from "@agentshub/core";
 
 import type { McpResourceSecretEncryption } from "../../../src/main/services/mcp-resource-secret-store";
 
@@ -29,7 +29,7 @@ const mocks = vi.hoisted(() => ({
 vi.mock("../../../src/main/database", () => ({
   closeDatabase: mocks.closeDatabase,
 }));
-vi.mock("@prompthub/core", () => ({
+vi.mock("@agentshub/core", () => ({
   deriveLocalResourceDeviceId: mocks.deriveLocalResourceDeviceId,
   listRecoveryArtifacts: mocks.listRecoveryArtifacts,
   readMcpLibraryRecoverySource: mocks.readMcpLibraryRecoverySource,

@@ -50,7 +50,7 @@ async function setupPlatformIpc() {
   const [{ registerSkillPlatformHandlers }, { IPC_CHANNELS }] =
     await Promise.all([
       import("../../../src/main/ipc/skill/platform-handlers"),
-      import("@prompthub/shared/constants/ipc-channels"),
+      import("@agentshub/shared/constants/ipc-channels"),
     ]);
 
   registerSkillPlatformHandlers({

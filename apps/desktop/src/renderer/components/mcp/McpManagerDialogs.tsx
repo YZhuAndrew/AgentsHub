@@ -1,12 +1,12 @@
 import type { TFunction } from "i18next";
-import type { McpTargetPreset } from "@prompthub/core";
+import type { McpTargetPreset } from "@agentshub/core";
 import type {
   McpCreateFromSourceRequest,
   McpCreateFromSourceResult,
   McpServerConfig,
   McpServerDraft,
   McpTargetStatusEntry,
-} from "@prompthub/shared/types/mcp";
+} from "@agentshub/shared/types/mcp";
 import type {
   CustomStoreSource,
   CustomStoreSourceType,

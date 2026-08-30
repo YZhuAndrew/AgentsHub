@@ -30,35 +30,35 @@
 ## Verification
 
 - Failure-first check:
-  - `pnpm --filter @prompthub/web test -- --run src/routes/ai.test.ts -t "streams successful AI responses"`
-  - Failed because upstream `set-cookie` was present on the PromptHub response.
-  - `pnpm --filter @prompthub/web test -- --run src/routes/ai.test.ts -t "non-HTTPS"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/ai.test.ts -t "streams successful AI responses"`
+  - Failed because upstream `set-cookie` was present on the AgentsHub response.
+  - `pnpm --filter @agentshub/web test -- --run src/routes/ai.test.ts -t "non-HTTPS"`
   - Failed because `/api/ai/request` accepted an `http://` upstream URL and
     contacted the buffered transport.
-  - `pnpm --filter @prompthub/web test -- --run src/routes/ai.test.ts -t "rejects oversized AI proxy request envelopes"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/ai.test.ts -t "rejects oversized AI proxy request envelopes"`
   - Failed because `/api/ai/request` parsed the oversized malformed body as
     ordinary invalid JSON instead of rejecting the declared request size first.
-  - `pnpm --filter @prompthub/web test -- --run src/routes/ai.test.ts -t "does not expose streaming transport error details"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/ai.test.ts -t "does not expose streaming transport error details"`
   - Failed because `/api/ai/stream` returned the raw `stream exploded` transport
     exception message to the client.
-  - `pnpm --filter @prompthub/web test -- --run src/routes/ai.test.ts -t "without replaying"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/ai.test.ts -t "without replaying"`
   - Failed because `/api/ai/stream` called the buffered transport after the
     stream transport returned a `502` response.
-  - `pnpm --filter @prompthub/web test -- --run src/routes/ai.test.ts -t "buffered transport error"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/ai.test.ts -t "buffered transport error"`
   - Failed because `/api/ai/request` returned the raw
     `connect ECONNREFUSED 10.0.0.5:443` transport exception message.
 - Passing checks:
-  - `pnpm --filter @prompthub/web test -- --run src/routes/ai.test.ts -t "streams successful AI responses"`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/ai.test.ts -t "non-HTTPS"`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/ai.test.ts -t "rejects oversized AI proxy request envelopes"`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/ai.test.ts -t "does not expose streaming transport error details"`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/ai.test.ts -t "without replaying"`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/ai.test.ts`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/ai.test.ts src/utils/remote-http.test.ts src/services/skill.service.test.ts src/routes/media.test.ts src/services/webdav.server.test.ts`
-  - `pnpm --filter @prompthub/web typecheck`
-  - `pnpm --filter @prompthub/web lint`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/ai.test.ts -t "streams successful AI responses"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/ai.test.ts -t "non-HTTPS"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/ai.test.ts -t "rejects oversized AI proxy request envelopes"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/ai.test.ts -t "does not expose streaming transport error details"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/ai.test.ts -t "without replaying"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/ai.test.ts`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/ai.test.ts src/utils/remote-http.test.ts src/services/skill.service.test.ts src/routes/media.test.ts src/services/webdav.server.test.ts`
+  - `pnpm --filter @agentshub/web typecheck`
+  - `pnpm --filter @agentshub/web lint`
   - `git diff --check -- apps/web/src/routes/ai.ts apps/web/src/routes/ai.test.ts spec/changes/archive/2026/07/2026-07-06-web-ai-stream-header-boundary`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/ai.test.ts`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/ai.test.ts`
 
 ## Synced Docs
 

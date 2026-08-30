@@ -34,7 +34,7 @@ import {
   getVideosDir,
   getWorkspaceDir,
   resetRuntimePaths as resetCoreRuntimePaths,
-} from "@prompthub/core/runtime-paths";
+} from "@agentshub/core/runtime-paths";
 import { resolveInitialUserDataPath } from "./data-path";
 
 const DEFAULT_PRODUCT_NAME = "PromptHub";
@@ -146,4 +146,4 @@ export {
   getWorkspaceDir,
 };
 
-export type { RuntimeStorageContext } from "@prompthub/core/runtime-paths";
+export type { RuntimeStorageContext } from "@agentshub/core/runtime-paths";

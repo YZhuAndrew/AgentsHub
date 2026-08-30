@@ -12,7 +12,7 @@ import type {
   SkillLocalFileEntry,
   SkillLocalFileTreeEntry,
   UpdateAgentProviderProfileRequest,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 interface AgentBridgeHttp {
   get<T>(path: string): Promise<T>;

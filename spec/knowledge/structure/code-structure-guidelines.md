@@ -1,6 +1,6 @@
 # Code Structure Guidelines
 
-This document defines the code organization rules for PromptHub, with a focus on keeping large files maintainable and making feature work easier to extend.
+This document defines the code organization rules for AgentsHub, with a focus on keeping large files maintainable and making feature work easier to extend.
 
 ## Goals
 

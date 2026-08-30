@@ -3,7 +3,7 @@ import type {
   AgentIdentityPreferences,
   BuiltinAgentOverrideConfig,
   CustomAgentConfig,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 import { normalizeAgentIdentityPreferences } from "./agent-query";
 import {

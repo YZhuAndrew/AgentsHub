@@ -4,7 +4,7 @@ import * as https from "node:https";
 import type {
   AgentProviderModelTestResult,
   AgentProviderModelTestStatus,
-} from "@prompthub/shared";
+} from "@agentshub/shared";
 
 import { getHttpRequestAgent } from "./network-proxy";
 import {

@@ -6,7 +6,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
   MAX_SKILL_PACKAGE_PATH_LENGTH,
   MAX_SKILL_PACKAGE_TOTAL_BYTES,
-} from "@prompthub/shared/constants/skill-package";
+} from "@agentshub/shared/constants/skill-package";
 
 const mocks = vi.hoisted(() => ({
   mkdir: vi.fn().mockResolvedValue(undefined),

@@ -2,8 +2,8 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import type { TFunction } from "i18next";
 import { ChevronLeftIcon, ChevronRightIcon, CuboidIcon } from "lucide-react";
-import type { Skill } from "@prompthub/shared/types";
-import type { SkillPlatform } from "@prompthub/shared/constants/platforms";
+import type { Skill } from "@agentshub/shared/types";
+import type { SkillPlatform } from "@agentshub/shared/constants/platforms";
 import { SKILL_LIST_PAGE_SIZE_OPTIONS } from "../../stores/settings.store";
 import {
   SKILL_GALLERY_AUTO_MIN_WIDTH_PX,

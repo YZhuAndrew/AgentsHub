@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import type {
   AgentIdentityChoice,
   AgentIdentityPreference,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { CheckIcon } from "lucide-react";
 
 import { PlatformIcon } from "../ui/PlatformIcon";

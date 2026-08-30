@@ -1,7 +1,7 @@
 /**
  * Desktop-specific database initialization and recovery.
  *
- * Re-exports everything from @prompthub/db and adds Electron-specific logic:
+ * Re-exports everything from @agentshub/db and adds Electron-specific logic:
  * - Path resolution via runtime-paths (getUserDataPath)
  * - Stale data recovery (detectRecoverableDatabases, performDatabaseRecovery)
  * - Skill repo path resolution hook (getSkillsDir)
@@ -15,7 +15,7 @@ import {
   getDatabase,
   closeDatabase,
   isDatabaseEmpty,
-} from "@prompthub/db";
+} from "@agentshub/db";
 import {
   assertStorageMaintenanceAvailable,
   CanonicalRuleDB,
@@ -25,8 +25,8 @@ import {
   markCanonicalWorkspaceReconcileCompleted,
   recoverCanonicalResourcePublications,
   resetCanonicalWorkspaceReconcileMemo,
-} from "@prompthub/core";
-import type { RecoveryContentCounts } from "@prompthub/shared/types";
+} from "@agentshub/core";
+import type { RecoveryContentCounts } from "@agentshub/shared/types";
 import {
   getLegacyPromptsWorkspaceDir,
   getDataDir,
@@ -36,21 +36,22 @@ import {
   getUserDataPath,
 } from "../runtime-paths";
 import { reconcileDesktopSkillRepoPaths } from "../services/skill-repo-reconciliation";
+import { repairSkillSourceIdentities } from "@agentshub/core";
 
-// ── Re-exports from @prompthub/db ────────────────────────────────────────────
+// ── Re-exports from @agentshub/db ────────────────────────────────────────────
 // All consumers in the desktop app can continue importing from this file.
 export { getDatabase, closeDatabase, isDatabaseEmpty };
 export { resetCanonicalWorkspaceReconcileMemo };
-export { DatabaseAdapter } from "@prompthub/db";
-export type { Database } from "@prompthub/db";
-export { SCHEMA_TABLES, SCHEMA_INDEXES, SCHEMA } from "@prompthub/db";
+export { DatabaseAdapter } from "@agentshub/db";
+export type { Database } from "@agentshub/db";
+export { SCHEMA_TABLES, SCHEMA_INDEXES, SCHEMA } from "@agentshub/db";
 export {
   PromptDB,
   PromptRelationDB,
   PromptOutputFormatDB,
   FolderDB,
-} from "@prompthub/core";
-export { SkillDB, RuleDB } from "@prompthub/core";
+} from "@agentshub/core";
+export { SkillDB, RuleDB } from "@agentshub/core";
 
 // ── Desktop-specific types ───────────────────────────────────────────────────
 
@@ -181,6 +182,7 @@ export function initDatabase(): DatabaseAdapter.Database {
   });
   try {
     const dataRoot = getDataDir();
+    repairSkillSourceIdentities(database);
     if (getRuntimeStorageContext().localAuthority === "canonical-files") {
       if (!hasCanonicalWorkspaceReconcileCompleted(dataRoot)) {
         new CanonicalSkillDB(database).reconcileCanonicalWorkspaces();

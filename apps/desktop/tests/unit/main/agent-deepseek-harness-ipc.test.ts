@@ -14,7 +14,7 @@ describe("DeepSeek Harness IPC", () => {
     const [{ registerAgentDeepSeekHarnessIPC }, { IPC_CHANNELS }] =
       await Promise.all([
         import("../../../src/main/ipc/agent-deepseek-harness.ipc"),
-        import("@prompthub/shared/constants/ipc-channels"),
+        import("@agentshub/shared/constants/ipc-channels"),
       ]);
     const service = {
       listProfiles: vi.fn(async () => ({
@@ -53,7 +53,7 @@ describe("DeepSeek Harness IPC", () => {
     const [{ registerAgentDeepSeekHarnessIPC }, { IPC_CHANNELS }] =
       await Promise.all([
         import("../../../src/main/ipc/agent-deepseek-harness.ipc"),
-        import("@prompthub/shared/constants/ipc-channels"),
+        import("@agentshub/shared/constants/ipc-channels"),
       ]);
     const service = {
       listProfiles: vi.fn(),

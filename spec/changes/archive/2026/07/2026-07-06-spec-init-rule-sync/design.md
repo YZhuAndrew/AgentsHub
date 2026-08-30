@@ -3,8 +3,8 @@
 ## Decisions
 
 - `DES-001`: Treat `spec/rules/` as the project-owned adaptation point for the latest `spec-init` rule categories.
-- `DES-002`: Add missing rule entry files only when they route to PromptHub's existing stricter rules instead of duplicating full rule text.
-- `DES-003`: Keep PromptHub's active change shape: `proposal.md`, `specs/<domain>/spec.md`, `design.md`, `tasks.md`, and `implementation.md`.
+- `DES-002`: Add missing rule entry files only when they route to AgentsHub's existing stricter rules instead of duplicating full rule text.
+- `DES-003`: Keep AgentsHub's active change shape: `proposal.md`, `specs/<domain>/spec.md`, `design.md`, `tasks.md`, and `implementation.md`.
 - `DES-004`: Do not mass-edit historical active changes as part of this rule sync. Folder naming or numbering cleanup must be a separate, explicit change.
 - `DES-005`: Document folder naming and numbering rules in the routing/change docs instead of encoding synthetic IDs into existing active change files.
 - `DES-006`: Rename only the single active change directory that violates the new kebab-case rule after confirming it has no repository references.

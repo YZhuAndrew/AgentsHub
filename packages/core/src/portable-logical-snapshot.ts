@@ -13,8 +13,8 @@ import type {
   RuleBackupRecord,
   Skill,
   SkillVersion,
-} from "@prompthub/shared/types";
-import { parseAgentManagementBackup } from "@prompthub/shared/utils/agent-management-backup";
+} from "@agentshub/shared/types";
+import { parseAgentManagementBackup } from "@agentshub/shared/utils/agent-management-backup";
 
 const MAX_LOGICAL_RECORDS = 100_000;
 

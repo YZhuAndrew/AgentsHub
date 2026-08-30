@@ -1,6 +1,6 @@
 import { app, ipcMain, type BrowserWindow } from "electron";
 
-import { IPC_CHANNELS } from "@prompthub/shared/constants/ipc-channels";
+import { IPC_CHANNELS } from "@agentshub/shared/constants/ipc-channels";
 import { toggleWindowForShowApp } from "../shortcuts";
 
 type CloseAction = "ask" | "minimize" | "exit";

@@ -16,7 +16,7 @@ The escaped Gitea issue appears because `scanRemoteGithub` clones a non-GitHub G
 
 ## Boundary Decision
 
-PromptHub's internal canonical Skill storage is always a package directory:
+AgentsHub's internal canonical Skill storage is always a package directory:
 
 ```text
 <managed-skill-root>/

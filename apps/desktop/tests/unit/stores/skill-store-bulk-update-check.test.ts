@@ -8,7 +8,7 @@ vi.mock("../../../src/renderer/services/webdav-save-sync", () => ({
 }));
 
 import { useSkillStore } from "../../../src/renderer/stores/skill.store";
-import type { Skill } from "@prompthub/shared/types";
+import type { Skill } from "@agentshub/shared/types";
 import { installWindowMocks } from "../../helpers/window";
 
 function makeSkill(overrides: Partial<Skill> = {}): Skill {

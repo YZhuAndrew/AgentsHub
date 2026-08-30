@@ -70,11 +70,11 @@ workflow_phases:
     - records.archive
 
 notes:
-  - "PromptHub keeps internal SSD under `spec/` instead of `docs/`."
+  - "AgentsHub keeps internal SSD under `spec/` instead of `docs/`."
   - "`workflow` is the project-level planning layer used with `spec-init`."
-  - "`knowledge` is the long-lived truth layer mapped to PromptHub's stable specs, architecture, logic, and assets."
-  - "`changes` stays aligned with PromptHub's existing active/archive/legacy change flow."
+  - "`knowledge` is the long-lived truth layer mapped to AgentsHub's stable specs, architecture, logic, and assets."
+  - "`changes` stays aligned with AgentsHub's existing active/archive/legacy change flow."
   - "`records` captures issues, rules, release summaries, ADRs, and archive entry points."
   - "`workflow_phases` tracks the current spec-init specify/clarify/plan/tasks/analyze/implement/converge loop."
-  - "`changes.completed` is a compatibility route; completed PromptHub changes converge into `changes.archive`."
+  - "`changes.completed` is a compatibility route; completed AgentsHub changes converge into `changes.archive`."
   - "Embedded spec-init baseline: `f83def11e7b3e1753cd6f32eacdf09b72b3b29ae`."

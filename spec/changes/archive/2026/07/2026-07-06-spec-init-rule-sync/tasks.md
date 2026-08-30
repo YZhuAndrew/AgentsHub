@@ -1,7 +1,7 @@
 # Tasks
 
-- [x] `T-001` Compare current `spec-init` rule templates with PromptHub `spec/rules/`.
-- [x] `T-002` Add missing PromptHub-adapted rule documents.
+- [x] `T-001` Compare current `spec-init` rule templates with AgentsHub `spec/rules/`.
+- [x] `T-002` Add missing AgentsHub-adapted rule documents.
 - [x] `T-003` Update rule index, routing rules, and agent summary references.
 - [x] `T-004` Record intentional template differences and implementation notes.
 - [x] `T-005` Run documentation checks and update verification status.

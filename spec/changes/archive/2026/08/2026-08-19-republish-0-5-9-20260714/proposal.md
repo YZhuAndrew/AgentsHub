@@ -1,4 +1,4 @@
-# Republish PromptHub 0.5.9
+# Republish AgentsHub 0.5.9
 
 ## Why
 

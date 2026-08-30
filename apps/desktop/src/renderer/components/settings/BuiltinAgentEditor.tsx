@@ -1,7 +1,7 @@
 import { FolderOpenIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import type { SkillPlatform } from "@prompthub/shared/constants/platforms";
-import type { AgentIdentityPreference } from "@prompthub/shared/types";
+import type { SkillPlatform } from "@agentshub/shared/constants/platforms";
+import type { AgentIdentityPreference } from "@agentshub/shared/types";
 
 import {
   getAgentEditPathFields,

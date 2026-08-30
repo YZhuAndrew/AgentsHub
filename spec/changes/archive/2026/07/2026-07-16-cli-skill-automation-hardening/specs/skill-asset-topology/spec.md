@@ -4,7 +4,7 @@
 
 ### `FR-ST-001`: Explicit Skill asset topology
 
-PromptHub Desktop MUST show the upstream or external source, the current editable package, and detected distributed platform targets as separate topology stages.
+AgentsHub Desktop MUST show the upstream or external source, the current editable package, and detected distributed platform targets as separate topology stages.
 
 #### Scenario: Managed remote Skill is distributed
 
@@ -17,8 +17,8 @@ PromptHub Desktop MUST show the upstream or external source, the current editabl
 
 - **GIVEN** the external local directory is the content source of truth
 - **WHEN** the topology is rendered
-- **THEN** the editable package is labeled as linked external rather than a PromptHub-owned copy
-- **AND** the UI does not imply that PromptHub may overwrite the external source.
+- **THEN** the editable package is labeled as linked external rather than a AgentsHub-owned copy
+- **AND** the UI does not imply that AgentsHub may overwrite the external source.
 
 ## Verification
 

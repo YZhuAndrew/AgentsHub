@@ -4,7 +4,7 @@ import { describe, it } from "node:test";
 import {
   AGENT_PROVIDER_PROTOCOLS,
   planAgentProviderProtocolRoute,
-} from "@prompthub/shared/utils/agent-provider-protocol-route";
+} from "@agentshub/shared/utils/agent-provider-protocol-route";
 
 const SUPPORTED_PLATFORMS = [
   "codex",

@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { IPC_CHANNELS } from "@prompthub/shared/constants/ipc-channels";
+import { IPC_CHANNELS } from "@agentshub/shared/constants/ipc-channels";
 import DatabaseAdapter from "../../../src/main/database/sqlite";
 import { FolderDB } from "../../../src/main/database/folder";
 import { PromptDB } from "../../../src/main/database/prompt";

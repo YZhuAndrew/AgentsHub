@@ -7,7 +7,7 @@ import net from "node:net";
 import os from "node:os";
 import path from "node:path";
 
-import type { AgentUsageMetric } from "@prompthub/shared/types";
+import type { AgentUsageMetric } from "@agentshub/shared/types";
 import {
   boundUsageMetrics,
   percentageFromRemaining,

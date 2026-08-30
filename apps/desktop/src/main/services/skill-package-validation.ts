@@ -6,8 +6,8 @@ import {
   MAX_SKILL_PACKAGE_FILE_BYTES,
   MAX_SKILL_PACKAGE_FILES,
   MAX_SKILL_PACKAGE_TOTAL_BYTES,
-} from "@prompthub/shared/constants/skill-package";
-import { shouldIgnoreSkillDirectoryEntry } from "@prompthub/shared/utils/skill-identity";
+} from "@agentshub/shared/constants/skill-package";
+import { shouldIgnoreSkillDirectoryEntry } from "@agentshub/shared/utils/skill-identity";
 import { isPathWithin } from "./skill-installer-internal";
 import { isInternalSkillRepoEntry } from "./skill-installer-repo";
 
@@ -17,7 +17,7 @@ export {
   MAX_SKILL_PACKAGE_FILE_BYTES,
   MAX_SKILL_PACKAGE_FILES,
   MAX_SKILL_PACKAGE_TOTAL_BYTES,
-} from "@prompthub/shared/constants/skill-package";
+} from "@agentshub/shared/constants/skill-package";
 
 export interface SkillPackageInventory {
   fileCount: number;

@@ -33,7 +33,7 @@ import type {
   UpdatePromptDTO,
   UpdatePromptRelationDTO,
   UpdateSkillParams,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import rootPackage from "../../../../../package.json";
 import { fetchWithAuthRetry } from "../api/auth-session";
 import i18n from "../i18n";
@@ -740,16 +740,16 @@ export function installDesktopBridge(): void {
     getDataPath: async () =>
       i18n.t(
         "settings.webDataPathPlaceholder",
-        "PromptHub Web Self-Hosted Data Directory",
+        "AgentsHub Web Self-Hosted Data Directory",
       ),
     getDataPathStatus: async () => ({
       currentPath: i18n.t(
         "settings.webDataPathPlaceholder",
-        "PromptHub Web Self-Hosted Data Directory",
+        "AgentsHub Web Self-Hosted Data Directory",
       ),
       configuredPath: i18n.t(
         "settings.webDataPathPlaceholder",
-        "PromptHub Web Self-Hosted Data Directory",
+        "AgentsHub Web Self-Hosted Data Directory",
       ),
       needsRestart: false,
     }),

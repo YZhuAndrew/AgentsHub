@@ -1,7 +1,7 @@
 import path from "node:path";
 
-import { getCacheDir, getDataDir } from "@prompthub/core";
-import type { Skill } from "@prompthub/shared/types";
+import { getCacheDir, getDataDir } from "@agentshub/core";
+import type { Skill } from "@agentshub/shared/types";
 
 import { SkillDB } from "../database/skill";
 import Database from "../database/sqlite";
@@ -55,12 +55,12 @@ export async function reconcileManagedSkillSymlinksOnStartup(
     });
     if (result.rebound > 0) {
       dependencies.info(
-        `[startup] Rebound ${result.rebound} PromptHub-managed Skill symlink(s) to canonical workspaces`,
+        `[startup] Rebound ${result.rebound} AgentsHub-managed Skill symlink(s) to canonical workspaces`,
       );
     }
     if (result.failed > 0) {
       dependencies.warn(
-        `[startup] Failed to reconcile ${result.failed} PromptHub-managed Skill symlink(s)`,
+        `[startup] Failed to reconcile ${result.failed} AgentsHub-managed Skill symlink(s)`,
       );
     }
     return result;

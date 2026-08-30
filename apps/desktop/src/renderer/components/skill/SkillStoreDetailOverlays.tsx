@@ -5,7 +5,7 @@ import type {
   Skill,
   SkillSafetyReport,
   SkillUpdateSafetyReview,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import type { RegistrySkillUpdateCheck } from "../../services/skill-store-update";
 import { ConfirmDialog } from "../ui/ConfirmDialog";
 import { SkillQuickInstall } from "./SkillQuickInstall";

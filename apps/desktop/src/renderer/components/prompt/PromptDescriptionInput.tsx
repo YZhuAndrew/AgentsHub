@@ -1,6 +1,6 @@
 import { useRef, useState, type RefObject } from "react";
 import type { useTranslation } from "react-i18next";
-import type { PromptSummary } from "@prompthub/shared/types";
+import type { PromptSummary } from "@agentshub/shared/types";
 import {
   getActiveMentionQuery,
   insertPromptReference,

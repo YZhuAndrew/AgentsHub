@@ -32,16 +32,16 @@
 
 ## Verification
 
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-code-editor.test.tsx tests/unit/components/skill-file-icons.test.ts tests/unit/components/skill-file-editor.test.tsx`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/main/skill-local-repo-ipc.test.ts tests/unit/components/skill-file-editor.test.tsx tests/unit/components/skill-version-history-modal.test.tsx tests/unit/components/skill-code-editor.test.tsx`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-file-editor.test.tsx --testNamePattern "normalizes Windows relative paths"`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/main/skill-installer.test.ts --testNamePattern "reads all files recursively from a skill repo"`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/main/skill-installer.test.ts --testNamePattern "preview data URLs|unsupported and oversized|reads all files recursively from a skill repo"`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-file-editor.test.tsx tests/unit/components/skill-code-editor.test.tsx`
-- `pnpm --filter @prompthub/desktop typecheck`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-file-editor.test.tsx --testNamePattern "resource files"`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-file-editor.test.tsx`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-code-editor.test.tsx`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-preview-pane.test.tsx`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-code-editor.test.tsx tests/unit/components/skill-file-icons.test.ts tests/unit/components/skill-file-editor.test.tsx`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/main/skill-local-repo-ipc.test.ts tests/unit/components/skill-file-editor.test.tsx tests/unit/components/skill-version-history-modal.test.tsx tests/unit/components/skill-code-editor.test.tsx`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-file-editor.test.tsx --testNamePattern "normalizes Windows relative paths"`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/main/skill-installer.test.ts --testNamePattern "reads all files recursively from a skill repo"`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/main/skill-installer.test.ts --testNamePattern "preview data URLs|unsupported and oversized|reads all files recursively from a skill repo"`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-file-editor.test.tsx tests/unit/components/skill-code-editor.test.tsx`
+- `pnpm --filter @agentshub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-file-editor.test.tsx --testNamePattern "resource files"`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-file-editor.test.tsx`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-code-editor.test.tsx`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-preview-pane.test.tsx`
 - JSON parse validation for all desktop locales (`en`, `zh`, `zh-TW`, `ja`, `fr`, `de`, `es`)
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop typecheck`

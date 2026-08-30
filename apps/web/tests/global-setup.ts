@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-import { closeDatabase, initDatabase } from '@prompthub/db';
+import { closeDatabase, initDatabase } from '@agentshub/db';
 import { TEST_DATABASE_TEMPLATE_ENV } from '../src/test-helpers/database-template';
 
 export default function setupWebDatabaseTemplate(): () => void {

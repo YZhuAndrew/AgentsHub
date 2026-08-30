@@ -1,4 +1,4 @@
-import type { SkillProject } from "@prompthub/shared/types";
+import type { SkillProject } from "@agentshub/shared/types";
 
 export const normalizeProjectRecordPath = (value: string): string =>
   value.trim();

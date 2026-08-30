@@ -8,6 +8,6 @@ The repository SHALL support a workspace-based structure with shared packages an
 
 #### Scenario
 
-- GIVEN PromptHub contains multiple product surfaces
+- GIVEN AgentsHub contains multiple product surfaces
 - WHEN shared logic is extracted
 - THEN the repository structure supports reuse across apps and packages

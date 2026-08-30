@@ -20,13 +20,13 @@ Added a lightweight inline edit flow to the desktop card-view detail panel so us
 
 ## Verification
 
-- `pnpm --filter @prompthub/desktop test:run tests/integration/components/main-content-inline-edit.integration.test.tsx`
-- `pnpm --filter @prompthub/desktop test:run tests/unit/main/prompt-ipc-idb-migration.test.ts`
-- `pnpm --filter @prompthub/desktop lint`
-- `pnpm --filter @prompthub/desktop typecheck`
-- `pnpm --filter @prompthub/desktop test:run`
+- `pnpm --filter @agentshub/desktop test:run tests/integration/components/main-content-inline-edit.integration.test.tsx`
+- `pnpm --filter @agentshub/desktop test:run tests/unit/main/prompt-ipc-idb-migration.test.ts`
+- `pnpm --filter @agentshub/desktop lint`
+- `pnpm --filter @agentshub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop test:run`
 - `pnpm --dir apps/desktop test:run tests/integration/components/main-content-inline-edit.integration.test.tsx`
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop typecheck`
 
 ## Synced Docs
 

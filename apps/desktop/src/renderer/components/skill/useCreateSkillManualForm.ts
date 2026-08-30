@@ -9,7 +9,7 @@ import {
   type SetStateAction,
 } from "react";
 import type { TFunction } from "i18next";
-import type { CreateSkillParams } from "@prompthub/shared/types";
+import type { CreateSkillParams } from "@agentshub/shared/types";
 import type { SkillState } from "../../stores/skill/skill-store-types";
 import type { AIModelConfig } from "../../stores/settings/settings-types";
 import {
@@ -17,7 +17,7 @@ import {
   polishSkillContent,
   type AIConfig,
 } from "../../services/ai";
-import { BUILTIN_SKILL_REGISTRY } from "@prompthub/shared/constants/skill-registry";
+import { BUILTIN_SKILL_REGISTRY } from "@agentshub/shared/constants/skill-registry";
 import {
   buildStarterSkillContent,
   sanitizeSkillName,

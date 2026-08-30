@@ -74,7 +74,7 @@ async function setupSkillCrudIpc() {
 
   const [{ registerSkillCrudHandlers }, { IPC_CHANNELS }] = await Promise.all([
     import("../../../src/main/ipc/skill/crud-handlers"),
-    import("@prompthub/shared/constants/ipc-channels"),
+    import("@agentshub/shared/constants/ipc-channels"),
   ]);
 
   const db = createSkillDbMock();

@@ -18,7 +18,7 @@ describe("Agent management backup preload API", () => {
   it("routes portable export and restore through fixed IPC channels", async () => {
     const [{ agentApi }, { IPC_CHANNELS }] = await Promise.all([
       import("../../../src/preload/api/agent"),
-      import("@prompthub/shared/constants/ipc-channels"),
+      import("@agentshub/shared/constants/ipc-channels"),
     ]);
     const backup = {
       version: 1 as const,

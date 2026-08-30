@@ -1,5 +1,5 @@
 import { ipcRenderer } from "electron";
-import { IPC_CHANNELS } from "@prompthub/shared/constants/ipc-channels";
+import { IPC_CHANNELS } from "@agentshub/shared/constants/ipc-channels";
 import type {
   CreateOutputFormatItemDTO,
   CreatePromptRelationDTO,
@@ -17,7 +17,7 @@ import type {
   UpdateOutputFormatItemDTO,
   UpdatePromptRelationDTO,
   UpdatePromptDTO,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 export const promptApi = {
   create: (data: CreatePromptDTO) =>

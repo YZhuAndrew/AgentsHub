@@ -1,5 +1,5 @@
 import { SkillDB } from "../database";
-import type { Skill } from "@prompthub/shared/types";
+import type { Skill } from "@agentshub/shared/types";
 import {
   CliError,
   EXIT_CODES,

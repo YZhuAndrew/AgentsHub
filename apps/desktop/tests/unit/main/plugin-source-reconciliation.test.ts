@@ -19,16 +19,16 @@ import {
   configureRuntimePaths,
   getPluginLibraryFilePath,
   resetRuntimePaths,
-} from "@prompthub/core";
+} from "@agentshub/core";
 import {
   materializeGitSourcePackage,
   normalizePluginSourceImportRequest,
-} from "@prompthub/core/plugin-library/package-materialization";
+} from "@agentshub/core/plugin-library/package-materialization";
 import {
   attachMarketSourcePackageHash,
   getPluginPackageUpdateSignals,
-} from "@prompthub/core/plugin-library/source-reconciliation";
-import type { PluginMarketPreview } from "@prompthub/shared/types/plugin";
+} from "@agentshub/core/plugin-library/source-reconciliation";
+import type { PluginMarketPreview } from "@agentshub/shared/types/plugin";
 
 function writeBundle(rootDir: string): string {
   const packagePath = path.join(rootDir, "bundle");

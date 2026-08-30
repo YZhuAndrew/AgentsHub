@@ -11,7 +11,7 @@ import ForceGraph2D, {
   type ForceGraphMethods,
   type NodeObject,
 } from "react-force-graph-2d";
-import type { PromptSummary, PromptRelation } from "@prompthub/shared/types";
+import type { PromptSummary, PromptRelation } from "@agentshub/shared/types";
 import { useSettingsStore } from "../../stores/settings.store";
 import {
   buildNeighborIndex,

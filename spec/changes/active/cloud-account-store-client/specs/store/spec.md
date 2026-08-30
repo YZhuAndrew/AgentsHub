@@ -50,13 +50,13 @@ Cloud Skill 详情必须在桌面端支持登录用户点赞、收藏和举报�
 
 ### Scenario: 尚未开放 Cloud 桌面能力
 
-- **GIVEN** 桌面包没有显式启用 PromptHub Cloud 发布开关
-- **THEN** 设置导航和 Skill Store 来源列表都不得展示 PromptHub Cloud。
+- **GIVEN** 桌面包没有显式启用 AgentsHub Cloud 发布开关
+- **THEN** 设置导航和 Skill Store 来源列表都不得展示 AgentsHub Cloud。
 - **AND** 自动刷新、旧版本持久化状态和程序化来源选择都不得发起 Cloud 请求。
 - **AND** 旧版本选中的 Cloud 来源必须回退到官方商店。
 
 ### Scenario: 显式启用后服务不可用
 
-- **GIVEN** 桌面包显式启用了 PromptHub Cloud
+- **GIVEN** 桌面包显式启用了 AgentsHub Cloud
 - **WHEN** Cloud 请求失败
 - **THEN** UI 只展示本地化的产品错误，不得透出 Electron IPC 调用包装或内部错误细节。

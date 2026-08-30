@@ -2,7 +2,7 @@
 
 ## 边界
 
-Cloud 是账号、发布 release、安装意图与指标的真源；PromptHub desktop 是本地 Skill 内容、版本快照、安全扫描和最终写入的真源。Cloud package 通过 `prompthub-store-package.v1` 文件列表交付，桌面端不直接读取 Cloud 数据库或对象存储。
+Cloud 是账号、发布 release、安装意图与指标的真源；AgentsHub desktop 是本地 Skill 内容、版本快照、安全扫描和最终写入的真源。Cloud package 通过 `prompthub-store-package.v1` 文件列表交付，桌面端不直接读取 Cloud 数据库或对象存储。
 
 ## 认证方案
 

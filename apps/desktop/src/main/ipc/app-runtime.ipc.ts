@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { app, ipcMain, session } from "electron";
-import { IPC_CHANNELS } from "@prompthub/shared/constants/ipc-channels";
+import { IPC_CHANNELS } from "@agentshub/shared/constants/ipc-channels";
 import {
   getDataDir,
   getDatabasePath,

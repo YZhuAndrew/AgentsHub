@@ -8,7 +8,7 @@ import type {
   AgentPiCustomModelInput,
   AgentPiCustomProviderUpdateInput,
   AgentPiProviderApi,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { Button, Input, Modal } from "../ui";
 
 const PI_APIS: AgentPiProviderApi[] = [

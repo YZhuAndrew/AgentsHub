@@ -14,7 +14,7 @@ Implemented.
 - Current residual candidates now tag Skill-only leftovers as Skill data instead of workspace data.
 - The recovery dialog now uses a narrower shell, a non-overlapping action footer, denser source/preview cards, and a clear no-effective-database label for zero-size candidates.
 - Follow-up UI pass removed the dialog focus outline that appeared as an orange border and changed the recovery action bar back to normal document flow so it no longer overlays preview rows.
-- Real startup verification on `~/Library/Application Support/PromptHub` now reports `startup:data_layout_migration` with `status: "migrated"` and `failedEntries: []`; recovery candidates are empty. The former root database was preserved as `prompthub.db.legacy-conflict-2026-06-09T17-46-40-876Z.db`.
+- Real startup verification on `~/Library/Application Support/AgentsHub` now reports `startup:data_layout_migration` with `status: "migrated"` and `failedEntries: []`; recovery candidates are empty. The former root database was preserved as `prompthub.db.legacy-conflict-2026-06-09T17-46-40-876Z.db`.
 
 ## Verification
 

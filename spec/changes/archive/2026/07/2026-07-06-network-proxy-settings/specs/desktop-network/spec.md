@@ -4,11 +4,11 @@
 
 ### Requirement: Global proxy settings are configurable
 
-PromptHub Desktop MUST expose a global network proxy setting with these modes:
+AgentsHub Desktop MUST expose a global network proxy setting with these modes:
 
 - `system`: use the operating system proxy for Electron session traffic and
   preserve startup process proxy environment variables for Node/Git traffic.
-- `direct`: disable PromptHub-managed proxy routing.
+- `direct`: disable AgentsHub-managed proxy routing.
 - `manual`: route supported network traffic through a user-entered HTTP, HTTPS,
   or SOCKS5 proxy.
 
@@ -31,7 +31,7 @@ PromptHub Desktop MUST expose a global network proxy setting with these modes:
 - **Given** stored settings contain an invalid proxy mode, protocol, host, port,
   or bypass value
 - **When** settings hydrate
-- **Then** PromptHub normalizes to a safe default without throwing
+- **Then** AgentsHub normalizes to a safe default without throwing
 
 ### Requirement: Main process applies proxy settings centrally
 
@@ -48,18 +48,18 @@ service instead of per-feature ad hoc state.
 #### Scenario: Node-owned HTTP(S) fetches
 
 - **Given** the mode is `manual`
-- **When** Skill/MCP/Plugin remote HTTP(S) requests use PromptHub-owned request
+- **When** Skill/MCP/Plugin remote HTTP(S) requests use AgentsHub-owned request
   helpers
 - **Then** the request helper uses a proxy-capable agent
 
 ### Requirement: Git imports can use the same manual proxy
 
-PromptHub-managed Git clone and remote listing calls MUST inherit proxy
+AgentsHub-managed Git clone and remote listing calls MUST inherit proxy
 environment variables derived from the active manual proxy setting.
 
 #### Scenario: Manual proxy is enabled before Git clone
 
 - **Given** manual proxy mode is active
-- **When** PromptHub spawns `git clone`
+- **When** AgentsHub spawns `git clone`
 - **Then** the spawned process receives `HTTP_PROXY`, `HTTPS_PROXY`, and
   `ALL_PROXY` values derived from the proxy setting

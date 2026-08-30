@@ -4,7 +4,7 @@
 
 ### Requirement: CLI Workspace Uses Sync Snapshot Semantics
 
-PromptHub CLI workspace export/import MUST use a sync-compatible workspace snapshot rather than a prompt-only bundle.
+AgentsHub CLI workspace export/import MUST use a sync-compatible workspace snapshot rather than a prompt-only bundle.
 
 #### Scenario: CLI exports a full local workspace snapshot
 
@@ -27,7 +27,7 @@ PromptHub CLI workspace export/import MUST use a sync-compatible workspace snaps
 
 ### Requirement: CLI Remote Sync Uses The Same Snapshot Contract
 
-PromptHub CLI MUST provide a minimal remote sync command surface for self-hosted Web and Cloudflare-compatible sync endpoints.
+AgentsHub CLI MUST provide a minimal remote sync command surface for self-hosted Web and Cloudflare-compatible sync endpoints.
 
 #### Scenario: CLI pushes local workspace to remote sync
 

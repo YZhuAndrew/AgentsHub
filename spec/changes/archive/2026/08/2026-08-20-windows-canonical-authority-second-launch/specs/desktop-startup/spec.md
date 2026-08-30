@@ -34,14 +34,14 @@ independent of checkpoint and destination basenames. Each temporary database
 MUST remain a unique sibling on the owning filesystem so publication retains
 same-filesystem behavior, atomic rename, and bounded cleanup.
 Startup and selected-database recovery checkpoint target/stage directory names
-controlled by PromptHub MUST also be bounded and MUST NOT duplicate one
+controlled by AgentsHub MUST also be bounded and MUST NOT duplicate one
 another, because they are ancestors of the SQLite paths subject to the Windows
 VFS limit.
 
 #### Scenario: Long verification catalog basename
 
 - **Given** a verification database already has a UUID-bearing catalog name
-- **When** PromptHub creates its verification database and SQLite stage
+- **When** AgentsHub creates its verification database and SQLite stage
 - **Then** neither basename copies the checkpoint or destination basename
 - **And** the checkpoint stage does not copy the checkpoint target basename
 - **And** both remain within the documented fixed basename budget
@@ -51,7 +51,7 @@ VFS limit.
 
 - **Given** a user selects a database recovery source under a long Windows
   profile path
-- **When** PromptHub creates the canonical recovery checkpoint
+- **When** AgentsHub creates the canonical recovery checkpoint
 - **Then** its task-owned checkpoint basename uses the same bounded UUID form as
   startup
 - **And** it does not append a PID or repeat a recovery-specific prefix

@@ -4,7 +4,7 @@
 
 ### Requirement: Empty Copy Variable Fallback
 
-When copying a prompt from the desktop variable input modal, PromptHub MUST replace an empty user-variable field with that variable's name.
+When copying a prompt from the desktop variable input modal, AgentsHub MUST replace an empty user-variable field with that variable's name.
 
 #### Scenario: Copy Prompt With Empty Variable Field
 

@@ -8,7 +8,7 @@ import {
   ShieldAlertIcon,
   ShieldCheckIcon,
 } from "lucide-react";
-import type { SkillSafetyReport } from "@prompthub/shared/types";
+import type { SkillSafetyReport } from "@agentshub/shared/types";
 import { Modal } from "../ui";
 import { groupSkillSafetyFindings } from "./detail-utils";
 import {

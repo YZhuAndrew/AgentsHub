@@ -32,42 +32,42 @@
 ## Verification
 
 - Failure-first check:
-  - `pnpm --filter @prompthub/web test -- --run src/routes/rules.test.ts -t "unsafe"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/rules.test.ts -t "unsafe"`
   - Failed because both unsafe route requests returned `500`.
 - Passing checks:
-  - `pnpm --filter @prompthub/web test -- --run src/routes/rules.test.ts -t "unsafe"`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/rules.test.ts`
-  - `pnpm --filter @prompthub/web typecheck`
-  - `pnpm --filter @prompthub/web lint`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/rules.test.ts -t "unsafe"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/rules.test.ts`
+  - `pnpm --filter @agentshub/web typecheck`
+  - `pnpm --filter @agentshub/web lint`
   - `git diff --check -- apps/web/src/routes/rules.ts apps/web/src/routes/rules.test.ts spec/changes/archive/2026/07/2026-07-06-web-rule-input-validation-boundary`
 - Failure-first check:
-  - `pnpm --filter @prompthub/web test -- --run src/routes/rules.test.ts -t "oversized rule writes"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/rules.test.ts -t "oversized rule writes"`
   - Failed because oversized rule content returned `200` and overwrote the
     rule.
 - Passing checks:
-  - `pnpm --filter @prompthub/web test -- --run src/routes/rules.test.ts -t "oversized rule writes"`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/rules.test.ts`
-  - `pnpm --filter @prompthub/web typecheck`
-  - `pnpm --filter @prompthub/web lint`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/rules.test.ts -t "oversized rule writes"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/rules.test.ts`
+  - `pnpm --filter @agentshub/web typecheck`
+  - `pnpm --filter @agentshub/web lint`
   - `git diff --check -- apps/web/src/routes/rules.ts apps/web/src/routes/rules.test.ts spec/changes/archive/2026/07/2026-07-06-web-rule-input-validation-boundary`
 - Failure-first check:
-  - `pnpm --filter @prompthub/web test -- --run src/routes/rules.test.ts -t "unsafe project rule ids on delete"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/rules.test.ts -t "unsafe project rule ids on delete"`
   - Failed because `DELETE /api/rules/projects/..%2Fescape` returned `200`.
 - Passing checks:
-  - `pnpm --filter @prompthub/web test -- --run src/routes/rules.test.ts -t "unsafe project rule ids on delete"`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/rules.test.ts`
-  - `pnpm --filter @prompthub/web typecheck`
-  - `pnpm --filter @prompthub/web lint`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/rules.test.ts -t "unsafe project rule ids on delete"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/rules.test.ts`
+  - `pnpm --filter @agentshub/web typecheck`
+  - `pnpm --filter @agentshub/web lint`
   - `git diff --check -- apps/web/src/routes/rules.ts apps/web/src/routes/rules.test.ts spec/changes/archive/2026/07/2026-07-06-web-rule-input-validation-boundary`
 - Failure-first check:
-  - `pnpm --filter @prompthub/web test -- --run src/routes/rules.test.ts -t "unsafe project rule names"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/rules.test.ts -t "unsafe project rule names"`
   - Failed because `POST /api/rules/projects` accepted a project name
     containing a NUL character and created the project rule.
 - Passing checks:
-  - `pnpm --filter @prompthub/web test -- --run src/routes/rules.test.ts -t "unsafe project rule names"`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/rules.test.ts`
-  - `pnpm --filter @prompthub/web typecheck`
-  - `pnpm --filter @prompthub/web lint`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/rules.test.ts -t "unsafe project rule names"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/rules.test.ts`
+  - `pnpm --filter @agentshub/web typecheck`
+  - `pnpm --filter @agentshub/web lint`
   - `git diff --check -- apps/web/src/routes/rules.ts apps/web/src/routes/rules.test.ts spec/changes/archive/2026/07/2026-07-06-web-rule-input-validation-boundary spec/issues/active/quality.md`
 
 ## Synced Docs

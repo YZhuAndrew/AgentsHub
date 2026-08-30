@@ -2,7 +2,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 
-import type { Skill, SkillVersion } from "@prompthub/shared/types";
+import type { Skill, SkillVersion } from "@agentshub/shared/types";
 
 import {
   readResourceBundle,

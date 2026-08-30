@@ -69,7 +69,7 @@ async function setupBackupIpc() {
 
   const [{ registerBackupIPC }, { IPC_CHANNELS }] = await Promise.all([
     import("../../../src/main/ipc/backup.ipc"),
-    import("@prompthub/shared/constants/ipc-channels"),
+    import("@agentshub/shared/constants/ipc-channels"),
   ]);
 
   const setDbRef = vi.fn();

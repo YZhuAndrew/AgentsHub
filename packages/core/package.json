@@ -1,5 +1,5 @@
 {
-  "name": "@prompthub/core",
+  "name": "@agentshub/core",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -13,8 +13,8 @@
     "test:performance": "vitest run --config vitest.performance.config.ts"
   },
   "dependencies": {
-    "@prompthub/db": "workspace:*",
-    "@prompthub/shared": "workspace:*",
+    "@agentshub/db": "workspace:*",
+    "@agentshub/shared": "workspace:*",
     "jsonc-parser": "^3.3.1",
     "smol-toml": "^1.7.0",
     "yaml": "^2.9.0"

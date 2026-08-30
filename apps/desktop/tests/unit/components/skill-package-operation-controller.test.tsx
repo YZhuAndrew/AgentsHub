@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import type {
   RegistrySkill,
   SkillUpdateSafetyReview,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import {
   useRegistrySkillUpdateReview,
   useSkillPackageInstall,

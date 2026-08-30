@@ -2,12 +2,12 @@ import path from "node:path";
 
 import { app, dialog, ipcMain } from "electron";
 
-import { IPC_CHANNELS } from "@prompthub/shared/constants/ipc-channels";
+import { IPC_CHANNELS } from "@agentshub/shared/constants/ipc-channels";
 import type {
   AgentPetStoreQuery,
   ApplyAgentThemeInput,
   UpdateAgentPetInput,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { getDataDir } from "../runtime-paths";
 import { AgentAppearanceService } from "../services/agent-appearance-service";
 import { AgentPetStoreService } from "../services/agent-pet-store-service";

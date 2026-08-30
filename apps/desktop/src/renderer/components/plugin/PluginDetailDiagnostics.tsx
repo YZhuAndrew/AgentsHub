@@ -11,9 +11,9 @@ import { useTranslation } from "react-i18next";
 import type {
   PluginInventorySummary,
   PluginPackageHealthCheck,
-} from "@prompthub/shared/types/plugin";
-import { PLUGIN_INVENTORY_KEYS } from "@prompthub/shared/types/plugin";
-import type { SkillSafetyReport } from "@prompthub/shared/types";
+} from "@agentshub/shared/types/plugin";
+import { PLUGIN_INVENTORY_KEYS } from "@agentshub/shared/types/plugin";
+import type { SkillSafetyReport } from "@agentshub/shared/types";
 import { groupSkillSafetyFindings } from "../skill/detail-utils";
 import {
   getSkillSafetyFindingTitle,

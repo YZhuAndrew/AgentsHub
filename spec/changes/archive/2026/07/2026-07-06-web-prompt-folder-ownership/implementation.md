@@ -56,45 +56,45 @@
 
 ## Verification
 
-- `pnpm --filter @prompthub/web test -- --run src/routes/prompts.test.ts -t "folder references|clears invalid folder"`:
+- `pnpm --filter @agentshub/web test -- --run src/routes/prompts.test.ts -t "folder references|clears invalid folder"`:
   failed first before the service fix because cross-owner prompt creation
   returned `201` and shared prompt copy retained the shared `folderId`.
-- `pnpm --filter @prompthub/web test -- --run src/routes/prompts.test.ts -t "folderId to null"`:
+- `pnpm --filter @agentshub/web test -- --run src/routes/prompts.test.ts -t "folderId to null"`:
   failed first before the route schema fix because the update returned `422`.
-- `pnpm --filter @prompthub/web test -- --run src/routes/prompts.test.ts -t "unsafe media references"`:
+- `pnpm --filter @agentshub/web test -- --run src/routes/prompts.test.ts -t "unsafe media references"`:
   failed first before the service fix because traversal image names returned
   `201` and were stored on the prompt.
-- `pnpm --filter @prompthub/web test -- --run src/routes/prompts.test.ts -t "scopes tag"`:
+- `pnpm --filter @agentshub/web test -- --run src/routes/prompts.test.ts -t "scopes tag"`:
   failed first before the service fix because a normal user's tag list included
   another user's private `other-secret` tag.
-- `pnpm --filter @prompthub/web test -- --run src/routes/prompts.test.ts -t "folder references|clears invalid folder"`:
+- `pnpm --filter @agentshub/web test -- --run src/routes/prompts.test.ts -t "folder references|clears invalid folder"`:
   passing after the service fix.
-- `pnpm --filter @prompthub/web test -- --run src/routes/prompts.test.ts -t "folderId to null"`:
+- `pnpm --filter @agentshub/web test -- --run src/routes/prompts.test.ts -t "folderId to null"`:
   passing after the route schema fix.
-- `pnpm --filter @prompthub/web test -- --run src/routes/prompts.test.ts -t "unsafe media references"`:
+- `pnpm --filter @agentshub/web test -- --run src/routes/prompts.test.ts -t "unsafe media references"`:
   passing after the service fix.
-- `pnpm --filter @prompthub/web test -- --run src/routes/prompts.test.ts -t "scopes tag"`:
+- `pnpm --filter @agentshub/web test -- --run src/routes/prompts.test.ts -t "scopes tag"`:
   passing after the service fix.
-- `pnpm --filter @prompthub/web test -- --run src/routes/prompts.test.ts`:
+- `pnpm --filter @agentshub/web test -- --run src/routes/prompts.test.ts`:
   **1 file / 9 tests**, passing.
-- `pnpm --filter @prompthub/web test -- --run src/routes/prompts.test.ts -t "different prompt id"`:
+- `pnpm --filter @agentshub/web test -- --run src/routes/prompts.test.ts -t "different prompt id"`:
   failed first before the service fix because the wrong nested route returned
   `200` and deleted another prompt's version.
-- `pnpm --filter @prompthub/web test -- --run src/routes/prompts.test.ts -t "different prompt id"`:
+- `pnpm --filter @agentshub/web test -- --run src/routes/prompts.test.ts -t "different prompt id"`:
   passing after the service fix.
-- `pnpm --filter @prompthub/web test -- --run src/routes/prompts.test.ts`:
+- `pnpm --filter @agentshub/web test -- --run src/routes/prompts.test.ts`:
   **1 file / 10 tests**, passing.
-- `pnpm --filter @prompthub/web test -- --run src/routes/prompts.test.ts -t "rejects oversized prompt metadata arrays"`:
+- `pnpm --filter @agentshub/web test -- --run src/routes/prompts.test.ts -t "rejects oversized prompt metadata arrays"`:
   failed first before the route schema fix because 101 tags returned `201` and
   created a prompt.
-- `pnpm --filter @prompthub/web test -- --run src/routes/prompts.test.ts -t "rejects oversized prompt metadata arrays"`:
+- `pnpm --filter @agentshub/web test -- --run src/routes/prompts.test.ts -t "rejects oversized prompt metadata arrays"`:
   passing after the route schema fix.
-- `pnpm --filter @prompthub/web test -- --run src/routes/prompts.test.ts -t "persists valid bounded prompt metadata arrays"`:
+- `pnpm --filter @agentshub/web test -- --run src/routes/prompts.test.ts -t "persists valid bounded prompt metadata arrays"`:
   passing after the route schema fix.
-- `pnpm --filter @prompthub/web test -- --run src/routes/prompts.test.ts`:
+- `pnpm --filter @agentshub/web test -- --run src/routes/prompts.test.ts`:
   **1 file / 14 tests**, passing.
-- `pnpm --filter @prompthub/web typecheck`: passing.
-- `pnpm --filter @prompthub/web lint`: passing.
+- `pnpm --filter @agentshub/web typecheck`: passing.
+- `pnpm --filter @agentshub/web lint`: passing.
 - `git diff --check -- apps/web/src/routes/prompts.ts apps/web/src/routes/prompts.test.ts spec/changes/archive/2026/07/2026-07-06-web-prompt-folder-ownership`:
   clean.
 - `git diff --check -- apps/web/src/services/prompt.service.ts apps/web/src/routes/prompts.test.ts spec/changes/archive/2026/07/2026-07-06-web-prompt-folder-ownership`:

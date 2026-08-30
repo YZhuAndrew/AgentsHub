@@ -4,7 +4,7 @@
 
 ### `NFR-DBLIFE-001`: Task-Owned SQLite Artifacts Are Fully Reclaimed
 
-When a PromptHub-owned temporary database operation completes or fails, cleanup
+When a AgentsHub-owned temporary database operation completes or fails, cleanup
 MUST remove the database, rollback/WAL sidecars, and the
 `node-sqlite3-wasm` `.lock` directory. Cleanup MUST be limited to a path already
 owned by that operation and MUST NOT recover or delete an operational database
@@ -20,9 +20,9 @@ lock without the existing lease policy.
 
 ### `NFR-DBLIFE-002`: Temporary Database Names Are Bounded
 
-PromptHub-owned temporary SQLite basenames MUST use a validated fixed label and
+AgentsHub-owned temporary SQLite basenames MUST use a validated fixed label and
 a full UUID, remain at or below 64 characters, and not incorporate an arbitrary
-destination basename. PromptHub-owned checkpoint ancestors that contain these
+destination basename. AgentsHub-owned checkpoint ancestors that contain these
 databases MUST likewise use a bounded UUID form rather than adding operation
 names and process identifiers without a fixed budget.
 
@@ -47,7 +47,7 @@ MUST preserve its existing user-facing error classification.
 
 #### Scenario: an external Agent SQLite schema is unsupported
 
-- **Given** PromptHub opens the store successfully
+- **Given** AgentsHub opens the store successfully
 - **When** schema validation rejects it
 - **Then** the adapter returns the existing invalid-store error
 - **And** no database lock or open handle remains

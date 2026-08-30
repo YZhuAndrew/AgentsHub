@@ -14,7 +14,7 @@ import type {
   PluginLibraryEntry,
   PluginMarketEntry,
   PluginMarketPreview,
-} from "@prompthub/shared/types/plugin";
+} from "@agentshub/shared/types/plugin";
 import { Modal } from "../ui/Modal";
 import {
   MARKET_CATALOG_VIRTUALIZE_THRESHOLD,

@@ -2,13 +2,13 @@
 
 ## FR-SPECINIT-001: Pin and synchronize the embedded skill
 
-PromptHub MUST record the upstream `spec-init` revision used by its embedded
+AgentsHub MUST record the upstream `spec-init` revision used by its embedded
 skill and MUST preserve upstream scaffold behavior except for documented
-PromptHub-specific adaptations.
+AgentsHub-specific adaptations.
 
 ## FR-SPECINIT-002: Apply the phase workflow
 
-PromptHub MUST represent `specify`, `clarify`, `plan`, `tasks`, `analyze`,
+AgentsHub MUST represent `specify`, `clarify`, `plan`, `tasks`, `analyze`,
 `implement`, and `converge` in its topology and contributor rules.
 
 ### Scenario: Implement a non-trivial change
@@ -20,7 +20,7 @@ PromptHub MUST represent `specify`, `clarify`, `plan`, `tasks`, `analyze`,
 
 ## FR-SPECINIT-003: Maintain verification as stable project knowledge
 
-PromptHub MUST maintain separate stable entries for test strategy, standards,
+AgentsHub MUST maintain separate stable entries for test strategy, standards,
 design methodology, case inventory, regression suites, fixtures, and coverage
 mapping while keeping detailed product-specific truth in existing rules and
 reference documents.
@@ -39,7 +39,7 @@ Existing change keys and historical archive paths MUST remain compatible.
 
 ## FR-SPECINIT-005: Provide enforceable change templates
 
-PromptHub's local change templates MUST include phase/status, traceability,
+AgentsHub's local change templates MUST include phase/status, traceability,
 analyze, converge, implementation, and archive checks, plus a delta-spec
 template.
 

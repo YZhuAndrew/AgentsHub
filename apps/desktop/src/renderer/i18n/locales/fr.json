@@ -988,7 +988,8 @@
       "cachedStale": "Quota en cache · actualisation échouée",
       "cachedUpdating": "Quota en cache · actualisation en cours",
       "showAllMetrics": "Afficher {{count}} de plus",
-      "showFewerMetrics": "Afficher moins"    },
+      "showFewerMetrics": "Afficher moins"
+    },
     "overview": "Vue d’ensemble",
     "providerAndModel": "Fournisseur et modèle",
     "appearanceTab": "Apparence",
@@ -1312,7 +1313,7 @@
         "apiKey": "Clé API",
         "envKey": "Nom de la variable d’environnement",
         "envKeyInvalid": "Nom de variable d’environnement invalide",
-        "secretWriteOnly": "Enregistrée dans le fichier auth.json de Pi avec des permissions strictement propriétaire. PromptHub ne la relit jamais.",
+        "secretWriteOnly": "Enregistrée dans le fichier auth.json de Pi avec des permissions strictement propriétaire. AgentsHub ne la relit jamais.",
         "required": "Obligatoire",
         "create": "Créer",
         "saveCredential": "Enregistrer l’identifiant"
@@ -1484,7 +1485,7 @@
     "conflictDiffCount": "+{{added}} · -{{removed}}",
     "conflictNoDiff": "Aucune différence de ligne",
     "conflictLines": "lignes",
-    "conflictAgentsHubVersion": "AgentsHub",
+    "conflictAgentsHubVersion": "Version gérée par AgentsHub",
     "conflictExternalVersion": "Version du fichier externe",
     "conflictUseManaged": "Garder AgentsHub",
     "conflictUseTarget": "Garder la version du fichier externe",
@@ -1512,8 +1513,7 @@
     "loadingSidebar": "Chargement de la barre latérale des règles",
     "codeWorkSection": "Code / Work",
     "clawSection": "Claw",
-    "conflictPromptHubVersion": "Version gérée par PromptHub",
-    "conflictManagedSourceHint": "Copie interne de PromptHub",
+    "conflictManagedSourceHint": "Copie interne de AgentsHub",
     "conflictExternalSourceHint": "Fichier sur le disque"
   },
   "settings": {
@@ -2675,8 +2675,7 @@
     "disabled": "Désactivé",
     "enable": "Activer",
     "disable": "Désactiver",
-    "continueEditing": "Continuer a modifier",
-    "reloadPromptHub": "Recharger AgentsHub"
+    "continueEditing": "Continuer a modifier"
   },
   "skill": {
     "title": "Compétence",
@@ -3396,7 +3395,8 @@
     "confirmDeleteMultiple": "Voulez-vous vraiment supprimer les {{count}} skills sélectionnées ?",
     "deleteHint": "Supprime l’entrée AgentsHub, le package géré et l’historique des versions de cette skill. Les dossiers source liés depuis l’extérieur sont conservés. Les installations par copie sont supprimées des dossiers de skills des plateformes ; les liens symboliques suppriment seulement le lien.",
     "deleteSourceOnlyHint": "Supprime l’entrée AgentsHub, le package géré et l’historique des versions de cette skill. Les dossiers source liés depuis l’extérieur sont conservés.",
-    "deleteDistributedHint": "Supprime l’entrée AgentsHub, le package géré et l’historique des versions de cette skill. Les dossiers source liés depuis l’extérieur sont conservés. Les liens symboliques distribués seront supprimés, car ils pointent vers AgentsHub.",    "deleteSymlinkInstallationsHint": "Les distributions par lien symbolique seront supprimées directement.",
+    "deleteDistributedHint": "Supprime l’entrée AgentsHub, le package géré et l’historique des versions de cette skill. Les dossiers source liés depuis l’extérieur sont conservés. Les liens symboliques distribués seront supprimés, car ils pointent vers AgentsHub.",
+    "deleteSymlinkInstallationsHint": "Les distributions par lien symbolique seront supprimées directement.",
     "deleteCopyInstallationsLabel": "Supprimer aussi les distributions copiées",
     "deleteCopyInstallationsHelp": "Laissez cette option décochée pour conserver les dossiers copiés dans les agents ou projets comme copies détachées.",
     "refreshTranslation": "Refresh Translation",
@@ -3554,8 +3554,21 @@
     "selectSkill": "Sélectionner {{name}}",
     "noDeployablePlatforms": "Aucune cible de distribution de Skills disponible.",
     "addSkillToAgent": "Ajouter un Skill",
-    "loadingPromptHubCloudStore": "Chargement des versions PromptHub Cloud...",
-    "formatPromptHubCloudPackage": "Package PromptHub Store v1"
+    "skillsShFilter": {
+      "all": "Tout",
+      "trending": "Tendances",
+      "hot": "Populaires",
+      "official": "Officiels",
+      "audits": "Audits de sécurité",
+      "react": "React",
+      "nextjs": "Next.js",
+      "design": "Design & UI",
+      "mobile": "Mobile",
+      "agentWorkflows": "Workflows d'agents",
+      "databases": "Bases de données",
+      "testing": "Tests",
+      "marketing": "Marketing"
+    }
   },
   "error": {
     "sha512Desc": "SHA512 checksum mismatch.\nThis is usually caused by CDN cache inconsistencies or network issues.\nThe file may have been downloaded successfully. You can try to install it manually."
@@ -4007,7 +4020,6 @@
     "saveEnvValues": "Save env",
     "savingEnvValues": "Saving...",
     "envValue": "env value",
-    "managedByPromptHub": "Géré dans PromptHub",
     "agentMcpFilterAll": "{{count}} MCP",
     "agentMcpFilterManaged": "{{count}} géré(s)",
     "agentMcpFilterExternal": "{{count}} externe(s)",
@@ -4421,8 +4433,8 @@
     "installSourceError": "La source du Plugin est indisponible ou l’accès a été refusé. Vérifiez l’adresse du dépôt et les autorisations, puis réessayez.",
     "installPackageError": "Le package Plugin a échoué à la validation. Son manifest, sa taille ou ses chemins de fichiers sont invalides ; choisissez une autre source ou signalez l’élément de la boutique.",
     "installDuplicateError": "Ce Plugin est déjà installé. Ouvrez My Plugins pour le gérer.",
-    "installStorageError": "PromptHub n’a pas pu enregistrer le Plugin localement. Vérifiez l’espace disque et les autorisations du dossier, puis réessayez.",
-    "installGitError": "PromptHub n’a pas pu utiliser Git pour télécharger le Plugin. Vérifiez que Git est disponible et que la source est accessible.",
+    "installStorageError": "AgentsHub n’a pas pu enregistrer le Plugin localement. Vérifiez l’espace disque et les autorisations du dossier, puis réessayez.",
+    "installGitError": "AgentsHub n’a pas pu utiliser Git pour télécharger le Plugin. Vérifiez que Git est disponible et que la source est accessible.",
     "installUnexpectedError": "Impossible de terminer cette opération Plugin. Raison : {{reason}}. Corrigez le problème, puis réessayez.",
     "installRefreshError": "L’opération Plugin est terminée, mais la liste n’a pas pu être actualisée. Actualisez la page pour vérifier l’état actuel.",
     "batchInstallFirstFailure": "{{summary}}. Premier échec : {{reason}}",

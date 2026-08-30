@@ -20,14 +20,14 @@ The first version intentionally does not compare title, description, tags, folde
 
 ## Verification
 
-- `pnpm --filter @prompthub/desktop test:run tests/unit/components/prompt-version-history-modal.test.tsx`
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop test:run tests/unit/components/prompt-version-history-modal.test.tsx`
+- `pnpm --filter @agentshub/desktop typecheck`
 
 Both passed.
 
 Latest focused verification:
 
-- `pnpm --filter @prompthub/desktop test:run tests/unit/components/prompt-version-history-modal.test.tsx`
+- `pnpm --filter @agentshub/desktop test:run tests/unit/components/prompt-version-history-modal.test.tsx`
   - Passed: 1 file, 3 tests.
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop typecheck`
   - Passed.

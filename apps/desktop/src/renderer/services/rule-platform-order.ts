@@ -1,8 +1,8 @@
-import { DEFAULT_SKILL_PLATFORM_ORDER } from "@prompthub/shared/constants/platforms";
-import { RULE_PLATFORM_ORDER } from "@prompthub/shared/constants/rules";
-import { getAgentPlatformFamily } from "@prompthub/shared/constants/platforms";
-import { isRulePlatformId } from "@prompthub/shared/types";
-import type { RuleFileDescriptor } from "@prompthub/shared/types";
+import { DEFAULT_SKILL_PLATFORM_ORDER } from "@agentshub/shared/constants/platforms";
+import { RULE_PLATFORM_ORDER } from "@agentshub/shared/constants/rules";
+import { getAgentPlatformFamily } from "@agentshub/shared/constants/platforms";
+import { isRulePlatformId } from "@agentshub/shared/types";
+import type { RuleFileDescriptor } from "@agentshub/shared/types";
 
 /**
  * Order global rule cards the same way Agent management / Skills do:

@@ -4,7 +4,7 @@ import test from "node:test";
 import {
   normalizeSnapshotSkillSafetyReport,
   normalizeSnapshotSkills,
-} from "@prompthub/shared/utils/skill-safety-report";
+} from "@agentshub/shared/utils/skill-safety-report";
 
 const baseReport = {
   level: "safe",

@@ -4,7 +4,7 @@ import path from "path";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { runCli } from "@prompthub/core";
+import { runCli } from "@agentshub/core";
 
 function makeRoot(roots: string[]): {
   root: string;

@@ -3,7 +3,7 @@
 ## Problem
 
 GitHub issue #178 reports that Hermes Agent on Windows Native stores its
-configuration under `%LOCALAPPDATA%\hermes`, but PromptHub's built-in Hermes
+configuration under `%LOCALAPPDATA%\hermes`, but AgentsHub's built-in Hermes
 agent path points to `%USERPROFILE%\.hermes` and the main-process platform path
 resolver does not expand `%LOCALAPPDATA%`.
 
@@ -33,5 +33,5 @@ resolver does not expand `%LOCALAPPDATA%`.
 
 ## Rollback
 
-Reverting the platform metadata and resolver expansion returns PromptHub to the
+Reverting the platform metadata and resolver expansion returns AgentsHub to the
 previous built-in Windows path behavior. No durable data migration is involved.

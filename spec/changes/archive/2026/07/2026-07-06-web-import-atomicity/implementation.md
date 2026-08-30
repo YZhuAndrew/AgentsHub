@@ -29,30 +29,30 @@
 ## Verification
 
 - Failure-first check before implementation:
-  - `pnpm --filter @prompthub/web test -- --run src/routes/import-export.test.ts -t "rolls back database"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/import-export.test.ts -t "rolls back database"`
   - Failed because the simulated rule import failure left `atomic-prompt`
     visible in export.
-  - `pnpm --filter @prompthub/web test -- --run src/services/sync-media.test.ts -t "partial files"`
+  - `pnpm --filter @agentshub/web test -- --run src/services/sync-media.test.ts -t "partial files"`
   - Failed because an interrupted pulled media write left the final
     `remote-image.png` file present.
-  - `pnpm --filter @prompthub/web test -- --run src/routes/sync.test.ts -t "pulled media writing fails"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/sync.test.ts -t "pulled media writing fails"`
   - Failed because `PUT /api/sync/data` returned `422` but the next sync export
     still contained `remote-prompt-1`; after an initial fix it also revealed
     rule workspace records were still visible.
 - Passing checks after implementation:
-  - `pnpm --filter @prompthub/web test -- --run src/routes/import-export.test.ts -t "rolls back database"`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/import-export.test.ts -t "unsafe imported rule paths"`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/import-export.test.ts -t "envelopes"`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/import-export.test.ts`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/settings.test.ts src/services/settings.service.test.ts`
-  - `pnpm --filter @prompthub/web test -- --run src/services/sync-media.test.ts -t "partial files"`
-  - `pnpm --filter @prompthub/web test -- --run src/services/sync-media.test.ts`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/sync.test.ts -t "media"`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/sync.test.ts -t "pulled media writing fails|direct sync import fails during later writes"`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/sync.test.ts`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/import-export.test.ts -t "media|rollback|envelopes|unsafe imported rule paths"`
-  - `pnpm --filter @prompthub/web typecheck`
-  - `pnpm --filter @prompthub/web lint`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/import-export.test.ts -t "rolls back database"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/import-export.test.ts -t "unsafe imported rule paths"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/import-export.test.ts -t "envelopes"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/import-export.test.ts`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/settings.test.ts src/services/settings.service.test.ts`
+  - `pnpm --filter @agentshub/web test -- --run src/services/sync-media.test.ts -t "partial files"`
+  - `pnpm --filter @agentshub/web test -- --run src/services/sync-media.test.ts`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/sync.test.ts -t "media"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/sync.test.ts -t "pulled media writing fails|direct sync import fails during later writes"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/sync.test.ts`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/import-export.test.ts -t "media|rollback|envelopes|unsafe imported rule paths"`
+  - `pnpm --filter @agentshub/web typecheck`
+  - `pnpm --filter @agentshub/web lint`
 
 ## Synced Docs
 

@@ -20,8 +20,8 @@ Implementation landed and targeted verification passed.
 
 - `pnpm exec vitest run tests/unit/stores/settings-rules-sync.test.ts tests/unit/stores/rules.store.test.ts tests/unit/components/skill-settings.test.tsx tests/unit/components/sidebar.test.tsx tests/unit/main/rules-workspace.test.ts`
 - `pnpm lint`
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/stores/settings-agent-roots.test.ts -t "same-version persisted platform visibility"` first reproduced the current-version hydrate gap, then passed after normalization.
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/stores/settings-agent-roots.test.ts`
-- `pnpm --filter @prompthub/desktop typecheck`
-- `pnpm --filter @prompthub/desktop lint`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/stores/settings-agent-roots.test.ts -t "same-version persisted platform visibility"` first reproduced the current-version hydrate gap, then passed after normalization.
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/stores/settings-agent-roots.test.ts`
+- `pnpm --filter @agentshub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop lint`
 - `git diff --check -- apps/desktop/src/renderer/stores/settings.store.ts apps/desktop/tests/unit/stores/settings-agent-roots.test.ts spec/changes/archive/2026/07/2026-07-06-desktop-rules-platform-tracking spec/issues/active/quality.md`

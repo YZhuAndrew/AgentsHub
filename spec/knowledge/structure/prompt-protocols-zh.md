@@ -1,10 +1,10 @@
 # 提示词协议类型与 Multi-shot 结构方案
 
-本文档整理了主流 AI 厂商（OpenAI, Anthropic, Google Gemini）的消息协议标准，并基于此为 PromptHub 设计了 **Multi-shot（多轮范例）** 提示词的实现方案。此方案旨在实现类似 **Anthropic Workbench** 或 **Claude Code** 的多层级调试体验（参考 Issue #44）。
+本文档整理了主流 AI 厂商（OpenAI, Anthropic, Google Gemini）的消息协议标准，并基于此为 AgentsHub 设计了 **Multi-shot（多轮范例）** 提示词的实现方案。此方案旨在实现类似 **Anthropic Workbench** 或 **Claude Code** 的多层级调试体验（参考 Issue #44）。
 
 ## 1. 核心需求分析
 
-用户希望在 PromptHub 中不仅仅是编辑一段文本，而是能像在 API 后台调试那样，构建一个**结构化的对话历史**。
+用户希望在 AgentsHub 中不仅仅是编辑一段文本，而是能像在 API 后台调试那样，构建一个**结构化的对话历史**。
 核心场景：
 
 - **Few-shot Learning (少样本学习)**: 通过提供 `User` -> `Assistant` 的成对范例，教会模型特定的输出格式或逻辑。
@@ -30,7 +30,7 @@ Anthropic 的控制台（Workbench）和 API 明确区分了 **System Prompt** �
 
 ---
 
-## 3. PromptHub 协议设计方案：`Structured Chat`
+## 3. AgentsHub 协议设计方案：`Structured Chat`
 
 为了兼容所有厂商并提供最佳编辑体验，建议引入名为 `structured-chat` 的新协议类型。
 

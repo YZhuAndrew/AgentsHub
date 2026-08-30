@@ -210,7 +210,7 @@ export function useDataPathController() {
       );
       return;
     }
-    if (preview.hasPromptHubData) {
+    if (preview.hasAgentsHubData) {
       setPendingDataPathChange(preview);
     } else if (confirmMigration(t)) {
       await applyDataPathChange(preview.targetPath || selectedPath, "migrate");

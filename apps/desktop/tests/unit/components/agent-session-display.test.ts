@@ -5,7 +5,7 @@ import {
   resolveSessionTitle,
   sortAgentSessions,
 } from "../../../src/renderer/components/agent/agent-session-display";
-import type { AgentSessionMetadata } from "@prompthub/shared/types";
+import type { AgentSessionMetadata } from "@agentshub/shared/types";
 
 describe("formatSessionSize", () => {
   it("formats bounded byte units and rejects unavailable values", () => {
@@ -23,9 +23,9 @@ describe("formatSessionSize", () => {
 });
 
 describe("resolveSessionTitle", () => {
-  it("prefers a PromptHub override, then the native title, then the session id", () => {
-    expect(resolveSessionTitle("native", "session-1", " PromptHub name ")).toBe(
-      "PromptHub name",
+  it("prefers a AgentsHub override, then the native title, then the session id", () => {
+    expect(resolveSessionTitle("native", "session-1", " AgentsHub name ")).toBe(
+      "AgentsHub name",
     );
     expect(resolveSessionTitle(" Native name ", "session-1", "  ")).toBe(
       "Native name",

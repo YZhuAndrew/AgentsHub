@@ -11,7 +11,7 @@ upstream URLs before contacting remote hosts.
 
 - Given an authenticated user sends an AI proxy request with an `http://`
   upstream URL
-- When PromptHub validates the request
+- When AgentsHub validates the request
 - Then the response is `422 VALIDATION_ERROR`
 - And no upstream buffered transport request is attempted
 
@@ -19,7 +19,7 @@ upstream URLs before contacting remote hosts.
 
 - Given an authenticated user sends an AI stream request with an `http://`
   upstream URL
-- When PromptHub validates the request
+- When AgentsHub validates the request
 - Then the response is `422 VALIDATION_ERROR`
 - And no upstream stream transport request is attempted
 
@@ -32,7 +32,7 @@ browser response.
 
 - Given an authenticated user sends a valid AI stream request
 - And the upstream streaming response contains `set-cookie`
-- When PromptHub returns the stream response
+- When AgentsHub returns the stream response
 - Then the response does not include `set-cookie`
 - And the stream body is still delivered
 
@@ -51,7 +51,7 @@ URL, header, and body fields before contacting upstream transports.
 
 - Given an authenticated user submits an AI proxy request with `Content-Length`
   greater than the AI proxy request envelope limit
-- When PromptHub validates the request
+- When AgentsHub validates the request
 - Then the response is `400 BAD_REQUEST`
 - And no upstream transport request is attempted
 
@@ -59,7 +59,7 @@ URL, header, and body fields before contacting upstream transports.
 
 - Given an authenticated user submits an AI proxy request with an overlong
   request id, URL, headers, or body field
-- When PromptHub validates the request
+- When AgentsHub validates the request
 - Then the response is `422 VALIDATION_ERROR`
 - And no upstream transport request is attempted
 
@@ -72,7 +72,7 @@ clients.
 
 - Given an authenticated user sends a valid AI stream request
 - When the streaming transport throws an internal exception
-- Then PromptHub responds with `500 INTERNAL_ERROR`
+- Then AgentsHub responds with `500 INTERNAL_ERROR`
 - And the response message is a generic internal server error
 - And the upstream exception message is not exposed to the client
 
@@ -85,7 +85,7 @@ clients.
 
 - Given an authenticated user sends a valid buffered AI proxy request
 - When the buffered transport throws an internal exception
-- Then PromptHub returns an AI transport envelope with `ok: false`
+- Then AgentsHub returns an AI transport envelope with `ok: false`
 - And the envelope error message is generic
 - And the upstream exception message is not exposed to the client
 
@@ -98,6 +98,6 @@ stream transport request receives a non-2xx response.
 
 - Given an authenticated user sends a streaming AI proxy request with a POST body
 - When the upstream stream transport returns a non-2xx response with a response body
-- Then PromptHub returns an AI transport envelope using that response status,
+- Then AgentsHub returns an AI transport envelope using that response status,
   headers, and body
-- And PromptHub does not call the buffered transport for the same request
+- And AgentsHub does not call the buffered transport for the same request

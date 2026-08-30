@@ -7,8 +7,8 @@ import type {
   McpMarketTemplate,
   McpServerConfig,
   McpTargetStatusEntry,
-} from "@prompthub/shared/types/mcp";
-import type { McpTargetPreset } from "@prompthub/core";
+} from "@agentshub/shared/types/mcp";
+import type { McpTargetPreset } from "@agentshub/core";
 
 const cachedTemplate: McpMarketTemplate = {
   id: "modelcontextprotocol:cached-server",
@@ -357,7 +357,7 @@ describe("mcp store remote market cache persistence", () => {
       {
         id: "prompthub-official",
         label: "Official Store",
-        url: "https://github.com/legeling/AgentsHub",
+        url: "https://github.com/YZhuAndrew/AgentsHub",
         trustLevel: "official",
       },
       {

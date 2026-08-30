@@ -5,13 +5,13 @@ import path from "path";
 import type {
   SkillPlatform,
   SkillPlatformOsKey,
-} from "@prompthub/shared/constants/platforms";
+} from "@agentshub/shared/constants/platforms";
 import type {
   BuiltinAgentOverrideConfig,
   CustomAgentConfig,
   ManagedAgentFilter,
   ManagedAgentSummary,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 import { buildManagedAgents, filterManagedAgents } from "./agent-query";
 import type { AgentManagementSettings } from "./agent-settings-repository";

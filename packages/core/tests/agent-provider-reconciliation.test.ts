@@ -6,11 +6,11 @@ import { describe, expect, it, vi } from "vitest";
 import {
   AgentAdapterRegistry,
   reconcileAgentProviderState,
-} from "@prompthub/core";
+} from "@agentshub/core";
 import type {
   AgentProviderAdapter,
   AgentProviderComparableState,
-} from "@prompthub/core";
+} from "@agentshub/core";
 
 function state(
   values: AgentProviderComparableState["values"],

@@ -10,14 +10,14 @@ import {
   readCanonicalStorageAuthority,
   readCanonicalStorageShadow,
   writeRuntimeLayoutState,
-} from "@prompthub/core";
+} from "@agentshub/core";
 import {
   closeDatabase,
   DatabaseAdapter,
   initDatabase,
   PromptDB,
   SkillDB,
-} from "@prompthub/db";
+} from "@agentshub/db";
 import { afterEach, describe, expect, it } from "vitest";
 
 import {

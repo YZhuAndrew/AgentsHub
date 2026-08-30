@@ -2,7 +2,7 @@ import { act, renderHook, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { useSkillImportProgress } from "../../../src/renderer/components/skill/useSkillImportProgress";
-import type { SkillImportProgressDetail } from "@prompthub/shared/types";
+import type { SkillImportProgressDetail } from "@agentshub/shared/types";
 import { installWindowMocks } from "../../helpers/window";
 
 function installProgressMocks() {

@@ -6,7 +6,7 @@ import type {
   PromptRelation,
   PromptRelationQuery,
   UpdatePromptRelationDTO,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 interface PromptRelationRow {
   id: string;

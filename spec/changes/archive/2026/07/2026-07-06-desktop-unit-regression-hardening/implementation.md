@@ -109,56 +109,56 @@
 
 ## Verification
 
-- `pnpm --filter @prompthub/desktop test:run tests/unit/components/rules-manager.test.tsx tests/unit/components/skill-file-editor.test.tsx tests/unit/components/skill-settings.test.tsx tests/unit/components/update-dialog.test.tsx tests/unit/cli/bin-entry.test.ts tests/unit/main/rules-ipc.test.ts tests/unit/stores/rules.store.test.ts`
-- `pnpm --filter @prompthub/desktop test:run tests/unit/components/update-dialog.test.tsx`
-- `pnpm --filter @prompthub/desktop test:unit`
-- `pnpm --filter @prompthub/desktop typecheck`
-- `pnpm --filter @prompthub/desktop lint`
-- `pnpm --filter @prompthub/desktop build`
-- `pnpm --filter @prompthub/desktop test -- tests/unit/components/sidebar.test.tsx --run -t "tolerates legacy remote store cache entries"`
-- `pnpm --filter @prompthub/desktop test -- tests/unit/components/sidebar.test.tsx --run -t "shows preconfigured community store sources|tolerates legacy remote store cache entries|keeps many skill store sources|collapses the expanded skill store source list|keeps skill store sources expanded|switches to the store view"`（6 条 skill-store source 相关用例通过）
-- `pnpm --filter @prompthub/desktop test -- tests/unit/components/sidebar.test.tsx --run -t "filters the rules sidebar"`
-- `pnpm --filter @prompthub/desktop test -- tests/unit/components/sidebar.test.tsx --run -t "switches to the Rules module|keeps Rules visible|updates the selected rule|does not let a stale initial rules read"`
-- `pnpm --filter @prompthub/desktop test -- tests/unit/components/sidebar.test.tsx --run`（28 条 Sidebar 用例通过，且无 React `act(...)` 警告）
-- `pnpm --filter @prompthub/desktop test -- tests/unit/services/remote-store-entry.test.ts --run`
-- `pnpm --filter @prompthub/desktop test -- tests/unit/components/skill-store-custom-sources.test.tsx --run -t "legacy cache entries"`
-- `pnpm --filter @prompthub/desktop test -- tests/unit/components/skill-store-custom-sources.test.tsx --run`（9 条 custom source 用例通过）
-- `pnpm --filter @prompthub/desktop test -- tests/unit/components/skill-i18n-smoke.test.tsx --run -t "update pulse|legacy remote store cache entries|local-only"`
+- `pnpm --filter @agentshub/desktop test:run tests/unit/components/rules-manager.test.tsx tests/unit/components/skill-file-editor.test.tsx tests/unit/components/skill-settings.test.tsx tests/unit/components/update-dialog.test.tsx tests/unit/cli/bin-entry.test.ts tests/unit/main/rules-ipc.test.ts tests/unit/stores/rules.store.test.ts`
+- `pnpm --filter @agentshub/desktop test:run tests/unit/components/update-dialog.test.tsx`
+- `pnpm --filter @agentshub/desktop test:unit`
+- `pnpm --filter @agentshub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop lint`
+- `pnpm --filter @agentshub/desktop build`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/components/sidebar.test.tsx --run -t "tolerates legacy remote store cache entries"`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/components/sidebar.test.tsx --run -t "shows preconfigured community store sources|tolerates legacy remote store cache entries|keeps many skill store sources|collapses the expanded skill store source list|keeps skill store sources expanded|switches to the store view"`（6 条 skill-store source 相关用例通过）
+- `pnpm --filter @agentshub/desktop test -- tests/unit/components/sidebar.test.tsx --run -t "filters the rules sidebar"`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/components/sidebar.test.tsx --run -t "switches to the Rules module|keeps Rules visible|updates the selected rule|does not let a stale initial rules read"`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/components/sidebar.test.tsx --run`（28 条 Sidebar 用例通过，且无 React `act(...)` 警告）
+- `pnpm --filter @agentshub/desktop test -- tests/unit/services/remote-store-entry.test.ts --run`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/components/skill-store-custom-sources.test.tsx --run -t "legacy cache entries"`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/components/skill-store-custom-sources.test.tsx --run`（9 条 custom source 用例通过）
+- `pnpm --filter @agentshub/desktop test -- tests/unit/components/skill-i18n-smoke.test.tsx --run -t "update pulse|legacy remote store cache entries|local-only"`
 - `rg -n "cachedEntry\\.skills|entry\\.skills|visibleRemoteEntry\\?\\.skills|remoteStoreEntries\\[[^\\]]+\\]\\?\\.skills|flatMap\\(\\(entry\\) => entry\\.skills\\)" apps/desktop/src/renderer/components apps/desktop/src/renderer/stores apps/desktop/src/renderer/services -g '*.ts' -g '*.tsx'`（无 remote store 缓存直取残留，除统一 helper 自身）
-- `pnpm --filter @prompthub/desktop test -- tests/unit/services/renderer-i18n-hardcode-regression.test.ts --run`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/services/renderer-i18n-hardcode-regression.test.ts --run`
 - `rg -n "Header\\b|components/layout" apps/desktop/src apps/desktop/tests -g '*.ts' -g '*.tsx'`（确认没有 live `Header` 组件导入，layout barrel 使用 `Sidebar` / `TopBar` / `MainContent` / `TitleBar`）
 - `rg -n "FolderTree\\b|layout/FolderTree|from ['\\\"].*FolderTree" apps/desktop/src apps/desktop/tests spec docs -g '*.ts' -g '*.tsx' -g '*.md'`（确认没有 live `FolderTree` 组件导入，剩余命中为 `folder.store.ts` 的 `buildFolderTree` 数据 helper 和变更记录）
-- `pnpm --filter @prompthub/desktop typecheck`
-- `pnpm --filter @prompthub/desktop lint`
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/main/image-ipc.test.ts`
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/main/image-ipc.test.ts -t "base64 media"`
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/main/local-media-protocol.test.ts`
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/components/skill-detail-utils.test.ts`
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/components/skill-store-remote.test.tsx`
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/components/prompt-markdown-content.test.tsx`
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/components/prompt-markdown-content.test.tsx tests/unit/components/prompt-detail-modal.test.tsx`
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/components/ai-test-workbench.test.tsx`
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/utils/generated-image-url.test.ts tests/unit/utils/download-generated-image.test.ts`
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/components/ai-settings-legacy.test.tsx`
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/components/skill-icon.test.tsx`
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/components/skill-icon-picker.test.tsx tests/unit/components/skill-store-card.test.tsx`
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/components/image-prompt-reverse-modal.test.tsx -t "rejects oversized"`
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/components/image-prompt-reverse-modal.test.tsx`
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/components/variable-input-modal.test.tsx`
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/services/skill-variant-badges.test.ts`
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/components/skill-store-card.test.tsx tests/unit/components/skill-store-remote.test.tsx -t "source|badge|store detail|unsafe"`
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/main/updater.test.ts -t "resolves updater download redirects"`
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/main/updater.test.ts`
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/main/updater-install.test.ts`
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/components/prompt-markdown-content.test.tsx tests/unit/components/prompt-detail-modal.test.tsx tests/unit/components/skill-store-remote.test.tsx -t "unsafe|source|markdown|link"`
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/components/skill-detail-utils.test.ts`
+- `pnpm --filter @agentshub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop lint`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/main/image-ipc.test.ts`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/main/image-ipc.test.ts -t "base64 media"`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/main/local-media-protocol.test.ts`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/components/skill-detail-utils.test.ts`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/components/skill-store-remote.test.tsx`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/components/prompt-markdown-content.test.tsx`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/components/prompt-markdown-content.test.tsx tests/unit/components/prompt-detail-modal.test.tsx`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/components/ai-test-workbench.test.tsx`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/utils/generated-image-url.test.ts tests/unit/utils/download-generated-image.test.ts`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/components/ai-settings-legacy.test.tsx`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/components/skill-icon.test.tsx`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/components/skill-icon-picker.test.tsx tests/unit/components/skill-store-card.test.tsx`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/components/image-prompt-reverse-modal.test.tsx -t "rejects oversized"`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/components/image-prompt-reverse-modal.test.tsx`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/components/variable-input-modal.test.tsx`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/services/skill-variant-badges.test.ts`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/components/skill-store-card.test.tsx tests/unit/components/skill-store-remote.test.tsx -t "source|badge|store detail|unsafe"`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/main/updater.test.ts -t "resolves updater download redirects"`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/main/updater.test.ts`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/main/updater-install.test.ts`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/components/prompt-markdown-content.test.tsx tests/unit/components/prompt-detail-modal.test.tsx tests/unit/components/skill-store-remote.test.tsx -t "unsafe|source|markdown|link"`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/components/skill-detail-utils.test.ts`
 - `node - <<'NODE' ... NODE` target-blank check: all `target="_blank"` anchors include `noopener`
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/components/ai-settings-legacy.test.tsx -t "invalid API URL"`
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/components/ai-settings-legacy.test.tsx`
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/main/image-ipc.test.ts -t "without an image extension"`
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/main/image-ipc.test.ts`
-- `pnpm --filter @prompthub/desktop typecheck`
-- `pnpm --filter @prompthub/desktop lint`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/components/ai-settings-legacy.test.tsx -t "invalid API URL"`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/components/ai-settings-legacy.test.tsx`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/main/image-ipc.test.ts -t "without an image extension"`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/main/image-ipc.test.ts`
+- `pnpm --filter @agentshub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop lint`
 - `git diff --check`
 
 ## Synced Docs

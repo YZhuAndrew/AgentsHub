@@ -18,13 +18,13 @@
     "noFallthroughCasesInSwitch": true,
     "baseUrl": ".",
     "paths": {
-      "@prompthub/core": ["../../packages/core/src/index.ts"],
-      "@prompthub/core/*": ["../../packages/core/src/*"],
+      "@agentshub/core": ["../../packages/core/src/index.ts"],
+      "@agentshub/core/*": ["../../packages/core/src/*"],
       "@/*": ["src/*"],
       "@shared/*": ["../../packages/shared/*"],
-      "@prompthub/shared/*": ["../../packages/shared/*"],
-      "@prompthub/db": ["../../packages/db/src/index.ts"],
-      "@prompthub/db/*": ["../../packages/db/src/*"],
+      "@agentshub/shared/*": ["../../packages/shared/*"],
+      "@agentshub/db": ["../../packages/db/src/index.ts"],
+      "@agentshub/db/*": ["../../packages/db/src/*"],
       "@renderer/*": ["src/renderer/*"]
     }
   },

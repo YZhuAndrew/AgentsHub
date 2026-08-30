@@ -1,10 +1,10 @@
 {
-  "name": "@prompthub/mobile",
+  "name": "@agentshub/mobile",
   "main": "expo-router/entry",
   "version": "0.8.4",
   "license": "AGPL-3.0",
   "dependencies": {
-    "@prompthub/shared": "workspace:*",
+    "@agentshub/shared": "workspace:*",
     "expo": "~57.0.2",
     "expo-constants": "~57.0.3",
     "expo-document-picker": "~57.0.0",

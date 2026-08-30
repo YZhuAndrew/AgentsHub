@@ -1,4 +1,4 @@
-# PromptHub Clarification Rules
+# AgentsHub Clarification Rules
 
 本规则定义什么时候必须向用户确认，什么时候可以继续推进并把假设写入 active change。
 

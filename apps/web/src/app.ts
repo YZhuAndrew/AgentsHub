@@ -1,6 +1,6 @@
 import { Hono } from "hono";
 import { compress } from "hono/compress";
-import { FolderDB, PromptDB, SkillDB } from "@prompthub/db";
+import { FolderDB, PromptDB, SkillDB } from "@agentshub/db";
 import rootPackage from "../../../package.json";
 import { getServerDatabase } from "./database.js";
 import { logger } from "./middleware/logger.js";

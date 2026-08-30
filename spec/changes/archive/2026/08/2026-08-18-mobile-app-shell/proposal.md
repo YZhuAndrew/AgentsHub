@@ -2,7 +2,7 @@
 
 ## Why
 
-PromptHub needs a mobile entry point for managing prompts and skills without carrying over desktop-only assumptions. The first mobile scope should establish an Expo React Native app under the existing monorepo so Android can be validated first while keeping iOS support viable.
+AgentsHub needs a mobile entry point for managing prompts and skills without carrying over desktop-only assumptions. The first mobile scope should establish an Expo React Native app under the existing monorepo so Android can be validated first while keeping iOS support viable.
 
 ## Scope
 
@@ -10,7 +10,7 @@ PromptHub needs a mobile entry point for managing prompts and skills without car
   - Add `apps/mobile` as a workspace app.
   - Scaffold an Expo Router shell with Prompt, Skill, Store, and Settings tabs.
   - Keep UI mobile-native and separate from desktop renderer components.
-  - Reuse `@prompthub/shared` types where safe.
+  - Reuse `@agentshub/shared` types where safe.
   - Add mobile-facing repository interfaces for prompt and skill data without implementing durable SQLite yet.
   - Add an initial unit test for mobile navigation metadata.
 - Out of scope:

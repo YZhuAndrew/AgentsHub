@@ -5,17 +5,17 @@ import path from "path";
 import {
   SKILL_PLATFORMS,
   type SkillPlatform,
-} from "@prompthub/shared/constants/platforms";
+} from "@agentshub/shared/constants/platforms";
 import type {
   SkillLocalFileBufferEntry,
   SkillLocalFileEntry,
-} from "@prompthub/shared/types";
-import { computeSkillPackageFingerprintV1Sync } from "@prompthub/shared/utils/skill-source-update";
+} from "@agentshub/shared/types";
+import { computeSkillPackageFingerprintV1Sync } from "@agentshub/shared/utils/skill-source-update";
 import {
   createSkillPackageIgnoreMatcher,
   type SkillPackageIgnoreMatcher,
   type SkillPackageTextEntry,
-} from "@prompthub/shared/utils/skill-package-policy";
+} from "@agentshub/shared/utils/skill-package-policy";
 import { getSkillsDir } from "../../runtime-paths";
 import {
   SKILL_PACKAGE_MAX_ENTRIES,

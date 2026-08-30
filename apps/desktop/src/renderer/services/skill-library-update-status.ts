@@ -1,5 +1,5 @@
-import type { RegistrySkill, Skill } from "@prompthub/shared/types";
-import { SKILL_PACKAGE_FINGERPRINT_ALGORITHM } from "@prompthub/shared/utils/skill-source-update";
+import type { RegistrySkill, Skill } from "@agentshub/shared/types";
+import { SKILL_PACKAGE_FINGERPRINT_ALGORITHM } from "@agentshub/shared/utils/skill-source-update";
 import { hasRegistrySkillVersionChanged } from "./skill-store-update";
 
 function normalizeIdentity(value?: string | null): string {

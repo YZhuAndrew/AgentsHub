@@ -12,12 +12,12 @@ import {
   XCircleIcon,
   XIcon,
 } from "lucide-react";
-import { resolveGenerationPrompt } from "@prompthub/core/image-generation-workbench";
+import { resolveGenerationPrompt } from "@agentshub/core/image-generation-workbench";
 import type {
   GenerationBatchManifest,
   GenerationOutputRecord,
   GenerationReferenceImage,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { useTranslation } from "react-i18next";
 import { usePromptStore } from "../../stores/prompt.store";
 import { usePromptDetail } from "../../hooks/usePromptDetail";

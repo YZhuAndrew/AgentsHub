@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { AgentUsageMetric } from "@prompthub/shared/types";
+import type { AgentUsageMetric } from "@agentshub/shared/types";
 import {
   MAX_AGENT_USAGE_METRICS,
   amountFromRemaining,

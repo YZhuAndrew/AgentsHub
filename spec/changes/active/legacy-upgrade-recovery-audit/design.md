@@ -317,7 +317,7 @@ write, which distinguishes repair from ordinary user-directed restore.
 
 Canonical Skill startup materializes each portable bundle at the stable
 `cache/skill-workspaces/<skill-id>` path before downstream reconciliation.
-Platform activation files retain the exact Skill id and name that PromptHub
+Platform activation files retain the exact Skill id and name that AgentsHub
 distributed. Startup joins those two file-owned identities and inspects only
 the corresponding direct child in each configured Agent Skill directory.
 
@@ -326,7 +326,7 @@ name, and Skill id all agree, and its stored target
 is an exact direct-child legacy managed repository at
 `data/skills/<container>/repo`. The replacement workspace and its `SKILL.md`
 must both be regular non-symlink entries inside the canonical workspace root.
-PromptHub creates a same-directory staged symlink, rechecks the original target,
+AgentsHub creates a same-directory staged symlink, rechecks the original target,
 and atomically renames the stage over the old link. A failed precondition or
 rename leaves the original link unchanged. Ordinary external broken links are
 not adopted.

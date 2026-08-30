@@ -6,7 +6,7 @@ import type {
   SearchQuery,
   UpdatePromptDTO,
   Variable,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { CliError, EXIT_CODES, type CliContext } from "./types";
 import {
   ensureNoUnknownOptions,

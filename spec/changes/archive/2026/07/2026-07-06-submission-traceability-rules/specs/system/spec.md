@@ -4,7 +4,7 @@
 
 ### Requirement FR-001: Submission rules are a stable project rule
 
-PromptHub MUST define commit, staging, documentation numbering, and traceability expectations in `spec/rules/`.
+AgentsHub MUST define commit, staging, documentation numbering, and traceability expectations in `spec/rules/`.
 
 #### Scenario: Contributor prepares a non-trivial change
 
@@ -14,7 +14,7 @@ Then they can follow a stable rules document for commit shape, documentation IDs
 
 ### Requirement FR-002: Commit references distinguish local delivery from public issue closure
 
-PromptHub commits and PRs MUST prefer `Refs #<issue>` while a fix is local-only or release-pending, and MUST use `Closes #<issue>` only when the published release should close the GitHub issue.
+AgentsHub commits and PRs MUST prefer `Refs #<issue>` while a fix is local-only or release-pending, and MUST use `Closes #<issue>` only when the published release should close the GitHub issue.
 
 #### Scenario: Fix is implemented before release
 

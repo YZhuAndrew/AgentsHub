@@ -1,6 +1,6 @@
 import { LinkIcon, Loader2Icon, PowerIcon, TrashIcon } from "lucide-react";
 import type { TFunction } from "i18next";
-import type { SkillStoreSource } from "@prompthub/shared/types";
+import type { SkillStoreSource } from "@agentshub/shared/types";
 import {
   getRemoteStoreSkillCount,
   type RemoteStoreEntryLike,

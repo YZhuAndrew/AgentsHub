@@ -10,7 +10,7 @@ import {
   createPortableSnapshot,
   materializeCanonicalStorageShadow,
   stageCanonicalStorageDatabase,
-} from "@prompthub/core";
+} from "@agentshub/core";
 import {
   DatabaseAdapter,
   FolderDB,
@@ -19,8 +19,8 @@ import {
   SCHEMA_INDEXES,
   SCHEMA_TABLES,
   recordCurrentDatabaseMigration,
-} from "@prompthub/db";
-import type { Prompt } from "@prompthub/shared/types";
+} from "@agentshub/db";
+import type { Prompt } from "@agentshub/shared/types";
 import { afterEach, describe, expect, it } from "vitest";
 import { zipSync } from "fflate";
 

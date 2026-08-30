@@ -13,8 +13,8 @@ Completed and converged on 2026-07-10.
 ## Shipped
 
 - Synchronized the embedded generic skill to upstream revision `f83def1`;
-  only `SKILL.md`, the PromptHub profile, and local tests intentionally differ.
-- Added PromptHub's repository profile, phase topology, analyze/converge gates,
+  only `SKILL.md`, the AgentsHub profile, and local tests intentionally differ.
+- Added AgentsHub's repository profile, phase topology, analyze/converge gates,
   archive and typed-record rules, and stronger local change templates.
 - Added the seven stable verification surfaces while preserving the project's
   stricter existing testing rules as the enforceable source of truth.
@@ -40,7 +40,7 @@ Completed and converged on 2026-07-10.
 ## Analyze
 
 - Traceability is complete for `FR-SPECINIT-001` through `FR-SPECINIT-005`.
-- No blocking conflict remains between upstream generic paths and PromptHub's
+- No blocking conflict remains between upstream generic paths and AgentsHub's
   authoritative `spec/*` topology; the repository profile owns the mapping.
 - Historical record renames and ambiguous concurrent lifecycle moves were not
   performed and are tracked in `ISS-20260710-001`.

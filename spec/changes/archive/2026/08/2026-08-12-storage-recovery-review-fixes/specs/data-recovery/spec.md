@@ -4,7 +4,7 @@
 
 ### `FR-STOREREC-001`: Operation-owned recovery paths
 
-PromptHub MUST accept a restore journal only when its stage and prior paths are
+AgentsHub MUST accept a restore journal only when its stage and prior paths are
 the exact paths derived from the journal operation identity. Operation and
 artifact identities MUST be safe single path segments and MUST reject `.` and
 `..`. Existing path components from the owning root to journals and artifacts
@@ -19,12 +19,12 @@ MUST reject symbolic links before reads, writes, or cleanup.
 
 ### `FR-STOREREC-002`: Resumable recovery artifact publication
 
-PromptHub MUST preserve and recover a prior set when interruption occurs between
+AgentsHub MUST preserve and recover a prior set when interruption occurs between
 moving it into the registry and publishing the complete artifact manifest.
 
 ### `FR-STOREREC-003`: Consistent bounded inventory and retention
 
-PromptHub MUST preserve the inventory secret-inclusion policy in its journal,
+AgentsHub MUST preserve the inventory secret-inclusion policy in its journal,
 count files and directories against traversal limits, and account for or safely
 remove invalid managed artifact directories during retention.
 

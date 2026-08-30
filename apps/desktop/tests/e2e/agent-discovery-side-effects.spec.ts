@@ -4,8 +4,8 @@ import os from "os";
 import path from "path";
 
 import {
-  closePromptHub,
-  launchPromptHub,
+  closeAgentsHub,
+  launchAgentsHub,
   sendAppCommand,
   setAppLanguage,
 } from "./helpers/electron";
@@ -27,7 +27,7 @@ test("Agent discovery does not create or report absent platform roots", async ()
   );
   expect(fs.existsSync(geminiRoot)).toBe(false);
 
-  const { app, page } = await launchPromptHub(null, {
+  const { app, page } = await launchAgentsHub(null, {
     userDataDir,
     env: { HOME: homeDir, PATH: emptyBinDir, USERPROFILE: homeDir },
   });
@@ -50,6 +50,6 @@ test("Agent discovery does not create or report absent platform roots", async ()
     ).toHaveCount(0);
     expect(fs.existsSync(geminiRoot)).toBe(false);
   } finally {
-    await closePromptHub(app, userDataDir);
+    await closeAgentsHub(app, userDataDir);
   }
 });

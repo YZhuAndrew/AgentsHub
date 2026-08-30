@@ -2,7 +2,7 @@ import { screen } from "@testing-library/react";
 import type { ReactElement } from "react";
 import { describe, expect, it, vi } from "vitest";
 
-import type { AgentUsageMetric } from "@prompthub/shared/types";
+import type { AgentUsageMetric } from "@agentshub/shared/types";
 import { AgentUsageMeter } from "../../../src/renderer/components/agent/AgentUsageMeter";
 import { renderWithI18n as renderWithI18nBase } from "../../helpers/i18n";
 

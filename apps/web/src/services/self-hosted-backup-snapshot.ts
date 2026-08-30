@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { SelfHostedBackupSnapshot } from "@prompthub/shared";
+import type { SelfHostedBackupSnapshot } from "@agentshub/shared";
 import { parseSyncSnapshot } from "./sync-snapshot.js";
 
 const selfHostedBackupExtrasSchema = z.object({

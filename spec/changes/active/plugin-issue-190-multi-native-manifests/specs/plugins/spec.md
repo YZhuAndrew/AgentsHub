@@ -4,27 +4,27 @@
 
 ### `FR-PLUG190-001`: Discover all valid native target manifests
 
-PromptHub MUST inspect every recognized native Plugin marker inside a package
+AgentsHub MUST inspect every recognized native Plugin marker inside a package
 and MUST report each independently validated target.
 
 #### Scenario: Codex and Claude manifests coexist
 
 - **GIVEN** one Plugin package containing valid
   `.codex-plugin/plugin.json` and `.claude-plugin/plugin.json`
-- **WHEN** PromptHub scans or refreshes the package
+- **WHEN** AgentsHub scans or refreshes the package
 - **THEN** Codex and Claude are both reported as native targets
 - **AND** package identity remains stable across rescan.
 
 ### `FR-PLUG190-002`: Preserve target-native packages during distribution
 
-When a selected target has a valid native marker, PromptHub MUST distribute the
+When a selected target has a valid native marker, AgentsHub MUST distribute the
 package without replacing that marker with an adapter-generated manifest.
 
 #### Scenario: Distribute the same package to Claude
 
 - **GIVEN** a managed Plugin with a valid Claude native manifest
 - **WHEN** the user distributes it to Claude
-- **THEN** PromptHub preserves the native Claude manifest and package files
+- **THEN** AgentsHub preserves the native Claude manifest and package files
 - **AND** the effective mode remains the requested copy or symlink mode when
   the existing target safety rules allow it.
 
@@ -37,7 +37,7 @@ the malformed marker through adapter generation.
 #### Scenario: Claude marker is malformed
 
 - **GIVEN** a package with a valid Codex manifest and malformed Claude manifest
-- **WHEN** PromptHub scans the package
+- **WHEN** AgentsHub scans the package
 - **THEN** Codex remains valid and native
 - **AND** Claude shows an actionable invalid-manifest warning
 - **AND** Claude distribution is blocked until the marker is fixed or removed.

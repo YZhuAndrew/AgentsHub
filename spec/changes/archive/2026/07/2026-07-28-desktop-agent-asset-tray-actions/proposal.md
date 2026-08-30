@@ -7,7 +7,7 @@ Implemented and verified locally; awaiting publication.
 ## Why
 
 The macOS menu bar item currently exposes only "Show Window" and "Quit".
-PromptHub already manages Prompt, Skill, MCP, Plugin, and Rule assets, so the
+AgentsHub already manages Prompt, Skill, MCP, Plugin, and Rule assets, so the
 menu should provide short, native entry points into those existing workflows
 without duplicating renderer business logic.
 

@@ -22,17 +22,17 @@
 
 ## Verification
 
-- `pnpm --filter @prompthub/web test`: 63 files and 380 tests passed.
+- `pnpm --filter @agentshub/web test`: 63 files and 380 tests passed.
 - Focused V8 coverage for `routes/agents.ts` and
   `agent-inventory.service.ts`: 100% lines, statements, functions, and branches.
-- `pnpm --filter @prompthub/web typecheck`: passed.
-- `pnpm --filter @prompthub/web lint`: passed.
-- `pnpm --filter @prompthub/web build`: client and server builds passed. The
+- `pnpm --filter @agentshub/web typecheck`: passed.
+- `pnpm --filter @agentshub/web lint`: passed.
+- `pnpm --filter @agentshub/web build`: client and server builds passed. The
   existing large authenticated workspace chunk warning remains; the route stays
   lazy-loaded and this change does not add recursive inventory work.
 - Desktop Web-runtime regression set: 4 files and 20 tests passed.
-- `pnpm --filter @prompthub/desktop typecheck`: passed.
-- `pnpm --filter @prompthub/desktop lint`: passed.
+- `pnpm --filter @agentshub/desktop typecheck`: passed.
+- `pnpm --filter @agentshub/desktop lint`: passed.
 - Boundary coverage includes unauthenticated access, per-user isolation,
   administrator/non-administrator host detection, malformed legacy settings,
   cache reuse/eviction, 32-custom-Agent inventory, stable route failure, bridge

@@ -1,12 +1,12 @@
-# PromptHub Workflow Design
+# AgentsHub Workflow Design
 
-`spec/workflow/02-design/README.md` 是 PromptHub 当前项目级 design 主入口，对齐锁定的 `spec-init` 基线（`f83def1`）中的 workflow/design 边界，回答“PromptHub 怎么交付这些能力”。
+`spec/workflow/02-design/README.md` 是 AgentsHub 当前项目级 design 主入口，对齐锁定的 `spec-init` 基线（`f83def1`）中的 workflow/design 边界，回答“AgentsHub 怎么交付这些能力”。
 
 ## 当前系统级设计轮廓
 
 ### 1. 多端结构
 
-PromptHub 当前由三类主要运行面组成：
+AgentsHub 当前由三类主要运行面组成：
 
 - `apps/desktop`：Electron 本地优先桌面应用
 - `apps/web`：自部署 Web 版本
@@ -14,7 +14,7 @@ PromptHub 当前由三类主要运行面组成：
 
 ### 2. 长期稳定真相源分层
 
-PromptHub 当前把长期设计事实拆成以下几层：
+AgentsHub 当前把长期设计事实拆成以下几层：
 
 - `spec/workflow/*`：项目级目标、需求、设计、验证与任务入口
 - `spec/knowledge/context/`：稳定业务背景与产品边界
@@ -33,9 +33,9 @@ PromptHub 当前把长期设计事实拆成以下几层：
 - `spec/changes/active/<change-key>/tasks.md`
 - `spec/changes/active/<change-key>/implementation.md`
 
-### 4. spec-init 在 PromptHub 中的角色
+### 4. spec-init 在 AgentsHub 中的角色
 
-`spec-init` 在 PromptHub 中负责稳定项目级文档边界，而 change 体系继续承载单次改动：
+`spec-init` 在 AgentsHub 中负责稳定项目级文档边界，而 change 体系继续承载单次改动：
 
 - intake：为什么值得做
 - requirements：要交付什么

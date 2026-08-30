@@ -7,8 +7,8 @@ import { SkillDB } from "../database/skill";
 import { PromptDB } from "../database/prompt";
 import { FolderDB } from "../database/folder";
 import { getSkillsDir } from "../runtime-paths";
-import type { CreateSkillParams } from "@prompthub/shared/types";
-import type { Folder, Prompt, PromptVersion } from "@prompthub/shared/types";
+import type { CreateSkillParams } from "@agentshub/shared/types";
+import type { Folder, Prompt, PromptVersion } from "@agentshub/shared/types";
 
 interface E2ESkillFileSeed {
   relativePath: string;

@@ -1,6 +1,6 @@
-# PromptHub Submission and Traceability Rules
+# AgentsHub Submission and Traceability Rules
 
-本规则定义 PromptHub 的提交、commit、文档编号和引用关联要求。它适用于人类贡献者和 AI agent。
+本规则定义 AgentsHub 的提交、commit、文档编号和引用关联要求。它适用于人类贡献者和 AI agent。
 
 ## 1. 提交边界
 
@@ -13,7 +13,7 @@
 
 ## 2. Commit Message
 
-PromptHub 使用 Conventional Commits：
+AgentsHub 使用 Conventional Commits：
 
 ```text
 <type>(optional-scope): <imperative summary>

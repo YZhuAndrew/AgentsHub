@@ -3,7 +3,7 @@
  */
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { IPC_CHANNELS } from "@prompthub/shared/constants/ipc-channels";
+import { IPC_CHANNELS } from "@agentshub/shared/constants/ipc-channels";
 
 const handlers = new Map<string, (...args: any[]) => any>();
 
@@ -15,7 +15,7 @@ vi.mock("electron", () => ({
   },
 }));
 
-vi.mock("@prompthub/core", () => ({
+vi.mock("@agentshub/core", () => ({
   coreAIConfigService: {
     read: vi.fn(() => ({
       kind: "prompthub-ai-config",

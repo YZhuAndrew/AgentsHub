@@ -1,11 +1,11 @@
-# PromptHub 本地存储结构
+# AgentsHub 本地存储结构
 
 > 状态：v0.6 本地存储基础和文件优先运行期 authority 已实现并验证；最终
 > 提交与发布状态由 `database-migration-safety` active change 管理。
 
 ## 1. 稳定边界
 
-PromptHub 将持久数据按所有权分成五类，不再把所有内容统称为“备份”或
+AgentsHub 将持久数据按所有权分成五类，不再把所有内容统称为“备份”或
 “数据库数据”：
 
 | 类型             | 当前所有者                                 | 可移植性         | 恢复语义              |
@@ -78,7 +78,7 @@ fail closed，不能用旧 reader 覆写。
 - MCP bundle 不包含明文 `env` 或 header；值写入设备密钥存储，canonical 记录只
   保留绑定引用。
 - Plugin bundle 保存可移植元数据、版本和包文件，设备本地安装路径在恢复时重建。
-- Agent bundle 保存 PromptHub 管理的 Provider Profile 与模型映射；凭据引用不进入
+- Agent bundle 保存 AgentsHub 管理的 Provider Profile 与模型映射；凭据引用不进入
   portable 内容。外部 Agent 原生会话仍由外部工具所有，除非显式导入。
 - Generation bundle 保存 batch manifest、slot 状态和输出对象引用。
 - 媒体和包 payload 进入不可变 SHA-256 对象库；重复内容去重，损坏的既有对象、
@@ -143,7 +143,7 @@ authority。
 配置或更换同步身份不能改变本地资源身份。旧 UUID/desktop 身份文档先按文档内身份完成
 有界校验，再通过 canonical publication 无损重挂到存储根身份。
 首次 canonical authority 发布和完整便携导出同样直接使用存储根身份；即使从未配置
-PromptHub 账号或 self-hosted 同步，MCP bindings 也必须完整进入 checkpoint，且这些
+AgentsHub 账号或 self-hosted 同步，MCP bindings 也必须完整进入 checkpoint，且这些
 本地操作不得创建或改写 `selfHostedDeviceId`。存在 bindings 但调用方未提供本地资源
 身份时，shadow 构建必须在落盘前失败，不能静默省略绑定。
 

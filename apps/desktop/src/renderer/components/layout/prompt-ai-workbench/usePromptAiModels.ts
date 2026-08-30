@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import type { PromptSummary } from "@prompthub/shared/types";
+import type { PromptSummary } from "@agentshub/shared/types";
 import { resolveScenarioModel } from "../../../services/ai-defaults";
 import { useSettingsStore } from "../../../stores/settings.store";
 

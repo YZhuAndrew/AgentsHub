@@ -37,7 +37,7 @@ failure modes produced no toast. The same tests passed after implementation.
   `fflate` import warnings remain unrelated to this change.
 - Manual current-runtime check after rebuilding and restarting the development
   instance: a physical click opened the image picker as an owned macOS form
-  attached to PromptHub. The test dialog was canceled and no media file was
+  attached to AgentsHub. The test dialog was canceled and no media file was
   selected or created.
 - Prettier, `git diff --check`, spec index, and spec governance: passed.
 

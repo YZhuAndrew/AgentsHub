@@ -34,13 +34,13 @@
       The CI sync step will populate R2 automatically.
 - [ ] Verify R2 contents:
       ```
-      curl -I https://pub-fff1cbc0121241d480624bd3de5a2735.r2.dev/latest/PromptHub-arm64.dmg
-      curl -I https://pub-fff1cbc0121241d480624bd3de5a2735.r2.dev/latest/PromptHub-Setup-x64.exe
+      curl -I https://pub-fff1cbc0121241d480624bd3de5a2735.r2.dev/latest/AgentsHub-arm64.dmg
+      curl -I https://pub-fff1cbc0121241d480624bd3de5a2735.r2.dev/latest/AgentsHub-Setup-x64.exe
       curl    https://pub-fff1cbc0121241d480624bd3de5a2735.r2.dev/latest/latest.json
       curl    https://pub-fff1cbc0121241d480624bd3de5a2735.r2.dev/latest/checksums.txt
       ```
 - [ ] Switch README "Direct download" column to point at the R2 URLs
-      (replace v0.5.6 GitHub URLs with `latest/PromptHub-...`).
+      (replace v0.5.6 GitHub URLs with `latest/AgentsHub-...`).
 - [ ] Re-run `PROMPTHUB_USE_CDN_MIRROR=1 node website/scripts/sync-release.mjs`
       so the website's download buttons swap to R2.
 - [ ] Update `implementation.md` with what shipped, what was verified, and
@@ -52,9 +52,9 @@
 - [x] `curl https://pub-fff1cbc0121241d480624bd3de5a2735.r2.dev/README.md`
       returns 200 and the layout doc
 - [x] YAML syntax of `release.yml` parses cleanly
-- [x] `pnpm --filter @prompthub/desktop exec vitest run tests/unit/scripts/release-workflow.test.ts`
-- [x] R2 direct link HEAD reproduced current failure: `latest/PromptHub-Setup-x64.exe` returns 404 before mirror population
-- [x] GitHub stable asset HEAD verified working: `PromptHub-Setup-0.5.8-x64.exe` returns 200
-- [x] `pnpm --filter @prompthub/desktop typecheck` and `lint` still pass
-- [x] `pnpm --filter @prompthub/desktop test:unit` still passes
+- [x] `pnpm --filter @agentshub/desktop exec vitest run tests/unit/scripts/release-workflow.test.ts`
+- [x] R2 direct link HEAD reproduced current failure: `latest/AgentsHub-Setup-x64.exe` returns 404 before mirror population
+- [x] GitHub stable asset HEAD verified working: `AgentsHub-Setup-0.5.8-x64.exe` returns 200
+- [x] `pnpm --filter @agentshub/desktop typecheck` and `lint` still pass
+- [x] `pnpm --filter @agentshub/desktop test:unit` still passes
       (152 files, 1263 tests)

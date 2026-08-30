@@ -4,7 +4,7 @@
 
 ### Boundary
 
-PromptHub may accept a `prompthub://import` deep link as a transport for one
+AgentsHub may accept a `prompthub://import` deep link as a transport for one
 portable Agent Provider Profile. The deep link is not a write API. It only
 produces a bounded, non-secret preview command; the renderer must show that
 preview and obtain explicit confirmation before calling the existing Provider
@@ -16,7 +16,7 @@ those domains define equivalent portable, previewable contracts. Rejecting an
 unknown object type is preferable to routing it through a guessed installer.
 
 CC Switch `v3.18.0` is the workflow reference for the import affordance. The
-implementation remains PromptHub-owned TypeScript over the existing Electron,
+implementation remains AgentsHub-owned TypeScript over the existing Electron,
 shared-contract and Provider Profile boundaries. No CC Switch runtime, schema,
 screen or asset is introduced.
 
@@ -86,12 +86,12 @@ preview or a stable public error code. It never returns or logs the raw URL.
 ### Sensitive Values
 
 URLs are exposed to operating-system launch services, process argument lists,
-desktop history and support tooling. Therefore PromptHub deliberately applies
+desktop history and support tooling. Therefore AgentsHub deliberately applies
 a stricter rule than accepting and masking an API key: a literal credential in
 a deep link is detected and rejected with
 `AGENT_DEEP_LINK_SENSITIVE_VALUE_REJECTED`. The UI explains that the profile
 can be imported without the credential and that the credential must be added
-inside PromptHub after import.
+inside AgentsHub after import.
 
 This satisfies the safety intent of `FR-AGENT-016`: the sensitive value is
 never displayed, persisted, logged or forwarded to the renderer, and no Agent

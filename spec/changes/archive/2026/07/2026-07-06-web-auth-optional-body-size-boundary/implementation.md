@@ -15,14 +15,14 @@
 
 ## Verification
 
-- `pnpm --filter @prompthub/web test -- --run src/routes/auth.test.ts -t "oversized optional auth bodies"` failed before the fix with `expected 200 to be 400`.
-- `pnpm --filter @prompthub/web test -- --run src/routes/auth.test.ts -t "oversized optional auth bodies"`
-- `pnpm --filter @prompthub/web test -- --run src/routes/auth.test.ts`
-- `pnpm --filter @prompthub/web test -- --run src/routes/auth.test.ts -t "oversized auth JSON bodies"` failed before the fix because register returned `Invalid JSON request body`.
-- `pnpm --filter @prompthub/web test -- --run src/routes/auth.test.ts -t "oversized auth JSON bodies"`
-- `pnpm --filter @prompthub/web test -- --run src/routes/auth.test.ts`
-- `pnpm --filter @prompthub/web typecheck`
-- `pnpm --filter @prompthub/web lint`
+- `pnpm --filter @agentshub/web test -- --run src/routes/auth.test.ts -t "oversized optional auth bodies"` failed before the fix with `expected 200 to be 400`.
+- `pnpm --filter @agentshub/web test -- --run src/routes/auth.test.ts -t "oversized optional auth bodies"`
+- `pnpm --filter @agentshub/web test -- --run src/routes/auth.test.ts`
+- `pnpm --filter @agentshub/web test -- --run src/routes/auth.test.ts -t "oversized auth JSON bodies"` failed before the fix because register returned `Invalid JSON request body`.
+- `pnpm --filter @agentshub/web test -- --run src/routes/auth.test.ts -t "oversized auth JSON bodies"`
+- `pnpm --filter @agentshub/web test -- --run src/routes/auth.test.ts`
+- `pnpm --filter @agentshub/web typecheck`
+- `pnpm --filter @agentshub/web lint`
 - `git diff --check -- apps/web/src/routes/auth.ts apps/web/src/routes/auth.test.ts spec/changes/archive/2026/07/2026-07-06-web-auth-optional-body-size-boundary`
 
 ## Synced Docs
@@ -37,7 +37,7 @@
 - Added streamed oversized regression coverage for `/api/auth/refresh` and
   `/api/auth/register`.
 - Verified with:
-  - `pnpm --filter @prompthub/web typecheck`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/auth.test.ts src/routes/ai.test.ts src/routes/media.test.ts src/routes/sync.test.ts src/routes/import-export.test.ts`
-  - `pnpm --filter @prompthub/web lint`
+  - `pnpm --filter @agentshub/web typecheck`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/auth.test.ts src/routes/ai.test.ts src/routes/media.test.ts src/routes/sync.test.ts src/routes/import-export.test.ts`
+  - `pnpm --filter @agentshub/web lint`
   - `git diff --check`

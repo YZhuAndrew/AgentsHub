@@ -3,8 +3,8 @@ import path from "path";
 import { expect, test } from "@playwright/test";
 
 import {
-  closePromptHub,
-  launchPromptHub,
+  closeAgentsHub,
+  launchAgentsHub,
   setAppLanguage,
 } from "./helpers/electron";
 
@@ -48,7 +48,7 @@ function findWorkspacePromptFile(workspaceDir: string, promptTitle: string): str
 
 test.describe("E2E: backup restore", () => {
   test("exports and restores prompts, versions, media, and skill files through the real backup pipeline", async () => {
-    const { app, page, userDataDir } = await launchPromptHub(null);
+    const { app, page, userDataDir } = await launchAgentsHub(null);
 
     try {
       await setAppLanguage(page, "en");
@@ -305,7 +305,7 @@ test.describe("E2E: backup restore", () => {
       expect(fs.existsSync(skillFilePath)).toBe(true);
       expect(fs.readFileSync(skillFilePath, "utf8")).toBe("Backed up skill note");
     } finally {
-      await closePromptHub(app, userDataDir);
+      await closeAgentsHub(app, userDataDir);
     }
   });
 });

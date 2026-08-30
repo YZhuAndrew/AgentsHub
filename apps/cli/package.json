@@ -1,15 +1,15 @@
 {
   "name": "@prompthub/cli",
   "version": "0.8.4",
-  "description": "PromptHub CLI - standalone command line product",
+  "description": "AgentsHub CLI - standalone command line product",
   "license": "AGPL-3.0",
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "https://github.com/legeling/PromptHub.git",
+    "url": "https://github.com/YZhuAndrew/AgentsHub.git",
     "directory": "apps/cli"
   },
-  "homepage": "https://github.com/legeling/PromptHub#readme",
+  "homepage": "https://github.com/YZhuAndrew/AgentsHub#readme",
   "bugs": {
     "url": "https://github.com/legeling/PromptHub/issues"
   },
@@ -38,9 +38,9 @@
     "node-sqlite3-wasm": "^0.8.30"
   },
   "devDependencies": {
-    "@prompthub/core": "workspace:*",
-    "@prompthub/db": "workspace:*",
-    "@prompthub/shared": "workspace:*",
+    "@agentshub/core": "workspace:*",
+    "@agentshub/db": "workspace:*",
+    "@agentshub/shared": "workspace:*",
     "@types/node": "^24.0.0",
     "eslint": "^9.0.0",
     "tsx": "^4.20.3",

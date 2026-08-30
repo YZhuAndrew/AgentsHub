@@ -1,8 +1,8 @@
 import fs from "fs";
 import path from "path";
 
-import { BUILTIN_MCP_MARKET_SOURCES } from "@prompthub/shared/constants/mcp-market";
-import type { McpMarketSource } from "@prompthub/shared/types/mcp";
+import { BUILTIN_MCP_MARKET_SOURCES } from "@agentshub/shared/constants/mcp-market";
+import type { McpMarketSource } from "@agentshub/shared/types/mcp";
 
 import { getDataDir } from "./runtime-paths";
 

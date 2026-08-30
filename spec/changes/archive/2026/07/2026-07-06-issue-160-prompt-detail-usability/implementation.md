@@ -31,7 +31,7 @@ Implemented.
 
 ## Verification
 
-- `pnpm --filter @prompthub/desktop exec vitest run tests/integration/components/main-content-inline-edit.integration.test.tsx tests/integration/components/main-content-context-move.integration.test.tsx tests/unit/components/sidebar.test.tsx tests/unit/components/select.test.tsx` passed.
-- `pnpm --filter @prompthub/desktop lint` passed.
-- `pnpm --filter @prompthub/desktop typecheck` passed.
-- `pnpm --filter @prompthub/desktop test -- --run` was run. It still fails in unrelated dirty-worktree skill tests: missing non-English skill locale keys, custom store empty-state expectation, skill filter/stats expectations, skill platform sync expectation shape, and a `skill-db-versioning` duplicate `source_url` migration setup. The issue #160 targeted prompt/sidebar tests passed.
+- `pnpm --filter @agentshub/desktop exec vitest run tests/integration/components/main-content-inline-edit.integration.test.tsx tests/integration/components/main-content-context-move.integration.test.tsx tests/unit/components/sidebar.test.tsx tests/unit/components/select.test.tsx` passed.
+- `pnpm --filter @agentshub/desktop lint` passed.
+- `pnpm --filter @agentshub/desktop typecheck` passed.
+- `pnpm --filter @agentshub/desktop test -- --run` was run. It still fails in unrelated dirty-worktree skill tests: missing non-English skill locale keys, custom store empty-state expectation, skill filter/stats expectations, skill platform sync expectation shape, and a `skill-db-versioning` duplicate `source_url` migration setup. The issue #160 targeted prompt/sidebar tests passed.

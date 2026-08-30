@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 
-import type { AgentSessionEntry } from "@prompthub/shared/types";
+import type { AgentSessionEntry } from "@agentshub/shared/types";
 
 export const MAX_SESSION_DETAIL_BYTES = 2 * 1024 * 1024;
 export const MAX_SESSION_ENTRY_TEXT = 64 * 1024;

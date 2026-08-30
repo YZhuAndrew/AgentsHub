@@ -19,7 +19,7 @@
 
 ## Scenarios
 
-- 场景：开发者在 monorepo 根目录执行 `pnpm --filter @prompthub/web-cloudflare typecheck`
+- 场景：开发者在 monorepo 根目录执行 `pnpm --filter @agentshub/web-cloudflare typecheck`
   - Given `apps/web-cloudflare` 已被正式纳入 workspace 安装结果
   - When 开发者执行 Cloudflare package 的类型检查
   - Then 不应因为缺失 lockfile importer / 缺失 node_modules / 缺失包解析而失败

@@ -56,11 +56,11 @@ recursive filesystem scan, retry loop or persistent cache.
 
 ### CC Switch Reuse Boundary
 
-PromptHub adapts the useful CC Switch v3.18.0 idea of checking the executable
+AgentsHub adapts the useful CC Switch v3.18.0 idea of checking the executable
 that is actually first in the user's environment rather than assuming the
-package-manager prefix is active. PromptHub does not copy CC Switch's Rust
+package-manager prefix is active. AgentsHub does not copy CC Switch's Rust
 command layer, Tauri IPC, database schema or screens. The implementation uses
-PromptHub's canonical platform registry and Electron main-process boundary.
+AgentsHub's canonical platform registry and Electron main-process boundary.
 
 ### Verification
 
@@ -80,7 +80,7 @@ OpenClaw joins the same read-only diagnostic contract through its official
 global `-V` / `--version` flag. The canonical descriptor uses only
 `openclaw --version`; it does not run onboarding, Gateway, update, repair,
 plugin, Skill or session commands. Official installation and update
-documentation also proves richer lifecycle commands, but PromptHub keeps those
+documentation also proves richer lifecycle commands, but AgentsHub keeps those
 mutating paths unavailable until `T-AGENT-029` defines a separate
 plan/confirm/apply/verify/rollback workflow.
 
@@ -232,7 +232,7 @@ recovery contract.
 The operation performs a constant number of bounded command resolutions and
 executions, so CPU and memory are `O(1)` in user data. It adds no persistent
 updater state, recursive scan, network preflight, retry loop or renderer-owned
-arguments. PromptHub adapts the public package-manager workflow and does not
+arguments. AgentsHub adapts the public package-manager workflow and does not
 copy or vendor Qwen Code source.
 
 Primary evidence:

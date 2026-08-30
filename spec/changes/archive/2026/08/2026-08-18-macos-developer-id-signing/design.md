@@ -41,8 +41,8 @@ and quarantine bypass guidance is limited to historical unsigned builds.
 
 - The release workflow becomes stricter: macOS jobs fail if certificate secrets are absent or if no supported notarization credential set is present. This is intentional because unsigned macOS artifacts would violate the release boundary.
 - `com.apple.security.cs.disable-library-validation` is enabled to keep Electron native dependencies and unpacked modules compatible under Hardened Runtime. The app does not request broader user-data permissions in entitlements.
-- `Developer ID Installer` is not configured because PromptHub currently ships DMG/ZIP artifacts, not PKG installers.
-- The certificate secret names remain generic (`MAC_CSC_*`) because the credential may be reused by other apps owned by the same Apple Developer Team. The PromptHub-specific boundary is the release workflow and `appId`, not the certificate itself.
+- `Developer ID Installer` is not configured because AgentsHub currently ships DMG/ZIP artifacts, not PKG installers.
+- The certificate secret names remain generic (`MAC_CSC_*`) because the credential may be reused by other apps owned by the same Apple Developer Team. The AgentsHub-specific boundary is the release workflow and `appId`, not the certificate itself.
 
 ## Traceability
 

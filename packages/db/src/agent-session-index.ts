@@ -12,7 +12,7 @@ import type {
   RecordAgentSessionScanFailureInput,
   RegisterAgentSessionSourceInput,
   UpdateAgentSessionAnnotationsInput,
-} from "@prompthub/shared";
+} from "@agentshub/shared";
 import Database from "./adapter";
 
 interface AgentSessionSourceRow {

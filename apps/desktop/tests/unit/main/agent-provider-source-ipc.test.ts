@@ -14,7 +14,7 @@ describe("Agent Provider source IPC", () => {
     const [{ registerAgentProviderSourceIPC }, { IPC_CHANNELS }] =
       await Promise.all([
         import("../../../src/main/ipc/agent-provider-source.ipc"),
-        import("@prompthub/shared/constants/ipc-channels"),
+        import("@agentshub/shared/constants/ipc-channels"),
       ]);
     const service = {
       list: vi.fn(() => []),
@@ -53,7 +53,7 @@ describe("Agent Provider source IPC", () => {
     const [{ registerAgentProviderSourceIPC }, { IPC_CHANNELS }] =
       await Promise.all([
         import("../../../src/main/ipc/agent-provider-source.ipc"),
-        import("@prompthub/shared/constants/ipc-channels"),
+        import("@agentshub/shared/constants/ipc-channels"),
       ]);
     const service = {
       list: vi.fn(() => {

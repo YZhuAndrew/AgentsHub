@@ -1,4 +1,4 @@
-import type { Skill, SkillCategory } from "@prompthub/shared/types";
+import type { Skill, SkillCategory } from "@agentshub/shared/types";
 
 import type { Repository } from "@/storage/repository";
 
@@ -18,7 +18,7 @@ const skillPreviewData: MobileSkillSummary[] = [
     name: "prompt-curator",
     description: "Organize, tag, and refine reusable prompt collections.",
     is_favorite: true,
-    author: "PromptHub",
+    author: "AgentsHub",
     category: "general",
     packagePath: "skills/prompt-curator",
     contentPath: "skills/prompt-curator/SKILL.md",
@@ -30,7 +30,7 @@ const skillPreviewData: MobileSkillSummary[] = [
     description:
       "Review Skill package metadata, instructions, and file boundaries.",
     is_favorite: false,
-    author: "PromptHub",
+    author: "AgentsHub",
     category: "dev",
     packagePath: "skills/skill-auditor",
     contentPath: "skills/skill-auditor/SKILL.md",

@@ -11,7 +11,7 @@ import type {
   AgentProviderAdapterContext,
   AgentProviderModelMapping,
   AgentProviderProfile,
-} from "@prompthub/shared";
+} from "@agentshub/shared";
 import { createAgentClaudeProviderAdapter } from "../../../src/main/services/agent-claude-provider-adapter";
 
 const temporaryRoots: string[] = [];

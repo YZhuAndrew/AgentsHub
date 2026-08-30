@@ -11,7 +11,7 @@ import { useTranslation } from "react-i18next";
 import type {
   AgentProviderMigrationCandidate,
   AgentProviderMigrationPreview,
-} from "@prompthub/shared";
+} from "@agentshub/shared";
 
 import { Button, Modal } from "../ui";
 

@@ -14,7 +14,7 @@ must reject a database whose compatibility version is newer than it supports.
 Given a database version above the binary's supported maximum, initialization
 fails before schema, history, marker, backup, or business data is modified. The
 error identifies the unsupported version and directs the user to a compatible
-PromptHub version or read-only recovery flow.
+AgentsHub version or read-only recovery flow.
 
 ### `FR-DBMIG-002`: Atomic Migration Execution
 

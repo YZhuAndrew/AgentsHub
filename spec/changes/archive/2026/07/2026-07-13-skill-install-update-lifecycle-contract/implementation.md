@@ -79,7 +79,7 @@
 - The implementation extends the archived source-update trust contract without
   changing the SQLite schema or the linked-local source-of-truth boundary.
 - Source ownership is explicit: remote/scanned source identifies upstream,
-  PromptHub managed repo owns copied My Skills content, and external directory
+  AgentsHub managed repo owns copied My Skills content, and external directory
   owns linked-local content.
 - No unresolved design conflict or `[待确认]` decision remains.
 

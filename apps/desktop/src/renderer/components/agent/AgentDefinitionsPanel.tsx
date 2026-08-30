@@ -19,7 +19,7 @@ import type {
   AgentDefinitionListResult,
   AgentDefinitionScope,
   ManagedAgentSummary,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { useSettingsStore } from "../../stores/settings.store";
 
 function selectedId(entry: AgentDefinitionEntry): string {

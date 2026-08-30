@@ -9,7 +9,7 @@ import type {
   RegistrySkill,
   Skill,
   SkillPackageOperationRequest,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import {
   cleanupAbandonedSkillPackageOperations,
   createDesktopSkillPackageLifecycleDependencies,

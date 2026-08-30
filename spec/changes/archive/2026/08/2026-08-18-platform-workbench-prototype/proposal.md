@@ -2,7 +2,7 @@
 
 ## Why
 
-PromptHub 当前主心智仍然是 `Prompt + Skill` 双对象管理。
+AgentsHub 当前主心智仍然是 `Prompt + Skill` 双对象管理。
 
 为了评估后续扩展到 `Agent`、`MCP`、`Workflow`、`Resource` 等对象时的信息架构与视觉密度，需要先在不破坏现有主界面的前提下提供一个可直接预览的桌面端 UI 原型页。
 

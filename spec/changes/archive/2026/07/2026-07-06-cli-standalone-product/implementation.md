@@ -24,9 +24,9 @@
   - 删除 `apps/desktop/src/main/desktop-cli.ts`
   - 删除 desktop 的 CLI bin、vite config 与相关单测
   - 删除 desktop package 中的 CLI `bin` / `exports` / `out/cli` / `cli:*` 脚本
-- desktop 不再把 standalone CLI 藏在 `About` 说明块里：新增了独立 `PromptHub CLI` 设置页，展示安装状态、命令名、安装源、检测到的包管理器，并支持通过 npm / pnpm 直接安装当前 release 的 CLI tarball。
+- desktop 不再把 standalone CLI 藏在 `About` 说明块里：新增了独立 `AgentsHub CLI` 设置页，展示安装状态、命令名、安装源、检测到的包管理器，并支持通过 npm / pnpm 直接安装当前 release 的 CLI tarball。
 - `packages/core/src/cli/run.ts` 不再直接依赖 desktop `SkillInstaller`，从而解除 `apps/cli` 对 `apps/desktop/src/main/services/*` 的编译和打包耦合。
-- `apps/cli/src/index.ts` 与 `apps/cli/tests/run.test.ts` 改为通过 `@prompthub/core` 消费共享 CLI 入口。
+- `apps/cli/src/index.ts` 与 `apps/cli/tests/run.test.ts` 改为通过 `@agentshub/core` 消费共享 CLI 入口。
 - `apps/cli/tsconfig.json` 已收窄 `include` 与 alias 作用域，不再把 `apps/desktop/src/renderer/**/*.tsx` 卷入 standalone CLI typecheck。
 - `apps/cli/vite.config.ts` 已去掉 desktop renderer 相关 alias，保证 standalone CLI bundle 只依赖 core/db/shared。
 - 补充清理文档与 active spec 残留：修正多语言 README 命令表中的旧 desktop CLI 启动命令，并把设计文档中的迁移计划改写为当前已落地的迁移结果。
@@ -149,12 +149,12 @@
 - `node apps/cli/out/prompthub.cjs --data-dir <workspace-dst> prompt list`
 - 在临时目录安装 `apps/cli/prompthub-cli-0.5.6-beta.2.tgz` 后执行：`pnpm exec prompthub --help`
 - 在临时目录安装 `apps/cli/prompthub-cli-0.5.6-beta.2.tgz` 后执行：`pnpm exec prompthub prompt list --data-dir <temp-user-data>`
-- `pnpm --filter @prompthub/desktop typecheck`
-- `pnpm --filter @prompthub/desktop lint`
-- `pnpm --filter @prompthub/desktop test -- tests/unit/components/about-settings.test.tsx tests/unit/components/settings-page.test.tsx --run`
-- `pnpm --filter @prompthub/desktop test -- tests/unit/components/cli-settings.test.tsx tests/unit/components/settings-page.test.tsx tests/unit/components/about-settings.test.tsx --run`
-- `pnpm --filter @prompthub/desktop build`
-- 仓库级搜索：确认 `pnpm --filter @prompthub/desktop cli:dev` 已无匹配，剩余 `desktop-cli` / `--cli` 命中仅存在于 active change 的历史记录文本中
+- `pnpm --filter @agentshub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop lint`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/components/about-settings.test.tsx tests/unit/components/settings-page.test.tsx --run`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/components/cli-settings.test.tsx tests/unit/components/settings-page.test.tsx tests/unit/components/about-settings.test.tsx --run`
+- `pnpm --filter @agentshub/desktop build`
+- 仓库级搜索：确认 `pnpm --filter @agentshub/desktop cli:dev` 已无匹配，剩余 `desktop-cli` / `--cli` 命中仅存在于 active change 的历史记录文本中
 - 仓库级搜索：确认 README、多语言 README、desktop About 设置页与 active spec 已不再宣称“桌面版自动安装 CLI”；剩余旧说法仅存在于历史 `CHANGELOG.md` / `website` changelog 发布记录中
 - `pnpm --filter @prompthub/cli typecheck`（含新增 skill CLI service / run.ts / PromptDB 变更）
 - `pnpm --filter @prompthub/cli test`（历史记录：37 条用例全部通过；当前定点 `run.test.ts` 为 40 条）
@@ -165,8 +165,8 @@
 - `pnpm --filter @prompthub/cli test -- ai-config.test.ts --run`
 - `pnpm --filter @prompthub/cli test -- run.test.ts --run`
 - `pnpm --filter @prompthub/cli typecheck`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/stores/settings-ai-models.test.ts`
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/stores/settings-ai-models.test.ts`
+- `pnpm --filter @agentshub/desktop typecheck`
 - skill scan partial safety report 修复后重新运行：
 - `pnpm --filter @prompthub/cli test -- tests/run.test.ts --run -t "renders skill scan table output"`
 - `pnpm --filter @prompthub/cli typecheck`
@@ -178,9 +178,9 @@
 - CLI 数据库路径修复后重新运行：
 - `pnpm --filter @prompthub/cli test -- tests/run.test.ts --run --testTimeout 10000`
 - `pnpm --filter @prompthub/cli typecheck`
-- `pnpm --filter @prompthub/core typecheck`
+- `pnpm --filter @agentshub/core typecheck`
 
-说明：`pnpm --filter @prompthub/desktop test -- --run` 当前仍有与本次 CLI 拆分无关的历史失败项，本次改动已对 desktop 受影响范围做 lint/typecheck/定点 UI 测试与 build 验证。
+说明：`pnpm --filter @agentshub/desktop test -- --run` 当前仍有与本次 CLI 拆分无关的历史失败项，本次改动已对 desktop 受影响范围做 lint/typecheck/定点 UI 测试与 build 验证。
 
 ## Synced Docs
 

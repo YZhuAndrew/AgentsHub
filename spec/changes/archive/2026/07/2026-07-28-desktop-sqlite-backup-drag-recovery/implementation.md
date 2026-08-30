@@ -6,7 +6,7 @@ Implemented and verified locally. Release state remains separate.
 
 ## Implemented Behavior
 
-- The desktop backup drop target distinguishes PromptHub export archives from
+- The desktop backup drop target distinguishes AgentsHub export archives from
   generated SQLite database backups.
 - Dropped SQLite backups are resolved through Electron's trusted file-path
   bridge, inspected by the main process, and opened in `DataRecoveryDialog` for
@@ -18,7 +18,7 @@ Implemented and verified locally. Release state remains separate.
   `integrity-backup`, and `legacy-conflict` variants with or without a final
   `.db` extension.
 - Recovery validates a regular non-symlink SQLite file with recoverable
-  PromptHub business records before replacing the active database. The existing
+  AgentsHub business records before replacing the active database. The existing
   pre-recovery copy and restart behavior remains authoritative.
 - Archive imports retain their existing merge semantics.
 - Manual historical directories are now recoverable when they contain MCP,
@@ -41,10 +41,10 @@ Implemented and verified locally. Release state remains separate.
   never called recovery scanning.
 - Focused recovery, Data settings, recovery dialog, and database backup suites:
   7 files, 113 tests passed.
-- `pnpm --filter @prompthub/desktop typecheck`: passed.
-- `pnpm --filter @prompthub/desktop lint`: passed.
-- `pnpm --filter @prompthub/desktop build`: passed with existing chunk warnings.
-- `pnpm --filter @prompthub/desktop dev`: Vite, main, preload, Electron, and
+- `pnpm --filter @agentshub/desktop typecheck`: passed.
+- `pnpm --filter @agentshub/desktop lint`: passed.
+- `pnpm --filter @agentshub/desktop build`: passed with existing chunk warnings.
+- `pnpm --filter @agentshub/desktop dev`: Vite, main, preload, Electron, and
   the real local `data/prompthub.db` initialized successfully. In the running
   app, Backup & Restore -> Refresh opened the recovery preview with 122 real
   candidates; generated `data/prompthub.db.backup-*` files displayed Prompt,

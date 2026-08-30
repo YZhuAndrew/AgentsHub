@@ -44,14 +44,14 @@ jsdom 不做真实布局，`useVirtualizer` 测得 0×0 viewport 后会拒绝渲
 - 阈值通常**比当前实测高 5–10%**，吸收无关 PR 的小幅波动；
 - 收紧阈值的唯一时机：本 PR 内做了有意的优化、希望把成果固化。把"收紧阈值"和"造成下降的优化"放在同一个 PR；
 - **不要**在与体积无关的 PR 里收紧阈值；
-- 跨阶段、跨 PR 监控由 CI 完成：`quality.yml` 在 `Build` 之后跑 `pnpm --filter @prompthub/desktop bundle:budget`，超阈值 PR 直接失败。
+- 跨阶段、跨 PR 监控由 CI 完成：`quality.yml` 在 `Build` 之后跑 `pnpm --filter @agentshub/desktop bundle:budget`，超阈值 PR 直接失败。
 
 ### 5. Bundle 可观测性入口
 
 `apps/desktop/package.json` 暴露两个脚本：
 
-- `pnpm --filter @prompthub/desktop build:analyze`：在普通 build 基础上启用 `rollup-plugin-visualizer`，把 treemap 写到 `apps/desktop/dist-stats/renderer.html`（`.gitignore`）。
-- `pnpm --filter @prompthub/desktop bundle:budget`：依据 `bundle-budget.json` 校验最近一次 build 的 chunk 大小。
+- `pnpm --filter @agentshub/desktop build:analyze`：在普通 build 基础上启用 `rollup-plugin-visualizer`，把 treemap 写到 `apps/desktop/dist-stats/renderer.html`（`.gitignore`）。
+- `pnpm --filter @agentshub/desktop bundle:budget`：依据 `bundle-budget.json` 校验最近一次 build 的 chunk 大小。
 
 视觉化工具仅在 `BUILD_ANALYZE=1` 时通过动态 import 加载，避免 `rollup-plugin-visualizer` 的 ESM-only 包污染 `vite-plugin-electron` 的 CJS 配置加载。
 
@@ -68,7 +68,7 @@ Renderer startup entry (`index-*.js`) 不应静态 import 与当前首屏无关�
 - 内置注册表、模板目录、base64 图标表等大静态数据不得为了一个轻量 selector 或分类常量进入启动路径。需要共享小型元数据时，拆成独立轻量常量文件；完整注册表只在用户打开对应 store/marketplace 并触发加载动作时动态 import。
 - E2E 专用 bridge 和其依赖只可在明确的 E2E preload profile 下暴露和加载。普通桌面启动不得仅因测试 API 存在而请求备份、fixture 或测试辅助模块；E2E runner 必须覆盖该 profile 的启动和 bridge 就绪时序。
 
-新增或修改启动路径 import 后，必须运行 `pnpm --filter @prompthub/desktop bundle:budget`。如果预算失败，先用 `pnpm --filter @prompthub/desktop build:analyze` 确认是否把 cold-path JSON、markdown、AI provider、modal 或设置页模块打进了主入口。
+新增或修改启动路径 import 后，必须运行 `pnpm --filter @agentshub/desktop bundle:budget`。如果预算失败，先用 `pnpm --filter @agentshub/desktop build:analyze` 确认是否把 cold-path JSON、markdown、AI provider、modal 或设置页模块打进了主入口。
 
 ### 7. 高频局部状态不得使昂贵子树失效
 
@@ -137,7 +137,7 @@ When 引入一个体积 ≥ 50 KB 的新依赖：
 
 - 评估它是否真的需要进首屏（多数情况答案是"否"）；
 - 若不在首屏，使用动态 `import()` 或 `lazy()` 把它放到对应的次级 chunk 中；
-- 跑一次 `pnpm --filter @prompthub/desktop build:analyze` 确认它没意外被打进主入口；
+- 跑一次 `pnpm --filter @agentshub/desktop build:analyze` 确认它没意外被打进主入口；
 - 如果它确实必须在首屏，在 `bundle-budget.json` 中相应 chunk 的预算上加一个能容纳的额度，并在同一 PR 里记录原因。
 
 ### Scenario: Adding a new locale or translation namespace

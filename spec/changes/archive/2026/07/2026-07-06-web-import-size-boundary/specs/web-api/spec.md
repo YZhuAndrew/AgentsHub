@@ -12,7 +12,7 @@ payloads.
 
 - Given an authenticated user sends `POST /api/import`
 - And the request `Content-Length` is greater than the Web import body limit
-- When PromptHub handles the request
+- When AgentsHub handles the request
 - Then the response status is `400`
 - And the response code is `BAD_REQUEST`
 - And no import records are written
@@ -21,6 +21,6 @@ payloads.
 
 - Given an authenticated user sends `POST /api/import`
 - And the request `Content-Length` is negative or not numeric
-- When PromptHub handles the request
+- When AgentsHub handles the request
 - Then the response status is `400`
 - And the response code is `BAD_REQUEST`

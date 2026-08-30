@@ -5,7 +5,7 @@ import path from "node:path";
 import type {
   AgentProviderConnectionTestResult,
   AgentProviderModelTestResult,
-} from "@prompthub/shared";
+} from "@agentshub/shared";
 
 import {
   createNativeCommandRunner,

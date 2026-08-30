@@ -1,4 +1,4 @@
-import type { RegistrySkill } from "@prompthub/shared/types";
+import type { RegistrySkill } from "@agentshub/shared/types";
 
 export function getRegistrySkillSelectionId(skill: RegistrySkill): string {
   return skill.source_id || skill.slug || skill.source_url;

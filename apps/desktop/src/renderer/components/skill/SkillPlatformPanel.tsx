@@ -18,8 +18,8 @@ import {
   Settings2Icon,
 } from "lucide-react";
 import type { TFunction } from "i18next";
-import type { Skill, SkillProject } from "@prompthub/shared/types";
-import type { SkillPlatform } from "@prompthub/shared/constants/platforms";
+import type { Skill, SkillProject } from "@agentshub/shared/types";
+import type { SkillPlatform } from "@agentshub/shared/constants/platforms";
 import { getProtocolDisplayLabel, getSkillSourceMeta } from "./detail-utils";
 import { getRuntimeCapabilities } from "../../runtime";
 import type { ProjectDeployedSkillTarget } from "../../services/project-skill-targets";

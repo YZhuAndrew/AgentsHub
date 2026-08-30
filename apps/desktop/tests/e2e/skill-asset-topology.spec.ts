@@ -4,8 +4,8 @@ import path from "path";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
 import {
-  closePromptHub,
-  launchPromptHub,
+  closeAgentsHub,
+  launchAgentsHub,
   setAppLanguage,
   setAppSettings,
 } from "./helpers/electron";
@@ -56,7 +56,7 @@ async function expectNoHorizontalOverflow(topology: Locator): Promise<void> {
 
 test.describe("E2E: Skill asset topology", () => {
   test("stays readable in light and dark themes at desktop and narrow widths", async () => {
-    const { app, page, userDataDir } = await launchPromptHub(
+    const { app, page, userDataDir } = await launchAgentsHub(
       "skills-smoke.seed.json",
     );
     const screenshotDir = process.env.PROMPTHUB_TOPOLOGY_SCREENSHOT_DIR;
@@ -99,7 +99,7 @@ test.describe("E2E: Skill asset topology", () => {
         }
       }
     } finally {
-      await closePromptHub(app, userDataDir);
+      await closeAgentsHub(app, userDataDir);
     }
   });
 });

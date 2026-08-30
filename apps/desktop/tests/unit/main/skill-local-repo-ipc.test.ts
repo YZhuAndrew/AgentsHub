@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { SKILL_PACKAGE_FINGERPRINT_ALGORITHM } from "@prompthub/shared/utils/skill-source-update";
+import { SKILL_PACKAGE_FINGERPRINT_ALGORITHM } from "@agentshub/shared/utils/skill-source-update";
 
 const handleMock = vi.fn();
 const saveRemoteGitSkillToLocalRepoBySkillIdMock = vi
@@ -137,7 +137,7 @@ async function setupSkillLocalRepoIpc() {
   const [{ registerSkillLocalRepoHandlers }, { IPC_CHANNELS }] =
     await Promise.all([
       import("../../../src/main/ipc/skill/local-repo-handlers"),
-      import("@prompthub/shared/constants/ipc-channels"),
+      import("@agentshub/shared/constants/ipc-channels"),
     ]);
 
   const db = createSkillDbMock();

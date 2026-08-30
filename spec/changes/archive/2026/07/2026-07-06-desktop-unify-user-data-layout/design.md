@@ -12,7 +12,7 @@
 - 当前工作区路径由 `apps/desktop/src/main/runtime-paths.ts` 指向 `getUserDataPath()/data/*` 或更早期的 legacy root-level 目录。
 - `bootstrapPromptWorkspace()` 只根据“DB 是否有数据”“workspace 是否有数据”做四象限判断；如果用户只复制 `data/`，系统会把它视为 `workspace-only`，导致只能从工作区文件恢复，不保证覆盖全部历史数据。
 - skills 当前没有等价的启动自愈链路；UI 直接从 `skills` 表读取，一旦 DB 元数据缺失，即使 `data/skills/` 托管 repo 仍在，也会表现为“我的技能 = 0”。
-- Electron 用户目录中还天然存在 Chromium 运行时存储（`IndexedDB/`、`Local Storage/`、`Session Storage/`、`WebStorage/`、`Cookies`、`SharedStorage`、`blob_storage/` 等）。这些并不是 PromptHub 的业务主库，但会让用户误以为“到处都是数据库”。PromptHub 真正的业务主库仍只有 `prompthub.db` 一份，其余大多是浏览器运行时存储和历史遗留 renderer 状态。
+- Electron 用户目录中还天然存在 Chromium 运行时存储（`IndexedDB/`、`Local Storage/`、`Session Storage/`、`WebStorage/`、`Cookies`、`SharedStorage`、`blob_storage/` 等）。这些并不是 AgentsHub 的业务主库，但会让用户误以为“到处都是数据库”。AgentsHub 真正的业务主库仍只有 `prompthub.db` 一份，其余大多是浏览器运行时存储和历史遗留 renderer 状态。
 
 ## Target Layout
 

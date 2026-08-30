@@ -22,8 +22,8 @@ Implemented and verified locally. Not submitted or released.
 - Regression tests: 6 files, 69 tests passed, covering preview fallback, staged-package fallback,
   strict manual scan semantics, detail error sanitization, package install, and installed state.
 - `pnpm lint`: passed, including the source file size gate and Desktop ESLint.
-- `pnpm --filter @prompthub/desktop typecheck`: passed.
-- `pnpm --filter @prompthub/desktop build`: passed; 3,619 renderer modules transformed.
+- `pnpm --filter @agentshub/desktop typecheck`: passed.
+- `pnpm --filter @agentshub/desktop build`: passed; 3,619 renderer modules transformed.
 - Live Electron regression against the skills.sh `Vercel React Best Practices` package:
   preview reached the confirmation dialog despite the intentionally invalid AI token, the full
   package installed, the detail page changed to imported state, and update check completed.

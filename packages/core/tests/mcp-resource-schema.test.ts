@@ -5,7 +5,7 @@ import path from "node:path";
 import type {
   McpServerConfig,
   McpTargetBinding,
-} from "@prompthub/shared/types/mcp";
+} from "@agentshub/shared/types/mcp";
 import { afterEach, describe, expect, it } from "vitest";
 
 import {

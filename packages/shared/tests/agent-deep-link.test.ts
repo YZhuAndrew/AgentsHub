@@ -5,7 +5,7 @@ import {
   AGENT_DEEP_LINK_MAX_DECODED_LENGTH,
   AGENT_DEEP_LINK_MAX_RAW_LENGTH,
   parseAgentDeepLink,
-} from "@prompthub/shared/utils/agent-deep-link";
+} from "@agentshub/shared/utils/agent-deep-link";
 
 function validEnvelope() {
   return {

@@ -6,7 +6,7 @@ import type {
   AgentSessionEntry,
   AgentSessionListResult,
   AgentSessionMetadata,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 interface KimiSessionCandidate {
   id: string;

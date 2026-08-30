@@ -3,7 +3,7 @@ import path from "path";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { closeDatabase, resetRuntimePaths } from "@prompthub/core";
+import { closeDatabase, resetRuntimePaths } from "@agentshub/core";
 
 import { execCli, makeTempRoot, withDataDir } from "./helpers/cli-harness";
 

@@ -1,4 +1,4 @@
-# PromptHub 0.6.0 Version Alignment
+# AgentsHub 0.6.0 Version Alignment
 
 ## Phase And Status
 
@@ -11,7 +11,7 @@
 
 ## Why
 
-PromptHub is beginning the `0.6.0` release line. The monorepo currently reports
+AgentsHub is beginning the `0.6.0` release line. The monorepo currently reports
 `0.5.9` from the root, Desktop, CLI, Web, Worker, and Mobile manifests.
 
 The website release generator previously treated the root package version as an

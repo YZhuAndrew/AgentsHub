@@ -1,8 +1,8 @@
 import type {
   AgentIdentityPreference,
   SkillProject,
-} from "@prompthub/shared/types";
-import { normalizeNetworkProxySettings } from "@prompthub/shared/utils/network-proxy";
+} from "@agentshub/shared/types";
+import { normalizeNetworkProxySettings } from "@agentshub/shared/utils/network-proxy";
 import {
   normalizeAgentRootPath,
   normalizeBuiltinAgentOverrides,

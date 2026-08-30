@@ -2,8 +2,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { closeDatabase, SkillDB } from '@prompthub/db';
-import type { SkillVersion } from '@prompthub/shared';
+import { closeDatabase, SkillDB } from '@agentshub/db';
+import type { SkillVersion } from '@agentshub/shared';
 import { issueSolvedCaptcha } from '../test-helpers/auth-captcha';
 
 const ENV_KEYS = [

@@ -3,14 +3,14 @@
 ## DES-WEBLOCK-001: Reuse guarded database recovery
 
 Pass `recoverUnregisteredLock: true` from the self-hosted Web database entry
-point to the existing `@prompthub/db` initializer. The database package still
+point to the existing `@agentshub/db` initializer. The database package still
 requires no live registered client, no unknown lease entry, and a normal lock
 directory before removal.
 
 ## DES-WEBLOCK-002: Preserve active writers
 
 Do not modify the shared lock algorithm. Its client lease scan remains the
-source of truth for active PromptHub processes; a live lease prevents legacy
+source of truth for active AgentsHub processes; a live lease prevents legacy
 lock removal even when Web recovery is enabled.
 
 ## DES-WEBLOCK-003: Deployment boundary

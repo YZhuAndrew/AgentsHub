@@ -16,13 +16,13 @@
 
 - Given 用户提供了有效的项目名称与根目录
 - When 用户确认添加项目
-- Then PromptHub 自动选中新项目并立即执行扫描
+- Then AgentsHub 自动选中新项目并立即执行扫描
 
 #### Scenario: hydrate persisted project records safely
 
 - Given current-version renderer settings localStorage contains malformed or stale `skillProjects`
 - When the desktop settings store hydrates
-- Then PromptHub filters incomplete project records
+- Then AgentsHub filters incomplete project records
 - And trims project names and paths
 - And removes duplicate or root-equivalent scan/deploy paths before project UI or filesystem actions consume them
 
@@ -45,7 +45,7 @@
 - Given 用户在 Skill 商店中选中了一个本地文件夹 Source
 - And Source 中的 skill 已显示在目录中
 - When 用户在详情页点击“导入到我的 Skills”
-- Then PromptHub 应读取该本地 skill 文件夹中的最新 `SKILL.md`
+- Then AgentsHub 应读取该本地 skill 文件夹中的最新 `SKILL.md`
 - And 应将其导入我的 Skills，而不是因为只查询内置 registry 而无效
 
 #### Scenario: update installed local-source skill
@@ -53,7 +53,7 @@
 - Given 用户已经从本地文件夹 Source 导入了一个 skill
 - And 用户随后修改了该本地 skill 文件夹中的 `SKILL.md`
 - When 用户在 Source 详情页检查更新或执行更新
-- Then PromptHub 应读取本地文件内容并更新已安装 skill
+- Then AgentsHub 应读取本地文件内容并更新已安装 skill
 - And 不得把本地文件路径当作仅支持 `http/https` 的远程 URL 处理
 
 #### Scenario: preview local source should reflect source content
@@ -99,7 +99,7 @@
 
 - Given 用户在全局 Skill 详情页里切到 `项目分发`
 - When 用户把这个 Skill 分发到一个或多个项目
-- Then PromptHub 应先解析该 Skill 的真实 repo 路径再执行分发
+- Then AgentsHub 应先解析该 Skill 的真实 repo 路径再执行分发
 - And 应跳过已经存在于目标项目目录中的同名 Skill
 - And 当目标目录就是当前 Skill 的源位置或位于源目录内部时，应给出已在目标位置的提示，而不是尝试复制后报错
 - And 实际写入时应与项目页“从我的技能导入”保持相同的 `skip if exists + copy/symlink` 语义

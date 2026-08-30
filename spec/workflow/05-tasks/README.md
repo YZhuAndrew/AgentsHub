@@ -1,10 +1,10 @@
-# PromptHub Workflow Tasks
+# AgentsHub Workflow Tasks
 
-`spec/workflow/05-tasks/README.md` 是 PromptHub 当前项目级 tasks 主入口，对齐锁定的 `spec-init` 基线（`f83def1`）中的 workflow/tasks 边界，回答“现在具体做什么动作”。
+`spec/workflow/05-tasks/README.md` 是 AgentsHub 当前项目级 tasks 主入口，对齐锁定的 `spec-init` 基线（`f83def1`）中的 workflow/tasks 边界，回答“现在具体做什么动作”。
 
 ## 当前任务组织方式
 
-PromptHub 当前默认把可执行任务写在每个 active change 中：
+AgentsHub 当前默认把可执行任务写在每个 active change 中：
 
 - `spec/changes/active/<change-key>/tasks.md`
 

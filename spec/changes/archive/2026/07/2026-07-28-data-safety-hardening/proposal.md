@@ -2,7 +2,7 @@
 
 ## Why
 
-PromptHub currently has several individually useful safeguards, but destructive
+AgentsHub currently has several individually useful safeguards, but destructive
 restore, online sync, migration backup, and SQLite integrity recovery do not yet
 form one fail-safe data lifecycle. A remote download can replace local data
 without a rollback snapshot, unencrypted provider payloads can contain local

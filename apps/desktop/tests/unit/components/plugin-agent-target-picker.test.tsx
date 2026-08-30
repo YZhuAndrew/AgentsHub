@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import type {
   PluginLibraryEntry,
   PluginTargetCompatibility,
-} from "@prompthub/shared/types/plugin";
+} from "@agentshub/shared/types/plugin";
 
 import { PluginAgentTargetPicker } from "../../../src/renderer/components/plugin/PluginAgentTargetPicker";
 import { renderWithI18n } from "../../helpers/i18n";
@@ -136,6 +136,48 @@ describe("PluginAgentTargetPicker", () => {
       "success",
     );
     expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps the user's selection when the parent re-renders with equal initial targets", async () => {
+    const onDistribute = vi.fn().mockResolvedValue(undefined);
+    const onClose = vi.fn();
+    const renderPicker = () => (
+      <PluginAgentTargetPicker
+        isOpen
+        initialTargetIds={["codex"]}
+        plugin={gmailPlugin}
+        targetMatrix={[codexTarget, claudeTarget, disabledTarget]}
+        onClose={onClose}
+        onDistribute={onDistribute}
+      />
+    );
+
+    const { rerender } = await renderWithI18n(renderPicker(), {
+      language: "en",
+    });
+    expect(screen.getByRole("button", { name: "Codex" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Claude Code" }));
+    expect(screen.getByRole("button", { name: "Claude Code" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+
+    // 父组件重渲染会传入全新的数组/对象身份；内容不变时不得把用户刚做的
+    // 选择重置回 initialTargetIds。
+    await rerender(renderPicker());
+
+    expect(screen.getByRole("button", { name: "Claude Code" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    expect(screen.getByRole("button", { name: "Codex" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
   });
 
   it("keeps controls non-submit and decorative media hidden", async () => {

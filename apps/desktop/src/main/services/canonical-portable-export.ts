@@ -7,7 +7,7 @@ import {
   assertPortableLogicalMatchesCanonicalStorage,
   deriveLocalResourceDeviceId,
   type ExtractedMcpSecret,
-} from "@prompthub/core";
+} from "@agentshub/core";
 
 import { closeDatabase, initDatabase } from "../database";
 import {

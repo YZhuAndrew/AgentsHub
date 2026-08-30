@@ -85,10 +85,10 @@ description: 面向新项目或现有项目的文档驱动开发 skill。Use whe
 
 ## Repository Profiles
 
-When this skill runs inside the PromptHub repository, read and follow
+When this skill runs inside the AgentsHub repository, read and follow
 `references/prompthub-profile.md` before choosing document paths or change
 lifecycle semantics. The profile adapts upstream `docs/*` examples to
-PromptHub's `spec/*` topology without weakening the upstream phase gates.
+AgentsHub's `spec/*` topology without weakening the upstream phase gates.
 
 ## 文档边界
 

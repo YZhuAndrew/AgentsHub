@@ -34,7 +34,7 @@ aggregate bytes, symlink, extension, Unicode, and permission policies.
 ### `FR-RULESRC-005`: Verified Global Entry Files
 
 When a platform documents a stable user-level rule file, or a stable user-level
-rules directory that explicitly accepts a conventional entry file, PromptHub
+rules directory that explicitly accepts a conventional entry file, AgentsHub
 MUST expose that exact entry through the existing Agent Rules workflow. The
 first supported additions are:
 

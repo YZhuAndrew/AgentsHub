@@ -1,4 +1,4 @@
-import type { AppCommand } from "@prompthub/shared/types";
+import type { AppCommand } from "@agentshub/shared/types";
 
 interface TrayCommandWindow {
   focus: () => void;

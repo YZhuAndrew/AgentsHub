@@ -16,7 +16,7 @@ not be collapsed into one implementation:
    detail and batch surfaces still describe global Agent targets only.
 2. Pi's MCP support is currently extension-owned. The third-party
    `pi-mcp-adapter` package is not the same thing as a native Pi MCP contract.
-3. PromptHub's first MCP version stores environment values and headers as
+3. AgentsHub's first MCP version stores environment values and headers as
    local server configuration. Supporting agent-specific reference syntax and
    hiding secret-bearing values requires a compatibility and migration design,
    not only a parser change.

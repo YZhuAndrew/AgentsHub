@@ -40,12 +40,12 @@
 
 ## Verification
 
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/create-skill-modal.test.tsx`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/main/skill-installer.test.ts tests/unit/components/create-skill-modal.test.tsx`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-i18n-smoke.test.tsx`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-file-editor.test.tsx`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-i18n-smoke.test.tsx -t "copies the skill title"`
-- `pnpm --filter @prompthub/desktop exec tsc --noEmit`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/create-skill-modal.test.tsx`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/main/skill-installer.test.ts tests/unit/components/create-skill-modal.test.tsx`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-i18n-smoke.test.tsx`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-file-editor.test.tsx`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-i18n-smoke.test.tsx -t "copies the skill title"`
+- `pnpm --filter @agentshub/desktop exec tsc --noEmit`
 
 ## Synced Docs
 

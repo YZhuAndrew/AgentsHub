@@ -27,7 +27,7 @@ import {
   ICON_SWATCHES,
   ICON_TARGET,
   ICON_TERMINAL,
-} from "@prompthub/shared/constants/skill-icons";
+} from "@agentshub/shared/constants/skill-icons";
 import { SkillIcon } from "./SkillIcon";
 import { useSettingsStore } from "../../stores/settings.store";
 

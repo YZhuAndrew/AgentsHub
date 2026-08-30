@@ -11,8 +11,8 @@
  * upstream official docs cited in the entry comments.
  */
 
-import { assertAgentProviderPreset } from "@prompthub/shared/utils/provider-preset";
-import type { AgentProviderPreset } from "@prompthub/shared/types/provider-preset";
+import { assertAgentProviderPreset } from "@agentshub/shared/utils/provider-preset";
+import type { AgentProviderPreset } from "@agentshub/shared/types/provider-preset";
 
 export const AGENT_PROVIDER_PRESET_CATALOG_VERSION = 1;
 

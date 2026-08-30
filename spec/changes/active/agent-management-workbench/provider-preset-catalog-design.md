@@ -5,12 +5,12 @@
 Provider & Model 页保留左右分栏(左:供应商列表;右:具体配置),但配置体验对齐
 CC Switch 的核心能力:**预制供应商数据 + 协议映射**。新增供应商时不再从空表单开始手填
 字段,而是从平台化的预设目录中挑选,自动带出名称、端点、协议、环境变量名、默认模型、
-图标与分类;密钥仍由 PromptHub 的 main-only secret store 管理。
+图标与分类;密钥仍由 AgentsHub 的 main-only secret store 管理。
 
 本设计只借鉴 CC Switch(参考 checkout:
 `/Users/lingxiaotian/Programs/public/cc-switch`,**v3.19.2**,MIT)的预设数据组织方式和交互
-契约,不在 PromptHub 内复制其组件、数据模型或密钥存储方式。边界遵循
-`T-AGENT-100`:选择性参考 + 记录来源 + PromptHub 边界内独立实现。
+契约,不在 AgentsHub 内复制其组件、数据模型或密钥存储方式。边界遵循
+`T-AGENT-100`:选择性参考 + 记录来源 + AgentsHub 边界内独立实现。
 
 ## 2. 页面布局(左右分栏)
 
@@ -30,13 +30,13 @@ CC Switch 的核心能力:**预制供应商数据 + 协议映射**。新增供�
 └──────────────┴─────────────────────────────────────────────┘
 ```
 
-- 左侧:供应商列表(名称 + 主模型 + current 文字标记),顶部提供 `[+ 从 PromptHub 导入]`
+- 左侧:供应商列表(名称 + 主模型 + current 文字标记),顶部提供 `[+ 从 AgentsHub 导入]`
   与 `[+ 新增自定义供应商]`；列表右键复用这两个入口。当前原生配置只读展示,不提供导入
   或转为可编辑供应商的入口,侧栏底部不再固定新增操作。
   列表行不承载彩色徽章和卡片阴影,保持与设计 token 一致的轻量视觉。
 - 右侧:选中供应商即进入配置表单(新增时先出现预设选择,选定后进入同一表单)。
   表单底部是测试与操作区,不再保留独立的只读详情层。
-- 激活动作保留 PromptHub 现有管线:无冲突时一键直接切换(备份 → 原子写 → 重读验证 →
+- 激活动作保留 AgentsHub 现有管线:无冲突时一键直接切换(备份 → 原子写 → 重读验证 →
   失败回滚);检测到外部修改冲突时进入逐字段冲突确认。
 
 ## 3. 预设目录数据定义
@@ -44,7 +44,7 @@ CC Switch 的核心能力:**预制供应商数据 + 协议映射**。新增供�
 **范围决策(2026-08):预设目录不吸纳 CC Switch 的赞助商/推广预设。** 目录只收录各
 Agent 平台的**官方配置**与有官方证据的供应商(官方文档/官方端点/官方模型名可核验);
 带推广链接、激励码或非官方推断端点的条目一律不收。CC Switch 的 `codexProviderPresets.ts`
-含 68 个条目,其中大量为 sponsor/partner(带 `aff=` 推广链接),PromptHub 首批仅从中提取
+含 68 个条目,其中大量为 sponsor/partner(带 `aff=` 推广链接),AgentsHub 首批仅从中提取
 官方/官方兼容且无推广链接的条目作为证据参考。
 
 预设目录是纯静态的版本化常量,位于 `packages/shared`(跨桌面/CLI/web 可复用),只含
@@ -109,26 +109,26 @@ export interface AgentProviderPreset {
 
 ### 3.1 与 CC Switch 预设结构的对应
 
-| CC Switch 字段                                                    | PromptHub 字段                       | 差异说明                                                         |
+| CC Switch 字段                                                    | AgentsHub 字段                       | 差异说明                                                         |
 | :---------------------------------------------------------------- | :----------------------------------- | :--------------------------------------------------------------- |
 | `name` / `nameKey`                                                | `name` / `nameKey`                   | 相同                                                             |
 | `websiteUrl` / `apiKeyUrl`                                        | 同左                                 | 相同                                                             |
-| `settingsConfig`(env/配置 JSON 或 Codex TOML 字符串)              | `config` + `endpoint` + `credential` | PromptHub 拆分为结构化字段,密钥字段只留"引用方式",绝不携带真实值 |
+| `settingsConfig`(env/配置 JSON 或 Codex TOML 字符串)              | `config` + `endpoint` + `credential` | AgentsHub 拆分为结构化字段,密钥字段只留"引用方式",绝不携带真实值 |
 | `apiFormat`(anthropic/openai_chat/openai_responses/gemini_native) | `protocol`                           | 见第 4 节映射                                                    |
 | `category`(official/cn_official/third_party/...)                  | `category`                           | 归一为 4 类                                                      |
 | `apiKeyField`                                                     | `credential.apiKeyField`             | 相同                                                             |
-| `templateValues`(动态模板变量)                                    | 不引入                               | PromptHub 用表单字段直接表达,不引入模板占位符层                  |
+| `templateValues`(动态模板变量)                                    | 不引入                               | AgentsHub 用表单字段直接表达,不引入模板占位符层                  |
 | `endpointCandidates`                                              | `endpointCandidates`                 | 相同                                                             |
 | `theme` / `icon` / `iconColor`                                    | 同左                                 | 只取中性色与品牌图标                                             |
 | `auth`(Codex auth.json)                                           | 不引入                               | 真实凭据永远不进预设                                             |
-| `modelCatalog`(模型目录)                                          | `modelMappings`                      | PromptHub 只带默认映射,不复制完整模型目录                        |
+| `modelCatalog`(模型目录)                                          | `modelMappings`                      | AgentsHub 只带默认映射,不复制完整模型目录                        |
 
 ## 4. 协议映射表
 
-PromptHub 的协议是既有契约(`packages/shared/utils/agent-deep-link.ts` 允许列表),预设目录
+AgentsHub 的协议是既有契约(`packages/shared/utils/agent-deep-link.ts` 允许列表),预设目录
 直接复用,不新增协议字符串。
 
-| CC Switch `apiFormat` | PromptHub `protocol`   | 说明                                    |
+| CC Switch `apiFormat` | AgentsHub `protocol`   | 说明                                    |
 | :-------------------- | :--------------------- | :-------------------------------------- |
 | (官方预设,无)         | `platform-native`      | 走平台自身默认端点/登录态,不写 base_url |
 | `anthropic`           | `anthropic-messages`   | Anthropic Messages API                  |
@@ -152,7 +152,7 @@ PromptHub 的协议是既有契约(`packages/shared/utils/agent-deep-link.ts` �
 | opencode | `openai-compatible` → `openai-chat`;`openai` → `openai-responses`;`platform-native` → `platform-native`                                                                                           |
 
 **边界**:CC Switch 通过本地代理做协议转换(如 Claude 侧把 openai_chat 转 anthropic)。
-PromptHub 第一阶段**不做协议转换**(本地代理是独立高风险变更,见 proposal "Separately
+AgentsHub 第一阶段**不做协议转换**(本地代理是独立高风险变更,见 proposal "Separately
 Gated")。因此 Claude 平台的预设只允许 `anthropic-messages` / `platform-native` 两种协议,
 `openai-chat` 等协议不进入 Claude 预设;Codex 的第三方兼容预设要求上游真实支持所选
 wire protocol,preset 不伪装转换能力。
@@ -177,7 +177,7 @@ wire protocol,preset 不伪装转换能力。
 **Codex 添加模式(首批核心)**:
 
 - OpenAI Official 预制对应内置 `openai` provider 与 ChatGPT 登录态,切换第三方时
-  `auth.json` 与 `openai` 内置 provider **保持零改动**(PromptHub `TEST-AGENT-025` 已钉死)。
+  `auth.json` 与 `openai` 内置 provider **保持零改动**(AgentsHub `TEST-AGENT-025` 已钉死)。
 - 第三方供应商追加为 `[model_providers.<id>]` 条目,凭据走 `experimental_bearer_token`
   (managed,main-only secret store)或 `env_key`(环境变量),二者互斥。
 - 切回官方时如原生存留第三方 key 残渣,按平台契约清理,避免向官方端点发送错误密钥。
@@ -196,11 +196,11 @@ modelMappings / credential`。
 4. 用户在表单补齐真实值(主要是密钥或环境变量引用),校验通过后保存。
 5. 保存成功后供应商进入列表,可立即执行测试/激活。
 
-### Flow B:从 PromptHub 导入供应商
+### Flow B:从 AgentsHub 导入供应商
 
-1. 左侧顶部 `[+ 从 PromptHub 导入]`，或在供应商列表右键选择同名操作 → 选择与当前 Agent 兼容的 PromptHub 供应商。
+1. 左侧顶部 `[+ 从 AgentsHub 导入]`，或在供应商列表右键选择同名操作 → 选择与当前 Agent 兼容的 AgentsHub 供应商。
 2. 供应商行复用 Model Services 品牌图标；模型选择器按模型 id 展示模型家族图标与名称。
-3. 协议选择器只列出 PromptHub 上游 API 与目标 Agent 原生 writer 的直接交集。官方
+3. 协议选择器只列出 AgentsHub 上游 API 与目标 Agent 原生 writer 的直接交集。官方
    OpenAI 端点优先 Responses，第三方 OpenAI-compatible 端点优先 Chat/Completions；
    CC Switch 的协议转换代理不进入本流程。
 4. 确认时提交供应商、模型和协议身份；main 重新计算交集并拒绝过期或篡改的协议，然后

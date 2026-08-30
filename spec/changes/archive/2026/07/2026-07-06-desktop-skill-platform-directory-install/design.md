@@ -2,7 +2,7 @@
 
 ## Summary
 
-Shift platform deployment from a `SKILL.md`-only model to a managed-repo directory model across both desktop and core/CLI paths. The main desktop process and the shared CLI skill service should prefer the canonical managed repo for platform installs, copy entire filtered directory trees for copy installs, and create directory skeletons with per-entry symlinks for soft installs so PromptHub sidecars remain hidden. GitHub-backed registry installs should also sync full repo contents into the managed repo, using text writes for text files and byte-preserving writes for binary assets.
+Shift platform deployment from a `SKILL.md`-only model to a managed-repo directory model across both desktop and core/CLI paths. The main desktop process and the shared CLI skill service should prefer the canonical managed repo for platform installs, copy entire filtered directory trees for copy installs, and create directory skeletons with per-entry symlinks for soft installs so AgentsHub sidecars remain hidden. GitHub-backed registry installs should also sync full repo contents into the managed repo, using text writes for text files and byte-preserving writes for binary assets.
 
 ## Key Decisions
 

@@ -12,12 +12,12 @@ import {
   fetch as undiciFetch,
   type Dispatcher,
 } from "undici";
-import type { NetworkProxySettings } from "@prompthub/shared/types";
+import type { NetworkProxySettings } from "@agentshub/shared/types";
 import {
   buildProxyUrl,
   normalizeNetworkProxySettings,
   shouldBypassProxyForHostname,
-} from "@prompthub/shared/utils/network-proxy";
+} from "@agentshub/shared/utils/network-proxy";
 
 type RequestAgent = HttpAgent | HttpsAgent;
 type FetchInput = Parameters<typeof fetch>[0];

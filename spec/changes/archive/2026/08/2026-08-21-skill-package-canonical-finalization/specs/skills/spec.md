@@ -8,12 +8,12 @@ package payload.
 
 ## FR-SKCF-002 Reopened Runtime
 
-The same install MUST remain writable after PromptHub closes and reopens the
+The same install MUST remain writable after AgentsHub closes and reopens the
 existing canonical root and database.
 
 ## FR-SKCF-003 Atomic Failure
 
-If database or canonical publication finalization fails, PromptHub MUST restore
+If database or canonical publication finalization fails, AgentsHub MUST restore
 the previous SQLite and filesystem state and return a structured failure. It
 MUST NOT report success or retain an abandoned pending Skill.
 

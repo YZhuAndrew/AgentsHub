@@ -13,10 +13,10 @@
 
 ## Verification
 
-- `pnpm --filter @prompthub/desktop lint`
-- `pnpm --filter @prompthub/desktop build`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/settings-page.test.tsx tests/unit/components/about-settings.test.tsx`
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop lint`
+- `pnpm --filter @agentshub/desktop build`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/settings-page.test.tsx tests/unit/components/about-settings.test.tsx`
+- `pnpm --filter @agentshub/desktop typecheck`
 
 ## Follow-up
 

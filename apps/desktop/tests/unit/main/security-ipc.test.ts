@@ -45,7 +45,7 @@ async function setupSecurityIpc() {
   const [{ registerSecurityIPC }, { IPC_CHANNELS }, security] =
     await Promise.all([
       import("../../../src/main/ipc/security.ipc"),
-      import("@prompthub/shared/constants/ipc-channels"),
+      import("@agentshub/shared/constants/ipc-channels"),
       import("../../../src/main/security"),
     ]);
 

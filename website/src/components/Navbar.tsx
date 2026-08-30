@@ -26,7 +26,7 @@ export const Navbar = ({ lang, dict, currentPath = '' }: NavbarProps) => {
   const [stars, setStars] = useState<string>('100+');
 
   useEffect(() => {
-    fetch('https://api.github.com/repos/legeling/PromptHub')
+    fetch('https://api.github.com/repos/legeling/AgentsHub')
       .then(res => res.json())
       .then(data => {
         if (data.stargazers_count) {
@@ -87,7 +87,7 @@ export const Navbar = ({ lang, dict, currentPath = '' }: NavbarProps) => {
             <div className="w-8 h-8 rounded-lg bg-surface flex items-center justify-center border border-white/10 group-hover:border-white/20 transition-colors">
               <img src="/imgs/icon.png" alt="Logo" className="w-5 h-5 group-hover:scale-110 transition-transform" />
             </div>
-            <span className="font-bold text-lg tracking-tight">PromptHub</span>
+            <span className="font-bold text-lg tracking-tight">AgentsHub</span>
           </a>
         </div>
 
@@ -141,7 +141,7 @@ export const Navbar = ({ lang, dict, currentPath = '' }: NavbarProps) => {
           <div className="h-4 w-px bg-white/10 mx-1" />
 
           <a 
-            href="https://github.com/legeling/PromptHub"
+            href="https://github.com/legeling/AgentsHub"
             target="_blank"
             rel="noreferrer" 
             className="flex items-center gap-2 text-xs text-zinc-400 hover:text-white bg-white/5 px-3 py-1.5 rounded-full border border-white/5 transition-all hover:border-white/20 hover:bg-white/10"
@@ -182,7 +182,7 @@ export const Navbar = ({ lang, dict, currentPath = '' }: NavbarProps) => {
         >
           <div className="p-6 flex flex-col h-full">
             <div className="flex justify-between items-center mb-8">
-              <span className="font-bold text-lg">PromptHub</span>
+              <span className="font-bold text-lg">AgentsHub</span>
               <button onClick={() => setMobileMenuOpen(false)} className="p-2 text-zinc-400">
                 <X className="w-6 h-6" />
               </button>

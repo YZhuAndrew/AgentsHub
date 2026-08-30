@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import type { SyncSettings } from '@prompthub/shared';
+import type { SyncSettings } from '@agentshub/shared';
 import type { WebBackupPayload } from './backup.service.js';
 import { decodeMediaBase64 } from './media-base64.js';
 import {

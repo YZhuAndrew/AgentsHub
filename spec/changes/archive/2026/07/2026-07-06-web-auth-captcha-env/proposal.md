@@ -2,7 +2,7 @@
 
 ## Why
 
-PromptHub Web is often deployed on an internal network for personal use. In that deployment shape, the login/setup image captcha adds friction without adding much practical protection.
+AgentsHub Web is often deployed on an internal network for personal use. In that deployment shape, the login/setup image captcha adds friction without adding much practical protection.
 
 The current implementation always requires captcha on setup and login. Users who deploy in a trusted LAN should be able to explicitly disable captcha through an environment variable while public/default deployments keep the existing behavior.
 

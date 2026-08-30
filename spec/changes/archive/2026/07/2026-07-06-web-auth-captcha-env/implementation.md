@@ -13,11 +13,11 @@
 
 ## Verification
 
-- `pnpm --filter @prompthub/web test -- --run src/routes/auth.test.ts src/client/pages/Login.test.tsx src/client/pages/Setup.test.tsx src/client/contexts/AuthContext.test.tsx src/client/api/auth.test.ts`
-- `pnpm --filter @prompthub/web typecheck`
-- `pnpm --filter @prompthub/web lint`
-- `pnpm --filter @prompthub/web-cloudflare test -- --run tests/auth.test.ts tests/worker.test.ts`
-- `pnpm --filter @prompthub/web-cloudflare typecheck` remains blocked by unrelated existing errors.
+- `pnpm --filter @agentshub/web test -- --run src/routes/auth.test.ts src/client/pages/Login.test.tsx src/client/pages/Setup.test.tsx src/client/contexts/AuthContext.test.tsx src/client/api/auth.test.ts`
+- `pnpm --filter @agentshub/web typecheck`
+- `pnpm --filter @agentshub/web lint`
+- `pnpm --filter @agentshub/web-cloudflare test -- --run tests/auth.test.ts tests/worker.test.ts`
+- `pnpm --filter @agentshub/web-cloudflare typecheck` remains blocked by unrelated existing errors.
 - `git diff --check` for touched files.
 
 Cloudflare full `typecheck` remains blocked by existing unrelated errors in `apps/web-cloudflare/src/web-data.ts` around `string | null | undefined` values. This change did not touch that file.

@@ -1,5 +1,5 @@
 import { arrayMove } from '@dnd-kit/sortable';
-import type { Folder } from '@prompthub/shared/types';
+import type { Folder } from '@agentshub/shared/types';
 import { FolderTreeNode, buildFolderTree, MAX_FOLDER_DEPTH } from '../../../stores/folder.store';
 
 export interface FlattenedItem extends Folder {

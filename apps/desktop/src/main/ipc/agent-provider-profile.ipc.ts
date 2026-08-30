@@ -2,8 +2,8 @@ import { ipcMain } from "electron";
 import type {
   CreateAgentProviderProfileRequest,
   UpdateAgentProviderProfileRequest,
-} from "@prompthub/shared";
-import { IPC_CHANNELS } from "@prompthub/shared/constants/ipc-channels";
+} from "@agentshub/shared";
+import { IPC_CHANNELS } from "@agentshub/shared/constants/ipc-channels";
 
 import type { AgentProviderProfileService } from "../services/agent-provider-profile-service";
 

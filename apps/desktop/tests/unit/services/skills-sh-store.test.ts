@@ -8,7 +8,7 @@ import {
   parseSkillsShLeaderboard,
   parseSkillsShTotalCount,
 } from "../../../src/renderer/services/skills-sh-store";
-import { buildSkillSourceId } from "@prompthub/shared/utils/skill-identity";
+import { buildSkillSourceId } from "@agentshub/shared/utils/skill-identity";
 
 describe("skills-sh-store", () => {
   it("maps skills.sh source-specific filters to official browse URLs", () => {
@@ -451,5 +451,67 @@ tags: [search, discovery]
         detailUrl: "https://skills.sh/demo/skills/missing-detail",
       }),
     ).toBeNull();
+  });
+
+  it("falls back to the meta description when the Summary section is absent", () => {
+    const html = `
+      <head>
+        <meta name="description" content="Animate any still image &#x27;on demand&#x27; &amp; stay fast." />
+      </head>
+      <body><h2>Weekly Installs</h2><p>17.4K</p></body>
+    `;
+
+    const skill = parseSkillsShDetail(html, {
+      owner: "genmedia-labs",
+      repo: "skills",
+      skillName: "image-to-video",
+      detailPath: "/genmedia-labs/skills/image-to-video",
+      detailUrl: "https://skills.sh/genmedia-labs/skills/image-to-video",
+    });
+
+    expect(skill?.description).toBe(
+      "Animate any still image 'on demand' & stay fast.",
+    );
+  });
+
+  it("uses og:description when the meta name description is absent", () => {
+    const html = `
+      <head>
+        <meta property="og:description" content="Second-choice description." />
+      </head>
+      <body></body>
+    `;
+
+    const skill = parseSkillsShDetail(html, {
+      owner: "demo",
+      repo: "skills",
+      skillName: "og-only",
+      detailPath: "/demo/skills/og-only",
+      detailUrl: "https://skills.sh/demo/skills/og-only",
+    });
+
+    expect(skill?.description).toBe("Second-choice description.");
+  });
+
+  it("prefers the Summary section over the meta description", () => {
+    const html = `
+      <head>
+        <meta name="description" content="Meta summary." />
+      </head>
+      <body>
+        <h2>Summary</h2>
+        <p>Section summary wins.</p>
+      </body>
+    `;
+
+    const skill = parseSkillsShDetail(html, {
+      owner: "demo",
+      repo: "skills",
+      skillName: "both",
+      detailPath: "/demo/skills/both",
+      detailUrl: "https://skills.sh/demo/skills/both",
+    });
+
+    expect(skill?.description).toBe("Section summary wins.");
   });
 });

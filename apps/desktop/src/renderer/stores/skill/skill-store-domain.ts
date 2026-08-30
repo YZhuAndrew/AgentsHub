@@ -2,7 +2,7 @@ import type {
   SafetyScanAIConfig,
   SkillProject,
   SkillSafetyReport,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import type { AIModelConfig } from "../settings/settings-types";
 
 export function getErrorMessage(error: unknown): string {

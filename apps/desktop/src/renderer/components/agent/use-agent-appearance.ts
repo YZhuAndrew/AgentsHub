@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 
-import type { AgentAppearanceOverview } from "@prompthub/shared/types";
+import type { AgentAppearanceOverview } from "@agentshub/shared/types";
 
 type AppearanceAction =
   | "refresh"

@@ -28,7 +28,7 @@ Complete.
 
 ## Verification
 
-- `pnpm --filter @prompthub/desktop build`
+- `pnpm --filter @agentshub/desktop build`
 - `node --experimental-strip-types scripts/capture-screenshots.mts` from
   `apps/desktop` with a clean temporary Electron profile; all nine assets
   were written successfully.

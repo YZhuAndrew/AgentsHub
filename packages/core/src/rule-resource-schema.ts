@@ -8,7 +8,7 @@ import type {
   RuleFileId,
   RulePlatformId,
   RuleVersionSnapshot,
-} from "@prompthub/shared/types/rules";
+} from "@agentshub/shared/types/rules";
 
 import {
   readResourceBundle,

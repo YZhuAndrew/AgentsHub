@@ -154,7 +154,7 @@ function scanResult() {
         platforms: ["Claude Code"],
         installMode: "symlink" as const,
         symlinkTargetPath: "/external/feishu/skills/linked-skill",
-        isPromptHubManagedLink: false,
+        isAgentsHubManagedLink: false,
       },
     ],
   };

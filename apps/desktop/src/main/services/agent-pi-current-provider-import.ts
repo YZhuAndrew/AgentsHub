@@ -1,4 +1,4 @@
-import type { AgentPiWriteResult } from "@prompthub/shared/types";
+import type { AgentPiWriteResult } from "@agentshub/shared/types";
 
 import { inspectAgentModelConfig } from "./agent-model-config";
 import {

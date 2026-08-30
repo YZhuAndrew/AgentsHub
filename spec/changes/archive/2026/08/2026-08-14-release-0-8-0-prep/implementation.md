@@ -73,7 +73,7 @@ of the release-prep edits (version strings, docs, generated website files)
 touch production code paths. Three distinct causes:
 
 1. **AgentsHub rebrand test drift** (e.g. tests expect "Import from
-   PromptHub" while the component renders "Import from AgentsHub"): owned by
+   AgentsHub" while the component renders "Import from AgentsHub"): owned by
    `spec/changes/active/brand-agentshub-prompthub-replacement/`, whose
    tasks were left unchecked while the proposal says done.
 2. **Storage inventory symlink refusal** (`Refusing symbolic link in storage
@@ -126,9 +126,9 @@ failings were repaired in this change:
    verification admitted the desktop suite was not run.
 3. **Brand/terminology drift**: `mixed AgentsHub storage layout` producer
    aligned with already-updated tests (consumer regex accepts both);
-   `common.reloadPromptHub` localized to AgentsHub in 7 locales; zh/zh-TW
+   `common.reloadAgentsHub` localized to AgentsHub in 7 locales; zh/zh-TW
    Plugin product-term restored after `8b07c12f`'s brand sweep broke the
-   92139eeb contract; `mcp.managedByPromptHub` call sites switched to the
+   92139eeb contract; `mcp.managedByAgentsHub` call sites switched to the
    existing `mcp.managedByAgentsHub` key (7 locales).
 4. **Provider-workbench terminology drift**: tests updated to the shipped
    provider-profile copy (Add/Edit provider profile, Save profile, Import

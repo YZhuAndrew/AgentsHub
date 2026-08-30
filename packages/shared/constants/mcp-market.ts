@@ -7,7 +7,7 @@ export const BUILTIN_MCP_MARKET_SOURCES: McpMarketSource[] = [
   {
     id: MCP_OFFICIAL_MARKET_SOURCE_ID,
     label: "Official Store",
-    url: "https://github.com/legeling/AgentsHub",
+    url: "https://github.com/YZhuAndrew/AgentsHub",
     description:
       "AgentsHub-maintained MCP catalog for official, curated server listings.",
     trustLevel: "official",

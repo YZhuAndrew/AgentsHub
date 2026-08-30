@@ -57,7 +57,7 @@ function RendererRecoveryScreen({ reload }: { reload: () => void }) {
         className="mt-6 inline-flex h-10 items-center gap-2 rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
       >
         <RefreshCwIcon aria-hidden="true" className="h-4 w-4" />
-        {t("common.reloadPromptHub", "Reload AgentsHub")}
+        {t("common.reloadAgentsHub", "Reload AgentsHub")}
       </button>
     </main>
   );

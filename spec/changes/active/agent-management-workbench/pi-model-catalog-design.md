@@ -11,7 +11,7 @@
 
 ## 2. 官方文件契约(证据:`pi-coding-agent` 包 docs/models.md,本机 0.83.0)
 
-| 文件 | 角色 | PromptHub 权限 |
+| 文件 | 角色 | AgentsHub 权限 |
 | :--- | :--- | :--- |
 | `~/.pi/agent/settings.json` | 用户选择:`defaultProvider` / `defaultModel` / `defaultThinkingLevel` | 读 + 受控写(既有管线) |
 | `~/.pi/agent/models-store.json` | 内置模型目录缓存(带 `etag` / `checkedAt` / `lastModified`,上游刷新) | **只读**,永不写入 |
@@ -115,9 +115,9 @@ modelCatalog?: AgentModelCatalogProvider[];
 
 - 只允许写 `models.json` 与 `auth.json`;`models-store.json` 只读。
 - 写入只触达目标条目,保留其他 provider、未知字段与注释(在 JSONC 解析能力范围内)。
-- 凭据三种来源(官方契约):PromptHub 托管密钥投影到 `auth.json`(默认可选用)、
-  `models.json` 的 `apiKey: "$ENV"` 环境变量引用、或留给用户自行 `/login`。PromptHub
-  不把明文密钥写进 `models.json`,也不写进 PromptHub 自己的 SQLite/备份/导出。
+- 凭据三种来源(官方契约):AgentsHub 托管密钥投影到 `auth.json`(默认可选用)、
+  `models.json` 的 `apiKey: "$ENV"` 环境变量引用、或留给用户自行 `/login`。AgentsHub
+  不把明文密钥写进 `models.json`,也不写进 AgentsHub 自己的 SQLite/备份/导出。
 - **“确保 pi 能调用”**:模型可用的官方条件是凭据就绪(auth.json 条目 / apiKey /
   $ENV)。添加供应商流程完成后,重读 models.json + auth.json 验证条目与凭据就绪,
   才返回成功;缺凭据时返回明确的 guided 状态。
@@ -158,7 +158,7 @@ Pi 的 Provider & Model 页按 pi 原生模型目录组织(与 `/model` 列表�
 - `[确认]` 左栏为每个供应商一行(内置 + 自定义),与 pi `/model` 列表一致。
 - `[确认]` 自定义模型/provider 只写 `models.json`;`models-store.json` 是缓存,只读。
 - `[确认]` 凭据三选:托管密钥投影 `auth.json`(Codex 同构)、`$ENV` 引用、用户自行 `/login`;
-  明文密钥不进 PromptHub SQLite/备份/导出,也不写进 `models.json`。
+  明文密钥不进 AgentsHub SQLite/备份/导出,也不写进 `models.json`。
 - `[确认]` 添加完成后重读验证条目与凭据就绪,确保 pi 可调用;缺凭据返回 guided 状态。
 - `[确认]` 目录合并遵循官方“用户 models.json 覆盖内置同名 provider”语义。
 - `[确认]` 契约扩展走可选字段,不影响其他平台的既有消费方。

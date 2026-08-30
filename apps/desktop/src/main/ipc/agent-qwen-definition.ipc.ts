@@ -1,11 +1,11 @@
 import { ipcMain, shell } from "electron";
 
-import { IPC_CHANNELS } from "@prompthub/shared/constants/ipc-channels";
+import { IPC_CHANNELS } from "@agentshub/shared/constants/ipc-channels";
 import type {
   AgentDefinitionListRequest,
   AgentDefinitionOpenRequest,
   SkillProject,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import type Database from "../database/sqlite";
 import { getAgentConfigContext } from "../services/agent-platform-context";
 import {

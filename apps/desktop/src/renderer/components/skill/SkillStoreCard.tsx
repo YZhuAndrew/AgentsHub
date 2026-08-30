@@ -5,7 +5,7 @@ import {
   PlusIcon,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import type { RegistrySkill } from "@prompthub/shared/types";
+import type { RegistrySkill } from "@agentshub/shared/types";
 import { SkillIcon } from "./SkillIcon";
 import { SkillVariantBadgeList } from "./SkillVariantBadgeList";
 import { buildSkillVariantBadges } from "../../services/skill-variant-badges";

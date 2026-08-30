@@ -5,7 +5,7 @@ import type {
   AgentProviderImportPreview,
   AgentProviderModelTestResult,
   AgentProviderProfilePublic,
-} from "@prompthub/shared";
+} from "@agentshub/shared";
 
 import { installWindowMocks } from "../../helpers/window";
 import { useAgentProviderStore } from "../../../src/renderer/stores/agent-provider.store";

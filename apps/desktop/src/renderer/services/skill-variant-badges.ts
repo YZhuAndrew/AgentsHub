@@ -1,6 +1,6 @@
 import type { TFunction } from "i18next";
-import type { RegistrySkill, Skill } from "@prompthub/shared/types";
-import { parseGitRepo } from "@prompthub/shared/utils/git-repo";
+import type { RegistrySkill, Skill } from "@agentshub/shared/types";
+import { parseGitRepo } from "@agentshub/shared/utils/git-repo";
 import { isLikelyLocalSource } from "./skill-store-source";
 
 type BadgeSource = Partial<

@@ -22,7 +22,7 @@ describe('webdav.server', () => {
     endpoint: 'https://dav.example.com/',
     username: 'alice',
     password: 's3cret',
-    remotePath: '/PromptHub backups/',
+    remotePath: '/AgentsHub backups/',
   };
 
   beforeEach(() => {
@@ -39,7 +39,7 @@ describe('webdav.server', () => {
 
   it('builds target URLs with trimmed slashes and encoded segments', () => {
     expect(buildWebDavTargetUrl(config, 'nested/report 1.json')).toBe(
-      'https://dav.example.com/PromptHub%20backups/nested/report%201.json',
+      'https://dav.example.com/AgentsHub%20backups/nested/report%201.json',
     );
 
     expect(
@@ -142,14 +142,14 @@ describe('webdav.server', () => {
       statusText: 'Created',
       headers: {},
       body: Buffer.from(''),
-      finalUrl: 'https://dav.example.com/PromptHub%20backups/backup.json',
+      finalUrl: 'https://dav.example.com/AgentsHub%20backups/backup.json',
     });
 
     const result = await pushWebDavFile(config, 'backup.json', '{"ok":true}');
 
     expect(result).toEqual({ ok: true, status: 201 });
     expect(requestRemoteBufferedMock).toHaveBeenCalledWith({
-      url: 'https://dav.example.com/PromptHub%20backups/backup.json',
+      url: 'https://dav.example.com/AgentsHub%20backups/backup.json',
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json; charset=utf-8',
@@ -167,14 +167,14 @@ describe('webdav.server', () => {
       statusText: 'OK',
       headers: { 'content-type': 'application/json' },
       body: Buffer.from('{"sync":true}', 'utf-8'),
-      finalUrl: 'https://dav.example.com/PromptHub%20backups/state.json',
+      finalUrl: 'https://dav.example.com/AgentsHub%20backups/state.json',
     });
 
     const result = await pullWebDavFile(config, 'state.json');
 
     expect(result).toEqual({ ok: true, status: 200, body: '{"sync":true}' });
     expect(requestRemoteBufferedMock).toHaveBeenCalledWith({
-      url: 'https://dav.example.com/PromptHub%20backups/state.json',
+      url: 'https://dav.example.com/AgentsHub%20backups/state.json',
       method: 'GET',
       headers: {
         Accept: 'application/json',

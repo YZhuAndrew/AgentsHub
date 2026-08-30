@@ -2,7 +2,7 @@
  * @vitest-environment node
  */
 import { describe, expect, it, vi } from "vitest";
-import type { SkillPlatform } from "@prompthub/shared/constants/platforms";
+import type { SkillPlatform } from "@agentshub/shared/constants/platforms";
 import {
   AgentAssetAggregationService,
   buildManagedAgents,
@@ -10,13 +10,13 @@ import {
   normalizeAgentIdentityPreferences,
   resolveAgentIdentity,
   sortManagedAgents,
-} from "@prompthub/core";
+} from "@agentshub/core";
 import type {
   AgentAssetActionInput,
   AgentAssetActionPlan,
   AgentAssetActionResult,
   AgentAssetDomainAdapter,
-} from "@prompthub/core";
+} from "@agentshub/core";
 
 function platform(
   id: string,

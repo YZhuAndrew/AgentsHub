@@ -4,7 +4,7 @@ import { parse as parseJsonc, type ParseError } from "jsonc-parser";
 import type {
   AgentModelCatalogEntry,
   AgentModelCatalogProvider,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 import {
   fileExists,

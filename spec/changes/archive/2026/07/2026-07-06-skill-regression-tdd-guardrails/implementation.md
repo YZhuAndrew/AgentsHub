@@ -14,7 +14,7 @@
 - Audited the ten escaped Skill bug reports against current implementation and regression tests.
 - Extended the matrix with lifecycle UI state rows covering Project Skill, Agent Skill, My Skills, and Store surfaces:
   - copied folders;
-  - PromptHub-managed symlinks;
+  - AgentsHub-managed symlinks;
   - external or unknown symlinks;
   - same-name-but-different-identity variants;
   - platform built-ins;
@@ -28,7 +28,7 @@
 - Fixed nested Store source navigation so clicking a child source such as a
   custom personal store always switches the main Skill view back to Store,
   clears the selected installed Skill, and keeps the dirty editor leave guard.
-- Fixed custom Git/Gitea install/update baseline handling: when PromptHub
+- Fixed custom Git/Gitea install/update baseline handling: when AgentsHub
   clones or copies a Skill package and immediately syncs from the repo, the
   synced `SKILL.md` content is now marked as the installed content baseline so
   a freshly installed package is not treated as locally modified.
@@ -63,45 +63,45 @@
 - Ran documentation sanity checks with `rg` and `git diff --check`.
 - No product tests were run because this change defines constraints and test items only.
 - Re-ran the escaped Skill bug target suite:
-  - `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-store-installed-state.test.tsx tests/unit/main/skill-installer-remote-git-package.test.ts tests/unit/main/skill-safety-scan.test.ts tests/unit/components/skill-file-editor.test.tsx tests/unit/components/skill-detail-project-distribution.test.tsx tests/unit/components/skill-projects-view.test.tsx tests/unit/components/skill-agents-view.test.tsx tests/unit/components/sidebar.test.tsx tests/unit/components/top-bar.test.tsx tests/unit/stores/skill-registry-selectors.test.ts`
+  - `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-store-installed-state.test.tsx tests/unit/main/skill-installer-remote-git-package.test.ts tests/unit/main/skill-safety-scan.test.ts tests/unit/components/skill-file-editor.test.tsx tests/unit/components/skill-detail-project-distribution.test.tsx tests/unit/components/skill-projects-view.test.tsx tests/unit/components/skill-agents-view.test.tsx tests/unit/components/sidebar.test.tsx tests/unit/components/top-bar.test.tsx tests/unit/stores/skill-registry-selectors.test.ts`
   - Result: 10 files passed, 92 tests passed.
 - Re-ran the full desktop unit suite after fixing blockers:
-  - `pnpm --filter @prompthub/desktop test -- --run`
+  - `pnpm --filter @agentshub/desktop test -- --run`
   - Result: 186 files passed, 1587 tests passed.
 - Ran code quality gates:
-  - `pnpm --filter @prompthub/desktop lint`
-  - `pnpm --filter @prompthub/desktop typecheck`
+  - `pnpm --filter @agentshub/desktop lint`
+  - `pnpm --filter @agentshub/desktop typecheck`
   - Result: both passed.
 - Passed matrix-driven lifecycle status regression tests:
-  - `pnpm --filter @prompthub/desktop exec vitest run tests/unit/services/skill-scan-status.test.ts tests/unit/components/skill-agents-view.test.tsx tests/unit/components/skill-projects-view.test.tsx`
+  - `pnpm --filter @agentshub/desktop exec vitest run tests/unit/services/skill-scan-status.test.ts tests/unit/components/skill-agents-view.test.tsx tests/unit/components/skill-projects-view.test.tsx`
   - Result: 3 files passed, 46 tests passed.
   - Confirms unmanaged copied Project/Agent folders show `External install`; `Copy install` is reserved for My Skills-matched copy distributions.
 - Passed runtime-cache identity regression tests:
-  - `pnpm --filter @prompthub/desktop exec vitest run tests/unit/services/skill-identity.test.ts tests/unit/services/skill-scan-status.test.ts`
+  - `pnpm --filter @agentshub/desktop exec vitest run tests/unit/services/skill-identity.test.ts tests/unit/services/skill-scan-status.test.ts`
   - Result: 2 files passed, 18 tests passed.
   - Confirms Python, front-end/tooling, coverage, log, temp, and package-manager
     caches are ignored for fingerprint and scanned status matching.
 - Passed nested Store navigation and custom Git baseline regressions:
-  - `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/sidebar.test.tsx`
-  - `pnpm --filter @prompthub/desktop exec vitest run tests/unit/stores/skill.store.test.ts`
+  - `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/sidebar.test.tsx`
+  - `pnpm --filter @agentshub/desktop exec vitest run tests/unit/stores/skill.store.test.ts`
   - Result: 2 files passed, 73 tests passed.
 - Passed the Skill UI / TopBar release-blocker rerun:
-  - `pnpm --filter @prompthub/desktop exec vitest run tests/integration/components/skill-ui.integration.test.tsx`
-  - `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/top-bar.test.tsx tests/unit/components/top-bar-agent-search.test.tsx tests/unit/services/skill-filter.test.ts tests/unit/services/skill-platform-sync.test.ts tests/unit/main/skill-db-versioning.test.ts`
+  - `pnpm --filter @agentshub/desktop exec vitest run tests/integration/components/skill-ui.integration.test.tsx`
+  - `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/top-bar.test.tsx tests/unit/components/top-bar-agent-search.test.tsx tests/unit/services/skill-filter.test.ts tests/unit/services/skill-platform-sync.test.ts tests/unit/main/skill-db-versioning.test.ts`
   - Result: 6 files passed, 38 tests passed.
 - Added documentation audit record:
   - `spec/changes/archive/2026/07/2026-07-06-skill-regression-tdd-guardrails/whitebox-audit.md`
 - Passed latest focused regression checks:
-  - `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-full-detail-async-actions.test.tsx`
-  - `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-i18n-smoke.test.tsx`
-  - `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/ai-settings-prototype.test.tsx`
-  - `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-detail-project-distribution.test.tsx`
-  - `pnpm --filter @prompthub/desktop exec vitest run tests/unit/services/skills-sh-store.test.ts`
+  - `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-full-detail-async-actions.test.tsx`
+  - `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-i18n-smoke.test.tsx`
+  - `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/ai-settings-prototype.test.tsx`
+  - `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-detail-project-distribution.test.tsx`
+  - `pnpm --filter @agentshub/desktop exec vitest run tests/unit/services/skills-sh-store.test.ts`
 - Passed the full current desktop Vitest suite:
-  - `pnpm --filter @prompthub/desktop test -- --run --reporter=json --outputFile=/tmp/prompthub-desktop-vitest.json`
+  - `pnpm --filter @agentshub/desktop test -- --run --reporter=json --outputFile=/tmp/prompthub-desktop-vitest.json`
   - Result: 645 suites passed, 2330 tests passed.
 - Passed latest desktop typecheck:
-  - `pnpm --filter @prompthub/desktop typecheck`
+  - `pnpm --filter @agentshub/desktop typecheck`
 
 ## Synced Docs
 

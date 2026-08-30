@@ -10,7 +10,7 @@ import {
 import type {
   GenerationBatchManifest,
   GenerationOutputRecord,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { useTranslation } from "react-i18next";
 import { resolveLocalGenerationImageSrc } from "../../utils/media-url";
 

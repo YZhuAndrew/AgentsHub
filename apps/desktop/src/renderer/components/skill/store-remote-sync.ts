@@ -9,11 +9,11 @@ import type {
   Settings,
   SkillCategory,
   SkillStoreSource,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
-import { BUILTIN_SKILL_REGISTRY } from "@prompthub/shared/constants/skill-registry";
-import { isGitHubHost, parseGitRepo } from "@prompthub/shared/utils/git-repo";
-import { buildSkillSourceId } from "@prompthub/shared/utils/skill-identity";
+import { BUILTIN_SKILL_REGISTRY } from "@agentshub/shared/constants/skill-registry";
+import { isGitHubHost, parseGitRepo } from "@agentshub/shared/utils/git-repo";
+import { buildSkillSourceId } from "@agentshub/shared/utils/skill-identity";
 import {
   loadGitHubSkillRepo,
   parseFrontmatter,
@@ -42,7 +42,7 @@ import {
   PROMPTHUB_CLOUD_STORE_URL,
 } from "../../services/cloud-store";
 import { useSkillStore } from "../../stores/skill.store";
-import { isPromptHubCloudEnabled } from "../../runtime";
+import { isAgentsHubCloudEnabled } from "../../runtime";
 
 const MAX_REMOTE_STORE_DEPTH = 3;
 const PRECONFIGURED_STORE_PAGE_SIZE = 24;
@@ -777,7 +777,7 @@ export function useSkillStoreRemoteSync(
       if (sourceId === "official" || sourceId === "new-custom") {
         return;
       }
-      if (sourceId === PROMPTHUB_CLOUD_STORE_ID && !isPromptHubCloudEnabled()) {
+      if (sourceId === PROMPTHUB_CLOUD_STORE_ID && !isAgentsHubCloudEnabled()) {
         return;
       }
 
@@ -1043,7 +1043,7 @@ export function useSkillStoreRemoteSync(
       "openai-codex",
       "community",
       "clawhub",
-      ...(isPromptHubCloudEnabled() ? [PROMPTHUB_CLOUD_STORE_ID] : []),
+      ...(isAgentsHubCloudEnabled() ? [PROMPTHUB_CLOUD_STORE_ID] : []),
       ...enabledCustomSourceIds,
     ];
 

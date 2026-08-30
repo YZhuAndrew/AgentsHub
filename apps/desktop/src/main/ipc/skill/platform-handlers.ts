@@ -1,10 +1,10 @@
 import { ipcMain } from "electron";
-import { IPC_CHANNELS } from "@prompthub/shared/constants";
+import { IPC_CHANNELS } from "@agentshub/shared/constants";
 import type {
   RegistrySkill,
   SkillSafetyScanInput,
   SkillSafetyReport,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { SkillInstaller } from "../../services/skill-installer";
 import { getPlatformRootDir } from "../../services/skill-installer-utils";
 import { scanSkillSafety } from "../../services/skill-safety-scan";

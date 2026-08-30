@@ -1,4 +1,4 @@
-import type { Settings } from "@prompthub/shared/types";
+import type { Settings } from "@agentshub/shared/types";
 import type { StoreApi } from "zustand";
 import type { SettingsState } from "./settings-types";
 

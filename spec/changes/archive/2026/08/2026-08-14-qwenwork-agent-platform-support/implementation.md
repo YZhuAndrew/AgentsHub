@@ -34,7 +34,7 @@
 
 ## Asset Boundary
 
-- PromptHub-managed user assets: `skills/` through the existing Skill workflow.
+- AgentsHub-managed user assets: `skills/` through the existing Skill workflow.
 - Not advertised in this skeleton: MCP configuration, sessions, provider/model
   management, Plugin distribution, global rules, agents, and commands.
 - No QwenWork-owned runtime, credential, or session files are read or written

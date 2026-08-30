@@ -4,7 +4,7 @@ import type {
   AgentScannedSkill,
   ScannedSkill,
   SkillPlatformScanResult,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import {
   getCherryStudioPlatformSkillMetadata,
   isCherryStudioPlatform,

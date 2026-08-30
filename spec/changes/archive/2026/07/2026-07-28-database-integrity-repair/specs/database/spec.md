@@ -18,7 +18,7 @@ quick check to return `ok` before continuing.
 ### Scenario: Existing user database has a stale freelist count
 
 - Given the database contains user records and only its freelist count is wrong
-- When PromptHub starts
+- When AgentsHub starts
 - Then a pre-repair backup is preserved
 - And the repaired database passes `PRAGMA quick_check`
 - And the user records remain available

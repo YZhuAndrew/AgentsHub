@@ -18,20 +18,20 @@
 ## Verification
 
 - Failure-first check before implementation:
-  - `pnpm --filter @prompthub/web test -- --run src/routes/settings.test.ts -t "partial nested"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/settings.test.ts -t "partial nested"`
   - Failed because partial `sync.lastSyncAt` was rejected with `422` before
     persistence; this also showed that `sync` patch semantics were inconsistent
     with `device`.
 - Passing checks after implementation:
-  - `pnpm --filter @prompthub/web test -- --run src/routes/settings.test.ts -t "partial nested"`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/settings.test.ts`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/settings.test.ts -t "partial nested"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/settings.test.ts`
 - Web client type alignment failure-first check:
-  - `pnpm --filter @prompthub/web typecheck`
+  - `pnpm --filter @agentshub/web typecheck`
   - Failed because `updateSettings({ sync: { lastSyncAt } })` required complete
     `enabled` and `provider` fields.
 - Web client type alignment passing checks:
-  - `pnpm --filter @prompthub/web typecheck`
-  - `pnpm --filter @prompthub/web test -- --run src/client/api/endpoints.test.ts`
+  - `pnpm --filter @agentshub/web typecheck`
+  - `pnpm --filter @agentshub/web test -- --run src/client/api/endpoints.test.ts`
 
 ## Follow-ups
 

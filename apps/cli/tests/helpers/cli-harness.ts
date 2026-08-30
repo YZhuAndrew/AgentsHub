@@ -3,7 +3,7 @@ import os from "os";
 import path from "path";
 import { PassThrough } from "stream";
 
-import { createCliSkillService, runCli } from "@prompthub/core";
+import { createCliSkillService, runCli } from "@agentshub/core";
 
 export function makeTempRoot(
   tempDirs: string[],

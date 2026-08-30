@@ -2,7 +2,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
-import { DatabaseAdapter, SCHEMA } from "@prompthub/db";
+import { DatabaseAdapter, SCHEMA } from "@agentshub/db";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { CanonicalAgentProviderProfileDB } from "../src/canonical-agent-provider-db";

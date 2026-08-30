@@ -2,7 +2,7 @@
 
 ## Summary
 
-This archive preserves the multi-phase implementation roadmap for PromptHub Web as historical planning context.
+This archive preserves the multi-phase implementation roadmap for AgentsHub Web as historical planning context.
 
 ## Historical Source
 

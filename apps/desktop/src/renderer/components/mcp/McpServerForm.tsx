@@ -13,8 +13,8 @@ import type {
   McpServerConfig,
   McpServerDraft,
   McpTransport,
-} from "@prompthub/shared/types/mcp";
-import { MCP_REDACTED_VALUE } from "@prompthub/shared/utils/mcp-config";
+} from "@agentshub/shared/types/mcp";
+import { MCP_REDACTED_VALUE } from "@agentshub/shared/utils/mcp-config";
 import {
   formToDraft,
   serverToForm,

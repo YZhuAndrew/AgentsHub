@@ -4,7 +4,7 @@ import type {
   OutputFormatItem,
   Prompt,
   PromptSummary,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import type { TFunction } from "i18next";
 import {
   buildPromptCopyText,

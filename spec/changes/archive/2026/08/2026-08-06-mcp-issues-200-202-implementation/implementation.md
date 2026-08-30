@@ -11,7 +11,7 @@ must enter a published release before any remote issue is closed.
   merged global and registered-project target set. Agent and Project workspaces
   remain separate. Project Pi shared/native targets are selectable from My MCP.
 - `#201`: added the `pi` MCP target with the shared, `.agents`, native Pi, and
-  project paths documented by the adapter. PromptHub writes compatible JSON and
+  project paths documented by the adapter. AgentsHub writes compatible JSON and
   does not execute or install `pi-mcp-adapter`.
 - `#202`: added additive `envRefs` and `headerRefs` fields, normalization for
   `${VAR}`, `${env:VAR}`, `$VAR`, `$env:VAR`, target-specific rendering,
@@ -31,16 +31,16 @@ must enter a published release before any remote issue is closed.
 
 - TDD red phase was recorded before implementation for the shared reference,
   Pi preset, and project distribution scenarios.
-- `pnpm --filter @prompthub/desktop exec vitest run` over the 20 MCP-related
+- `pnpm --filter @agentshub/desktop exec vitest run` over the 20 MCP-related
   unit files: passed, 20 files / 170 tests.
 - The focused renderer/core/IPC health and restore regressions passed; the
   final desktop run includes the direct/reference, Pi, project-target, health,
   and IPC redaction coverage.
-- `pnpm --filter @prompthub/core exec vitest run tests/mcp-market-reconciliation.test.ts tests/mcp-env-import.test.ts tests/mcp-target-sync-policy.test.ts`: passed, 3 files / 12 tests.
+- `pnpm --filter @agentshub/core exec vitest run tests/mcp-market-reconciliation.test.ts tests/mcp-env-import.test.ts tests/mcp-target-sync-policy.test.ts`: passed, 3 files / 12 tests.
 - `pnpm --filter @prompthub/cli exec vitest run tests/workspace-sync.test.ts`: passed, 5 tests, including redacted MCP export, remote push, and local-literal restore assertions.
-- `pnpm --filter @prompthub/shared exec tsc --noEmit`: passed.
-- `pnpm --filter @prompthub/core exec tsc --noEmit`: passed.
-- `pnpm --filter @prompthub/desktop exec tsc --noEmit`: passed.
+- `pnpm --filter @agentshub/shared exec tsc --noEmit`: passed.
+- `pnpm --filter @agentshub/core exec tsc --noEmit`: passed.
+- `pnpm --filter @agentshub/desktop exec tsc --noEmit`: passed.
 - `pnpm --filter @prompthub/cli exec tsc --noEmit`: passed.
 - Affected desktop and CLI ESLint checks passed.
 - `pnpm lint:file-size`, `pnpm spec:test`, `pnpm spec:index:check`,
@@ -58,5 +58,5 @@ must enter a published release before any remote issue is closed.
   change protects transport and UI boundaries but does not introduce a new
   keychain or encrypted-at-rest secret store.
 - Pi runtime discovery and effective precedence remain owned by the installed
-  Pi adapter/runtime. PromptHub exposes each documented layer independently and
+  Pi adapter/runtime. AgentsHub exposes each documented layer independently and
   does not claim runtime resolution.

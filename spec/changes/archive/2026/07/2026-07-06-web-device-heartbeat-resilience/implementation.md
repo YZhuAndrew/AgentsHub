@@ -13,7 +13,7 @@ Implemented.
 
 ## Verification
 
-- `pnpm --filter @prompthub/web test -- --run src/client/pages/DesktopWorkspace.test.tsx`
-- `pnpm --filter @prompthub/web typecheck`
-- `pnpm --filter @prompthub/web lint`
+- `pnpm --filter @agentshub/web test -- --run src/client/pages/DesktopWorkspace.test.tsx`
+- `pnpm --filter @agentshub/web typecheck`
+- `pnpm --filter @agentshub/web lint`
 - `git diff --check -- apps/web/src/client/pages/DesktopWorkspace.tsx apps/web/src/client/pages/DesktopWorkspace.test.tsx spec/changes/archive/2026/07/2026-07-06-web-device-heartbeat-resilience spec/issues/active/quality.md`

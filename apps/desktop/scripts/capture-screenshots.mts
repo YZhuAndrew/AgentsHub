@@ -1,6 +1,6 @@
 #!/usr/bin/env -S node --experimental-strip-types
 /**
- * Capture refreshed README screenshots from a seeded PromptHub electron app.
+ * Capture refreshed README screenshots from a seeded AgentsHub electron app.
  *
  * The script boots the Electron main process from `out/main/index.js`, loads
  * the seed in `tests/e2e/fixtures/screenshots.seed.json`, and walks the
@@ -9,11 +9,11 @@
  *
  * Usage:
  *   pnpm build              # compile the renderer + main first
- *   pnpm --filter @prompthub/desktop screenshots
+ *   pnpm --filter @agentshub/desktop screenshots
  *
  * The capture set intentionally lives outside the e2e suite so a screenshot
  * regression doesn't break CI; it is a docs tool. We reuse the e2e helpers
- * (`launchPromptHub`, `setAppLanguage`, `setAppSettings`) so the boot path
+ * (`launchAgentsHub`, `setAppLanguage`, `setAppSettings`) so the boot path
  * matches the rest of the smoke tests.
  *
  * Exit codes:
@@ -61,7 +61,7 @@ async function ensureBuilt(): Promise<void> {
     await stat(mainEntry);
   } catch {
     console.error(
-      `[screenshots] cannot find ${mainEntry}. Run 'pnpm build' (or 'pnpm --filter @prompthub/desktop build') first.`,
+      `[screenshots] cannot find ${mainEntry}. Run 'pnpm build' (or 'pnpm --filter @agentshub/desktop build') first.`,
     );
     process.exit(2);
   }
@@ -93,7 +93,7 @@ async function createPluginFixture(): Promise<string> {
       {
         name: "release-companion",
         version: "1.0.0",
-        description: "Release readiness helpers for PromptHub teams.",
+        description: "Release readiness helpers for AgentsHub teams.",
         skills: "./skills",
         commands: ["./commands/release-check.md"],
         interface: {
@@ -145,7 +145,7 @@ async function seedIntegrationLibraries(
     await window.api.mcp.createServer({
       name: "release-tracker",
       displayName: "Release Tracker",
-      description: "Tracks release readiness across PromptHub workspaces.",
+      description: "Tracks release readiness across AgentsHub workspaces.",
       transport: "stdio",
       command: "npx",
       args: ["-y", "@prompthub/release-tracker"],

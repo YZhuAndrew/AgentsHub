@@ -1,4 +1,4 @@
-import type { RegistrySkill } from "@prompthub/shared/types";
+import type { RegistrySkill } from "@agentshub/shared/types";
 
 export interface RemoteStoreEntryLike {
   skills?: unknown;

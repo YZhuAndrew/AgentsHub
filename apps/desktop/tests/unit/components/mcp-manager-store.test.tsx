@@ -11,12 +11,12 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { McpManager } from "../../../src/renderer/components/mcp/McpManager";
 import { useMcpStore } from "../../../src/renderer/stores/mcp.store";
 import { useSettingsStore } from "../../../src/renderer/stores/settings.store";
-import type { McpTargetPreset } from "@prompthub/core";
-import { BUILTIN_MCP_MARKET_SOURCES } from "@prompthub/shared/constants/mcp-market";
+import type { McpTargetPreset } from "@agentshub/core";
+import { BUILTIN_MCP_MARKET_SOURCES } from "@agentshub/shared/constants/mcp-market";
 import type {
   McpMarketSource,
   McpServerConfig,
-} from "@prompthub/shared/types/mcp";
+} from "@agentshub/shared/types/mcp";
 import { renderWithI18n } from "../../helpers/i18n";
 import { installWindowMocks } from "../../helpers/window";
 
@@ -127,7 +127,7 @@ const githubTemplate = {
   source: {
     id: "prompthub-official",
     label: "Official Store",
-    url: "https://github.com/legeling/AgentsHub",
+    url: "https://github.com/YZhuAndrew/AgentsHub",
     trustLevel: "official",
   },
 };
@@ -459,7 +459,7 @@ describe("McpManager", () => {
         {
           id: "prompthub-official",
           label: "Official Store",
-          url: "https://github.com/legeling/AgentsHub",
+          url: "https://github.com/YZhuAndrew/AgentsHub",
           trustLevel: "official",
         },
         {
@@ -1071,7 +1071,7 @@ describe("McpManager", () => {
         {
           id: "prompthub-official",
           label: "Official Store",
-          url: "https://github.com/legeling/AgentsHub",
+          url: "https://github.com/YZhuAndrew/AgentsHub",
           description: "Official Store.",
           trustLevel: "official",
         },

@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { RuleDB } from "../../../src/main/database/rule";
 import { SCHEMA_INDEXES, SCHEMA_TABLES } from "../../../src/main/database/schema";
 import DatabaseAdapter from "../../../src/main/database/sqlite";
-import type { RuleRecord, RuleVersionRecord } from "@prompthub/shared/types";
+import type { RuleRecord, RuleVersionRecord } from "@agentshub/shared/types";
 
 describe("RuleDB (in-memory SQLite)", () => {
   let rawDb: DatabaseAdapter.Database;

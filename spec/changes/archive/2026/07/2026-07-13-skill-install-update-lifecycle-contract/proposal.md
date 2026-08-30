@@ -40,7 +40,7 @@ path and exceptions in another.
   record an exact source identity and package baseline, so a later check can
   update from the original source instead of reporting an indeterminate state.
 - Legacy managed copies without a baseline can be explicitly reset from their
-  source; linked external directories remain protected from PromptHub writes.
+  source; linked external directories remain protected from AgentsHub writes.
 
 ## Scope
 

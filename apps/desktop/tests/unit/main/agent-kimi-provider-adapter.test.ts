@@ -12,7 +12,7 @@ import type {
   AgentProviderAdapterContext,
   AgentProviderModelMapping,
   AgentProviderProfile,
-} from "@prompthub/shared";
+} from "@agentshub/shared";
 import { createAgentKimiProviderAdapter } from "../../../src/main/services/agent-kimi-provider-adapter";
 
 const temporaryRoots: string[] = [];

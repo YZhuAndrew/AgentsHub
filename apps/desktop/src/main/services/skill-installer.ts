@@ -23,13 +23,13 @@ import type {
   ScannedSkill,
   ScanLocalResult,
   Skill,
-} from "@prompthub/shared/types";
-import { isGitHubHost, parseGitRepo } from "@prompthub/shared/utils/git-repo";
-import { buildSkillSourceId } from "@prompthub/shared/utils/skill-identity";
+} from "@agentshub/shared/types";
+import { isGitHubHost, parseGitRepo } from "@agentshub/shared/utils/git-repo";
+import { buildSkillSourceId } from "@agentshub/shared/utils/skill-identity";
 import {
   computeSkillPackageFingerprintV1Sync,
   SKILL_PACKAGE_FINGERPRINT_ALGORITHM,
-} from "@prompthub/shared/utils/skill-source-update";
+} from "@agentshub/shared/utils/skill-source-update";
 import { installSkillFromSource } from "../../../../../packages/core/src/skills/install-flow";
 import { initDatabase } from "@/main/database";
 import { SkillDB } from "@/main/database/skill";
@@ -1311,7 +1311,7 @@ export class SkillInstaller {
                 instructions: sanitized.instructions || instructions,
                 filePath: skillMdPath,
                 installMode: installMetadata.installMode,
-                isPromptHubManagedLink: installMetadata.isPromptHubManagedLink,
+                isAgentsHubManagedLink: installMetadata.isAgentsHubManagedLink,
                 localPath: skillFolderPath,
                 platforms: [platformName],
                 symlinkTargetPath: installMetadata.symlinkTargetPath,

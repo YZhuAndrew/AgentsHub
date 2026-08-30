@@ -12,7 +12,7 @@ import type {
   AppCommand,
   Settings,
   SyncProviderKind,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { getElectronLaunchArgs } from "./electron-launch-options";
 
 export interface LaunchedElectronApp {
@@ -78,7 +78,7 @@ async function waitForRendererReady(page: Page): Promise<void> {
   ).toBeVisible();
 }
 
-export async function launchPromptHub(
+export async function launchAgentsHub(
   seedFileName: string | null,
   options: LaunchOptions = {},
 ): Promise<LaunchedElectronApp> {
@@ -144,7 +144,7 @@ export async function setAppSettings(
   await waitForRendererReady(page);
 }
 
-export async function closePromptHub(
+export async function closeAgentsHub(
   app: ElectronApplication,
   userDataDir: string,
   options: { preserveUserDataDir?: boolean } = {},

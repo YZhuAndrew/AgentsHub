@@ -2,7 +2,7 @@
 
 ## Problem
 
-PromptHub 0.5.9 beta has aligned the published CLI version string with the desktop release, but the CLI workspace export/import and Cloudflare sync backend still do not preserve the same logical snapshot as desktop backup and self-hosted Web sync.
+AgentsHub 0.5.9 beta has aligned the published CLI version string with the desktop release, but the CLI workspace export/import and Cloudflare sync backend still do not preserve the same logical snapshot as desktop backup and self-hosted Web sync.
 
 Current drift:
 

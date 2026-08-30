@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import { getMcpTargetPresets } from "@prompthub/core";
+import { getMcpTargetPresets } from "@agentshub/core";
 import {
   getMcpServersJsonKey,
   MCP_JSON_TARGETS,
-} from "@prompthub/shared/utils/mcp-config";
+} from "@agentshub/shared/utils/mcp-config";
 
 describe("Oh My Pi MCP target", () => {
   it("uses the user agent directory and the native mcpServers JSON key", () => {

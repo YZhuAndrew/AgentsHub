@@ -13,12 +13,12 @@ truth. The architecture and traceability table remain in `design.md`.
   adapter version, opt-in state, opaque scan cursor, last scan result and a
   stable error code.
 - `agent_session_index` records redacted metadata for one external session,
-  source file identity, status and PromptHub-owned tags/note.
+  source file identity, status and AgentsHub-owned tags/note.
 
-External transcripts remain the source of truth. PromptHub never stores a
+External transcripts remain the source of truth. AgentsHub never stores a
 transcript body in either table and never modifies an external transcript or
 authentication cache. A disappearing source file changes the metadata row to
-`missing` while retaining PromptHub-owned tags and note.
+`missing` while retaining AgentsHub-owned tags and note.
 
 Source identity is unique by `platform_id`, `root_path` and `adapter_id`.
 Session identity is unique by `source_id` and the adapter-provided external id.
@@ -45,7 +45,7 @@ renderer exposure is introduced by this storage batch.
 The desktop main process owns one orchestration service between verified
 read-only session adapters and `AgentSessionIndexDB`. The first persistent
 index adapters are Claude Code and Gemini CLI because both already have
-bounded local readers and stable PromptHub root resolution.
+bounded local readers and stable AgentsHub root resolution.
 
 The application-level history acceleration preference controls supported
 sources and defaults to enabled under `DES-AGENT-130`. Opening a supported
@@ -59,7 +59,7 @@ Each scan enumerates only the adapter's bounded session directory shape, never
 the whole Agent root. It compares source path, mtime, size, stored digest and
 adapter version with the previous index. Unchanged metadata is reused;
 changed bounded prefixes are reparsed and re-digested. A full scan marks
-unobserved rows missing in the same transaction while retaining PromptHub
+unobserved rows missing in the same transaction while retaining AgentsHub
 annotations. Malformed files become per-file `parse-error` rows and make the
 scan partial instead of aborting the inventory.
 

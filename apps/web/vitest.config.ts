@@ -20,20 +20,20 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      '@prompthub/shared/utils': path.resolve(
+      '@agentshub/shared/utils': path.resolve(
         __dirname,
         '../../packages/shared/utils',
       ),
-      '@prompthub/shared/constants': path.resolve(
+      '@agentshub/shared/constants': path.resolve(
         __dirname,
         '../../packages/shared/constants',
       ),
-      '@prompthub/shared/types': path.resolve(
+      '@agentshub/shared/types': path.resolve(
         __dirname,
         '../../packages/shared/types',
       ),
-      '@prompthub/shared': path.resolve(__dirname, '../../packages/shared/types'),
-      '@prompthub/db': path.resolve(__dirname, '../../packages/db/src'),
+      '@agentshub/shared': path.resolve(__dirname, '../../packages/shared/types'),
+      '@agentshub/db': path.resolve(__dirname, '../../packages/db/src'),
       '@desktop-renderer-app': path.resolve(
         __dirname,
         '../desktop/src/renderer/App.tsx',

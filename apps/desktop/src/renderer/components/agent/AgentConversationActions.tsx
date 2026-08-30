@@ -21,7 +21,7 @@ import type {
   AgentSessionMetadata,
   ManagedAgentSummary,
   SkillProject,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { ConfirmDialog } from "../ui/ConfirmDialog";
 import { PlatformIcon } from "../ui/PlatformIcon";
 import { Select, type SelectOption } from "../ui/Select";

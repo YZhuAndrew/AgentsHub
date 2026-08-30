@@ -20,7 +20,7 @@ Renderer custom-source persistence remains temporarily as a compatibility mirror
 
 Add optional market provenance to `McpServerSource`: market source id/url, installed template version, installed template fingerprint, last checked time, and last error. Add optional `version` to `McpMarketTemplate`.
 
-The deterministic fingerprint includes source-owned fields that affect runtime or store presentation: template id, version, display name, description, transport, command, ordered args, URL, and sorted env/header key sets. It excludes secret values and PromptHub-owned state.
+The deterministic fingerprint includes source-owned fields that affect runtime or store presentation: template id, version, display name, description, transport, command, ordered args, URL, and sorted env/header key sets. It excludes secret values and AgentsHub-owned state.
 
 Reconciliation compares:
 
@@ -32,7 +32,7 @@ Statuses are `up-to-date`, `update-available`, `local-modified`, `conflict`, `le
 
 Apply preserves the existing server id/name, creation time, enabled/favorite state, notes, tags, cwd override, env values, header values, bindings, and target files. Template env/header keys are merged with current values. Updating the local record naturally makes existing target projection digests stale, so the existing target sync workflow remains the only writer to agent configs.
 
-The official MCP Registry adapter carries registry/server package versions into templates. npm and PyPI package commands pin those versions; OCI identifiers retain their published tag or digest. Unsupported package runtime types are omitted rather than emitted with an incorrect command. The same version/fingerprint contract also applies to future PromptHub Official Store templates.
+The official MCP Registry adapter carries registry/server package versions into templates. npm and PyPI package commands pin those versions; OCI identifiers retain their published tag or digest. Unsupported package runtime types are omitted rather than emitted with an incorrect command. The same version/fingerprint contract also applies to future AgentsHub Official Store templates.
 
 ## Verification Design
 

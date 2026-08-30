@@ -1,5 +1,5 @@
 import { memo } from "react";
-import type { PromptSummary } from "@prompthub/shared/types";
+import type { PromptSummary } from "@agentshub/shared/types";
 import { PromptVirtualizedRows } from "./PromptVirtualizedRows";
 import {
   useCollapsedPromptIds,

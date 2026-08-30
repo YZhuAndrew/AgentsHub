@@ -50,7 +50,7 @@ function parseAuthorityState(
     isRecord(value) &&
     Number(value.version) > CANONICAL_STORAGE_AUTHORITY_VERSION
   ) {
-    throw new Error("PromptHub data uses a newer authority marker");
+    throw new Error("AgentsHub data uses a newer authority marker");
   }
   if (
     !isRecord(value) ||
@@ -66,10 +66,10 @@ function parseAuthorityState(
     typeof value.publishedAt !== "string" ||
     !Number.isFinite(Date.parse(value.publishedAt))
   ) {
-    throw new Error("PromptHub canonical authority marker is invalid");
+    throw new Error("AgentsHub canonical authority marker is invalid");
   }
   if (value.rootIdentity !== deriveStorageRootIdentity(activeRoot)) {
-    throw new Error("PromptHub canonical authority root identity mismatch");
+    throw new Error("AgentsHub canonical authority root identity mismatch");
   }
   return value as unknown as CanonicalStorageAuthorityState;
 }
@@ -82,7 +82,7 @@ export function readCanonicalStorageAuthority(
   try {
     const stats = fs.lstatSync(markerPath);
     if (!stats.isFile() || stats.isSymbolicLink()) {
-      throw new Error("PromptHub canonical authority marker path is unsafe");
+      throw new Error("AgentsHub canonical authority marker path is unsafe");
     }
     return parseAuthorityState(
       JSON.parse(fs.readFileSync(markerPath, "utf8")),
@@ -91,7 +91,7 @@ export function readCanonicalStorageAuthority(
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
     if (error instanceof SyntaxError) {
-      throw new Error("PromptHub canonical authority marker is invalid", {
+      throw new Error("AgentsHub canonical authority marker is invalid", {
         cause: error,
       });
     }
@@ -127,12 +127,12 @@ export function writeCanonicalStorageAuthority(
   const dataPath = path.dirname(markerPath);
   const rootStats = fs.lstatSync(root);
   if (!rootStats.isDirectory() || rootStats.isSymbolicLink()) {
-    throw new Error("PromptHub canonical authority root is unsafe");
+    throw new Error("AgentsHub canonical authority root is unsafe");
   }
   if (fs.existsSync(dataPath)) {
     const dataStats = fs.lstatSync(dataPath);
     if (!dataStats.isDirectory() || dataStats.isSymbolicLink()) {
-      throw new Error("PromptHub canonical authority data path is unsafe");
+      throw new Error("AgentsHub canonical authority data path is unsafe");
     }
   } else {
     fs.mkdirSync(dataPath, { recursive: true, mode: 0o700 });

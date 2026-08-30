@@ -6,7 +6,7 @@ import {
   lazy,
   Suspense,
 } from "react";
-import type { RecoveryCandidate } from "@prompthub/shared/types";
+import type { RecoveryCandidate } from "@agentshub/shared/types";
 import type { DragEndEvent } from "@dnd-kit/core";
 import { usePromptStore } from "./stores/prompt.store";
 import { useFolderStore } from "./stores/folder.store";
@@ -1022,7 +1022,7 @@ function App() {
         // startup may self-heal deterministic file-authoritative cases before
         // SQLite opens; this dialog is reserved for ambiguous candidates that
         // still require an explicit user choice.
-        // See: https://github.com/legeling/PromptHub v0.5.2 regression.
+        // See: https://github.com/legeling/AgentsHub v0.5.2 regression.
         if (!isWebRuntime()) {
           try {
             const recoverable = await window.electron?.checkRecovery?.();

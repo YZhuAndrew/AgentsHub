@@ -2,7 +2,7 @@
 
 ## Source
 
-This is a clean port of the Prompt output-format portion of `jazzson51569/PromptHub` commit `fa7b0e6b`, not a merge of the fork branch.
+This is a clean port of the Prompt output-format portion of `jazzson51569/AgentsHub` commit `fa7b0e6b`, not a merge of the fork branch.
 
 ## Data
 
@@ -43,4 +43,4 @@ The Prompt detail metadata row gets a compact "Custom Output Format" toggle. The
 
 ## Copy Behavior
 
-If no output format is configured, copy remains the existing single-Prompt flow. If a sequence is configured, PromptHub copies the ordered queue joined by blank lines. Prompts with variables still use the existing variable-fill modal one item at a time before the final clipboard write.
+If no output format is configured, copy remains the existing single-Prompt flow. If a sequence is configured, AgentsHub copies the ordered queue joined by blank lines. Prompts with variables still use the existing variable-fill modal one item at a time before the final clipboard write.

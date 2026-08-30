@@ -6,7 +6,7 @@ import {
   createStorageInventory,
   runJournaledStorageRestore,
   writeRuntimeLayoutState,
-} from "@prompthub/core";
+} from "@agentshub/core";
 
 import Database from "../database/sqlite";
 import { migrateLegacyDataLayout } from "./data-layout-migration";

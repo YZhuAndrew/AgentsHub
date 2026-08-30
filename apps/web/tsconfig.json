@@ -10,13 +10,13 @@
     "noEmit": true,
     "jsx": "react-jsx",
     "paths": {
-      "@prompthub/core": ["../../packages/core/src/index.ts"],
-      "@prompthub/core/*": ["../../packages/core/src/*"],
-      "@prompthub/shared": ["../../packages/shared/types/index.ts"],
-      "@prompthub/shared/utils/*": ["../../packages/shared/utils/*"],
-      "@prompthub/shared/*": ["../../packages/shared/*/index.ts"],
-      "@prompthub/db": ["../../packages/db/src/index.ts"],
-      "@prompthub/db/*": ["../../packages/db/src/*"]
+      "@agentshub/core": ["../../packages/core/src/index.ts"],
+      "@agentshub/core/*": ["../../packages/core/src/*"],
+      "@agentshub/shared": ["../../packages/shared/types/index.ts"],
+      "@agentshub/shared/utils/*": ["../../packages/shared/utils/*"],
+      "@agentshub/shared/*": ["../../packages/shared/*/index.ts"],
+      "@agentshub/db": ["../../packages/db/src/index.ts"],
+      "@agentshub/db/*": ["../../packages/db/src/*"]
     }
   },
   "include": ["src/**/*.ts", "src/**/*.tsx", "src/**/*.d.ts"]

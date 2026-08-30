@@ -5,7 +5,7 @@
 ### `FR-WINSIGN-001`: Signed Windows release artifacts
 
 Every published Windows installer and executable shipped inside it MUST have a
-valid Authenticode signature whose subject matches the approved PromptHub
+valid Authenticode signature whose subject matches the approved AgentsHub
 publisher and whose certificate chain and trusted timestamp verify after build.
 Unsigned, expired-without-timestamp, or mismatched artifacts MUST NOT publish.
 

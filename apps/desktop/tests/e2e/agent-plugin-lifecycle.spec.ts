@@ -11,10 +11,10 @@ import path from "node:path";
 import {
   writeCanonicalStorageAuthority,
   writeRuntimeLayoutState,
-} from "@prompthub/core";
+} from "@agentshub/core";
 import {
-  closePromptHub,
-  launchPromptHub,
+  closeAgentsHub,
+  launchAgentsHub,
   sendAppCommand,
   setAppSettings,
 } from "./helpers/electron";
@@ -99,7 +99,7 @@ test("imports, distributes, restarts, and deletes a local Plugin", async () => {
   let activeApp: ElectronApplication | null = null;
 
   try {
-    let launched = await launchPromptHub(null, launchOptions);
+    let launched = await launchAgentsHub(null, launchOptions);
     activeApp = launched.app;
     let { page } = launched;
     await page.setViewportSize({ width: 1440, height: 900 });
@@ -178,9 +178,9 @@ test("imports, distributes, restarts, and deletes a local Plugin", async () => {
       fs.readFileSync(path.join(codexRoot, "plugins", "keep.txt"), "utf8"),
     ).toBe("keep\n");
 
-    await closePromptHub(activeApp, userDataDir, { preserveUserDataDir: true });
+    await closeAgentsHub(activeApp, userDataDir, { preserveUserDataDir: true });
     activeApp = null;
-    launched = await launchPromptHub(null, launchOptions);
+    launched = await launchAgentsHub(null, launchOptions);
     activeApp = launched.app;
     page = launched.page;
     await page.setViewportSize({ width: 1440, height: 900 });
@@ -246,9 +246,9 @@ test("imports, distributes, restarts, and deletes a local Plugin", async () => {
       .toBe(0);
     expect(fs.existsSync(bundlePath)).toBe(false);
 
-    await closePromptHub(activeApp, userDataDir, { preserveUserDataDir: true });
+    await closeAgentsHub(activeApp, userDataDir, { preserveUserDataDir: true });
     activeApp = null;
-    launched = await launchPromptHub(null, launchOptions);
+    launched = await launchAgentsHub(null, launchOptions);
     activeApp = launched.app;
     page = launched.page;
     await expect
@@ -264,7 +264,7 @@ test("imports, distributes, restarts, and deletes a local Plugin", async () => {
       fs.readFileSync(path.join(codexRoot, "plugins", "keep.txt"), "utf8"),
     ).toBe("keep\n");
   } finally {
-    if (activeApp) await closePromptHub(activeApp, userDataDir);
+    if (activeApp) await closeAgentsHub(activeApp, userDataDir);
     else if (fs.existsSync(userDataDir)) {
       fs.rmSync(userDataDir, { recursive: true, force: true });
     }

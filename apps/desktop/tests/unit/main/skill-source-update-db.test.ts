@@ -9,7 +9,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import Database from "../../../src/main/database/sqlite";
 import { SCHEMA } from "../../../src/main/database/schema";
 import { SkillDB } from "../../../src/main/database/skill";
-import { closeDatabase, initDatabase } from "@prompthub/db";
+import { closeDatabase, initDatabase } from "@agentshub/db";
 
 function skillColumns(db: Database.Database): string[] {
   return (db.pragma("table_info(skills)") as Array<{ name: string }>).map(

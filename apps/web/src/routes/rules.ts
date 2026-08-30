@@ -10,7 +10,7 @@ import type {
   RuleRewriteRequest,
   RuleRewriteResult,
   RuleVersionSnapshot,
-} from '@prompthub/shared';
+} from '@agentshub/shared';
 import { getAuthUser } from '../middleware/auth.js';
 import {
   createProjectRule,

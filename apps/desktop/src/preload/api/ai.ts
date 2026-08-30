@@ -1,12 +1,12 @@
 import { ipcRenderer } from "electron";
 
-import { IPC_CHANNELS } from "@prompthub/shared/constants/ipc-channels";
+import { IPC_CHANNELS } from "@agentshub/shared/constants/ipc-channels";
 import type {
   AITransportRequest,
   AITransportResponse,
   AITransportStreamChunk,
   AITransportStreamError,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 function createRequestId(): string {
   if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {

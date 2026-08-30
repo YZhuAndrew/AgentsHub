@@ -6,13 +6,13 @@ import os from "os";
 import path from "path";
 import { afterEach, describe, expect, it } from "vitest";
 
-import { readCanonicalStorageShadow } from "@prompthub/core";
+import { readCanonicalStorageShadow } from "@agentshub/core";
 import {
   CURRENT_DATABASE_SCHEMA_VERSION,
   DATABASE_MIGRATION_MANIFEST,
   closeDatabase,
   initDatabase,
-} from "@prompthub/db";
+} from "@agentshub/db";
 
 import { projectCanonicalStorageShadow } from "../../../src/main/services/canonical-storage-projector";
 import Database from "../../../src/main/database/sqlite";

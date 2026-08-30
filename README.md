@@ -382,7 +382,7 @@ pnpm build:web
 | `pnpm test:e2e`                                  | Playwright e2e                        |
 | `pnpm verify:web`                                | Web lint + typecheck + test + build   |
 | `pnpm test:release`                              | 桌面端发布前完整门禁                  |
-| `pnpm --filter @prompthub/desktop bundle:budget` | 桌面端 bundle 体积预算检查            |
+| `pnpm --filter @agentshub/desktop bundle:budget` | 桌面端 bundle 体积预算检查            |
 
 ---
 
@@ -436,7 +436,7 @@ AgentsHub/
 ### v0.8.0（2026-08-14，正式版）
 
 - MCP 项目配置与 Pi 兼容目标：My MCP 合并全局/项目目标投影，环境变量与 Header 支持直填和引用两种取值，附引用健康警告与明文脱敏保护（#200 / #201 / #202）
-- Agent 工作台收口：统一 Provider/模型工作台；PromptHub 供应商一键导入 Pi 原生 `models.json`/`auth.json`；Pi 模型目录编辑与配额感知测试；额度弹窗（含 Kimi 续费）与会话分页打磨
+- Agent 工作台收口：统一 Provider/模型工作台；AgentsHub 供应商一键导入 Pi 原生 `models.json`/`auth.json`；Pi 模型目录编辑与配额感知测试；额度弹窗（含 Kimi 续费）与会话分页打磨
 - 扩展已验证目标：Pi 兼容 MCP 发现、项目级 Cursor/Qoder 规则、OpenClaw/Qoder/Grok/Antigravity/Reasonix MCP 投影
 - 生图工作台重塑：单作品审阅、固定设置与历史面板、显式参考图选择
 - 文件优先本地数据权威；Prompt 列表按需加载（性能优化）
@@ -541,7 +541,7 @@ AgentsHub/
 
 ## 致谢
 
-AgentsHub fork 自 [PromptHub](https://github.com/legeling/PromptHub)（AGPL-3.0），感谢原作者 [legeling](https://github.com/legeling) 的开源贡献。本项目在其基础上扩展了 Agent 资产管理、CLI 诊断、用量监控等能力。
+AgentsHub fork 自 [AgentsHub](https://github.com/legeling/AgentsHub)（AGPL-3.0），感谢原作者 [legeling](https://github.com/legeling) 的开源贡献。本项目在其基础上扩展了 Agent 资产管理、CLI 诊断、用量监控等能力。
 
 ---
 

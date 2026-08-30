@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import type {
   AgentProviderMigrationPreview,
   AgentProviderMigrationResult,
-} from "@prompthub/shared";
+} from "@agentshub/shared";
 
 const handleMock = vi.fn();
 
@@ -26,7 +26,7 @@ async function setup() {
   const [{ registerAgentProviderMigrationIPC }, { IPC_CHANNELS }] =
     await Promise.all([
       import("../../../src/main/ipc/agent-provider-migration.ipc"),
-      import("@prompthub/shared/constants/ipc-channels"),
+      import("@agentshub/shared/constants/ipc-channels"),
     ]);
   const service = {
     preview: vi.fn(async () => preview),

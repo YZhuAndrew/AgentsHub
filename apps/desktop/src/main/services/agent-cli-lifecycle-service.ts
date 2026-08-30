@@ -1,14 +1,14 @@
 import type {
   AgentCliUpdateDescriptor,
   SkillPlatform,
-} from "@prompthub/shared/constants/platforms";
+} from "@agentshub/shared/constants/platforms";
 import type {
   AgentCliDiagnostic,
   AgentCliInstallSource,
   AgentCliLifecycleErrorCode,
   AgentCliLifecyclePlan,
   AgentCliLifecycleResult,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import {
   diagnoseAgentCli,
   supportsAgentCliUpdateSource,

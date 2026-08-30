@@ -18,7 +18,7 @@ describe("Agent Provider test preload API", () => {
   it("routes connection tests through the fixed typed IPC channel", async () => {
     const [{ agentApi }, { IPC_CHANNELS }] = await Promise.all([
       import("../../../src/preload/api/agent"),
-      import("@prompthub/shared/constants/ipc-channels"),
+      import("@agentshub/shared/constants/ipc-channels"),
     ]);
     const request = { agentId: "claude", profileId: "profile-1" };
 
@@ -33,7 +33,7 @@ describe("Agent Provider test preload API", () => {
   it("routes current-native tests without inventing a persisted profile id", async () => {
     const [{ agentApi }, { IPC_CHANNELS }] = await Promise.all([
       import("../../../src/preload/api/agent"),
-      import("@prompthub/shared/constants/ipc-channels"),
+      import("@agentshub/shared/constants/ipc-channels"),
     ]);
 
     await agentApi.testCurrentProviderConnection({ agentId: "codex" });
@@ -57,7 +57,7 @@ describe("Agent Provider test preload API", () => {
   it("routes cancellable model tests without reshaping their identity", async () => {
     const [{ agentApi }, { IPC_CHANNELS }] = await Promise.all([
       import("../../../src/preload/api/agent"),
-      import("@prompthub/shared/constants/ipc-channels"),
+      import("@agentshub/shared/constants/ipc-channels"),
     ]);
     const request = {
       agentId: "claude",
@@ -76,7 +76,7 @@ describe("Agent Provider test preload API", () => {
   it("routes model-test cancellation by request id only", async () => {
     const [{ agentApi }, { IPC_CHANNELS }] = await Promise.all([
       import("../../../src/preload/api/agent"),
-      import("@prompthub/shared/constants/ipc-channels"),
+      import("@agentshub/shared/constants/ipc-channels"),
     ]);
     const request = { requestId: "request-1234" };
 

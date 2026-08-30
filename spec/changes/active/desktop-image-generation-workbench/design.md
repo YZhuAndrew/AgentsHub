@@ -14,7 +14,7 @@
 The user replaced the earlier dense result-grid direction and accepted the following
 review-first visual direction on 2026-08-03:
 
-![PromptHub 生图工作台 UI concept v3](./assets/workbench-ui-concept-v3.png)
+![AgentsHub 生图工作台 UI concept v3](./assets/workbench-ui-concept-v3.png)
 
 The concept is normative for information architecture and interaction hierarchy, not
 pixel-perfect production copy. All shipped labels remain subject to the existing i18n
@@ -173,7 +173,7 @@ rename 到 generated asset 路径 -> 原子更新 batch manifest -> 在单个 SQ
 
 generation manifest 与生成原图属于设备本地真相源。首版远端 payload builders 必须
 显式排除 `data/generations/` 和旧版 `data/assets/images/generated/`：WebDAV、S3、
-self-hosted 和 PromptHub 云端都不得上传批次记录或生成原图。现有同步只收集 Prompt
+self-hosted 和 AgentsHub 云端都不得上传批次记录或生成原图。现有同步只收集 Prompt
 记录直接引用的媒体，generated 子目录也不得被通用 image listing 意外扫入。
 
 用户执行“添加到 Prompt”时，系统为该 Prompt 创建普通媒体引用；该被 Prompt 引用的

@@ -10,7 +10,7 @@ import {
   getCanonicalSkillWorkspacePath,
   writeCanonicalStorageAuthority,
   writeRuntimeLayoutState,
-} from "@prompthub/core";
+} from "@agentshub/core";
 
 import {
   closeDatabase,

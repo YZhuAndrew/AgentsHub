@@ -1,6 +1,6 @@
 import { act, fireEvent, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { Prompt } from "@prompthub/shared/types";
+import type { Prompt } from "@agentshub/shared/types";
 
 import { PromptTableView } from "../../../src/renderer/components/prompt/PromptTableView";
 import { renderWithI18n } from "../../helpers/i18n";
@@ -9,6 +9,7 @@ import { renderWithI18n } from "../../helpers/i18n";
 // it with full prompt content before rendering.
 // 表格行从详情缓存读取内容列，测试在渲染前填充完整内容。
 const mockDetailCache = vi.hoisted(() => ({} as Record<string, Prompt>));
+const getPromptDetailCalls = vi.hoisted(() => ({ count: 0 }));
 
 vi.mock("../../../src/renderer/stores/prompt.store", () => ({
   usePromptStore: <T,>(
@@ -19,7 +20,10 @@ vi.mock("../../../src/renderer/stores/prompt.store", () => ({
   ) =>
     selector({
       promptDetailCache: mockDetailCache,
-      getPromptDetail: () => Promise.resolve(null),
+      getPromptDetail: () => {
+        getPromptDetailCalls.count += 1;
+        return Promise.resolve(null);
+      },
     }),
 }));
 
@@ -120,6 +124,43 @@ describe("PromptTableView", () => {
   afterEach(() => {
     vi.restoreAllMocks();
     vi.useRealTimers();
+  });
+
+  it("requests each missing prompt detail once across parent re-renders", async () => {
+    const uncached: Prompt = { ...createPrompt(99), id: "prompt-uncached" };
+    delete mockDetailCache[uncached.id];
+    getPromptDetailCalls.count = 0;
+
+    const renderView = (prompts: Prompt[]) => (
+      <PromptTableView
+        prompts={prompts}
+        onSelect={vi.fn()}
+        onToggleFavorite={vi.fn()}
+        onCopy={vi.fn()}
+        onEdit={vi.fn()}
+        onDelete={vi.fn()}
+        onAiTest={vi.fn()}
+        onVersionHistory={vi.fn()}
+        onViewDetail={vi.fn()}
+        onContextMenu={vi.fn()}
+      />
+    );
+
+    const { rerender } = await renderWithI18n(renderView([uncached]), {
+      language: "en",
+    });
+    await act(async () => {
+      await Promise.resolve();
+    });
+    expect(getPromptDetailCalls.count).toBe(1);
+
+    // 父组件重渲染传入全新数组身份；内容不变时不得对同一缺失 id 反复发
+    // getPromptDetail IPC。
+    await rerender(renderView([{ ...uncached }]));
+    await act(async () => {
+      await Promise.resolve();
+    });
+    expect(getPromptDetailCalls.count).toBe(1);
   });
 
   it("clears the copy feedback timer when unmounted after copying", async () => {

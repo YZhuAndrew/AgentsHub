@@ -20,7 +20,7 @@ evidence-backed user asset paths:
 
 Project `.cursor/skills/`, `.cursor/agents/`, `.cursor/rules/`,
 `.cursor/mcp.json`, and `AGENTS.md` remain project-owned assets. User Rules
-are settings-owned, so PromptHub declares no `globalRuleFile`. Private
+are settings-owned, so AgentsHub declares no `globalRuleFile`. Private
 settings databases, authentication, transcripts, checkpoints, snapshots,
 caches, logs, and extension/runtime state remain Cursor-owned and excluded
 from generic config editing and ordinary Agent backup.
@@ -35,7 +35,7 @@ durable management contract.
 ### Plugin installation truth gate
 
 Cursor's public package manifest and an on-disk package are package-shape
-evidence, not activation evidence. PromptHub keeps bounded, symlink-safe,
+evidence, not activation evidence. AgentsHub keeps bounded, symlink-safe,
 read-only discovery below Marketplace cache and local Plugin roots, but the
 shared target matrix disables direct distribution. The shared target gate
 rejects a Cursor distribution before target resolution or filesystem writes.
@@ -58,10 +58,10 @@ not add another scan or increase asymptotic cost.
 Cherry Studio's public path registry at revision
 `9785c652a6d477fcf3ab86719f4bdd1e57736bbd` defines the current Electron
 user-data database as `Data/cherrystudio.sqlite` and the installed Skill
-library as `Data/Skills`. PromptHub references that contract without copying
+library as `Data/Skills`. AgentsHub references that contract without copying
 or vendoring upstream source.
 
-The canonical PromptHub registry keeps the platform-specific default user-data
+The canonical AgentsHub registry keeps the platform-specific default user-data
 root, normalizes the Skill relative path to `Data/Skills`, and adds only the
 verified macOS application launch allowlist. A relocated Cherry user-data
 directory remains an explicit built-in Agent root override; this batch does
@@ -97,7 +97,7 @@ Current official Cascade Hooks documentation defines an opt-in
 `post_cascade_response_with_transcript` hook whose output is a local JSONL file
 at `~/.windsurf/transcripts/<trajectory_id>.jsonl`. Transcript files use
 `0600` permissions, the product retains at most 100 files, and the step schema
-may evolve. PromptHub reuses this public contract without copying upstream
+may evolve. AgentsHub reuses this public contract without copying upstream
 source and does not inspect proprietary protobuf sessions below
 `~/.codeium/windsurf/cascade`.
 
@@ -131,7 +131,7 @@ do not change.
 ## `DES-AGENT-041`: Kiro CLI Settings, Sessions, And Power Boundary
 
 Kiro keeps one canonical root resolved from `KIRO_HOME` or `~/.kiro`.
-PromptHub adds the documented `settings/cli.json` and macOS application path
+AgentsHub adds the documented `settings/cli.json` and macOS application path
 to the platform registry while retaining the existing Skills, MCP, agents,
 and Power package paths. The multi-file `steering/` directory is intentionally
 not assigned to the single-file `globalRuleFile` field; a later Rules-owned
@@ -170,14 +170,14 @@ contract, preview, user consent, activation verification, and rollback.
 
 ### Public contract and ownership
 
-Grok Build owns the root resolved from `GROK_HOME` or `~/.grok`. PromptHub
+Grok Build owns the root resolved from `GROK_HOME` or `~/.grok`. AgentsHub
 reuses the public `config.toml` contract without copying or vendoring Grok
 Build or CC Switch source:
 
 - `[models].default` selects the active alias
 - `[model.<alias>]` declares `model`, `base_url`, `name`, `env_key`,
   `api_backend`, and optional `context_window`
-- `api_backend` maps to PromptHub's direct protocols:
+- `api_backend` maps to AgentsHub's direct protocols:
   `chat_completions` -> `openai-chat`, `responses` -> `openai-responses`, and
   `messages` -> `anthropic-messages`
 
@@ -189,7 +189,7 @@ Grok-owned.
 
 ### Credential boundary
 
-PromptHub does not place managed secrets in Grok `config.toml`. A custom
+AgentsHub does not place managed secrets in Grok `config.toml`. A custom
 Provider Profile stores only the environment-key name and Grok resolves the
 value from its process environment. Connection/model probes may read that
 environment value in the Electron main process, but the value never crosses
@@ -197,7 +197,7 @@ IPC, enters the Profile DB, snapshots, logs, errors, export, or ordinary
 backup.
 
 An imported model that contains `api_key` or sensitive custom headers is
-redacted and read-only. PromptHub may select a native built-in alias without
+redacted and read-only. AgentsHub may select a native built-in alias without
 claiming ownership of its session or `XAI_API_KEY`, but it must not convert
 native inline authentication into a mutable Profile. The Profile form hides
 the managed-secret control for Grok and requires `env_key` for custom direct
@@ -258,7 +258,7 @@ without introducing another asset store. Qwen Code remains the owner of:
 - user commands in `<QWEN_HOME>/commands/**/*.md`
 - project commands in `<project>/.qwen/commands/**/*.md`
 
-PromptHub exposes one Qwen-only Definitions tab containing SubAgents and
+AgentsHub exposes one Qwen-only Definitions tab containing SubAgents and
 Commands. It is a bounded, read-only inventory and does not copy definitions
 into SQLite, Skills, Rules, Plugins, backup, or sync. Extension-owned child
 agents and commands are excluded because their parent extension remains the

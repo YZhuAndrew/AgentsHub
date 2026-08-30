@@ -1,7 +1,7 @@
 import type {
   RuleRewriteRequest,
   RuleRewriteResult,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 import { chatCompletion } from "./ai-client";
 

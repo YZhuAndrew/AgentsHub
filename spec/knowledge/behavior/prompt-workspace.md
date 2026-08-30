@@ -2,7 +2,7 @@
 
 ## Purpose
 
-本规范定义 PromptHub Prompt 工作区的稳定行为边界，包括 Prompt 文件化、文件夹表达、版本快照与内容真相源。
+本规范定义 AgentsHub Prompt 工作区的稳定行为边界，包括 Prompt 文件化、文件夹表达、版本快照与内容真相源。
 
 ## Stable Requirements
 

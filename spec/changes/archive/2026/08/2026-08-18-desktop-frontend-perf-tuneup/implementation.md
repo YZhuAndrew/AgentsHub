@@ -4,7 +4,7 @@
 
 ## Baseline (2026-05-16)
 
-`pnpm --filter @prompthub/desktop build` 在 main `01f6874` (toolchain Node 24 升级后) 实测：
+`pnpm --filter @agentshub/desktop build` 在 main `01f6874` (toolchain Node 24 升级后) 实测：
 
 | chunk                                  | size    | gzip   |
 | -------------------------------------- | ------- | ------ |
@@ -66,11 +66,11 @@ vite 构建告警：`Some chunks are larger than 500 kB after minification`。
 | renderer css total | 19.48 KB    | 30 KB  |
 
 - 验证：
-  - `pnpm --filter @prompthub/desktop build` ✅
-  - `pnpm --filter @prompthub/desktop build:analyze` ✅（`apps/desktop/dist-stats/renderer.html` 1.5 MB treemap）
-  - `pnpm --filter @prompthub/desktop bundle:budget` ✅（8/8 通过）
-  - `pnpm --filter @prompthub/desktop typecheck` ✅
-  - `pnpm --filter @prompthub/desktop lint` ✅
+  - `pnpm --filter @agentshub/desktop build` ✅
+  - `pnpm --filter @agentshub/desktop build:analyze` ✅（`apps/desktop/dist-stats/renderer.html` 1.5 MB treemap）
+  - `pnpm --filter @agentshub/desktop bundle:budget` ✅（8/8 通过）
+  - `pnpm --filter @agentshub/desktop typecheck` ✅
+  - `pnpm --filter @agentshub/desktop lint` ✅
 
 ### P2 — 设置页拆分
 
@@ -118,12 +118,12 @@ vite 构建告警：`Some chunks are larger than 500 kB after minification`。
 - MainContent：去除手写 `setTimeout` 分批渲染，避免分批延迟可见 + 滚动到底突然卡顿的体验缺陷。
 
 - 验证：
-  - `pnpm --filter @prompthub/desktop typecheck` ✅
-  - `pnpm --filter @prompthub/desktop lint` ✅
-  - `pnpm --filter @prompthub/desktop test:unit` ✅（132 test files / 1157 tests）
-  - `pnpm --filter @prompthub/desktop test -- tests/integration --run` ✅（10/10 通过）
-  - `pnpm --filter @prompthub/desktop build` ✅
-  - `pnpm --filter @prompthub/desktop bundle:budget` ✅（8/8 阈值满足）
+  - `pnpm --filter @agentshub/desktop typecheck` ✅
+  - `pnpm --filter @agentshub/desktop lint` ✅
+  - `pnpm --filter @agentshub/desktop test:unit` ✅（132 test files / 1157 tests）
+  - `pnpm --filter @agentshub/desktop test -- tests/integration --run` ✅（10/10 通过）
+  - `pnpm --filter @agentshub/desktop build` ✅
+  - `pnpm --filter @agentshub/desktop bundle:budget` ✅（8/8 阈值满足）
 
 ### P4 — Modal 状态解耦
 
@@ -144,11 +144,11 @@ vite 构建告警：`Some chunks are larger than 500 kB after minification`。
   - bundle：主入口 364.29 KB（与 P3 相比基本持平，memo 包装不影响 chunk 体积）。
   - rerender 行为：通过 React.memo + `useCallback` + `useMemo` 三件套，目前理论上 modal toggling 不会让 `VirtualizedPromptList` 子树重渲染（其依赖项均稳定）。这个声明等 follow-up 的 store 抽离阶段做 React Profiler 实测验证。
 - 验证：
-  - `pnpm --filter @prompthub/desktop typecheck` ✅
-  - `pnpm --filter @prompthub/desktop lint` ✅
-  - `pnpm --filter @prompthub/desktop test:unit` ✅（132 / 1157）
-  - `pnpm --filter @prompthub/desktop build` ✅
-  - `pnpm --filter @prompthub/desktop bundle:budget` ✅
+  - `pnpm --filter @agentshub/desktop typecheck` ✅
+  - `pnpm --filter @agentshub/desktop lint` ✅
+  - `pnpm --filter @agentshub/desktop test:unit` ✅（132 / 1157）
+  - `pnpm --filter @agentshub/desktop build` ✅
+  - `pnpm --filter @agentshub/desktop bundle:budget` ✅
 
 ### P5 — `skill.store` 拆分
 
@@ -196,10 +196,10 @@ vite 构建告警：`Some chunks are larger than 500 kB after minification`。
 | renderer css total     | 19.45 KB  | 30 KB  | 持平                                                 |
 
 - 验证：
-  - `pnpm --filter @prompthub/desktop typecheck` ✅
-  - `pnpm --filter @prompthub/desktop lint` ✅
-  - `pnpm --filter @prompthub/desktop build` ✅
-  - `pnpm --filter @prompthub/desktop bundle:budget` ✅（8/8）
+  - `pnpm --filter @agentshub/desktop typecheck` ✅
+  - `pnpm --filter @agentshub/desktop lint` ✅
+  - `pnpm --filter @agentshub/desktop build` ✅
+  - `pnpm --filter @agentshub/desktop bundle:budget` ✅（8/8）
   - `quality.yml` 中新增 `Bundle budget` step（CI 触发后会随 PR 自动跑）。
 
 ### P7 — 启动入口瘦身（2026-06-06 follow-up）
@@ -232,14 +232,14 @@ vite 构建告警：`Some chunks are larger than 500 kB after minification`。
 | `rules.store`          | 打进主入口 | 2.81 KB             | n/a    | 仅 Rules UI / settings refresh 动态加载                    |
 
 - 验证：
-  - `pnpm --filter @prompthub/desktop test -- tests/unit/services/i18n-init.test.ts tests/unit/stores/settings-language.test.ts tests/unit/components/language-settings.test.tsx --run` ✅（10 tests，覆盖初始语言、非初始 locale lazy load、初始 locale 失败 fallback、settings store 失败路径）
-  - `pnpm --filter @prompthub/desktop test -- tests/unit/components/prompt-markdown-content.test.tsx tests/unit/components/spinner.test.tsx --run` ✅
-  - `pnpm --filter @prompthub/desktop test -- tests/integration/components/main-content-inline-edit.integration.test.tsx tests/integration/components/main-content-large-dataset.integration.test.tsx --run` ✅
-  - `pnpm --filter @prompthub/desktop test -- tests/unit/components/top-bar.test.tsx tests/unit/components/top-bar-agent-search.test.tsx tests/unit/components/sidebar.test.tsx tests/unit/components/rules-manager.test.tsx --run` ✅（48 tests，覆盖 Rules 搜索、侧栏、选择、过滤、RulesManager）
-  - `pnpm --filter @prompthub/desktop lint` ✅
-  - `pnpm --filter @prompthub/desktop typecheck` ✅
-  - `pnpm --filter @prompthub/desktop build` ✅
-  - `pnpm --filter @prompthub/desktop bundle:budget` ✅（main entry 147.05 KB gzip / 384 KB budget）
+  - `pnpm --filter @agentshub/desktop test -- tests/unit/services/i18n-init.test.ts tests/unit/stores/settings-language.test.ts tests/unit/components/language-settings.test.tsx --run` ✅（10 tests，覆盖初始语言、非初始 locale lazy load、初始 locale 失败 fallback、settings store 失败路径）
+  - `pnpm --filter @agentshub/desktop test -- tests/unit/components/prompt-markdown-content.test.tsx tests/unit/components/spinner.test.tsx --run` ✅
+  - `pnpm --filter @agentshub/desktop test -- tests/integration/components/main-content-inline-edit.integration.test.tsx tests/integration/components/main-content-large-dataset.integration.test.tsx --run` ✅
+  - `pnpm --filter @agentshub/desktop test -- tests/unit/components/top-bar.test.tsx tests/unit/components/top-bar-agent-search.test.tsx tests/unit/components/sidebar.test.tsx tests/unit/components/rules-manager.test.tsx --run` ✅（48 tests，覆盖 Rules 搜索、侧栏、选择、过滤、RulesManager）
+  - `pnpm --filter @agentshub/desktop lint` ✅
+  - `pnpm --filter @agentshub/desktop typecheck` ✅
+  - `pnpm --filter @agentshub/desktop build` ✅
+  - `pnpm --filter @agentshub/desktop bundle:budget` ✅（main entry 147.05 KB gzip / 384 KB budget）
   - Vite build 不再出现 `rules.store.ts is dynamically imported ... but also statically imported` 警告 ✅
 
 ### P8 — 技能详情冷路径拆分（2026-06-06 follow-up）
@@ -252,7 +252,7 @@ vite 构建告警：`Some chunks are larger than 500 kB after minification`。
   - `EditSkillModal.tsx`：移除对 `SkillFileEditor` 的静态 import，并在用户打开文件编辑器弹窗时 lazy 加载文件编辑器。
   - `SkillFullDetailPage.tsx`：修复 project detail sidebar 中 `projectContext?.scannedSkill.installMode` 的空值崩溃，改为 `projectContext?.scannedSkill?.installMode`。这条是在跑 integration test 时暴露的真实缺陷；project detail test 允许只传 `projectContext.project` 来验证从 `source_url` 读取 SKILL.md 的路径。
   - `tests/integration/components/skill-ui.integration.test.tsx`：增加回归测试，断言默认技能详情页只渲染 preview，不加载 `EditSkillModal` / `SkillFileEditor` mock module；点击 Files tab 后才加载并渲染 file editor。同时修正一个已有 async update 测试的 race，等待 `Update` 按钮出现后再点击。
-- 实测数字（`pnpm --filter @prompthub/desktop build:analyze`）：
+- 实测数字（`pnpm --filter @agentshub/desktop build:analyze`）：
 
 | chunk                       | P8 前 gzip                 | P8 后 gzip | 备注                                           |
 | --------------------------- | -------------------------- | ---------- | ---------------------------------------------- |
@@ -264,12 +264,12 @@ vite 构建告警：`Some chunks are larger than 500 kB after minification`。
 | `index-*.js`（主入口）      | 147.05 KB                  | 147.05 KB  | 本阶段优化冷路径，不改变启动入口               |
 
 - 验证：
-  - `pnpm --filter @prompthub/desktop test -- tests/integration/components/skill-ui.integration.test.tsx --run` ✅（11 tests，覆盖 skill detail lazy loading、snapshot、local store import/update、project SKILL.md source_url）
-  - `pnpm --filter @prompthub/desktop typecheck` ✅
-  - `pnpm --filter @prompthub/desktop lint` ✅
-  - `pnpm --filter @prompthub/desktop build` ✅
-  - `pnpm --filter @prompthub/desktop bundle:budget` ✅（main entry 147.05 KB gzip / 384 KB budget；SettingsPage 57.84 KB gzip / 60 KB budget）
-  - `pnpm --filter @prompthub/desktop build:analyze` ✅（确认 `SkillFileEditor` 独立 chunk，且不再出现 `SkillFileEditor.tsx dynamically imported ... but also statically imported` 警告）
+  - `pnpm --filter @agentshub/desktop test -- tests/integration/components/skill-ui.integration.test.tsx --run` ✅（11 tests，覆盖 skill detail lazy loading、snapshot、local store import/update、project SKILL.md source_url）
+  - `pnpm --filter @agentshub/desktop typecheck` ✅
+  - `pnpm --filter @agentshub/desktop lint` ✅
+  - `pnpm --filter @agentshub/desktop build` ✅
+  - `pnpm --filter @agentshub/desktop bundle:budget` ✅（main entry 147.05 KB gzip / 384 KB budget；SettingsPage 57.84 KB gzip / 60 KB budget）
+  - `pnpm --filter @agentshub/desktop build:analyze` ✅（确认 `SkillFileEditor` 独立 chunk，且不再出现 `SkillFileEditor.tsx dynamically imported ... but also statically imported` 警告）
 
 ### P9 — 设置页 section 级冷路径拆分（2026-06-06 follow-up）
 
@@ -280,7 +280,7 @@ vite 构建告警：`Some chunks are larger than 500 kB after minification`。
   - `SettingsPage.tsx`：新增 `SettingsContentFallback`，使用共享 `Spinner` 作为 section chunk 加载态；设置侧栏、Data 子菜单、标题和 shell layout 保持同步渲染，避免导航本身闪烁。
   - `tests/unit/components/settings-page.test.tsx`：增加回归测试，断言默认 settings route 只加载 `GeneralSettings` mock module，不请求 `DataSettings` / `AISettingsPrototype` mock module。
   - `apps/desktop/bundle-budget.json`：将 `SettingsPage-*.js` 预算从 60 KB 收紧到 6 KB，并新增 `DataSettings`、`AISettingsPrototype`、`SkillSettings` section chunk 预算，避免拆分后大面板失去预算守护。
-- 实测数字（`pnpm --filter @prompthub/desktop build:analyze` + `bundle:budget`）：
+- 实测数字（`pnpm --filter @agentshub/desktop build:analyze` + `bundle:budget`）：
 
 | chunk                      | P9 前 gzip          | P9 后 gzip | 预算   | 备注                                 |
 | -------------------------- | ------------------- | ---------- | ------ | ------------------------------------ |
@@ -292,12 +292,12 @@ vite 构建告警：`Some chunks are larger than 500 kB after minification`。
 | `index-*.js`（主入口）     | 147.05 KB           | 147.03 KB  | 384 KB | 本阶段优化设置冷路径，不改变启动入口 |
 
 - 验证：
-  - `pnpm --filter @prompthub/desktop test -- tests/unit/components/settings-page.test.tsx --run` ✅（8 tests，覆盖默认 section lazy loading、Data 子菜单、pending section navigation、AI shell layout）
-  - `pnpm --filter @prompthub/desktop typecheck` ✅
-  - `pnpm --filter @prompthub/desktop lint` ✅
-  - `pnpm --filter @prompthub/desktop build` ✅
-  - `pnpm --filter @prompthub/desktop build:analyze` ✅
-  - `pnpm --filter @prompthub/desktop bundle:budget` ✅（新增 Settings section budgets 均通过）
+  - `pnpm --filter @agentshub/desktop test -- tests/unit/components/settings-page.test.tsx --run` ✅（8 tests，覆盖默认 section lazy loading、Data 子菜单、pending section navigation、AI shell layout）
+  - `pnpm --filter @agentshub/desktop typecheck` ✅
+  - `pnpm --filter @agentshub/desktop lint` ✅
+  - `pnpm --filter @agentshub/desktop build` ✅
+  - `pnpm --filter @agentshub/desktop build:analyze` ✅
+  - `pnpm --filter @agentshub/desktop bundle:budget` ✅（新增 Settings section budgets 均通过）
 
 ### P10 — 旧技能详情面板冷路径拆分（2026-06-10 follow-up）
 
@@ -314,16 +314,16 @@ vite 构建告警：`Some chunks are larger than 500 kB after minification`。
   - `index-*.js` 主入口：149.71 KB gzip / 384 KB budget。
   - `SkillFileEditor-*.js` 仍为独立冷路径 chunk：240.02 KB gzip，仅文件编辑器路径加载；Vite 仍会因该 raw chunk 超过默认 500 KB 给出既有提示。
 - 验证：
-  - `pnpm --filter @prompthub/desktop test -- --run tests/unit/components/skill-detail-view-timers.test.tsx` ✅（4 tests）
-  - `pnpm --filter @prompthub/desktop typecheck` ✅
-  - `pnpm --filter @prompthub/desktop lint` ✅
-  - `pnpm --filter @prompthub/desktop build` ✅
-  - `pnpm --filter @prompthub/desktop bundle:budget` ✅
+  - `pnpm --filter @agentshub/desktop test -- --run tests/unit/components/skill-detail-view-timers.test.tsx` ✅（4 tests）
+  - `pnpm --filter @agentshub/desktop typecheck` ✅
+  - `pnpm --filter @agentshub/desktop lint` ✅
+  - `pnpm --filter @agentshub/desktop build` ✅
+  - `pnpm --filter @agentshub/desktop bundle:budget` ✅
 
 ### P11 — 内置技能注册表冷路径拆分（2026-06-10 follow-up）
 
 - 状态：已完成（2026-06-10）
-- 背景：继续审查 Q-003 时，当前 `pnpm --filter @prompthub/desktop build`
+- 背景：继续审查 Q-003 时，当前 `pnpm --filter @agentshub/desktop build`
   显示 `index-*.js` 为 549.06 KB raw / 154.55 KB gzip，仍超过 Vite
   500 KB raw chunk warning limit。`build:analyze` 显示主入口中包含
   `packages/shared/constants/skill-registry.ts`（54.2 KB raw）和
@@ -348,13 +348,13 @@ vite 构建告警：`Some chunks are larger than 500 kB after minification`。
 | `skill-categories-*.js` | n/a                            | 0.68 KB raw / 0.38 KB gzip     | 轻量分类常量                       |
 
 - 验证：
-  - `pnpm --filter @prompthub/desktop test -- --run tests/unit/stores/skill.store.test.ts -t "loadRegistry loads"` ✅（先红后绿，验证注册表异步加载契约）
-  - `pnpm --filter @prompthub/desktop test -- --run tests/unit/stores/skill.store.test.ts` ✅（53 tests）
-  - `pnpm --filter @prompthub/desktop test -- --run tests/unit/components/skill-store-card.test.tsx tests/unit/components/skill-store-detail-timers.test.tsx tests/unit/components/skill-store-remote.test.tsx` ✅（83 tests）
-  - `pnpm --filter @prompthub/desktop typecheck` ✅
-  - `pnpm --filter @prompthub/desktop lint` ✅
-  - `pnpm --filter @prompthub/desktop build:analyze` ✅
-  - `pnpm --filter @prompthub/desktop bundle:budget` ✅（main entry 122.95 KB gzip / 150 KB budget）
+  - `pnpm --filter @agentshub/desktop test -- --run tests/unit/stores/skill.store.test.ts -t "loadRegistry loads"` ✅（先红后绿，验证注册表异步加载契约）
+  - `pnpm --filter @agentshub/desktop test -- --run tests/unit/stores/skill.store.test.ts` ✅（53 tests）
+  - `pnpm --filter @agentshub/desktop test -- --run tests/unit/components/skill-store-card.test.tsx tests/unit/components/skill-store-detail-timers.test.tsx tests/unit/components/skill-store-remote.test.tsx` ✅（83 tests）
+  - `pnpm --filter @agentshub/desktop typecheck` ✅
+  - `pnpm --filter @agentshub/desktop lint` ✅
+  - `pnpm --filter @agentshub/desktop build:analyze` ✅
+  - `pnpm --filter @agentshub/desktop bundle:budget` ✅（main entry 122.95 KB gzip / 150 KB budget）
 
 ### P12 — CodeMirror 语言包按需加载（2026-06-10 follow-up）
 
@@ -383,12 +383,12 @@ vite 构建告警：`Some chunks are larger than 500 kB after minification`。
 | CodeMirror language chunks | 打进 `SkillFileEditor`         | 2.26-84.88 KB raw each         | 只按文件类型加载                   |
 
 - 验证：
-  - `pnpm --filter @prompthub/desktop test -- --run tests/unit/components/skill-code-editor.test.tsx` ✅（先红后绿）
-  - `pnpm --filter @prompthub/desktop test -- --run tests/unit/scripts/check-bundle-budget.test.ts tests/unit/components/skill-code-editor.test.tsx` ✅（6 tests）
-  - `pnpm --filter @prompthub/desktop typecheck` ✅
-  - `pnpm --filter @prompthub/desktop lint` ✅
-  - `pnpm --filter @prompthub/desktop build:analyze` ✅（renderer 不再出现 Vite chunk-size warning）
-  - `pnpm --filter @prompthub/desktop bundle:budget` ✅（main entry 122.96 KB gzip / 150 KB budget；SkillFileEditor 127.31 KB gzip / 150 KB budget）
+  - `pnpm --filter @agentshub/desktop test -- --run tests/unit/components/skill-code-editor.test.tsx` ✅（先红后绿）
+  - `pnpm --filter @agentshub/desktop test -- --run tests/unit/scripts/check-bundle-budget.test.ts tests/unit/components/skill-code-editor.test.tsx` ✅（6 tests）
+  - `pnpm --filter @agentshub/desktop typecheck` ✅
+  - `pnpm --filter @agentshub/desktop lint` ✅
+  - `pnpm --filter @agentshub/desktop build:analyze` ✅（renderer 不再出现 Vite chunk-size warning）
+  - `pnpm --filter @agentshub/desktop bundle:budget` ✅（main entry 122.96 KB gzip / 150 KB budget；SkillFileEditor 127.31 KB gzip / 150 KB budget）
 
 ### P13 — App shell 与 Agent 工作台面板按需加载（2026-08-11 follow-up）
 

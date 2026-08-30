@@ -10,7 +10,7 @@ import type {
   UpdateFolderDTO,
   UpdatePromptDTO,
   Variable,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { CliError, EXIT_CODES, type CliRemoteSyncOptions } from "./types";
 import { toJson } from "./io";
 

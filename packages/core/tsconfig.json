@@ -9,10 +9,10 @@
     "noEmit": true,
     "types": ["node"],
     "paths": {
-      "@prompthub/shared": ["../shared/types/index.ts"],
-      "@prompthub/shared/*": ["../shared/*/index.ts"],
-      "@prompthub/db": ["../db/src/index.ts"],
-      "@prompthub/db/*": ["../db/src/*"]
+      "@agentshub/shared": ["../shared/types/index.ts"],
+      "@agentshub/shared/*": ["../shared/*/index.ts"],
+      "@agentshub/db": ["../db/src/index.ts"],
+      "@agentshub/db/*": ["../db/src/*"]
     }
   },
   "include": ["src/**/*.ts"]

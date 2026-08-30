@@ -41,10 +41,10 @@ to test those existing boundaries, not to add a second recovery framework.
   persistence migrates default-empty provider/model arrays. For roots already
   affected by the 0.6.0 beta migration, repair only the unambiguous
   empty-model/dangling-route state from a bounded managed upgrade safety point.
-- Preserve PromptHub-owned Agent Skill symlink distributions when canonical
+- Preserve AgentsHub-owned Agent Skill symlink distributions when canonical
   migration replaces legacy slug-based managed repositories with stable
   id-based workspaces. Rebind only links proven by both the platform activation
-  record and the exact legacy PromptHub target layout.
+  record and the exact legacy AgentsHub target layout.
 - Reuse current database, recovery, IPC, and renderer boundaries; change
   production behavior only where a fixture exposes a current failure.
 

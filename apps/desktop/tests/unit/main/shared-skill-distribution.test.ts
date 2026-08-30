@@ -9,7 +9,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import {
   createSharedSkillDistributionService,
   resolveSharedSkillTargetRoot,
-} from "@prompthub/core";
+} from "@agentshub/core";
 
 describe("shared global skill distribution", () => {
   const tempRoots: string[] = [];

@@ -36,7 +36,7 @@ Built-in platform metadata is shared with Settings, MCP, and main-process scan/i
 
 - WorkBuddy uses `workbuddy` with root `~/.workbuddy`, `skills/`, and documented MCP config `mcp.json`.
 - CodeBuddy keeps the existing `codebuddy` id, but its asset model now includes `skills/`, `CODEBUDDY.md`, `.mcp.json`, `settings.json`, `agents/`, and `commands/`.
-- QClaw uses `qclaw` with PromptHub's compatibility root `~/.qclaw`, `skills/`, and OpenClaw-compatible `workspace/SOUL.md`; no MCP path is exposed until an official local config path is confirmed.
+- QClaw uses `qclaw` with AgentsHub's compatibility root `~/.qclaw`, `skills/`, and OpenClaw-compatible `workspace/SOUL.md`; no MCP path is exposed until an official local config path is confirmed.
 
 Each card shows:
 

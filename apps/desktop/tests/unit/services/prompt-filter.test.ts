@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { Folder, Prompt } from "@prompthub/shared/types";
+import type { Folder, Prompt } from "@agentshub/shared/types";
 import {
   buildPromptStats,
   filterVisiblePrompts,

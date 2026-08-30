@@ -1,4 +1,4 @@
-import type { Folder, Prompt } from "@prompthub/shared/types";
+import type { Folder, Prompt } from "@agentshub/shared/types";
 
 export function orderFoldersForImport(
   folders: readonly Folder[],

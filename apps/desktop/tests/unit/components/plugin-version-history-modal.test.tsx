@@ -5,7 +5,7 @@ import type {
   PluginLibraryEntry,
   PluginLibraryFile,
   PluginVersion,
-} from "@prompthub/shared/types/plugin";
+} from "@agentshub/shared/types/plugin";
 
 import { PluginVersionHistoryModal } from "../../../src/renderer/components/plugin/PluginVersionHistoryModal";
 import { usePluginStore } from "../../../src/renderer/stores/plugin.store";

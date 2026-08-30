@@ -4,8 +4,8 @@ import fs from "fs";
 import path from "path";
 
 import {
-  closePromptHub,
-  launchPromptHub,
+  closeAgentsHub,
+  launchAgentsHub,
   setAppLanguage,
   setAppSettings,
 } from "./helpers/electron";
@@ -59,7 +59,7 @@ async function readLatestSelfHostedHistory(
 test.describe("E2E: desktop self-hosted sync", () => {
   test("creates an immutable remote backup on startup without replacing the local workspace", async () => {
     const server = await startSelfHostedTestServer();
-    const firstLaunch = await launchPromptHub("prompt-workspace.seed.json");
+    const firstLaunch = await launchAgentsHub("prompt-workspace.seed.json");
     let app = firstLaunch.app;
     let page = firstLaunch.page;
     const { userDataDir } = firstLaunch;
@@ -164,9 +164,9 @@ test.describe("E2E: desktop self-hosted sync", () => {
         selfHostedSyncOnStartupDelay: 0,
       });
 
-      await closePromptHub(app, userDataDir, { preserveUserDataDir: true });
+      await closeAgentsHub(app, userDataDir, { preserveUserDataDir: true });
 
-      const secondLaunch = await launchPromptHub(null, {
+      const secondLaunch = await launchAgentsHub(null, {
         userDataDir,
       });
       app = secondLaunch.app;
@@ -276,14 +276,14 @@ test.describe("E2E: desktop self-hosted sync", () => {
         "Auto Pull Prompt",
       ]);
     } finally {
-      await closePromptHub(app, userDataDir);
+      await closeAgentsHub(app, userDataDir);
       await server.stop();
     }
   });
 
   test("connects, uploads to, and downloads from a live self-hosted AgentsHub Web", async () => {
     const server = await startSelfHostedTestServer();
-    const firstLaunch = await launchPromptHub("prompt-workspace.seed.json");
+    const firstLaunch = await launchAgentsHub("prompt-workspace.seed.json");
     let app = firstLaunch.app;
     let page = firstLaunch.page;
     const { userDataDir } = firstLaunch;
@@ -472,10 +472,10 @@ test.describe("E2E: desktop self-hosted sync", () => {
       await updateFromRemote.click();
       await restoreSucceeded;
 
-      await closePromptHub(app, userDataDir, {
+      await closeAgentsHub(app, userDataDir, {
         preserveUserDataDir: true,
       });
-      const secondLaunch = await launchPromptHub(null, { userDataDir });
+      const secondLaunch = await launchAgentsHub(null, { userDataDir });
       app = secondLaunch.app;
       page = secondLaunch.page;
 
@@ -539,7 +539,7 @@ test.describe("E2E: desktop self-hosted sync", () => {
       );
       expect(remotePrompt?.folderId).toBe(remoteFolder?.id);
     } finally {
-      await closePromptHub(app, userDataDir);
+      await closeAgentsHub(app, userDataDir);
       await server.stop();
     }
   });

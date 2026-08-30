@@ -7,7 +7,7 @@ import {
 } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { AgentAppearanceOverview } from "@prompthub/shared/types";
+import type { AgentAppearanceOverview } from "@agentshub/shared/types";
 import { AgentPetWorkspace } from "../../../src/renderer/components/agent/AgentPetWorkspace";
 import { renderWithI18n } from "../../helpers/i18n";
 import { installWindowMocks } from "../../helpers/window";
@@ -83,7 +83,7 @@ describe("AgentPetWorkspace", () => {
                 id: "store-pet",
                 name: "Store Pet",
                 localizedName: "商店宠物",
-                author: "PromptHub",
+                author: "AgentsHub",
                 authorHandle: "prompthub",
                 category: "robot",
                 license: "MIT",
@@ -252,7 +252,7 @@ describe("AgentPetWorkspace", () => {
             id: "new-pet",
             name: "New Pet",
             localizedName: "新宠物",
-            author: "PromptHub",
+            author: "AgentsHub",
             authorHandle: "prompthub",
             category: "robot",
             license: "MIT",
@@ -276,7 +276,7 @@ describe("AgentPetWorkspace", () => {
             id: "old-pet",
             name: "Old Pet",
             localizedName: "旧宠物",
-            author: "PromptHub",
+            author: "AgentsHub",
             authorHandle: "prompthub",
             category: "robot",
             license: "MIT",

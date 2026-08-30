@@ -27,7 +27,7 @@ supported documentation languages.
 - Both assets preserve the supplied PNG bytes; the image is not resized,
   recompressed, recolored, or edited.
 - All public surfaces reproduce the same sponsor-supplied Chinese title and
-  body copy. Localized sponsor rewrites and PromptHub-authored notices are
+  body copy. Localized sponsor rewrites and AgentsHub-authored notices are
   removed.
 - The banner and the existing `专属推广链接` phrase point to the supplied
   `infistar.cc` registration URL. No other copy is changed.

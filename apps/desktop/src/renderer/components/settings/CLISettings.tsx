@@ -9,7 +9,7 @@ import {
   AlertCircleIcon,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import type { CliInstallMethod, CliStatus } from "@prompthub/shared/types";
+import type { CliInstallMethod, CliStatus } from "@agentshub/shared/types";
 import { SettingItem, SettingSection } from "./shared";
 import { useToast } from "../ui/Toast";
 import { copyTextToClipboard } from "../../utils/clipboard";

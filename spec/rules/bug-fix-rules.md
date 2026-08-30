@@ -1,6 +1,6 @@
-# PromptHub Bug Fix Rules
+# AgentsHub Bug Fix Rules
 
-本规则定义 PromptHub 修复缺陷时的默认工作方式。它补充 `spec/rules/testing-standards.md`、`spec/rules/tdd-design-gate.md` 和 `spec/rules/change-management-rules.md`。
+本规则定义 AgentsHub 修复缺陷时的默认工作方式。它补充 `spec/rules/testing-standards.md`、`spec/rules/tdd-design-gate.md` 和 `spec/rules/change-management-rules.md`。
 
 ## 基本原则
 

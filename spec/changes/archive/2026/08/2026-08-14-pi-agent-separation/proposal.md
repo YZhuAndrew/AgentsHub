@@ -2,7 +2,7 @@
 
 ## Why
 
-PromptHub currently models Oh My Pi but not its upstream Pi product. Pi and
+AgentsHub currently models Oh My Pi but not its upstream Pi product. Pi and
 Oh My Pi use different executables, default roots, release lifecycles and
 session stores, so treating the existing Oh My Pi entry as coverage for both
 products hides installed Pi assets and conversations.
@@ -27,7 +27,7 @@ products hides installed Pi assets and conversations.
 ## Risk And Rollback
 
 - A shared `PI_CODING_AGENT_DIR` environment variable can intentionally
-  relocate either product. Explicit PromptHub root overrides remain the
+  relocate either product. Explicit AgentsHub root overrides remain the
   unambiguous way to manage both simultaneously when that variable is set.
 - The change adds no schema or migration. Rollback removes the Pi registry
   entry and adapter routing without modifying user files.

@@ -60,7 +60,7 @@ Tracked limitation:
   and undici `ProxyAgent` for HTTP/HTTPS proxy modes.
 - `electron-updater` internal update downloads remain best-effort through
   Electron session proxy/environment behavior where the library owns the
-  transport. PromptHub-owned updater calls use explicit proxy agents.
+  transport. AgentsHub-owned updater calls use explicit proxy agents.
 
 ## Security
 

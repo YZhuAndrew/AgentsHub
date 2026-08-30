@@ -5,16 +5,16 @@ import path from "node:path";
 import type {
   AgentProviderModelMapping,
   AgentProviderProfile,
-} from "@prompthub/shared/types/agent";
+} from "@agentshub/shared/types/agent";
 import type {
   AgentIdentityPreferences,
   BuiltinAgentOverrideConfig,
   CustomAgentConfig,
-} from "@prompthub/shared/types/settings";
+} from "@agentshub/shared/types/settings";
 import {
   assertAgentProviderPublicConfig,
   normalizeAgentProviderEndpoint,
-} from "@prompthub/shared/utils/agent-provider-config";
+} from "@agentshub/shared/utils/agent-provider-config";
 
 import {
   readResourceBundle,

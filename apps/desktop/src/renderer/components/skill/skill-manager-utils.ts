@@ -1,4 +1,4 @@
-import type { SkillPlatformInstallStatusMap } from "@prompthub/shared/types";
+import type { SkillPlatformInstallStatusMap } from "@agentshub/shared/types";
 import type {
   SkillGalleryColumnMode,
   SkillStoreView,

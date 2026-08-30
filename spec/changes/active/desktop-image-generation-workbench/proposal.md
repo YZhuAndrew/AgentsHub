@@ -10,7 +10,7 @@
 
 ## Why
 
-PromptHub 已经支持 image Prompt、参考图、图片生成模型配置和单次生图测试，
+AgentsHub 已经支持 image Prompt、参考图、图片生成模型配置和单次生图测试，
 但当前能力附着在 Prompt AI 测试抽屉或模型测试流程中。用户无法从一个独立入口
 组织长时间、批量化的图片生产工作，也无法把几十张输出作为一个可恢复、可筛选、
 可追溯的生成批次管理。
@@ -38,7 +38,7 @@ PromptHub 已经支持 image Prompt、参考图、图片生成模型配置和单
 - 让成功输出在批次执行期间渐进出现，并在应用重开后仍可查看。
 - 支持对大量输出进行快速筛选、收藏、复用和批量导出。
 - 为每张输出保留足够的生成来源信息，避免 Prompt 后续修改导致历史失真。
-- 保持 PromptHub 本地优先、多供应商和用户自带模型配置的产品边界。
+- 保持 AgentsHub 本地优先、多供应商和用户自带模型配置的产品边界。
 
 ## Scope
 
@@ -56,7 +56,7 @@ PromptHub 已经支持 image Prompt、参考图、图片生成模型配置和单
 
 - 公共作品社区、用户投稿、评论、关注、排行榜和推荐流。
 - 模型、LoRA 或 ComfyUI 工作流商店。
-- 模型训练、在线托管算力和 PromptHub 自营额度系统。
+- 模型训练、在线托管算力和 AgentsHub 自营额度系统。
 - Photoshop 类高级画布、图层、局部重绘和完整图片编辑器。
 - 视频生成工作台。
 - 在本轮把 Desktop 专属本地生成工作流伪装成 Web 已支持能力。
@@ -107,7 +107,7 @@ PromptHub 已经支持 image Prompt、参考图、图片生成模型配置和单
 - 首版单批上限为 100 张，提供 1 / 4 / 8 / 16 / 32 常用选项和 1..100 自定义值。
 - 首版一个批次只使用一个模型；跨模型尝试通过复制批次并切换模型完成。
 - 首版生图批次、执行记录和生成原图是设备本地资产，不进入 WebDAV、S3、
-  self-hosted 或 PromptHub 云端上传 payload。未来会员云空间必须在独立 change 中定义
+  self-hosted 或 AgentsHub 云端上传 payload。未来会员云空间必须在独立 change 中定义
   entitlement、配额、用户显式选择、删除和恢复语义。
 
 ## Product Decisions Pending Confirmation

@@ -12,7 +12,7 @@ import type {
   AgentProviderImportPreview,
   AgentProviderProfilePublic,
   ManagedAgentSummary,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { AgentProviderProfileWorkbench } from "../../../src/renderer/components/agent/AgentProviderProfileWorkbench";
 import { ToastProvider } from "../../../src/renderer/components/ui";
 import { useAgentProviderStore } from "../../../src/renderer/stores/agent-provider.store";

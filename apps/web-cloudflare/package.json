@@ -1,7 +1,7 @@
 {
-  "name": "@prompthub/web-cloudflare",
+  "name": "@agentshub/web-cloudflare",
   "version": "0.8.4",
-  "description": "Cloudflare Workers self-hosted sync backend for PromptHub",
+  "description": "Cloudflare Workers self-hosted sync backend for AgentsHub",
   "license": "AGPL-3.0",
   "private": true,
   "type": "module",
@@ -14,7 +14,7 @@
     "cf-typegen": "wrangler types"
   },
   "dependencies": {
-    "@prompthub/shared": "workspace:*",
+    "@agentshub/shared": "workspace:*",
     "bcryptjs": "^2.4.3",
     "hono": "^4.7.4",
     "jose": "^6.0.11"

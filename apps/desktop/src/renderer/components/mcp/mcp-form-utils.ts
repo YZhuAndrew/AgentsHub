@@ -3,8 +3,8 @@ import type {
   McpServerDraft,
   McpTargetStatusEntry,
   McpTransport,
-} from "@prompthub/shared/types/mcp";
-import type { McpTargetPreset } from "@prompthub/core";
+} from "@agentshub/shared/types/mcp";
+import type { McpTargetPreset } from "@agentshub/core";
 
 export interface McpFormState {
   name: string;

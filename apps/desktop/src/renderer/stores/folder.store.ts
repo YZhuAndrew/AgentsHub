@@ -3,7 +3,7 @@ import type {
   Folder,
   CreateFolderDTO,
   UpdateFolderDTO,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import * as db from "../services/database";
 import { scheduleAllSaveSync } from "../services/webdav-save-sync";
 

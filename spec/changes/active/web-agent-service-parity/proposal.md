@@ -13,7 +13,7 @@
 
 The first Web Agent implementation exposed inventory and settings but marked
 every other Agent service as unsupported. That is too narrow. The self-hosted
-Web application is another PromptHub distribution, not a separate logical-only
+Web application is another AgentsHub distribution, not a separate logical-only
 Agent product. It must reuse the same Agent service model as Desktop.
 
 The deployment difference is transport and native integration: Desktop calls

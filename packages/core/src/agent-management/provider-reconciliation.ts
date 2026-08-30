@@ -5,13 +5,13 @@ import type {
   AgentProviderFieldDecision,
   AgentProviderFieldDecisionStatus,
   AgentProviderReconciliationInput,
-} from "@prompthub/shared";
+} from "@agentshub/shared";
 
 export type {
   AgentProviderActivationPlan,
   AgentProviderComparableState,
   AgentProviderReconciliationInput,
-} from "@prompthub/shared";
+} from "@agentshub/shared";
 
 const STATUS_PRIORITY: AgentProviderFieldDecisionStatus[] = [
   "blocked",

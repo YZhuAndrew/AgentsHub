@@ -11,10 +11,10 @@ silently emulated through HTML scraping.
 
 ### `FR-MARKET-002`: Verifiable SkillHub import
 
-PromptHub MAY expose SkillHub after its catalog and package contract is backed
+AgentsHub MAY expose SkillHub after its catalog and package contract is backed
 by current public documentation or a versioned official CLI/API. Package bytes,
 declared digest, publisher key, and signature MUST be verified before import;
-PromptHub safety scanning remains an independent decision.
+AgentsHub safety scanning remains an independent decision.
 
 ### `FR-MARKET-003`: Prompt Store import
 

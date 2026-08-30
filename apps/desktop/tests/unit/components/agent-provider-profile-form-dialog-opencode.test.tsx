@@ -1,7 +1,7 @@
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-import type { AgentProviderProfilePublic } from "@prompthub/shared/types";
+import type { AgentProviderProfilePublic } from "@agentshub/shared/types";
 import { AgentProviderProfileFormDialog } from "../../../src/renderer/components/agent/AgentProviderProfileFormDialog";
 import { renderWithI18n } from "../../helpers/i18n";
 import { chooseProviderFormOption } from "./agent-provider-profile-workbench.harness";

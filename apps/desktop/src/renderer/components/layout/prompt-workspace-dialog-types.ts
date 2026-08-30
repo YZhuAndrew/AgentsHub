@@ -3,7 +3,7 @@ import type {
   CreatePromptRelationDTO,
   Prompt,
   PromptVersion,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import type { ContextMenuItem } from "../ui/ContextMenu";
 import type { usePromptAiWorkbench } from "./usePromptAiWorkbench";
 

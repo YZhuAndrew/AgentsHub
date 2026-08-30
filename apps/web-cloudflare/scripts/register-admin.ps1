@@ -56,4 +56,4 @@ $result = Invoke-RestMethod `
   -ContentType "application/json" `
   -Body $body
 
-Write-Host "Created PromptHub Cloudflare admin user '$($result.data.user.username)'." -ForegroundColor Green
+Write-Host "Created AgentsHub Cloudflare admin user '$($result.data.user.username)'." -ForegroundColor Green

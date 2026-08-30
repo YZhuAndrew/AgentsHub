@@ -41,7 +41,7 @@
 - `.gitignore` 增加 `apps/desktop/dist-stats/`。
 - CI 暂不强制运行预算脚本；先以本地工具形式存在，避免初版阈值过紧导致无关 PR 阻塞。
 
-退出条件：开发者能在本地 `pnpm --filter @prompthub/desktop build:analyze` 看到 treemap，且 `pnpm exec tsx scripts/check-bundle-budget.mts` 在当前产物上通过。
+退出条件：开发者能在本地 `pnpm --filter @agentshub/desktop build:analyze` 看到 treemap，且 `pnpm exec tsx scripts/check-bundle-budget.mts` 在当前产物上通过。
 
 ### P2 — 设置页拆分（直接的首屏 / 设置页交互收益）
 

@@ -1,4 +1,4 @@
-import type { PromptSummary } from "@prompthub/shared/types";
+import type { PromptSummary } from "@agentshub/shared/types";
 import { isSubsequence } from "../../services/prompt-filter";
 
 export type SuggestionReason = "same_tag" | "same_folder" | "similar_title";

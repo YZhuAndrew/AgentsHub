@@ -4,7 +4,7 @@
 
 ### `FR-CAN-001`: 库存遍历容忍应用自管回收站
 
-PromptHub MUST 在规范图库存遍历（`inventoryRoot`）中跳过 data 根目录下的 `.trash`
+AgentsHub MUST 在规范图库存遍历（`inventoryRoot`）中跳过 data 根目录下的 `.trash`
 目录及其全部子内容，使 `.trash` 中的任意游离文件不参与清单比对，也不触发
 `canonical graph file inventory count mismatch`。
 

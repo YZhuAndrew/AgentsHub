@@ -1,4 +1,4 @@
-import type { Skill } from "@prompthub/shared/types";
+import type { Skill } from "@agentshub/shared/types";
 
 function isRemoteSourceUrl(sourceUrl?: string): boolean {
   return /^https?:\/\//i.test(sourceUrl || "");

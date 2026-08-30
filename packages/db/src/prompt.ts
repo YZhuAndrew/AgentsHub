@@ -9,7 +9,7 @@ import type {
   PromptVersion,
   PromptType,
   ResourceVisibility,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 interface PromptRow {
   id: string;

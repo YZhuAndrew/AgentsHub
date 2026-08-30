@@ -17,7 +17,7 @@
 - `apps/web-cloudflare/scripts/register-admin.ps1` 去掉旧数学验证码协议分支，只保留当前 SVG captcha 协议。
 - `apps/web-cloudflare/src/media.ts` 现在按文件名写入真实 `contentType`。
 - `wrangler types` 已生成 `apps/web-cloudflare/worker-configuration.d.ts`，并替换掉手写 `src/cloudflare.d.ts`。
-- `packages/shared/package.json` 新增 `./utils/*` export 和 `utils` files，修复 `build:web:cf` 时 Vite 无法解析 `@prompthub/shared/utils/skill-identity` 的问题。
+- `packages/shared/package.json` 新增 `./utils/*` export 和 `utils` files，修复 `build:web:cf` 时 Vite 无法解析 `@agentshub/shared/utils/skill-identity` 的问题。
 - 已把 Cloudflare 工程闭环与验证要求同步回长期文档：
   - `spec/knowledge/behavior/web.md`
   - `spec/workflow/04-verification/README.md`
@@ -25,12 +25,12 @@
 
 ## Verification
 
-- `pnpm --filter @prompthub/web-cloudflare typecheck`
-- `pnpm --filter @prompthub/web-cloudflare lint`
-- `pnpm --filter @prompthub/web-cloudflare test`
-- `pnpm --filter @prompthub/web-cloudflare test`（补 `worker.test.ts` 后复跑）
-- `pnpm --filter @prompthub/web-cloudflare lint`（补文档/测试后复跑）
-- `pnpm --filter @prompthub/web-cloudflare typecheck`（切换官方 Cloudflare 类型后复跑）
+- `pnpm --filter @agentshub/web-cloudflare typecheck`
+- `pnpm --filter @agentshub/web-cloudflare lint`
+- `pnpm --filter @agentshub/web-cloudflare test`
+- `pnpm --filter @agentshub/web-cloudflare test`（补 `worker.test.ts` 后复跑）
+- `pnpm --filter @agentshub/web-cloudflare lint`（补文档/测试后复跑）
+- `pnpm --filter @agentshub/web-cloudflare typecheck`（切换官方 Cloudflare 类型后复跑）
 - `pnpm build:web:cf`
 
 ## Synced Docs
@@ -42,5 +42,5 @@
 
 ## Follow-ups
 
-- 需要决定是否把 `@prompthub/web-cloudflare` 纳入仓库级 CI / verify 流程。
+- 需要决定是否把 `@agentshub/web-cloudflare` 纳入仓库级 CI / verify 流程。
 - 可继续补 auth refresh / requireAuth / media download / error response 的更细回归测试。

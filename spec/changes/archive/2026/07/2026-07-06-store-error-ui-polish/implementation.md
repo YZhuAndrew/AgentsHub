@@ -10,8 +10,8 @@ Polished two desktop warning/error surfaces: the About settings preview-channel 
 - Kept the blocking preview opt-in modal as the primary high-emphasis warning step.
 - Restructured the Skill Store remote-error banner into a clearer title/body/action layout.
 - Updated GitHub rate-limit guidance in `SkillStore` and `CreateSkillModal` to recommend retrying later or switching networks.
-- Added a dedicated `Community` section to `AboutSettings` with a direct Discord link plus a QQ dual-path entry (`mqqapi` client jump + copyable group number) so users can reach the PromptHub community from inside the app without needing a separate invite webpage.
-- Refined `AboutSettings` information labeling so the open-source row now presents the concrete PromptHub repository path, the QQ entry uses a QQ-specific brand icon, and the previous `Author` section is presented as `Contact Author`.
+- Added a dedicated `Community` section to `AboutSettings` with a direct Discord link plus a QQ dual-path entry (`mqqapi` client jump + copyable group number) so users can reach the AgentsHub community from inside the app without needing a separate invite webpage.
+- Refined `AboutSettings` information labeling so the open-source row now presents the concrete AgentsHub repository path, the QQ entry uses a QQ-specific brand icon, and the previous `Author` section is presented as `Contact Author`.
 - Updated the root `README.md` community section to add a prominent Discord invite card and reposition QQ as an additional community channel instead of the only entry point.
 - Added shared GitHub store error mapping for three user-facing cases: rate limit, network failure, and invalid/missing repository.
 - Synced all 7 locale files for the new update-channel active-state copy and the corrected rate-limit message.
@@ -26,8 +26,8 @@ Polished two desktop warning/error surfaces: the About settings preview-channel 
 ## Verification
 
 - Commands run:
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/components/about-settings.test.tsx tests/unit/components/skill-store-remote.test.tsx tests/unit/components/update-dialog.test.tsx`
-- `pnpm --filter @prompthub/desktop lint`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/components/about-settings.test.tsx tests/unit/components/skill-store-remote.test.tsx tests/unit/components/update-dialog.test.tsx`
+- `pnpm --filter @agentshub/desktop lint`
 - Tests passed:
 - `tests/unit/components/about-settings.test.tsx`
 - `tests/unit/components/skill-store-remote.test.tsx`
@@ -35,13 +35,13 @@ Polished two desktop warning/error surfaces: the About settings preview-channel 
 - Build / lint status:
 - Desktop lint passed
 - Additional targeted verification:
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/sidebar.test.tsx --testNamePattern "keeps skill store sources expanded"`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/sidebar.test.tsx`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-store-remote.test.tsx --testNamePattern "update action only"`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-store-remote.test.tsx --testNamePattern "installed My Skills detail"`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-store-remote.test.tsx`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/sidebar.test.tsx --testNamePattern "keeps skill store sources expanded"`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/sidebar.test.tsx`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-store-remote.test.tsx --testNamePattern "update action only"`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-store-remote.test.tsx --testNamePattern "installed My Skills detail"`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-store-remote.test.tsx`
 - JSON parse validation for all desktop locales (`en`, `zh`, `zh-TW`, `ja`, `fr`, `de`, `es`)
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop typecheck`
 - `pnpm --dir apps/desktop test:run tests/unit/components/cli-settings.test.tsx`
 - `pnpm --dir apps/desktop test:run tests/unit/components/skill-store-empty-source.test.tsx`
 - `pnpm --dir apps/desktop test:run tests/unit/main/cli-installer.test.ts`

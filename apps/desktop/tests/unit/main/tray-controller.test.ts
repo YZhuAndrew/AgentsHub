@@ -3,7 +3,7 @@
  */
 import { describe, expect, it, vi } from "vitest";
 
-import type { AgentUsageQuota } from "@prompthub/shared/types";
+import type { AgentUsageQuota } from "@agentshub/shared/types";
 import { createTrayController } from "../../../src/main/tray-controller";
 
 function createHarness(

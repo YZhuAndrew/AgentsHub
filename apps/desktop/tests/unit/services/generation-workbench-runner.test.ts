@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import type { GenerationBatchManifest } from "@prompthub/shared/types";
+import type { GenerationBatchManifest } from "@agentshub/shared/types";
 
 const generateImage = vi.hoisted(() => vi.fn());
 

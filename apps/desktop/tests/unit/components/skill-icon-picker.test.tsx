@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { SkillIconPicker } from "../../../src/renderer/components/skill/SkillIconPicker";
 import { useSettingsStore } from "../../../src/renderer/stores/settings.store";
 import { renderWithI18n } from "../../helpers/i18n";
-import { ICON_DOCUMENT } from "@prompthub/shared/constants/skill-icons";
+import { ICON_DOCUMENT } from "@agentshub/shared/constants/skill-icons";
 
 function hasHiddenSvgAncestor(element: Element): boolean {
   let current: Element | null = element;

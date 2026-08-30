@@ -18,7 +18,7 @@ vi.mock("../../../src/main/database", () => ({
 }));
 
 import { getDatabase, initDatabase } from "../../../src/main/database";
-import { getPlatformById } from "@prompthub/shared/constants/platforms";
+import { getPlatformById } from "@agentshub/shared/constants/platforms";
 import {
   getCustomAgentPlatforms,
   getConfiguredBuiltinAgentPlatformIds,

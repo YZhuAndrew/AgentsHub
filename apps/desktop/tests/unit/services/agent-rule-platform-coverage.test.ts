@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import { SKILL_PLATFORMS } from "@prompthub/shared/constants/platforms";
+import { SKILL_PLATFORMS } from "@agentshub/shared/constants/platforms";
 import {
   KNOWN_RULE_FILE_TEMPLATES,
   RULE_PLATFORM_ORDER,
-} from "@prompthub/shared/constants/rules";
+} from "@agentshub/shared/constants/rules";
 
 describe("Agent rule platform coverage", () => {
   it("registers every Agent with a dedicated global rule path in the Rules workspace", () => {

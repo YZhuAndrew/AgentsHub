@@ -1,6 +1,6 @@
 import { fireEvent, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import type { Prompt } from "@prompthub/shared/types";
+import type { Prompt } from "@agentshub/shared/types";
 
 import { PromptListView } from "../../../src/renderer/components/prompt/PromptListView";
 import { renderWithI18n } from "../../helpers/i18n";

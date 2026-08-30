@@ -20,16 +20,16 @@
   difference from the existing Codex TOML serializer.
 - Confirmed against the installed Grok 0.2.93 `grok inspect --json` output that
   Grok discovers user Skills from `~/.grok/skills/` and project Skills from
-  `.agents/skills/` without PromptHub-specific compatibility shims.
+  `.agents/skills/` without AgentsHub-specific compatibility shims.
 
 ## Asset Boundary
 
-- PromptHub-managed user assets: `skills/` and global `AGENTS.md` through the existing Skill and Rules workflows.
+- AgentsHub-managed user assets: `skills/` and global `AGENTS.md` through the existing Skill and Rules workflows.
 - Discovery-only assets: `plugins/`, `agents/`, and `commands/`. Grok Plugin bundle distribution is not advertised because no Grok target adapter exists yet.
 - Preview-only configuration assets: `config.toml`, `pager.toml`, `settings.json`, `lsp.json`, and `sandbox.toml`.
 - Recognized but not managed by this integration: `roles/`, `personas/`,
   `hooks/`, `sessions/`, `memory/`, `worktrees/`, and `logs/`.
-- Protected from PromptHub writes: `auth.json`, `mcp_credentials.json`, session
+- Protected from AgentsHub writes: `auth.json`, `mcp_credentials.json`, session
   transcripts, tool-managed bundled assets, marketplace caches, and installed
   plugin runtime state.
 

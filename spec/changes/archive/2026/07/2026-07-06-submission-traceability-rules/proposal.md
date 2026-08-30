@@ -2,7 +2,7 @@
 
 ## Why
 
-PromptHub 已经有 `spec-init` 文档体系、active change 工作流和 Conventional Commits 约定，但提交要求、文档编号、引用关联和 issue 关闭时机仍散落在 `AGENTS.md`、`docs/contributing.md` 和若干历史 change 中。
+AgentsHub 已经有 `spec-init` 文档体系、active change 工作流和 Conventional Commits 约定，但提交要求、文档编号、引用关联和 issue 关闭时机仍散落在 `AGENTS.md`、`docs/contributing.md` 和若干历史 change 中。
 
 这会导致贡献者和 agent 在提交前不确定：
 

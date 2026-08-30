@@ -1,6 +1,6 @@
 import { ipcMain } from "electron";
-import type { AgentProviderCurrentState } from "@prompthub/shared";
-import { IPC_CHANNELS } from "@prompthub/shared/constants/ipc-channels";
+import type { AgentProviderCurrentState } from "@agentshub/shared";
+import { IPC_CHANNELS } from "@agentshub/shared/constants/ipc-channels";
 
 interface AgentProviderCurrentStateService {
   getCurrentState(agentId: string): Promise<AgentProviderCurrentState>;

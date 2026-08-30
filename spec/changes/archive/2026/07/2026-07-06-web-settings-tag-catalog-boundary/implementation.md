@@ -10,11 +10,11 @@
 ## Verification
 
 - Failure-first check:
-  - `pnpm --filter @prompthub/web test -- --run src/routes/settings.test.ts -t "validates malformed settings updates"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/settings.test.ts -t "validates malformed settings updates"`
   - Failed before the fix because a 201-item tag catalog returned `200`.
 - Passing checks:
-  - `pnpm --filter @prompthub/web test -- --run src/routes/settings.test.ts -t "validates malformed settings updates"`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/settings.test.ts`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/settings.test.ts -t "validates malformed settings updates"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/settings.test.ts`
 
 ## Synced Docs
 

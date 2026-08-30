@@ -5,7 +5,7 @@ import path from "node:path";
 import {
   DEFAULT_SETTINGS,
   type SelfHostedBackupSnapshot,
-} from "@prompthub/shared";
+} from "@agentshub/shared";
 import { DesktopBackupStore } from "./desktop-backup-store.js";
 
 function createSnapshot(title: string): SelfHostedBackupSnapshot {

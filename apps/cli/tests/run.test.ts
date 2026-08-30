@@ -10,7 +10,7 @@ import {
   createCliSkillService,
   resetRuntimePaths,
   runCli,
-} from "@prompthub/core";
+} from "@agentshub/core";
 
 import {
   execCli,

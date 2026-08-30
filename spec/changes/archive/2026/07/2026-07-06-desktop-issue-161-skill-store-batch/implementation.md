@@ -16,11 +16,11 @@ Implemented.
 
 ## Verification
 
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-store-card.test.tsx`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-store-remote.test.tsx --testNamePattern "batch"`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-store-remote.test.tsx`
-- `pnpm --filter @prompthub/desktop exec vitest run tests/unit/components/skill-i18n-smoke.test.tsx`
-- `pnpm --filter @prompthub/desktop exec tsc --noEmit --pretty false`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-store-card.test.tsx`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-store-remote.test.tsx --testNamePattern "batch"`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-store-remote.test.tsx`
+- `pnpm --filter @agentshub/desktop exec vitest run tests/unit/components/skill-i18n-smoke.test.tsx`
+- `pnpm --filter @agentshub/desktop exec tsc --noEmit --pretty false`
 - `git diff --check`
 
 ## Notes

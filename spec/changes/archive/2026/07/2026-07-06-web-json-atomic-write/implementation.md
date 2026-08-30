@@ -17,21 +17,21 @@
 ## Verification
 
 - Failure-first check:
-  - `pnpm --filter @prompthub/web test -- --run src/services/device.service.test.ts`
+  - `pnpm --filter @agentshub/web test -- --run src/services/device.service.test.ts`
   - Failed because the existing direct write left `config/devices/<userId>.json`
     truncated to `[` after a simulated interrupted write.
-  - `pnpm --filter @prompthub/web test -- --run src/services/settings.service.test.ts -t "settings mirror write is interrupted"`
+  - `pnpm --filter @agentshub/web test -- --run src/services/settings.service.test.ts -t "settings mirror write is interrupted"`
   - Failed because the existing direct write left
     `config/settings/<userId>.json` truncated to `[` after a simulated
     interrupted write.
 - Passing checks:
-  - `pnpm --filter @prompthub/web test -- --run src/services/device.service.test.ts`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/devices.test.ts`
-  - `pnpm --filter @prompthub/web test -- --run src/services/settings.service.test.ts -t "settings mirror write is interrupted"`
-  - `pnpm --filter @prompthub/web test -- --run src/services/settings.service.test.ts`
-  - `pnpm --filter @prompthub/web test -- --run src/services/device.service.test.ts src/routes/devices.test.ts src/services/settings.service.test.ts src/routes/settings.test.ts`
-  - `pnpm --filter @prompthub/web typecheck`
-  - `pnpm --filter @prompthub/web lint`
+  - `pnpm --filter @agentshub/web test -- --run src/services/device.service.test.ts`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/devices.test.ts`
+  - `pnpm --filter @agentshub/web test -- --run src/services/settings.service.test.ts -t "settings mirror write is interrupted"`
+  - `pnpm --filter @agentshub/web test -- --run src/services/settings.service.test.ts`
+  - `pnpm --filter @agentshub/web test -- --run src/services/device.service.test.ts src/routes/devices.test.ts src/services/settings.service.test.ts src/routes/settings.test.ts`
+  - `pnpm --filter @agentshub/web typecheck`
+  - `pnpm --filter @agentshub/web lint`
   - `git diff --check -- apps/web/src/services/atomic-json-file.ts apps/web/src/services/device.service.ts apps/web/src/services/device.service.test.ts apps/web/src/services/settings.service.ts apps/web/src/services/settings.service.test.ts spec/knowledge/behavior/web.md spec/changes/archive/2026/07/2026-07-06-web-json-atomic-write`
 
 ## Synced Docs

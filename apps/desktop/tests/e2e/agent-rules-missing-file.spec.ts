@@ -6,11 +6,11 @@ import path from "path";
 import {
   writeCanonicalStorageAuthority,
   writeRuntimeLayoutState,
-} from "@prompthub/core";
+} from "@agentshub/core";
 
 import {
-  closePromptHub,
-  launchPromptHub,
+  closeAgentsHub,
+  launchAgentsHub,
   sendAppCommand,
   setAppLanguage,
 } from "./helpers/electron";
@@ -37,7 +37,7 @@ test("asks before creating an Agent-declared missing rule file", async ({}, test
     "utf8",
   );
 
-  const { app, page } = await launchPromptHub(null, {
+  const { app, page } = await launchAgentsHub(null, {
     userDataDir,
     env: { HOME: homeDir, USERPROFILE: homeDir },
   });
@@ -70,7 +70,7 @@ test("asks before creating an Agent-declared missing rule file", async ({}, test
     expect(fs.existsSync(rulePath)).toBe(true);
     expect(fs.readFileSync(rulePath, "utf8")).toBe("");
   } finally {
-    await closePromptHub(app, userDataDir);
+    await closeAgentsHub(app, userDataDir);
   }
 });
 
@@ -88,7 +88,7 @@ test("creates Kiro's declared global steering entry", async () => {
     "utf8",
   );
 
-  const { app, page } = await launchPromptHub(null, {
+  const { app, page } = await launchAgentsHub(null, {
     userDataDir,
     env: { HOME: homeDir, USERPROFILE: homeDir },
   });
@@ -114,7 +114,7 @@ test("creates Kiro's declared global steering entry", async () => {
     ).toBeVisible();
     expect(fs.readFileSync(rulePath, "utf8")).toBe("");
   } finally {
-    await closePromptHub(app, userDataDir);
+    await closeAgentsHub(app, userDataDir);
   }
 });
 
@@ -141,7 +141,7 @@ test("saves, restores, and reloads Agent rule history", async () => {
     userDataDir,
     env: { HOME: homeDir, USERPROFILE: homeDir },
   };
-  let activeApp = (await launchPromptHub(null, launchOptions)).app;
+  let activeApp = (await launchAgentsHub(null, launchOptions)).app;
 
   try {
     let page = await activeApp.firstWindow();
@@ -183,8 +183,8 @@ test("saves, restores, and reloads Agent rule history", async () => {
       .poll(() => fs.readFileSync(rulePath, "utf8"))
       .toBe(firstRevision);
 
-    await closePromptHub(activeApp, userDataDir, { preserveUserDataDir: true });
-    const relaunched = await launchPromptHub(null, launchOptions);
+    await closeAgentsHub(activeApp, userDataDir, { preserveUserDataDir: true });
+    const relaunched = await launchAgentsHub(null, launchOptions);
     activeApp = relaunched.app;
     page = relaunched.page;
     await sendAppCommand(activeApp, { type: "agent:manage" });
@@ -213,6 +213,6 @@ test("saves, restores, and reloads Agent rule history", async () => {
     await expect(secondSnapshot).toHaveCount(0);
     expect(fs.readFileSync(rulePath, "utf8")).toBe(firstRevision);
   } finally {
-    await closePromptHub(activeApp, userDataDir);
+    await closeAgentsHub(activeApp, userDataDir);
   }
 });

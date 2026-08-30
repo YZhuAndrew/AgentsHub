@@ -1,7 +1,7 @@
 import { fireEvent, screen } from "@testing-library/react";
 import { forwardRef } from "react";
 import { describe, expect, it, vi } from "vitest";
-import type { Prompt, PromptRelation } from "@prompthub/shared/types";
+import type { Prompt, PromptRelation } from "@agentshub/shared/types";
 
 import { PromptGraphView } from "../../../src/renderer/components/prompt/PromptGraphView";
 import {

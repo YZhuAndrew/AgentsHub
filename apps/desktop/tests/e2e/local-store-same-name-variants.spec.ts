@@ -2,7 +2,7 @@ import fs from "fs";
 import path from "path";
 import { expect, test } from "@playwright/test";
 
-import { closePromptHub, launchPromptHub, setAppLanguage } from "./helpers/electron";
+import { closeAgentsHub, launchAgentsHub, setAppLanguage } from "./helpers/electron";
 
 function createSameNameVariantSource(baseDir: string): string {
   const sourceRoot = path.join(baseDir, "e2e-same-name-source");
@@ -52,7 +52,7 @@ async function dismissQuickInstallModal(page: import("@playwright/test").Page) {
 
 test.describe("E2E: local store same-name variants", () => {
   test("keeps same-name variants visible and installable when only assets differ", async () => {
-    const { app, page, userDataDir } = await launchPromptHub(null);
+    const { app, page, userDataDir } = await launchAgentsHub(null);
 
     try {
       await setAppLanguage(page, "en");
@@ -200,7 +200,7 @@ test.describe("E2E: local store same-name variants", () => {
       expect(new Set(variants.map((skill) => skill.sourceId)).size).toBe(2);
       expect(new Set(variants.map((skill) => skill.directoryFingerprint)).size).toBe(2);
     } finally {
-      await closePromptHub(app, userDataDir);
+      await closeAgentsHub(app, userDataDir);
     }
   });
 });

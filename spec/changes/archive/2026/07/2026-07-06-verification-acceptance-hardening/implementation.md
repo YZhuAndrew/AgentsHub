@@ -10,7 +10,7 @@
 
 - `git diff --check` passed.
 - `rg -n "TODO|待确认|pending|TBD|FIXME|占位" spec/changes/archive/2026/07/2026-07-06-verification-acceptance-hardening spec/workflow/04-verification/README.md spec/rules/testing-standards.md spec/rules/definition-of-done.md spec/rules/code-quality-architecture.md` completed; matches are intentional examples of scan targets, not unresolved placeholders.
-- `pnpm --filter @prompthub/desktop typecheck` passed.
+- `pnpm --filter @agentshub/desktop typecheck` passed.
 - Targeted desktop regression suite passed: **16 files / 210 tests**.
   - Prompt filtering, virtualized large prompt list, relationship panel, relationship graph, prompt relation DB, Skill store update/source/status/card/custom source behavior, Plugin manager, MCP manager, Plugin/MCP stores, network settings, and network proxy settings were included.
 - Focused Plugin manager regression passed for opening an installed Plugin detail page and copying the local Plugin path.

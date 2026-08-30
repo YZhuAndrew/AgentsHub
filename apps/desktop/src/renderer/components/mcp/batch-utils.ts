@@ -1,4 +1,4 @@
-import type { McpServerConfig } from "@prompthub/shared/types/mcp";
+import type { McpServerConfig } from "@agentshub/shared/types/mcp";
 
 export type McpBatchTagMode = "add" | "remove";
 

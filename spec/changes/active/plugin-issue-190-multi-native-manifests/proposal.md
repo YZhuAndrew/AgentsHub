@@ -15,7 +15,7 @@ GitHub issue #190 reports that `ayghri/i-have-adhd`, which contains both
 `.codex-plugin/plugin.json` and `.claude-plugin/plugin.json`, is recognized as
 native only for Codex.
 
-PromptHub currently scans marker paths in priority order and returns the first
+AgentsHub currently scans marker paths in priority order and returns the first
 match. Distribution passthrough is also hard-coded to Codex. A multi-native
 package is therefore collapsed into one canonical marker, and a valid Claude
 package is unnecessarily regenerated through the adapter path.

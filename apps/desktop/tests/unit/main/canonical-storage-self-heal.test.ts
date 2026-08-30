@@ -10,8 +10,8 @@ import {
   readPromptCanonicalGraph,
   writeCanonicalStorageAuthority,
   writeRuntimeLayoutState,
-} from "@prompthub/core";
-import { acquireDatabaseClientLease, PromptDB } from "@prompthub/db";
+} from "@agentshub/core";
+import { acquireDatabaseClientLease, PromptDB } from "@agentshub/db";
 import { afterEach, describe, expect, it } from "vitest";
 
 import DatabaseAdapter from "../../../src/main/database/sqlite";

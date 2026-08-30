@@ -5,7 +5,7 @@ import {
   listUpgradeBackups,
   restoreUpgradeBackup,
 } from "../../../services/upgrade-backup";
-import type { UpgradeBackupEntry } from "@prompthub/shared/types";
+import type { UpgradeBackupEntry } from "@agentshub/shared/types";
 import { useToast } from "../../ui/Toast";
 import {
   DEFAULT_VISIBLE_UPGRADE_BACKUPS,

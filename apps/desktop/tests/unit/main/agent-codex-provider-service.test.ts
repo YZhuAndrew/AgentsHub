@@ -3,7 +3,7 @@ import os from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import type { UpsertAgentCodexProviderInput } from "@prompthub/shared/types";
+import type { UpsertAgentCodexProviderInput } from "@agentshub/shared/types";
 
 import {
   createAgentCodexProviderService,

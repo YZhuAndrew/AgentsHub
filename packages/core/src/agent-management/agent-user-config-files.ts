@@ -5,7 +5,7 @@ import path from "node:path";
 import type {
   SkillLocalFileEntry,
   SkillLocalFileTreeEntry,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import {
   parse as parseJsonc,
   parseTree,

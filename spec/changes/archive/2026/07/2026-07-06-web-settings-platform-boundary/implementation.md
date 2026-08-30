@@ -20,10 +20,10 @@ Implemented.
 
 ## Verification
 
-- `pnpm --filter @prompthub/web test -- --run src/routes/settings.test.ts -t "rejects malformed platform settings"`
-- `pnpm --filter @prompthub/web test -- --run src/routes/settings.test.ts`
-- `pnpm --filter @prompthub/web typecheck`
-- `pnpm --filter @prompthub/web lint`
+- `pnpm --filter @agentshub/web test -- --run src/routes/settings.test.ts -t "rejects malformed platform settings"`
+- `pnpm --filter @agentshub/web test -- --run src/routes/settings.test.ts`
+- `pnpm --filter @agentshub/web typecheck`
+- `pnpm --filter @agentshub/web lint`
 - `git diff --check -- apps/web/src/routes/settings.ts apps/web/src/routes/settings.test.ts spec/changes/archive/2026/07/2026-07-06-web-settings-platform-boundary`
 
 ## Follow-up

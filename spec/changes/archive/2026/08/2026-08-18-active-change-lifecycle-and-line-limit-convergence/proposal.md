@@ -56,7 +56,7 @@ several source files close to the 2,000-line hard limit.
 
 ## Analyze Result
 
-- Lifecycle ownership agrees across `AGENTS.md`, the PromptHub `spec-init`
+- Lifecycle ownership agrees across `AGENTS.md`, the AgentsHub `spec-init`
   profile, and `spec/rules/change-management-rules.md`.
 - The requested refactor is behavior-preserving and does not change durable
   state ownership.

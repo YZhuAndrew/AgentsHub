@@ -1,4 +1,4 @@
-import type { Skill } from "@prompthub/shared/types";
+import type { Skill } from "@agentshub/shared/types";
 
 export type SkillBatchTagMode = "add" | "remove";
 

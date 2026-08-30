@@ -1,10 +1,10 @@
 import { ipcMain } from "electron";
 
-import { IPC_CHANNELS } from "@prompthub/shared/constants/ipc-channels";
+import { IPC_CHANNELS } from "@agentshub/shared/constants/ipc-channels";
 import type {
   AITransportRequest,
   AITransportResponse,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { fetchWithNetworkProxy } from "../services/network-proxy";
 
 function normalizeHeaders(headers?: Record<string, string>): HeadersInit | undefined {

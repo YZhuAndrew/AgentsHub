@@ -1,6 +1,6 @@
 import { screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import type { Prompt } from "@prompthub/shared/types";
+import type { Prompt } from "@agentshub/shared/types";
 
 import { PromptCard } from "../../../src/renderer/components/layout/MainContent";
 import { renderWithI18n } from "../../helpers/i18n";

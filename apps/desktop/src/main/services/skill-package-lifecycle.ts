@@ -10,14 +10,14 @@ import type {
   SkillSafetyReport,
   SkillVersion,
   UpdateSkillParams,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import {
   buildSkillPackageOperationKey,
   buildStoreInstallSkillData,
   buildStoreUpdateSkillData,
   sanitizeSkillPackageDiagnostic,
   validateSkillPackageOperationRequest,
-} from "@prompthub/core/skills/package-operation";
+} from "@agentshub/core/skills/package-operation";
 import {
   SkillSafetyBlockedError,
   SkillSafetyReviewRequiredError,

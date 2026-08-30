@@ -33,7 +33,7 @@ Skill 更新现在被用户理解为“从来源更新当前 Skill”，但真�
 - Skill 来源身份模型，包括 store, remote Git, local linked folder, managed copy, project/agent scan, backup/restore。
 - 三方对账模型：`baseline`, `local`, `remote/source`。
 - Hash/fingerprint 设计，包括 `SKILL.md` 内容 hash、完整 package fingerprint、算法版本和忽略规则。
-- 本地环境变量、缓存、日志、依赖目录、PromptHub 内部目录等干扰项过滤规则。
+- 本地环境变量、缓存、日志、依赖目录、AgentsHub 内部目录等干扰项过滤规则。
 - 状态和动作矩阵：up-to-date, update-available, local-modified, conflict, source-unavailable, baseline-missing。
 - 下游 copied target 过期提示作为分发扫描辅助信号，不进入 My Skills 源更新主状态机。
 - DB/类型/IPC/renderer store 的设计边界。

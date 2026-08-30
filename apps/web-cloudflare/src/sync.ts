@@ -1,5 +1,5 @@
 import type { Context } from "hono";
-import type { SyncSnapshot } from "@prompthub/shared/types/sync";
+import type { SyncSnapshot } from "@agentshub/shared/types/sync";
 import { ErrorCode, failure, readJson, success } from "./response";
 import type { AuthUser, Env } from "./types";
 

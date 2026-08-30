@@ -6,13 +6,13 @@ import type {
   McpLibraryFile,
   McpServerConfig,
   McpTargetKind,
-} from "@prompthub/shared/types/mcp";
+} from "@agentshub/shared/types/mcp";
 import {
   getMcpJsonServerEntries,
   normalizeMcpServerDraft,
   parseMcpJsonConfigContent,
   sanitizeMcpServerName,
-} from "@prompthub/shared/utils/mcp-config";
+} from "@agentshub/shared/utils/mcp-config";
 
 function importServerEntry(
   name: string,

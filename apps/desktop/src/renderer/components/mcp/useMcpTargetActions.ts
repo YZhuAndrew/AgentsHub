@@ -1,8 +1,8 @@
-import type { McpTargetPreset } from "@prompthub/core";
+import type { McpTargetPreset } from "@agentshub/core";
 import type {
   McpApplyTarget,
   McpServerConfig,
-} from "@prompthub/shared/types/mcp";
+} from "@agentshub/shared/types/mcp";
 import {
   buildAgentMcpImportDraft,
   findAgentMcpServer,

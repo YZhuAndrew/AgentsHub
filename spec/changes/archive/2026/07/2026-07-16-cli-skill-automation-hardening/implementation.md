@@ -25,7 +25,7 @@
 - Core package scan-limit and atomic-copy regressions: 2 files, 4 tests passed.
 - Focused Desktop coverage: 5 files, 24 tests passed. The new legacy invocation guard and Skill topology reached 100% statements, branches, functions, and lines. The complete legacy installer file reached 97.47% lines and 88.98% branches; uncovered paths are existing Windows resolver and generic fallback/error branches outside the changed wrapper lifecycle.
 - Desktop topology E2E passed in light and dark themes at 1280x860 and 820x760. The responsive list stayed within its content bounds with no clipped or overlapping text.
-- Built Desktop integration of `PromptHub --cli skill list` exited with code 2, printed migration guidance, and created no database or lock artifacts.
+- Built Desktop integration of `AgentsHub --cli skill list` exited with code 2, printed migration guidance, and created no database or lock artifacts.
 - Shared, DB, core, CLI, and Desktop TypeScript checks passed. Scoped CLI/Desktop ESLint checks passed.
 - Standalone CLI production build passed: 196 modules transformed and `out/prompthub.cjs` produced successfully.
 - Desktop production build passed after the responsive topology change. Its only warnings were the existing app chunk-size notice and existing `fflate` static/dynamic import notice.

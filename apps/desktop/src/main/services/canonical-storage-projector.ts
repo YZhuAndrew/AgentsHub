@@ -19,7 +19,7 @@ import {
   type CanonicalSkillShadowInput,
   type MaterializeCanonicalStorageShadowResult,
   type StageCanonicalStorageDatabaseResult,
-} from "@prompthub/core";
+} from "@agentshub/core";
 import {
   AgentProviderProfileDB,
   FolderDB,
@@ -28,17 +28,17 @@ import {
   SkillDB,
   cleanupOwnedTemporaryDatabase,
   createOwnedTemporaryDatabasePath,
-} from "@prompthub/db";
+} from "@agentshub/db";
 import type {
   GenerationBatchManifest,
   McpLibraryFile,
   PluginLibraryEntry,
   PluginVersion,
   RuleFileContent,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 import type DatabaseAdapter from "../database/sqlite";
-import { OS_METADATA_FILE_NAMES } from "@prompthub/core/storage-inventory";
+import { OS_METADATA_FILE_NAMES } from "@agentshub/core/storage-inventory";
 
 const MAX_PACKAGE_FILES = 20_000;
 const MAX_PACKAGE_BYTES = 10 * 1024 * 1024 * 1024;
@@ -54,6 +54,16 @@ const IGNORED_PACKAGE_DIRECTORIES = new Set([
   ".venv",
   "__pycache__",
   ".cache",
+]);
+const IGNORED_PACKAGE_FILES = new Set([
+  // Canonical hydration marker; it changes on every republish, so letting it
+  // into the shadow's package inventory would make every checkpoint bytes of
+  // the same skill differ. Mirrors the exclusion in the canonical Skill
+  // package collector.
+  // canonical 水合标记随每次 republish 变化，绝不能进入 shadow 包清单，
+  // 否则同一 skill 每次 checkpoint 的字节都不同。与 canonical Skill 包
+  // 收集器的排除逻辑保持一致。
+  ".canonical-bundle-hash",
 ]);
 
 export interface CanonicalStorageProjectorOptions {
@@ -162,6 +172,7 @@ function collectPackageFiles(rootPath: string): PackageFileEntry[] {
     for (const entry of entries) {
       if (
         IGNORED_PACKAGE_DIRECTORIES.has(entry.name) ||
+        IGNORED_PACKAGE_FILES.has(entry.name) ||
         OS_METADATA_FILE_NAMES.has(entry.name)
       )
         continue;

@@ -1,10 +1,10 @@
-# PromptHub Knowledge Structure
+# AgentsHub Knowledge Structure
 
-`spec/knowledge/structure/` 对齐最新 `spec-init` 的 knowledge/structure 边界，用于沉淀 PromptHub 长期稳定的模块边界、系统结构、集成关系和数据边界。
+`spec/knowledge/structure/` 对齐最新 `spec-init` 的 knowledge/structure 边界，用于沉淀 AgentsHub 长期稳定的模块边界、系统结构、集成关系和数据边界。
 
 ## 系统结构
 
-PromptHub 当前是一个多入口单仓库：
+AgentsHub 当前是一个多入口单仓库：
 
 - `apps/desktop`：Electron 桌面应用
 - `apps/web`：自部署 Web 版本
@@ -21,7 +21,7 @@ PromptHub 当前是一个多入口单仓库：
 
 ## 长期真相源分层
 
-PromptHub 当前把长期稳定真相拆成几层：
+AgentsHub 当前把长期稳定真相拆成几层：
 
 - `spec/workflow/*`：项目级推进入口
 - `spec/knowledge/context/`：稳定背景与边界
@@ -38,7 +38,7 @@ PromptHub 当前把长期稳定真相拆成几层：
 - `changes/*`：单次变更工作区及生命周期
 - `records/*`：issues / releases / adr / archive / rules
 
-PromptHub 当前采用 topology 路由到 `spec/`，而不是默认的 `docs/`。
+AgentsHub 当前采用 topology 路由到 `spec/`，而不是默认的 `docs/`。
 
 ## 共享与边界原则
 

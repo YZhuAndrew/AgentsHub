@@ -1,4 +1,4 @@
-import type { AgentSessionMetadata } from "@prompthub/shared/types";
+import type { AgentSessionMetadata } from "@agentshub/shared/types";
 
 export type AgentSessionSort = "newest" | "oldest" | "largest" | "smallest";
 

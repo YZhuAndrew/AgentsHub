@@ -1,4 +1,4 @@
-# PromptHub Repository Profile
+# AgentsHub Repository Profile
 
 ## Baseline
 
@@ -22,17 +22,17 @@
   surface.
 - Non-trivial work uses
   `spec/changes/active/<change-key>/{proposal.md,specs/<domain>/spec.md,design.md,tasks.md,implementation.md}`.
-- PromptHub keeps `spec/changes/archive/YYYY/MM/YYYY-MM-DD-<change-key>/` as
+- AgentsHub keeps `spec/changes/archive/YYYY/MM/YYYY-MM-DD-<change-key>/` as
   the authoritative completed-change store. `spec/changes/completed/` is only a
   compatibility entry for upstream completed semantics.
 - Do not create parallel `docs/workflow`, `docs/knowledge`, `docs/changes`, or
-  `docs/rules` truth sources inside PromptHub.
+  `docs/rules` truth sources inside AgentsHub.
 
 ## Phase Adaptation
 
 - Keep the upstream phases: `specify`, `clarify`, `plan`, `tasks`, `analyze`,
   `implement`, and `converge`.
-- Map convergence of a completed PromptHub change to `spec/changes/archive/`,
+- Map convergence of a completed AgentsHub change to `spec/changes/archive/`,
   not to a second physical completed store.
 - A change may stay active only while implementation, verification, review,
   synchronization, or a recorded blocker remains.
@@ -49,5 +49,5 @@
 ## Design Conflict Gate
 
 Stop for user confirmation if an upstream generic rule would replace
-PromptHub's source of truth, rename existing historical records, change the
+AgentsHub's source of truth, rename existing historical records, change the
 OpenSpec-style active change contract, or create a parallel document topology.

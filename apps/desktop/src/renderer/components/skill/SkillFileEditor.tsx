@@ -22,7 +22,7 @@ import { useToast } from "../ui/Toast";
 import type {
   SkillLocalFileEntry,
   SkillLocalFileTreeEntry,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { scheduleAllSaveSync } from "../../services/webdav-save-sync";
 import {
   SkillCodeEditor,

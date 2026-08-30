@@ -18,8 +18,8 @@
 
 - `pnpm vitest --run tests/unit/components/update-dialog.test.tsx`
 - `pnpm lint`
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/components/update-dialog.test.tsx`
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/components/top-bar.test.tsx`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/components/update-dialog.test.tsx`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/components/top-bar.test.tsx`
 
 ## Synced Docs
 

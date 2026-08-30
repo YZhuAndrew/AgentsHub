@@ -72,7 +72,7 @@ in progress.
 
 ## Shared Architecture Decisions
 
-1. PromptHub-owned libraries, SQLite rows, or managed workspaces are canonical;
+1. AgentsHub-owned libraries, SQLite rows, or managed workspaces are canonical;
    Agent files, caches, views, and remote transports are projections.
 2. Version history, whole-product backup, online synchronization, target write
    recovery, and legacy upgrade recovery are distinct concepts.

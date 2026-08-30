@@ -27,24 +27,24 @@
 
 ## Verification
 
-- `pnpm --filter @prompthub/desktop test -- tests/unit/stores/settings-desktop-workspace.test.ts tests/unit/components/appearance-settings.test.tsx tests/unit/components/settings-page.test.tsx tests/unit/components/sidebar.test.tsx --run`
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/stores/settings-desktop-workspace.test.ts -t "same-version persisted desktop module"` first reproduced the hydrate leak, then passed after the merge normalization.
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/stores/settings-desktop-workspace.test.ts -t "sidebar tag section heights"` first reproduced the same-version height hydrate bug, then passed after normalization.
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/stores/settings-desktop-workspace.test.ts`
-- `pnpm --filter @prompthub/desktop test -- --run tests/unit/components/sidebar.test.tsx`
-- `pnpm --filter @prompthub/desktop typecheck`
-- `pnpm --filter @prompthub/desktop lint`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/stores/settings-desktop-workspace.test.ts tests/unit/components/appearance-settings.test.tsx tests/unit/components/settings-page.test.tsx tests/unit/components/sidebar.test.tsx --run`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/stores/settings-desktop-workspace.test.ts -t "same-version persisted desktop module"` first reproduced the hydrate leak, then passed after the merge normalization.
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/stores/settings-desktop-workspace.test.ts -t "sidebar tag section heights"` first reproduced the same-version height hydrate bug, then passed after normalization.
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/stores/settings-desktop-workspace.test.ts`
+- `pnpm --filter @agentshub/desktop test -- --run tests/unit/components/sidebar.test.tsx`
+- `pnpm --filter @agentshub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop lint`
 - `git diff --check -- apps/desktop/src/renderer/stores/settings.store.ts apps/desktop/tests/unit/stores/settings-desktop-workspace.test.ts spec/changes/active/desktop-home-layout-controls spec/issues/active/quality.md`
-- `pnpm --filter @prompthub/desktop test -- tests/unit/stores/settings-background-image.test.ts tests/unit/components/appearance-settings.test.tsx --run`
-- `pnpm --filter @prompthub/desktop test -- tests/unit/components/skill-store-custom-sources.test.tsx --run`
-- `pnpm --filter @prompthub/desktop test -- tests/unit/components/skill-projects-view.test.tsx tests/unit/components/top-bar.test.tsx tests/unit/components/skill-store-custom-sources.test.tsx --run`
-- `pnpm --filter @prompthub/desktop test -- tests/unit/components/top-bar.test.tsx tests/unit/components/skill-store-custom-sources.test.tsx tests/unit/components/skill-store-remote.test.tsx --run`
-- `pnpm --filter @prompthub/desktop test -- tests/unit/main/skill-safety-scan.test.ts tests/unit/main/skill-installer-export.test.ts tests/unit/main/skill-installer.test.ts tests/unit/components/skill-store-remote.test.tsx --run`
-- `pnpm --filter @prompthub/desktop lint`
-- `pnpm --filter @prompthub/web test -- src/services/skill-content.service.test.ts src/routes/skills.test.ts src/client/api/endpoints.test.ts --run`
-- `pnpm --filter @prompthub/web lint`
-- `pnpm --filter @prompthub/desktop build`
-- `pnpm --filter @prompthub/desktop exec playwright test tests/e2e/local-store-source.spec.ts`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/stores/settings-background-image.test.ts tests/unit/components/appearance-settings.test.tsx --run`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/components/skill-store-custom-sources.test.tsx --run`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/components/skill-projects-view.test.tsx tests/unit/components/top-bar.test.tsx tests/unit/components/skill-store-custom-sources.test.tsx --run`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/components/top-bar.test.tsx tests/unit/components/skill-store-custom-sources.test.tsx tests/unit/components/skill-store-remote.test.tsx --run`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/main/skill-safety-scan.test.ts tests/unit/main/skill-installer-export.test.ts tests/unit/main/skill-installer.test.ts tests/unit/components/skill-store-remote.test.tsx --run`
+- `pnpm --filter @agentshub/desktop lint`
+- `pnpm --filter @agentshub/web test -- src/services/skill-content.service.test.ts src/routes/skills.test.ts src/client/api/endpoints.test.ts --run`
+- `pnpm --filter @agentshub/web lint`
+- `pnpm --filter @agentshub/desktop build`
+- `pnpm --filter @agentshub/desktop exec playwright test tests/e2e/local-store-source.spec.ts`
 
 ## Synced Docs
 
@@ -72,9 +72,9 @@ are synchronized; later unrelated i18n cleanup remains outside this change.
     都复用同一最小高度规范化。
   - 非有限、非数字或小于默认最小高度的值回退到 `DEFAULT_TAGS_SECTION_HEIGHT`。
 - 验证：
-  - `pnpm --filter @prompthub/desktop test -- --run tests/unit/stores/settings-desktop-workspace.test.ts -t "sidebar tag section heights"`
-  - `pnpm --filter @prompthub/desktop test -- --run tests/unit/stores/settings-desktop-workspace.test.ts`
-  - `pnpm --filter @prompthub/desktop test -- --run tests/unit/components/sidebar.test.tsx`
-  - `pnpm --filter @prompthub/desktop typecheck`
-  - `pnpm --filter @prompthub/desktop lint`
+  - `pnpm --filter @agentshub/desktop test -- --run tests/unit/stores/settings-desktop-workspace.test.ts -t "sidebar tag section heights"`
+  - `pnpm --filter @agentshub/desktop test -- --run tests/unit/stores/settings-desktop-workspace.test.ts`
+  - `pnpm --filter @agentshub/desktop test -- --run tests/unit/components/sidebar.test.tsx`
+  - `pnpm --filter @agentshub/desktop typecheck`
+  - `pnpm --filter @agentshub/desktop lint`
   - `git diff --check -- apps/desktop/src/renderer/stores/settings.store.ts apps/desktop/tests/unit/stores/settings-desktop-workspace.test.ts apps/desktop/tests/unit/components/sidebar.test.tsx spec/changes/active/desktop-home-layout-controls spec/issues/active/quality.md`

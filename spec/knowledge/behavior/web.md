@@ -2,13 +2,13 @@
 
 ## Purpose
 
-本规范定义 PromptHub Web / self-hosted 方向的稳定产品与工程边界。
+本规范定义 AgentsHub Web / self-hosted 方向的稳定产品与工程边界。
 
 ## Stable Requirements
 
 ### 1. Product Role
 
-- `apps/web` 的目标是可自部署网页版 PromptHub，而不只是纯 API helper。
+- `apps/web` 的目标是可自部署网页版 AgentsHub，而不只是纯 API helper。
 - Web 版本应支持浏览器访问、认证、核心 Prompt/Folder/Skill 管理，以及作为 desktop 的同步目标。
 
 ### 2. Documentation Ownership

@@ -5,7 +5,7 @@ import type {
   AgentModelCatalogProvider,
   AgentModelConfiguration,
   ManagedAgentSummary,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { AgentPiModelCatalogPanel } from "../../../src/renderer/components/agent/AgentPiModelCatalogPanel";
 import de from "../../../src/renderer/i18n/locales/de.json";
 import en from "../../../src/renderer/i18n/locales/en.json";
@@ -267,7 +267,7 @@ describe("AgentPiModelCatalogPanel", () => {
     ).not.toBeInTheDocument();
   });
 
-  it("imports a PromptHub provider into Pi and refreshes the native catalog", async () => {
+  it("imports a AgentsHub provider into Pi and refreshes the native catalog", async () => {
     const getModelConfig = vi
       .fn()
       .mockResolvedValueOnce(modelConfig())
@@ -395,7 +395,7 @@ describe("AgentPiModelCatalogPanel", () => {
     expect(screen.getByRole("alert")).toBeVisible();
   });
 
-  it("shows a recoverable error when PromptHub provider sources cannot load", async () => {
+  it("shows a recoverable error when AgentsHub provider sources cannot load", async () => {
     installWindowMocks({
       api: {
         agent: {

@@ -1,12 +1,12 @@
-# PromptHub Agent Skill System Design
+# AgentsHub Agent Skill System Design
 
-This document outlines the architecture and design for the "Agent Skills" system in PromptHub, inspired by Claude Code/Desktop skills and the Model Context Protocol (MCP).
+This document outlines the architecture and design for the "Agent Skills" system in AgentsHub, inspired by Claude Code/Desktop skills and the Model Context Protocol (MCP).
 
 ## 1. Concept Definition
 
 ### What is a "Skill"?
 
-In PromptHub, a **Skill** is a portable, self-contained package that gives the AI agent specific capabilities. It bridges the gap between static _System Prompts_ and dynamic _MCP Tools_.
+In AgentsHub, a **Skill** is a portable, self-contained package that gives the AI agent specific capabilities. It bridges the gap between static _System Prompts_ and dynamic _MCP Tools_.
 
 The package boundary is the Skill directory. `SKILL.md` is the required entrypoint file inside that directory, not the entire Skill. Import, install, sync, export, and distribution flows must preserve the directory tree unless a file is excluded by an explicit ignore rule.
 
@@ -59,7 +59,7 @@ state. The renderer resolver classifies each source into one adapter kind:
 - `remote-zip`: release/archive package source.
 - `content-url`: raw single-file `SKILL.md` source.
 - `local-linked`: external local folder used directly as the My Skills source.
-- `managed-copy`: PromptHub-managed local package directory.
+- `managed-copy`: AgentsHub-managed local package directory.
 
 When a source check fails, the resolver also returns the adapter kind and a
 safe display reference. The update check carries that reference with a
@@ -99,7 +99,7 @@ canonical `SKILL.md` paths to be repaired from the package actually compared.
 Agent and Project scan imports keep distribution paths separate from source
 identity. A copied import uses the concrete external symlink target, when one
 exists, for source checks and updates while retaining the scanned shortcut for
-the downstream Agent or Project installation. A PromptHub-managed symlink keeps
+the downstream Agent or Project installation. A AgentsHub-managed symlink keeps
 its managed identity. Local validation and managed-repo copying must use the
 same shared ignore predicate as package fingerprinting so dependency and
 runtime artifacts cannot change source availability or package contents.
@@ -155,7 +155,7 @@ simple-skill/
 
 #### 3.1.1 File Placement
 
-Create one folder per skill name and put a `SKILL.md` inside it. PromptHub searches these locations:
+Create one folder per skill name and put a `SKILL.md` inside it. AgentsHub searches these locations:
 
 **Project config:**
 
@@ -169,7 +169,7 @@ Create one folder per skill name and put a `SKILL.md` inside it. PromptHub searc
 
 #### 3.1.2 Discovery Mechanism
 
-For project-local paths, PromptHub walks up from your current working directory until it reaches the git worktree root. It loads any matching `skills/*/SKILL.md` files along the way.
+For project-local paths, AgentsHub walks up from your current working directory until it reaches the git worktree root. It loads any matching `skills/*/SKILL.md` files along the way.
 
 Global definitions are also loaded from user config directories.
 
@@ -353,7 +353,7 @@ If a skill does not show up:
 ### 3.6 Export & Sharing
 
 - **Export to Bundle**: Pack the skill into a shareable JSON or ZIP.
-- **Claude Code Compatibility**: Allow exporting in a format compatible with Anthropic's official `SKILL.md` structure so users can use PromptHub to author skills for the official Claude desktop app.
+- **Claude Code Compatibility**: Allow exporting in a format compatible with Anthropic's official `SKILL.md` structure so users can use AgentsHub to author skills for the official Claude desktop app.
 
 ---
 

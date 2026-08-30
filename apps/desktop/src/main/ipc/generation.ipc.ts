@@ -1,5 +1,5 @@
 import { ipcMain } from "electron";
-import { IPC_CHANNELS } from "@prompthub/shared/constants";
+import { IPC_CHANNELS } from "@agentshub/shared/constants";
 import type {
   CommitGenerationOutputInput,
   CommitGenerationRemoteOutputInput,
@@ -7,7 +7,7 @@ import type {
   FailGenerationSlotInput,
   GenerationOutputTargetInput,
   SetGenerationFavoriteInput,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import type Database from "../database/sqlite";
 import { GenerationLibrary } from "../services/generation-library";
 

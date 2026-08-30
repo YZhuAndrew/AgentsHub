@@ -1,7 +1,7 @@
 import { Suspense, lazy } from "react";
 import { Spinner } from "../ui/Spinner";
 import { PromptListHeader } from "../prompt/PromptListHeader";
-import type { Prompt, PromptSummary, PromptRelation } from "@prompthub/shared/types";
+import type { Prompt, PromptSummary, PromptRelation } from "@agentshub/shared/types";
 import type { ViewMode } from "../../stores/prompt.store";
 
 const PromptTableView = lazy(() =>

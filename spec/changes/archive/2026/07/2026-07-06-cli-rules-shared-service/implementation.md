@@ -13,13 +13,13 @@
 ## Verified
 
 - `pnpm --filter @prompthub/cli typecheck`
-- `pnpm --filter @prompthub/desktop typecheck`
+- `pnpm --filter @agentshub/desktop typecheck`
 - `pnpm --filter @prompthub/cli test -- tests/run.test.ts --run`
-- `pnpm --filter @prompthub/desktop test -- tests/unit/main/rules-ipc.test.ts tests/unit/stores/rules.store.test.ts --run`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/main/rules-ipc.test.ts tests/unit/stores/rules.store.test.ts --run`
 - `pnpm --filter @prompthub/cli lint`
-- `pnpm --filter @prompthub/desktop lint`
+- `pnpm --filter @agentshub/desktop lint`
 - `pnpm --filter @prompthub/cli build`
-- `pnpm --filter @prompthub/desktop build`
+- `pnpm --filter @agentshub/desktop build`
 
 ## Notes
 

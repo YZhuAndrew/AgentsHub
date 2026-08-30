@@ -6,7 +6,7 @@ import type {
   GenerationBatchManifest,
   GenerationOutputRecord,
   GenerationSlotStatus,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 import {
   readContentAddressedObject,

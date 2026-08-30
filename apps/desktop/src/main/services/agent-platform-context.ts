@@ -1,6 +1,6 @@
 import path from "node:path";
 
-import type { AgentProviderAdapterContext } from "@prompthub/shared";
+import type { AgentProviderAdapterContext } from "@agentshub/shared";
 
 import { SkillInstaller } from "./skill-installer";
 import {

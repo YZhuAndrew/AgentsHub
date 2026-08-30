@@ -1,7 +1,7 @@
 import {
   inspectDatabaseClientLock,
   recoverDatabaseClientLock,
-} from "@prompthub/db";
+} from "@agentshub/db";
 
 import { getDatabasePath } from "../runtime-paths";
 import { ensureNoUnknownOptions, requirePositional, takeFlag } from "./args";

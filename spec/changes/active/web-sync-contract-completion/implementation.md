@@ -49,8 +49,8 @@ Docker container smoke or an equivalent CI result.
 
 Focused verification passed:
 
-- `pnpm --filter @prompthub/desktop typecheck`
-- `pnpm --filter @prompthub/web typecheck`
+- `pnpm --filter @agentshub/desktop typecheck`
+- `pnpm --filter @agentshub/web typecheck`
 - Desktop backup, self-hosted sync, sync core, format, and IPC regression suites
 - Incremental integrity and freshness regression suites (`sync-backup-core`:
   16 tests)

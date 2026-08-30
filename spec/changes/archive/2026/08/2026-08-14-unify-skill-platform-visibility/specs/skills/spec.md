@@ -4,7 +4,7 @@
 
 ### `FR-SPV-001`: Single authoritative enabled predicate
 
-PromptHub MUST determine a platform's distribution/list visibility from one
+AgentsHub MUST determine a platform's distribution/list visibility from one
 authoritative predicate, shared by Settings and every Skills distribution or
 Agent list surface:
 
@@ -34,7 +34,7 @@ lists.
 
 ### `FR-SPV-002`: Detection is a hint, not a gate
 
-For distribution rows, PromptHub MAY show a non-blocking hint when an enabled
+For distribution rows, AgentsHub MAY show a non-blocking hint when an enabled
 target's root directory has not been detected on disk and the skill is not yet
 installed there. The hint MUST NOT prevent selection or install, and MUST be
 suppressed for the shared distribution target and for already-installed rows.

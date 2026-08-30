@@ -10,9 +10,9 @@
 
 ## Verification
 
-- `pnpm --filter @prompthub/desktop test -- tests/unit/stores/rules.store.test.ts --run`
-- `pnpm --filter @prompthub/desktop test -- tests/unit/components/rules-manager.test.tsx --run`
-- `pnpm --filter @prompthub/desktop test -- tests/unit/components/sidebar.test.tsx --run`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/stores/rules.store.test.ts --run`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/components/rules-manager.test.tsx --run`
+- `pnpm --filter @agentshub/desktop test -- tests/unit/components/sidebar.test.tsx --run`
 
 ## Follow-ups
 

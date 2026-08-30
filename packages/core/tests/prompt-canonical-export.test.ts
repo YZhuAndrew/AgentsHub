@@ -10,8 +10,8 @@ import {
   PromptRelationDB,
   closeDatabase,
   initDatabase,
-} from "@prompthub/db";
-import type { Folder, Prompt, PromptVersion } from "@prompthub/shared/types";
+} from "@agentshub/db";
+import type { Folder, Prompt, PromptVersion } from "@agentshub/shared/types";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {

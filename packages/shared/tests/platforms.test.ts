@@ -4,7 +4,7 @@ import test from "node:test";
 import {
   DEFAULT_SKILL_PLATFORM_ORDER,
   SKILL_PLATFORMS,
-} from "@prompthub/shared/constants/platforms";
+} from "@agentshub/shared/constants/platforms";
 
 test("DEFAULT_SKILL_PLATFORM_ORDER contains every registered platform exactly once", () => {
   const registryIds = SKILL_PLATFORMS.map((platform) => platform.id);

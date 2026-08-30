@@ -10,7 +10,7 @@
 - `apps/web/src/runtime-paths.ts:51-75` defines a distinct server/multi-user
   physical layout. It is not the Desktop layout and should remain explicit.
 - `apps/desktop/src/main/data-path.ts:8+` treats a broad list of directories as
-  evidence of PromptHub data and writes the boot pointer without a documented
+  evidence of AgentsHub data and writes the boot pointer without a documented
   write-flush-rename publication contract.
 - `apps/desktop/src/main/index.ts:1260+` defines broad top-level migration items;
   `apps/desktop/src/main/index.ts:1396+` copies them directly during data-root

@@ -7,7 +7,7 @@ import {
   configureRuntimePaths,
   initDatabase,
   resetRuntimePaths,
-} from "@prompthub/core";
+} from "@agentshub/core";
 
 const DEFAULT_SUITE_BUDGET_MS = 75_000;
 

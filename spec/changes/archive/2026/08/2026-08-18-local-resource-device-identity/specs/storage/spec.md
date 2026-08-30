@@ -2,7 +2,7 @@
 
 ### `FR-LOCALID-001`: Local resources do not require sync identity
 
-PromptHub MUST read and write local Plugin, MCP, and Agent resources when `selfHostedDeviceId` is null or absent.
+AgentsHub MUST read and write local Plugin, MCP, and Agent resources when `selfHostedDeviceId` is null or absent.
 
 #### Scenario: Local-only installation
 
@@ -14,7 +14,7 @@ PromptHub MUST read and write local Plugin, MCP, and Agent resources when `selfH
 #### Scenario: First canonical publication
 
 - **Given** the local MCP library contains Agent bindings
-- **And** no PromptHub account or self-hosted synchronization identity exists
+- **And** no AgentsHub account or self-hosted synchronization identity exists
 - **When** Desktop publishes canonical file authority for the first time
 - **Then** the checkpoint includes every MCP binding under the deterministic storage-root identity
 - **And** publication fails before writing files if no local resource identity is available
@@ -28,7 +28,7 @@ PromptHub MUST read and write local Plugin, MCP, and Agent resources when `selfH
 
 ### `FR-LOCALID-002`: Legacy identities preserve user data
 
-PromptHub MUST accept structurally valid legacy local documents whose embedded device ID differs from the storage-root identity and migrate them without dropping payload data.
+AgentsHub MUST accept structurally valid legacy local documents whose embedded device ID differs from the storage-root identity and migrate them without dropping payload data.
 
 #### Scenario: Legacy Agent document
 

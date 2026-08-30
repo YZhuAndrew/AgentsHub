@@ -3,7 +3,7 @@
 ## FR-LEGLOCK-001 Desktop upgrade recovery
 
 Desktop MUST recover an ownerless ordinary `.lock` directory left by a
-pre-lease PromptHub version after it has won the application single-instance
+pre-lease AgentsHub version after it has won the application single-instance
 gate.
 
 ## FR-LEGLOCK-002 Shared default safety

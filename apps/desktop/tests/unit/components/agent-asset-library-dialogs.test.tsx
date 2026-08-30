@@ -1,12 +1,12 @@
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { McpTargetPreset } from "@prompthub/core";
-import type { McpServerConfig } from "@prompthub/shared/types/mcp";
+import type { McpTargetPreset } from "@agentshub/core";
+import type { McpServerConfig } from "@agentshub/shared/types/mcp";
 import type {
   PluginLibraryEntry,
   PluginTargetCompatibility,
-} from "@prompthub/shared/types/plugin";
+} from "@agentshub/shared/types/plugin";
 import { McpLibraryDeployDialog } from "../../../src/renderer/components/mcp/McpLibraryDeployDialog";
 import { PluginLibraryDeployDialog } from "../../../src/renderer/components/plugin/PluginLibraryDeployDialog";
 import { renderWithI18n } from "../../helpers/i18n";

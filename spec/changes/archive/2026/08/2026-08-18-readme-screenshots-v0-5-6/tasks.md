@@ -2,8 +2,8 @@
 
 - [ ] Add fixture `apps/desktop/tests/e2e/fixtures/screenshots.seed.json`
 - [ ] Add script `apps/desktop/scripts/capture-screenshots.mts`
-- [ ] Wire `pnpm --filter @prompthub/desktop screenshots` script
-- [ ] Run `pnpm build` then `pnpm --filter @prompthub/desktop screenshots`
+- [ ] Wire `pnpm --filter @agentshub/desktop screenshots` script
+- [ ] Run `pnpm build` then `pnpm --filter @agentshub/desktop screenshots`
 - [ ] Replace `docs/imgs/1-index.png`, `10-skill-store.png`,
       `11-skill-platform-install.png`, `12-skill-files-version-diff.png` with
       freshly-captured PNGs

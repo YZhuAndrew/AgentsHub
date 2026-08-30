@@ -12,10 +12,10 @@ Verification:
 - `pnpm --dir apps/desktop exec vitest run tests/unit/services/self-hosted-skill-sync-reliability.test.ts`: passed (2 tests).
 - `pnpm --dir apps/desktop exec vitest run tests/unit/services/self-hosted-sync.test.ts tests/unit/services/database-backup.test.ts`: passed (30 tests).
 - `pnpm --dir apps/desktop exec vitest run tests/unit/services/self-hosted-skill-sync-reliability.test.ts tests/unit/services/self-hosted-sync.test.ts`: passed (11 tests) after the final sanitizer and replace-mode normalization changes.
-- `pnpm --filter @prompthub/desktop typecheck`: passed.
+- `pnpm --filter @agentshub/desktop typecheck`: passed.
 - `pnpm --dir apps/web exec vitest run --config vitest.config.ts src/services/sync-snapshot.test.ts`: passed (3 tests).
 - `pnpm --dir apps/web exec vitest run --config vitest.config.ts src/routes/sync-contract.test.ts src/routes/sync-import.test.ts src/services/sync-snapshot.test.ts`: passed (13 tests).
-- `pnpm --filter @prompthub/web typecheck`: passed.
+- `pnpm --filter @agentshub/web typecheck`: passed.
 - `pnpm verify:release:quick`: passed (18/18 checks; desktop, Web, and Cloudflare suites passed).
 - `pnpm lint:file-size`: passed.
 - `pnpm spec:index:check`: passed.

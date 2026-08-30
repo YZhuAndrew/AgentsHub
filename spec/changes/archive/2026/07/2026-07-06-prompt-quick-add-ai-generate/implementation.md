@@ -37,9 +37,9 @@ Completed.
 
 ## Verification
 
-- `pnpm --filter @prompthub/desktop test:run tests/unit/components/quick-add-utils.test.ts tests/unit/components/quick-add-modal.test.tsx tests/unit/components/top-bar.test.tsx`
-- `pnpm --filter @prompthub/desktop lint`
-- `pnpm --filter @prompthub/desktop build`
+- `pnpm --filter @agentshub/desktop test:run tests/unit/components/quick-add-utils.test.ts tests/unit/components/quick-add-modal.test.tsx tests/unit/components/top-bar.test.tsx`
+- `pnpm --filter @agentshub/desktop lint`
+- `pnpm --filter @agentshub/desktop build`
 - `git diff --check -- apps/desktop/src/renderer/components/prompt/QuickAddModal.tsx apps/desktop/src/renderer/components/prompt/quick-add-utils.ts apps/desktop/src/renderer/components/layout/TopBar.tsx apps/desktop/src/renderer/i18n/locales/en.json apps/desktop/src/renderer/i18n/locales/zh.json apps/desktop/src/renderer/i18n/locales/zh-TW.json apps/desktop/src/renderer/i18n/locales/ja.json apps/desktop/src/renderer/i18n/locales/fr.json apps/desktop/src/renderer/i18n/locales/de.json apps/desktop/src/renderer/i18n/locales/es.json apps/desktop/tests/unit/components/quick-add-utils.test.ts apps/desktop/tests/unit/components/quick-add-modal.test.tsx apps/desktop/tests/unit/components/top-bar.test.tsx spec/changes/archive/2026/07/2026-07-06-prompt-quick-add-ai-generate/proposal.md spec/changes/archive/2026/07/2026-07-06-prompt-quick-add-ai-generate/design.md spec/changes/archive/2026/07/2026-07-06-prompt-quick-add-ai-generate/tasks.md spec/changes/archive/2026/07/2026-07-06-prompt-quick-add-ai-generate/implementation.md spec/changes/archive/2026/07/2026-07-06-prompt-quick-add-ai-generate/specs/desktop/spec.md`
 
 ## Remaining

@@ -141,7 +141,7 @@ async function setup(usageService?: AgentUsageService) {
   handleMock.mockReset();
   const [{ registerAgentIPC }, { IPC_CHANNELS }] = await Promise.all([
     import("../../../src/main/ipc/agent.ipc"),
-    import("@prompthub/shared/constants/ipc-channels"),
+    import("@agentshub/shared/constants/ipc-channels"),
   ]);
   registerAgentIPC(usageService ? { usageService } : undefined);
   return {

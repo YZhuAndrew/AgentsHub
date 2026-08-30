@@ -44,10 +44,10 @@ The audited operation classes are:
 - Agent copied folders that are not matched to My Skills by stable path,
   symlink target, or directory fingerprint show `External install`, not
   `Copy install`.
-- `Copy install` is reserved for PromptHub-managed/correlatable copy
+- `Copy install` is reserved for AgentsHub-managed/correlatable copy
   distributions.
 - External or unknown symlinks show `External install`.
-- PromptHub-managed symlinks show `Symlink install`.
+- AgentsHub-managed symlinks show `Symlink install`.
 - Cherry Studio built-in Skills are marked from platform DB metadata
   (`source='builtin'`, `builtin`, or `is_builtin`) and cannot be uninstalled
   from the Agent UI or platform service.
@@ -98,7 +98,7 @@ the implementation or tests are not exhaustive enough to claim complete coverage
 Current matrix-specific verification:
 
 ```bash
-pnpm --filter @prompthub/desktop exec vitest run \
+pnpm --filter @agentshub/desktop exec vitest run \
   tests/unit/services/skill-scan-status.test.ts \
   tests/unit/services/skill-identity.test.ts \
   tests/unit/components/skill-agents-view.test.tsx \
@@ -108,8 +108,8 @@ pnpm --filter @prompthub/desktop exec vitest run \
 Current quality gates:
 
 ```bash
-pnpm --filter @prompthub/desktop typecheck
-pnpm --filter @prompthub/desktop exec eslint \
+pnpm --filter @agentshub/desktop typecheck
+pnpm --filter @agentshub/desktop exec eslint \
   src/renderer/services/skill-scan-status.ts \
   src/renderer/components/skill/SkillAgentsView.tsx \
   src/renderer/components/skill/SkillProjectsView.tsx \
@@ -121,7 +121,7 @@ pnpm --filter @prompthub/desktop exec eslint \
 
 - Add a My Skills batch-delete regression that starts with project copy and
   project symlink distributions, then proves the confirmation choice preserves
-  copied project folders and removes PromptHub-managed symlinks.
+  copied project folders and removes AgentsHub-managed symlinks.
 - Add source-label regression tests for every source origin in the matrix,
   especially Store/Gitea, local folder, Agent platform import, and restored
   source metadata.

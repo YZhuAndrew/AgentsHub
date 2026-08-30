@@ -17,7 +17,7 @@ import type {
   PromptVersion,
   UpdateOutputFormatItemDTO,
   UpdatePromptRelationDTO,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { DB_BACKUP_VERSION } from "./database-backup-format";
 
 const DB_NAME = "PromptHubDB";

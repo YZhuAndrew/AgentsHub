@@ -5,7 +5,7 @@ import type {
   ManagedAgentSummary,
   RuleFileContent,
   RuleFileDescriptor,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { AgentRulesWorkspace } from "../../../src/renderer/components/agent/AgentRulesWorkspace";
 import { useRulesStore } from "../../../src/renderer/stores/rules.store";
 import { useSettingsStore } from "../../../src/renderer/stores/settings.store";

@@ -2,13 +2,13 @@
 title: 项目概览
 ---
 
-# PromptHub
+# AgentsHub
 
 开源免费的 AI Prompt 与 Skill 管理工具。管理你的 Prompt 和 SKILL.md 技能，一键安装到 Claude Code、Cursor、Windsurf、Codex、Qoder、CodeBuddy 等 15+ 主流 AI 编程工具。
 
 ## 核心特性
 
-### 🧩 Skill 技能管理（v0.8.3）
+### 🧩 Skill 技能管理（v0.8.4）
 
 内建 20+ 精选 AI 代理技能，支持一键安装到 15+ 平台。本地扫描发现已有 SKILL.md，支持 Symlink/复制模式、平台目标目录覆写、AI 翻译、标签筛选。
 
@@ -58,7 +58,7 @@ title: 项目概览
 
 ## 开源协议
 
-PromptHub 采用 [AGPL-3.0](https://github.com/legeling/PromptHub/blob/main/LICENSE) 开源协议。
+AgentsHub 采用 [AGPL-3.0](https://github.com/legeling/PromptHub/blob/main/LICENSE) 开源协议。
 
 ## 参与贡献
 

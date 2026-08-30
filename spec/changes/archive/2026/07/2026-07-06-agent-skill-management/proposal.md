@@ -2,7 +2,7 @@
 
 ## Problem
 
-PromptHub can distribute Skills into Agent/platform directories, but users cannot browse or manage the Skills from the Agent's point of view. The current UI answers "where is this Skill installed?" from My Skills, but not "what Skills does this Agent currently have?".
+AgentsHub can distribute Skills into Agent/platform directories, but users cannot browse or manage the Skills from the Agent's point of view. The current UI answers "where is this Skill installed?" from My Skills, but not "what Skills does this Agent currently have?".
 
 This gap hides copied and symlinked installations after distribution, makes uninstall hard to discover, and prevents users from auditing custom Agent directories as first-class Skill containers.
 
@@ -23,6 +23,6 @@ This gap hides copied and symlinked installations after distribution, makes unin
 
 ## Risks
 
-- Agent directories may contain Skills not managed by PromptHub. The UI must treat scanned filesystem state as authoritative and allow remove-by-agent-target without requiring a DB Skill row.
+- Agent directories may contain Skills not managed by AgentsHub. The UI must treat scanned filesystem state as authoritative and allow remove-by-agent-target without requiring a DB Skill row.
 - Symlink and copy modes must be detected from the filesystem, not inferred from stored UI state.
 - Existing Project Skills UI is large; reuse visual patterns without entangling project-specific preferences.

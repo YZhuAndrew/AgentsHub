@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   SKILL_PLATFORMS,
   type SkillPlatform,
-} from "@prompthub/shared/constants/platforms";
+} from "@agentshub/shared/constants/platforms";
 
 import {
   buildManagedAgents,

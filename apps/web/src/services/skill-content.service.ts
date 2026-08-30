@@ -1,19 +1,19 @@
 import dns from 'node:dns/promises';
 
-import { parseSkillMd } from '@prompthub/core/skills/skill-frontmatter';
+import { parseSkillMd } from '@agentshub/core/skills/skill-frontmatter';
 import type {
   SafetyScanAIConfig,
   SkillSafetyFinding,
   SkillSafetyLevel,
   SkillSafetyReport,
   SkillSafetyScanInput,
-} from '@prompthub/shared';
+} from '@agentshub/shared';
 import {
   buildChatEndpointFromBase,
   buildHeadersForProtocol,
   resolveAIProtocol,
   resolveProtocolBase,
-} from '@prompthub/shared/utils/ai-protocol';
+} from '@agentshub/shared/utils/ai-protocol';
 
 const AI_REQUEST_TIMEOUT_MS = 60_000;
 

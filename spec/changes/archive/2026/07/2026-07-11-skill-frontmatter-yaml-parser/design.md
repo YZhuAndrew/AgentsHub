@@ -6,7 +6,7 @@ Add a small pure module under `packages/core/src/skills/` using the `yaml` packa
 
 ## DES-SFY-002 Typed And Raw Frontmatter
 
-The parsed result exposes normalized standard fields for current consumers plus `rawFrontmatter`, a plain object used only to preserve fields that PromptHub does not own. `allowed-tools` maps to the TypeScript property `allowedTools`; metadata values are normalized to strings for the current public model while the raw map remains available for lossless field preservation.
+The parsed result exposes normalized standard fields for current consumers plus `rawFrontmatter`, a plain object used only to preserve fields that AgentsHub does not own. `allowed-tools` maps to the TypeScript property `allowedTools`; metadata values are normalized to strings for the current public model while the raw map remains available for lossless field preservation.
 
 ## DES-SFY-003 Merge-On-Rewrite
 

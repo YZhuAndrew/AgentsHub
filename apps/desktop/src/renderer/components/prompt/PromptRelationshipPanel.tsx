@@ -15,7 +15,7 @@ import type {
   PromptSummary,
   PromptGraphRelationKind,
   PromptRelation,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import {
   buildRelationSuggestions,
   searchRelationCandidates,

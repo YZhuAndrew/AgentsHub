@@ -2,7 +2,7 @@
 
 ## FR-WEBREL-001 Unified release publication
 
-When PromptHub publishes a standard `v<version>` release tag, the
+When AgentsHub publishes a standard `v<version>` release tag, the
 self-hosted Web workflow MUST publish the corresponding GHCR image tagged with
 both `<version>` and `latest`.
 

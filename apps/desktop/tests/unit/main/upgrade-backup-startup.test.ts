@@ -208,7 +208,7 @@ describe("upgrade-backup-startup", () => {
 
     await expect(
       runUpgradeBackupStartupTasks(userDataPath, "0.5.4"),
-    ).rejects.toThrow("was last opened by newer PromptHub version 0.5.5");
+    ).rejects.toThrow("was last opened by newer AgentsHub version 0.5.5");
 
     const marker = JSON.parse(
       fs.readFileSync(getLastRunVersionMarkerPath(userDataPath), "utf8"),
@@ -236,7 +236,7 @@ describe("upgrade-backup-startup", () => {
     await expect(
       runUpgradeBackupStartupTasks(userDataPath, "0.5.9"),
     ).rejects.toThrow(
-      "was last opened by newer PromptHub version 0.6.0-beta.1",
+      "was last opened by newer AgentsHub version 0.6.0-beta.1",
     );
 
     const marker = JSON.parse(
@@ -265,7 +265,7 @@ describe("upgrade-backup-startup", () => {
 
     await expect(
       runUpgradeBackupStartupTasks(userDataPath, "0.6.0-beta.2"),
-    ).rejects.toThrow("was last opened by newer PromptHub version 0.6.0");
+    ).rejects.toThrow("was last opened by newer AgentsHub version 0.6.0");
   });
 
   it("treats empty userData as a non-fatal no-op and still advances the marker", async () => {

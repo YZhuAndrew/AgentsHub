@@ -9,8 +9,8 @@ import os from "node:os";
 import path from "node:path";
 
 import {
-  closePromptHub,
-  launchPromptHub,
+  closeAgentsHub,
+  launchAgentsHub,
   setAppSettings,
 } from "./helpers/electron";
 
@@ -94,7 +94,7 @@ test("creates, reads, updates, versions, distributes, restarts, and deletes a Sk
   let activeApp: ElectronApplication | null = null;
 
   try {
-    let launched = await launchPromptHub(null, launchOptions);
+    let launched = await launchAgentsHub(null, launchOptions);
     activeApp = launched.app;
     let { page } = launched;
     await page.setViewportSize({ width: 1440, height: 900 });
@@ -260,12 +260,12 @@ test("creates, reads, updates, versions, distributes, restarts, and deletes a Sk
     );
     expect(fs.readFileSync(unrelatedTarget, "utf8")).toBe("keep-me\n");
 
-    await closePromptHub(activeApp, userDataDir, { preserveUserDataDir: true });
+    await closeAgentsHub(activeApp, userDataDir, { preserveUserDataDir: true });
     activeApp = null;
     expect(fs.readFileSync(path.join(sourceRepoPath, EXTRA_FILE), "utf8")).toBe(
       EXTRA_FILE_CONTENT,
     );
-    launched = await launchPromptHub(null, launchOptions);
+    launched = await launchAgentsHub(null, launchOptions);
     activeApp = launched.app;
     page = launched.page;
     await page.setViewportSize({ width: 1440, height: 900 });
@@ -302,7 +302,7 @@ test("creates, reads, updates, versions, distributes, restarts, and deletes a Sk
       name: "Confirm Delete",
     });
     await expect(deleteDialog).toContainText(
-      "Deletes this Skill's PromptHub record, managed package, and version history. Linked external source folders are preserved.",
+      "Deletes this Skill's AgentsHub record, managed package, and version history. Linked external source folders are preserved.",
     );
     await deleteDialog
       .getByRole("button", { name: "Delete", exact: true })
@@ -321,9 +321,9 @@ test("creates, reads, updates, versions, distributes, restarts, and deletes a Sk
     expect(fs.existsSync(installedSkillDir)).toBe(false);
     expect(fs.readFileSync(unrelatedTarget, "utf8")).toBe("keep-me\n");
 
-    await closePromptHub(activeApp, userDataDir, { preserveUserDataDir: true });
+    await closeAgentsHub(activeApp, userDataDir, { preserveUserDataDir: true });
     activeApp = null;
-    launched = await launchPromptHub(null, launchOptions);
+    launched = await launchAgentsHub(null, launchOptions);
     activeApp = launched.app;
     page = launched.page;
     await expect
@@ -337,7 +337,7 @@ test("creates, reads, updates, versions, distributes, restarts, and deletes a Sk
     expect(fs.readFileSync(unrelatedTarget, "utf8")).toBe("keep-me\n");
   } finally {
     if (activeApp) {
-      await closePromptHub(activeApp, userDataDir);
+      await closeAgentsHub(activeApp, userDataDir);
     } else {
       fs.rmSync(userDataDir, { recursive: true, force: true });
     }

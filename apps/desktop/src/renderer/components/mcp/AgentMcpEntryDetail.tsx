@@ -1,7 +1,7 @@
 import { ArrowLeftIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
-import type { McpServerConfig } from "@prompthub/shared/types/mcp";
+import type { McpServerConfig } from "@agentshub/shared/types/mcp";
 import { AgentMcpDetailActions } from "./AgentMcpDetailActions";
 import { AgentMcpPreviewSidebar } from "./AgentMcpPreviewSidebar";
 

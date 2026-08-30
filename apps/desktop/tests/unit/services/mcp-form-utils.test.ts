@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { McpServerConfig } from "@prompthub/shared/types/mcp";
+import type { McpServerConfig } from "@agentshub/shared/types/mcp";
 import {
   formToDraft,
   serverToForm,

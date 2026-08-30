@@ -15,16 +15,16 @@
 ## Verification
 
 - Failure-first check:
-  - `pnpm --filter @prompthub/web test -- --run src/routes/skills.test.ts -t "scans safety findings"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/skills.test.ts -t "scans safety findings"`
   - Failed because malformed JSON returned `422` through the missing-AI-config
     path instead of `400 BAD_REQUEST`.
-  - `pnpm --filter @prompthub/web test -- --run src/routes/skills.test.ts -t "rejects oversized safety scan inputs"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/skills.test.ts -t "rejects oversized safety scan inputs"`
   - Failed because direct safety scan accepted oversized input with `200` and
     called the mocked AI provider.
 - Passing checks:
-  - `pnpm --filter @prompthub/web test -- --run src/routes/skills.test.ts -t "scans safety findings"`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/skills.test.ts -t "rejects oversized safety scan inputs"`
-  - `pnpm --filter @prompthub/web test -- --run src/routes/skills.test.ts`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/skills.test.ts -t "scans safety findings"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/skills.test.ts -t "rejects oversized safety scan inputs"`
+  - `pnpm --filter @agentshub/web test -- --run src/routes/skills.test.ts`
 
 ## Synced Docs
 

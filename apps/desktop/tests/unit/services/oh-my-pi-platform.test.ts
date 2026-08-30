@@ -3,8 +3,8 @@ import { describe, expect, it } from "vitest";
 import {
   getAgentPlatformFamily,
   getPlatformById,
-} from "@prompthub/shared/constants/platforms";
-import { KNOWN_RULE_FILE_TEMPLATES } from "@prompthub/shared/constants/rules";
+} from "@agentshub/shared/constants/platforms";
+import { KNOWN_RULE_FILE_TEMPLATES } from "@agentshub/shared/constants/rules";
 
 describe("Oh My Pi platform support", () => {
   it("uses the native .omp/agent root and declares its managed assets", () => {

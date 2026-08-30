@@ -10,7 +10,7 @@ import type {
   AgentCodexProviderList,
   AgentCodexProviderTestResult,
   UpsertAgentCodexProviderInput,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 import {
   assertConfigUnchanged,

@@ -1,11 +1,11 @@
 import fs from "fs/promises";
 import path from "path";
 
-import type { SkillDB } from "@prompthub/db";
+import type { SkillDB } from "@agentshub/db";
 import {
   SKILL_PLATFORMS,
   type SkillPlatform,
-} from "@prompthub/shared/constants/platforms";
+} from "@agentshub/shared/constants/platforms";
 import type {
   ScannedSkill,
   Skill,
@@ -15,13 +15,13 @@ import type {
   SkillSafetyReport,
   SkillSafetyScanInput,
   SkillVersion,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import {
   buildSkillSourceUpdateCheck,
   computeSkillContentSha256,
   computeSkillPackageFingerprintV1Sync,
   SKILL_PACKAGE_FINGERPRINT_ALGORITHM,
-} from "@prompthub/shared/utils/skill-source-update";
+} from "@agentshub/shared/utils/skill-source-update";
 import { getSkillsDir } from "../../runtime-paths";
 import { installSkillFromSource } from "../../skills/install-flow";
 import {
@@ -387,7 +387,7 @@ export function createCliSkillService(
       return skill;
     }
     const parsed = parseSkillMd(skillMdFile.content);
-    const update: import("@prompthub/shared/types").UpdateSkillParams = {
+    const update: import("@agentshub/shared/types").UpdateSkillParams = {
       content: skillMdFile.content,
       instructions: skillMdFile.content,
     };
@@ -415,13 +415,13 @@ export function createCliSkillService(
   async function updateMetadata(
     skillDb: SkillDB,
     skillId: string,
-    data: import("@prompthub/shared/types").UpdateSkillParams,
+    data: import("@agentshub/shared/types").UpdateSkillParams,
   ): Promise<Skill | null> {
     const skill = skillDb.getById(skillId) ?? skillDb.getByName(skillId);
     if (!skill) {
       return null;
     }
-    const allowed: import("@prompthub/shared/types").UpdateSkillParams = {};
+    const allowed: import("@agentshub/shared/types").UpdateSkillParams = {};
     if (data.description !== undefined) allowed.description = data.description;
     if (data.version !== undefined) allowed.version = data.version;
     if (data.author !== undefined) allowed.author = data.author;
@@ -441,7 +441,7 @@ export function createCliSkillService(
     skillDb: SkillDB,
     skillId: string,
     options?: { fetchRemote?: boolean },
-  ): Promise<import("@prompthub/shared/types").SkillSourceUpdateCheck> {
+  ): Promise<import("@agentshub/shared/types").SkillSourceUpdateCheck> {
     const skill = await resolveSkill(skillDb, skillId);
     const repoPath = await getRepoPathForSkill(skillDb, skill.id);
     const localDirectoryFingerprint = repoPath
@@ -496,7 +496,7 @@ export function createCliSkillService(
       resolvedAt: Date.now(),
     });
 
-    const bindingState: import("@prompthub/shared/types").SkillSourceBindingState =
+    const bindingState: import("@agentshub/shared/types").SkillSourceBindingState =
       check.status === "baseline-missing" || check.status === "no-source"
         ? "missing-baseline"
         : check.status === "source-unavailable"

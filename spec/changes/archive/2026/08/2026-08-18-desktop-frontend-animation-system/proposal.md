@@ -54,6 +54,6 @@
 
 ## Verification Strategy
 
-- `pnpm --filter @prompthub/desktop typecheck` / `lint` / `test:unit` / `test:integration` / `build` / `bundle:budget` 全绿。
+- `pnpm --filter @agentshub/desktop typecheck` / `lint` / `test:unit` / `test:integration` / `build` / `bundle:budget` 全绿。
 - 手动逐一验收：modal 入场出场、toast 出入、view mode 切换、prompt 卡片选中、sidebar 折叠、`prefers-reduced-motion` 开关下的行为、应用内 `motionPreference` 3 档行为差异。
 - bundle 报告：`ui-vendor` 体积下降可见（去 framer-motion 后）；主入口不增。

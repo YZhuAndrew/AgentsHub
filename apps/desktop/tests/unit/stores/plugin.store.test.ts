@@ -9,7 +9,7 @@ import type {
   PluginPackageHealthCheck,
   PluginTargetCompatibility,
   PluginVersion,
-} from "@prompthub/shared/types/plugin";
+} from "@agentshub/shared/types/plugin";
 
 import { usePluginStore } from "../../../src/renderer/stores/plugin.store";
 
@@ -23,7 +23,7 @@ const library: PluginLibraryFile = {
 const prompthubSource: PluginMarketSource = {
   id: "prompthub-official",
   displayName: "AgentsHub Official",
-  repository: "https://github.com/legeling/AgentsHub",
+  repository: "https://github.com/YZhuAndrew/AgentsHub",
   marketplaceFile: ".agents/plugins/marketplace.json",
   rawJsonUrl:
     "https://raw.githubusercontent.com/legeling/AgentsHub/main/.agents/plugins/marketplace.json",

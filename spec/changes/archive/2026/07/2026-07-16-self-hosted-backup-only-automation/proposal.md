@@ -2,7 +2,7 @@
 
 ## Why
 
-The desktop currently presents self-hosted PromptHub Web as a backup target,
+The desktop currently presents self-hosted AgentsHub Web as a backup target,
 but its automatic behavior is actually destructive sync orchestration:
 
 - interval runs import the desktop snapshot into the live Web workspace;

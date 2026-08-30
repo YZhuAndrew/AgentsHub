@@ -12,7 +12,7 @@ import {
   getMcpLibraryFilePath,
   getMcpTargetPresets,
   resetRuntimePaths,
-} from "@prompthub/core";
+} from "@agentshub/core";
 
 describe("CoreMcpLibraryService", () => {
   let userDataPath: string;

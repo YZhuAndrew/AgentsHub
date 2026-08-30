@@ -1,10 +1,10 @@
 import { app, ipcMain, safeStorage, shell } from "electron";
-import { IPC_CHANNELS } from "@prompthub/shared/constants/ipc-channels";
+import { IPC_CHANNELS } from "@agentshub/shared/constants/ipc-channels";
 import type {
   CloudStoreReportReason,
   CloudStoreInstallIntentInput,
   CloudStoreInstallStatusInput,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import { CloudApiClient } from "../services/cloud-api";
 import { createCloudCredentialStore } from "../services/cloud-auth-storage";
 

@@ -17,7 +17,7 @@ import {
   writeCanonicalStorageAuthority,
   writeRuntimeLayoutState,
   type StorageRestorePublicationStage,
-} from "@prompthub/core";
+} from "@agentshub/core";
 import {
   acquireDatabaseMigrationIntent,
   CanonicalResourceDB,
@@ -27,7 +27,7 @@ import {
   inspectDatabaseClientLeases,
   cleanupOwnedTemporaryDatabase,
   createOwnedTemporaryDatabasePath,
-} from "@prompthub/db";
+} from "@agentshub/db";
 
 import {
   createCanonicalStorageConsistencyId,

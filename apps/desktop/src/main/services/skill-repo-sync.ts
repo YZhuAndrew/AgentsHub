@@ -1,8 +1,8 @@
-import type { Skill, UpdateSkillParams } from "@prompthub/shared/types";
+import type { Skill, UpdateSkillParams } from "@agentshub/shared/types";
 import {
   computeSkillPackageFingerprintV1Sync,
   SKILL_PACKAGE_FINGERPRINT_ALGORITHM,
-} from "@prompthub/shared/utils/skill-source-update";
+} from "@agentshub/shared/utils/skill-source-update";
 import { sanitizeImportedSkillDraft } from "./skill-import-sanitize";
 import { parseSkillMd } from "./skill-validator";
 import { SkillInstaller } from "./skill-installer";

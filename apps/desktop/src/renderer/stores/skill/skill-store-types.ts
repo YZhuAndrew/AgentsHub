@@ -18,7 +18,7 @@ import type {
   SkillStoreSource,
   SkillUpdateSafetyReview,
   UpdateSkillParams,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 import type { RegistrySkillUpdateCheck } from "../../services/skill-store-update";
 import type { CustomStoreSourceType } from "../../services/skill-store-source";
 import type {

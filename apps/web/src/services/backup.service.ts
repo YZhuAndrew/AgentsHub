@@ -4,7 +4,7 @@ import {
   PromptOutputFormatDB,
   PromptRelationDB,
   SkillDB,
-} from '@prompthub/db';
+} from '@agentshub/db';
 import type {
   AgentAssetFilesSnapshot,
   AgentAssetStoreSourcesSnapshot,
@@ -22,7 +22,7 @@ import type {
   SkillFileSnapshot,
   SkillSafetyReport,
   SkillVersion,
-} from '@prompthub/shared';
+} from '@agentshub/shared';
 import { getServerDatabase } from '../database.js';
 import {
   readAgentAssetsSnapshot,

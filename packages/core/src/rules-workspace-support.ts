@@ -3,8 +3,8 @@ import fs from "fs";
 import fsp from "fs/promises";
 import path from "path";
 
-import type { SkillPlatform } from "@prompthub/shared/constants/platforms";
-import { KNOWN_RULE_FILE_TEMPLATES } from "@prompthub/shared/constants/rules";
+import type { SkillPlatform } from "@agentshub/shared/constants/platforms";
+import { KNOWN_RULE_FILE_TEMPLATES } from "@agentshub/shared/constants/rules";
 import type {
   CreateRuleProjectInput,
   CustomRuleFileId,
@@ -17,7 +17,7 @@ import type {
   RuleMissingCleanupResult,
   RuleSyncStatus,
   RuleVersionSnapshot,
-} from "@prompthub/shared/types";
+} from "@agentshub/shared/types";
 
 import type { RuleDB } from "./database";
 

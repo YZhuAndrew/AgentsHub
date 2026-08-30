@@ -8,7 +8,7 @@
 
 ## Why
 
-A Windows user installed `0.6.0-beta.1` over an existing PromptHub install. The
+A Windows user installed `0.6.0-beta.1` over an existing AgentsHub install. The
 first launch succeeded, but after a normal exit the second launch stopped in
 the startup error dialog with `SQLite3Error: Could not open the database`. The
 failing path was a canonical catalog SQLite stage ending in

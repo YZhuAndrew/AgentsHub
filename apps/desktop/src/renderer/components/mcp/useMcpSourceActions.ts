@@ -3,7 +3,7 @@ import type {
   McpCreateFromSourceRequest,
   McpCreateFromSourceResult,
   McpServerDraft,
-} from "@prompthub/shared/types/mcp";
+} from "@agentshub/shared/types/mcp";
 import type { CustomStoreSourceType } from "../../services/custom-store-source";
 import type { McpErrorReporter } from "./mcp-manager-action-utils";
 import type { McpManagerBindings } from "./useMcpManagerBindings";

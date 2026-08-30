@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { RegistrySkill, SkillStoreSource } from "@prompthub/shared/types";
+import type { RegistrySkill, SkillStoreSource } from "@agentshub/shared/types";
 import {
   getRegistrySkillSafetySourceContext,
   getSkillSafetyChannelForStore,

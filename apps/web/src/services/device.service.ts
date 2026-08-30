@@ -79,7 +79,7 @@ export class DeviceService {
       type: input.type,
       name: normalizeString(
         input.name,
-        input.type === 'desktop' ? 'PromptHub Desktop' : 'PromptHub Web',
+        input.type === 'desktop' ? 'AgentsHub Desktop' : 'AgentsHub Web',
       ),
       platform: normalizeString(input.platform, 'Unknown'),
       appVersion: normalizeString(input.appVersion) || undefined,
