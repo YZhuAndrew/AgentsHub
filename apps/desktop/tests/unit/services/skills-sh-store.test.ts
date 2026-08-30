@@ -1,11 +1,16 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  SKILLS_SH_BASE_URL,
   filterSkillsShLeaderboardEntries,
   getSkillsShIndexUrl,
+  mergeSkillsShSearchResults,
   normalizeSkillsShFilterKey,
+  parseSkillsShCatalogPaths,
   parseSkillsShDetail,
+  parseSkillsShJsonLd,
   parseSkillsShLeaderboard,
+  parseSkillsShSitemapIndex,
   parseSkillsShTotalCount,
 } from "../../../src/renderer/services/skills-sh-store";
 import { buildSkillSourceId } from "@agentshub/shared/utils/skill-identity";
@@ -513,5 +518,113 @@ tags: [search, discovery]
     });
 
     expect(skill?.description).toBe("Section summary wins.");
+  });
+
+  it("parses the sitemap index into skills sitemap URLs only", () => {
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>
+      <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+        <sitemap><loc>https://www.skills.sh/sitemap-misc.xml</loc></sitemap>
+        <sitemap><loc>https://www.skills.sh/sitemap-owners.xml</loc></sitemap>
+        <sitemap><loc>https://www.skills.sh/sitemap-skills-1.xml</loc></sitemap>
+        <sitemap><loc>https://www.skills.sh/sitemap-skills-2.xml</loc></sitemap>
+      </sitemapindex>`;
+
+    expect(parseSkillsShSitemapIndex(xml)).toEqual([
+      "https://www.skills.sh/sitemap-skills-1.xml",
+      "https://www.skills.sh/sitemap-skills-2.xml",
+    ]);
+    expect(parseSkillsShSitemapIndex("not xml")).toEqual([]);
+  });
+
+  it("parses catalog paths into detail entries and skips non-skill pages", () => {
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>
+      <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+        <url><loc>https://www.skills.sh/vercel-labs/skills/find-skills</loc></url>
+        <url><loc>https://www.skills.sh/site/open.feishu.cn/lark-doc</loc></url>
+        <url><loc>https://www.skills.sh/official</loc></url>
+        <url><loc>https://www.skills.sh/docs/api</loc></url>
+        <url><loc>https://www.skills.sh/vercel-labs/skills/find-skills</loc></url>
+      </urlset>`;
+
+    const entries = parseSkillsShCatalogPaths(xml);
+
+    expect(entries).toHaveLength(2);
+    expect(entries[0]).toMatchObject({
+      owner: "vercel-labs",
+      repo: "skills",
+      skillName: "find-skills",
+      detailPath: "/vercel-labs/skills/find-skills",
+      detailUrl: `${SKILLS_SH_BASE_URL}/vercel-labs/skills/find-skills`,
+    });
+    expect(entries[1]).toMatchObject({
+      owner: "site",
+      repo: "open.feishu.cn",
+      skillName: "lark-doc",
+    });
+    expect(parseSkillsShCatalogPaths("garbage")).toEqual([]);
+  });
+
+  it("merges search results with leaderboard matches first and dedupes", () => {
+    const leaderboard = [
+      {
+        owner: "vercel-labs",
+        repo: "skills",
+        skillName: "find-skills",
+        detailPath: "/vercel-labs/skills/find-skills",
+        detailUrl: `${SKILLS_SH_BASE_URL}/vercel-labs/skills/find-skills`,
+        rank: 1,
+      },
+    ];
+    const catalog = [
+      leaderboard[0],
+      {
+        owner: "demo",
+        repo: "toolkit",
+        skillName: "find-skills",
+        detailPath: "/demo/toolkit/find-skills",
+        detailUrl: `${SKILLS_SH_BASE_URL}/demo/toolkit/find-skills`,
+      },
+    ];
+
+    const merged = mergeSkillsShSearchResults(leaderboard, catalog);
+
+    expect(merged).toHaveLength(2);
+    expect(merged[0]?.detailPath).toBe("/vercel-labs/skills/find-skills");
+    expect(merged[1]?.detailPath).toBe("/demo/toolkit/find-skills");
+    expect(mergeSkillsShSearchResults([], catalog)).toEqual(catalog);
+    expect(mergeSkillsShSearchResults(leaderboard, [])).toEqual(leaderboard);
+  });
+
+  it("extracts SoftwareApplication JSON-LD metadata from detail pages", () => {
+    const html = `<html><head>
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[]}</script>
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"find-skills","description":"Discover &amp; install skills.","url":"https://www.skills.sh/x"}</script>
+    </head></html>`;
+
+    expect(parseSkillsShJsonLd(html)).toEqual({
+      name: "find-skills",
+      description: "Discover & install skills.",
+    });
+    expect(parseSkillsShJsonLd("<html></html>")).toBeNull();
+  });
+
+  it("prefers the JSON-LD description over the meta description", () => {
+    const html = `
+      <head>
+        <meta name="description" content="Meta summary." />
+        <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"find-skills","description":"Structured description."}</script>
+      </head>
+      <body></body>
+    `;
+
+    const skill = parseSkillsShDetail(html, {
+      owner: "demo",
+      repo: "skills",
+      skillName: "jsonld",
+      detailPath: "/demo/skills/jsonld",
+      detailUrl: "https://skills.sh/demo/skills/jsonld",
+    });
+
+    expect(skill?.description).toBe("Structured description.");
   });
 });

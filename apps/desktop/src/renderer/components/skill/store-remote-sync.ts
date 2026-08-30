@@ -23,8 +23,13 @@ import {
   parseSkillsShDetail,
   filterSkillsShLeaderboardEntries,
   parseSkillsShLeaderboard,
+  parseSkillsShCatalogPaths,
+  parseSkillsShSitemapIndex,
   parseSkillsShTotalCount,
+  mergeSkillsShSearchResults,
   SKILLS_SH_BASE_URL,
+  SKILLS_SH_CATALOG_TTL_MS,
+  SKILLS_SH_SITEMAP_INDEX_URL,
   getSkillsShIndexUrl,
   normalizeSkillsShFilterKey,
   type SkillsShLeaderboardEntry,
@@ -108,6 +113,11 @@ interface StoreLoadResult {
 interface SkillsShIndexCache {
   entries: SkillsShLeaderboardEntry[];
   totalCount?: number;
+}
+
+interface SkillsShCatalogCache {
+  entries: SkillsShLeaderboardEntry[];
+  fetchedAt: number;
 }
 
 type StorePageDirection = "next" | "previous";
@@ -300,6 +310,7 @@ export function useSkillStoreRemoteSync(
   const skillsShDetailCacheRef = useRef(
     new Map<string, RegistrySkill | null>(),
   );
+  const skillsShCatalogCacheRef = useRef<SkillsShCatalogCache | null>(null);
   const loadStoreSourceRef = useRef<
     (
       sourceId: string,
@@ -643,6 +654,47 @@ export function useSkillStoreRemoteSync(
     [],
   );
 
+  const loadSkillsShCatalog = useCallback(
+    async (forceRefresh = false): Promise<SkillsShLeaderboardEntry[]> => {
+      const cached = skillsShCatalogCacheRef.current;
+      if (
+        !forceRefresh &&
+        cached &&
+        Date.now() - cached.fetchedAt < SKILLS_SH_CATALOG_TTL_MS
+      ) {
+        return cached.entries;
+      }
+      try {
+        const indexXml = await window.api.skill.fetchRemoteContent(
+          SKILLS_SH_SITEMAP_INDEX_URL,
+        );
+        const skillsSitemapUrls = parseSkillsShSitemapIndex(indexXml);
+        const sitemapXmls = await Promise.all(
+          skillsSitemapUrls.map((url) =>
+            window.api.skill
+              .fetchRemoteContent(url)
+              .catch(() => null),
+          ),
+        );
+        const entries = sitemapXmls.flatMap((xml) =>
+          xml ? parseSkillsShCatalogPaths(xml) : [],
+        );
+        if (entries.length > 0) {
+          skillsShCatalogCacheRef.current = {
+            entries,
+            fetchedAt: Date.now(),
+          };
+        }
+        return entries;
+      } catch {
+        // Catalog is a search-amplification cache: a failed fetch must not
+        // break the leaderboard-only search path.
+        return cached?.entries ?? [];
+      }
+    },
+    [],
+  );
+
   const loadSkillsShDetail = useCallback(
     async (entry: SkillsShLeaderboardEntry): Promise<RegistrySkill | null> => {
       if (skillsShDetailCacheRef.current.has(entry.detailUrl)) {
@@ -672,9 +724,21 @@ export function useSkillStoreRemoteSync(
     ): Promise<StoreLoadResult> => {
       const normalizedFilterKey = normalizeSkillsShFilterKey(filterKey);
       const index = await loadSkillsShIndex(normalizedFilterKey);
-      const filteredEntries = filterSkillsShLeaderboardEntries(
+      const leaderboardMatches = filterSkillsShLeaderboardEntries(
         index.entries,
         searchQuery,
+      );
+      // Search spans the full public directory via the sitemap catalog;
+      // browse (no query) stays leaderboard-only for ranked cards.
+      const catalogMatches = searchQuery.trim()
+        ? filterSkillsShLeaderboardEntries(
+            await loadSkillsShCatalog(),
+            searchQuery,
+          )
+        : [];
+      const filteredEntries = mergeSkillsShSearchResults(
+        leaderboardMatches,
+        catalogMatches,
       );
       const offset = getOffsetFromCursor(cursor);
       const pageEntries = filteredEntries.slice(
@@ -791,6 +855,7 @@ export function useSkillStoreRemoteSync(
       if (forceRefresh && source.type === "skills-sh") {
         skillsShIndexCacheRef.current.clear();
         skillsShDetailCacheRef.current.clear();
+        skillsShCatalogCacheRef.current = null;
       }
 
       const cachedEntry = remoteStoreEntriesRef.current[sourceId];

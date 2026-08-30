@@ -3,6 +3,11 @@ import type { RegistrySkill } from "@agentshub/shared/types";
 import { buildSkillSourceId } from "@agentshub/shared/utils/skill-identity";
 
 export const SKILLS_SH_BASE_URL = "https://skills.sh";
+export const SKILLS_SH_SITEMAP_INDEX_URL =
+  "https://www.skills.sh/sitemap.xml";
+/** Upstream sitemap content changes without notice; a day-scale TTL is
+ * plenty for a search catalog and keeps refresh traffic negligible. */
+export const SKILLS_SH_CATALOG_TTL_MS = 24 * 60 * 60 * 1000;
 
 export const SKILLS_SH_FILTERS = [
   { key: "all", labelKey: "skill.skillsShFilter.all", path: "/" },
@@ -168,6 +173,14 @@ function slugify(value: string): string {
     .trim()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
+}
+
+function parseJson<T>(raw: string, fallback: T): T {
+  try {
+    return JSON.parse(raw) as T;
+  } catch {
+    return fallback;
+  }
 }
 
 function parseFrontmatter(content: string): {
@@ -360,6 +373,93 @@ function extractMetaDescription(html: string): string | undefined {
   return undefined;
 }
 
+export interface SkillsShJsonLdMetadata {
+  name?: string;
+  description?: string;
+}
+
+/** Extract the SoftwareApplication JSON-LD block, which upstream keeps
+ * stable across layout redesigns. */
+export function parseSkillsShJsonLd(html: string | null | undefined) {
+  const normalized = normalizeHtmlInput(html);
+  const pattern =
+    /<script\s+type="application\/ld\+json">\s*(\{[\s\S]*?\})\s*<\/script>/gi;
+  let match: RegExpExecArray | null;
+  while ((match = pattern.exec(normalized)) !== null) {
+    const data = parseJson<Record<string, unknown>>(match[1], {});
+    if (data["@type"] !== "SoftwareApplication") continue;
+    const metadata: SkillsShJsonLdMetadata = {};
+    if (typeof data.name === "string" && data.name.trim()) {
+      metadata.name = data.name.trim();
+    }
+    if (typeof data.description === "string" && data.description.trim()) {
+      metadata.description = normalizeWhitespace(
+        decodeHtmlEntities(data.description),
+      );
+    }
+    return metadata.name || metadata.description ? metadata : null;
+  }
+  return null;
+}
+
+/** Parse the sitemap index into the skills-only sitemap URLs. */
+export function parseSkillsShSitemapIndex(xml: string | null | undefined) {
+  const locs = [...normalizeHtmlInput(xml).matchAll(/<loc>([^<]*)<\/loc>/gi)]
+    .map((match) => match[1].trim())
+    .filter(Boolean);
+  return locs.filter((loc) => /sitemap-skills-\d+\.xml$/.test(loc));
+}
+
+/** Parse a skills sitemap into catalog entries with the same shape as
+ * leaderboard entries, so search and hydration share one code path. */
+export function parseSkillsShCatalogPaths(
+  xml: string | null | undefined,
+): SkillsShLeaderboardEntry[] {
+  const entries: SkillsShLeaderboardEntry[] = [];
+  const seen = new Set<string>();
+  for (const match of normalizeHtmlInput(xml).matchAll(
+    /<loc>([^<]*)<\/loc>/gi,
+  )) {
+    let url: URL;
+    try {
+      url = new URL(match[1].trim());
+    } catch {
+      continue;
+    }
+    const parsed = url.pathname.match(DETAIL_PATH_PATTERN);
+    if (!parsed) continue;
+    const [, owner, repo, skillName] = parsed;
+    const detailPath = url.pathname.replace(/\/+$/, "") || url.pathname;
+    if (seen.has(detailPath)) continue;
+    seen.add(detailPath);
+    entries.push({
+      owner,
+      repo,
+      skillName: decodeURIComponent(skillName),
+      detailPath,
+      // Normalize to the canonical non-www base so catalog entries share
+      // one detail-cache namespace with leaderboard entries.
+      detailUrl: new URL(detailPath, SKILLS_SH_BASE_URL).toString(),
+    });
+  }
+  return entries;
+}
+
+/** Leaderboard matches keep their rank order; catalog-only matches follow. */
+export function mergeSkillsShSearchResults(
+  leaderboardMatches: SkillsShLeaderboardEntry[],
+  catalogMatches: SkillsShLeaderboardEntry[],
+): SkillsShLeaderboardEntry[] {
+  const merged: SkillsShLeaderboardEntry[] = [];
+  const seen = new Set<string>();
+  for (const entry of [...leaderboardMatches, ...catalogMatches]) {
+    if (seen.has(entry.detailPath)) continue;
+    seen.add(entry.detailPath);
+    merged.push(entry);
+  }
+  return merged;
+}
+
 export function parseSkillsShDetail(
   html: string | null | undefined,
   entry: SkillsShLeaderboardEntry,
@@ -391,7 +491,8 @@ export function parseSkillsShDetail(
   );
 
   const metaDescription = extractMetaDescription(normalizeHtmlInput(html));
-  if (!summary && !skillMd && !metaDescription) {
+  const jsonLd = parseSkillsShJsonLd(normalizeHtmlInput(html));
+  if (!summary && !skillMd && !metaDescription && !jsonLd) {
     return null;
   }
 
@@ -416,6 +517,7 @@ export function parseSkillsShDetail(
     frontmatter.name?.trim() || humanizeSkillName(entry.skillName);
   const description =
     summary ||
+    jsonLd?.description ||
     metaDescription ||
     frontmatter.description?.trim() ||
     `${displayName} community skill`;
