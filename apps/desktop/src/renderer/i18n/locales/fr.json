@@ -3569,7 +3569,8 @@
       "databases": "Bases de données",
       "testing": "Tests",
       "marketing": "Marketing"
-    }
+    },
+    "sharedTargetLabelWithConsumers": "Compétences d’agents partagées ({{consumers}})"
   },
   "error": {
     "sha512Desc": "SHA512 checksum mismatch.\nThis is usually caused by CDN cache inconsistencies or network issues.\nThe file may have been downloaded successfully. You can try to install it manually."

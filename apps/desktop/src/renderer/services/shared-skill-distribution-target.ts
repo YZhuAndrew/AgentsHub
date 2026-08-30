@@ -1,5 +1,8 @@
 import type { SkillPlatform } from "@agentshub/shared/constants/platforms";
-import { SHARED_AGENT_SKILLS_TARGET_ID } from "@agentshub/shared/constants/skill-distribution-targets";
+import {
+  SHARED_AGENT_SKILLS_TARGET_ID,
+  SHARED_SKILL_DISTRIBUTION_TARGETS,
+} from "@agentshub/shared/constants/skill-distribution-targets";
 import type { TFunction } from "i18next";
 
 export const SHARED_AGENT_SKILLS_DISTRIBUTION_TARGET: SkillPlatform = {
@@ -29,7 +32,21 @@ export function getSkillDistributionTargetName(
   platform: SkillPlatform,
   t: TFunction,
 ): string {
-  return platform.id === SHARED_AGENT_SKILLS_DISTRIBUTION_TARGET.id
-    ? t("skill.sharedTargetLabel", "Shared Agent Skills")
-    : platform.name;
+  if (platform.id !== SHARED_AGENT_SKILLS_DISTRIBUTION_TARGET.id) {
+    return platform.name;
+  }
+  // Surface which agents natively read the shared directory so users see
+  // that distributing here already covers them (e.g. Warp). These consumers
+  // deliberately stay out of SKILL_PLATFORMS to avoid duplicate discovery.
+  const consumers =
+    SHARED_SKILL_DISTRIBUTION_TARGETS.find(
+      (target) => target.id === SHARED_AGENT_SKILLS_TARGET_ID,
+    )?.knownConsumers ?? [];
+  if (consumers.length === 0) {
+    return t("skill.sharedTargetLabel", "Shared Agent Skills");
+  }
+  return t("skill.sharedTargetLabelWithConsumers", {
+    consumers: consumers.join(", "),
+    defaultValue: "Shared Agent Skills ({{consumers}})",
+  });
 }

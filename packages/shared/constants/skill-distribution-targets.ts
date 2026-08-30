@@ -13,7 +13,26 @@ export interface SharedSkillDistributionTarget {
   name: string;
   maturity: "experimental";
   relativePath: ".agents/skills";
+  /**
+   * Agents that natively read this directory as their Skill home (per
+   * skills.sh ecosystem research, 2026-08: Warp). They must stay out of
+   * SKILL_PLATFORMS — distributing to this target already serves them, and
+   * a native platform entry would create duplicate-discovery ambiguity.
+   */
+  knownConsumers: readonly string[];
 }
+
+export const SHARED_SKILL_DISTRIBUTION_TARGETS: readonly SharedSkillDistributionTarget[] =
+  [
+    {
+      id: SHARED_AGENT_SKILLS_TARGET_ID,
+      kind: "shared",
+      name: "Shared Agent Skills",
+      maturity: "experimental",
+      relativePath: ".agents/skills",
+      knownConsumers: ["Warp"],
+    },
+  ];
 
 export interface PlatformSkillDistributionTarget {
   id: string;
@@ -25,17 +44,6 @@ export interface PlatformSkillDistributionTarget {
 export type SkillDistributionTarget =
   | SharedSkillDistributionTarget
   | PlatformSkillDistributionTarget;
-
-export const SHARED_SKILL_DISTRIBUTION_TARGETS: readonly SharedSkillDistributionTarget[] =
-  [
-    {
-      id: SHARED_AGENT_SKILLS_TARGET_ID,
-      kind: "shared",
-      name: "Shared Agent Skills",
-      maturity: "experimental",
-      relativePath: ".agents/skills",
-    },
-  ];
 
 export function getSkillDistributionTargets(): SkillDistributionTarget[] {
   return [

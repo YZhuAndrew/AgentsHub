@@ -3578,7 +3578,8 @@
       "databases": "数据库",
       "testing": "测试",
       "marketing": "营销"
-    }
+    },
+    "sharedTargetLabelWithConsumers": "共享 Agent 技能（{{consumers}}）"
   },
   "error": {
     "sha512Desc": "SHA512 校验失败。\n这通常是由于 CDN 缓存不一致或网络劫持导致的。\n文件可能已下载完成，您可以尝试手动安装。"

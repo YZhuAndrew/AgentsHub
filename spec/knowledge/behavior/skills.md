@@ -145,7 +145,13 @@
 - `agent-skills-global` 是实验性的共享 Skill 分发目标，不是 Agent 平台，
   因此不得进入 Agent 检测、Agent 数量或 `SKILL_PLATFORMS`。它把完整 package
   安装到 `~/.agents/skills/<skill-name>/`，使用 AgentsHub ownership receipt
-  区分托管、已修改和外部冲突状态，并在卸载前重新验证所有权。
+  区分托管、已修改和外部冲突状态，并在卸载前重新验证所有权。该目标必须
+  以 `knownConsumers` 记录原生读取此目录的 Agent（2026-08 调研：Warp），
+  渲染层标签展示消费方；消费方不得作为平台条目重复登记，否则会破坏
+  共享目标与平台原生目录的重复发现提示。
+- 共享目录与生态约定对齐：`~/.agents/skills` 即 vercel-labs/skills 与
+  skills.sh 生态采用的标准共享 Skill 目录；平台矩阵新增条目时应先核对该
+  工具是否读取共享目录，读取则登记为共享目标 `knownConsumers` 而非新平台。
 - 共享目标不得默认参与批量分发。用户同时选择共享目标和已知会发现
   `.agents/skills` 的平台原生目标时，界面必须提示重复发现风险；未完成运行时
   验证的平台继续使用其原生目录，不得被宣称为兼容。
