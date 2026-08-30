@@ -397,6 +397,10 @@ export async function resolvePublicAddress(
 const GITHUB_AUTH_HOSTS = new Set([
   "api.github.com",
   "raw.githubusercontent.com",
+  // Codeload serves git-archive tarballs for the same repositories; without
+  // it the codeload clone fallback could not honor a configured PAT for
+  // private repos. Redirects away from the list still drop the token.
+  "codeload.github.com",
 ]);
 
 /**

@@ -3221,7 +3221,8 @@
       "scanningRepo": "Scanning repository…",
       "listingEntries": "Listing SKILL.md entries…",
       "item": "{{index}} / {{total}}: {{name}}",
-      "processing": "Processing…"
+      "processing": "Processing…",
+      "downloadingArchive": "Downloading repository archive…"
     },
     "enterGithubUrl": "Please enter a Git repository URL",
     "invalidGithubUrl": "Invalid Git repository URL format",

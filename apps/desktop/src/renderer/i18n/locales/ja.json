@@ -3209,7 +3209,8 @@
       "scanningRepo": "リポジトリをスキャン中…",
       "listingEntries": "SKILL.md エントリを列挙中…",
       "item": "{{index}} / {{total}}：{{name}}",
-      "processing": "処理中…"
+      "processing": "処理中…",
+      "downloadingArchive": "リポジトリアーカイブをダウンロード中…"
     },
     "enterGithubUrl": "Git リポジトリ URL を入力してください",
     "invalidGithubUrl": "無効な Git リポジトリ URL 形式",

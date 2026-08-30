@@ -3210,7 +3210,8 @@
       "scanningRepo": "Analyse du dépôt…",
       "listingEntries": "Énumération des entrées SKILL.md…",
       "item": "{{index}} / {{total}} : {{name}}",
-      "processing": "Traitement…"
+      "processing": "Traitement…",
+      "downloadingArchive": "Téléchargement de l’archive du dépôt…"
     },
     "enterGithubUrl": "Veuillez saisir une URL de dépôt Git",
     "invalidGithubUrl": "Format d'URL de dépôt Git invalide",

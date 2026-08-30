@@ -272,7 +272,6 @@ describe("SkillInstaller.saveRemoteGitSkillToLocalRepoBySkillId", () => {
       "https://gitea.example.com/team/skills",
       expect.stringContaining("team-skills"),
       "main",
-      undefined,
     );
   });
 

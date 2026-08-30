@@ -3219,7 +3219,8 @@
       "scanningRepo": "正在扫描仓库…",
       "listingEntries": "正在枚举 SKILL.md 条目…",
       "item": "{{index}} / {{total}}：{{name}}",
-      "processing": "处理中…"
+      "processing": "处理中…",
+      "downloadingArchive": "正在下载仓库归档…"
     },
     "enterGithubUrl": "请输入 Git 仓库地址",
     "invalidGithubUrl": "无效的 Git 仓库地址格式",

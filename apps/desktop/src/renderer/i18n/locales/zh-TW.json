@@ -3209,7 +3209,8 @@
       "scanningRepo": "正在掃描倉庫…",
       "listingEntries": "正在列舉 SKILL.md 項目…",
       "item": "{{index}} / {{total}}：{{name}}",
-      "processing": "處理中…"
+      "processing": "處理中…",
+      "downloadingArchive": "正在下載儲存庫封存檔…"
     },
     "enterGithubUrl": "請輸入 Git 倉庫地址",
     "invalidGithubUrl": "無效的 Git 倉庫地址格式",

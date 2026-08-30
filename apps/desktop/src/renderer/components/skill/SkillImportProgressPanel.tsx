@@ -94,6 +94,7 @@ function resolvePhaseLabel(
   const messageKey = progress.message;
   const keyMap: Record<string, string> = {
     "cloning-repository": "skill.importProgress.cloning",
+    "downloading-repository-archive": "skill.importProgress.downloadingArchive",
     "reading-files-fingerprint": "skill.importProgress.readingFiles",
     "safety-scanning": "skill.importProgress.safetyScanning",
     "writing-install": "skill.importProgress.applying",
@@ -112,6 +113,8 @@ function resolvePhaseDefault(messageKey: string): string {
   switch (messageKey) {
     case "cloning-repository":
       return "Cloning repository…";
+    case "downloading-repository-archive":
+      return "Downloading repository archive…";
     case "reading-files-fingerprint":
       return "Reading files and computing fingerprint…";
     case "safety-scanning":

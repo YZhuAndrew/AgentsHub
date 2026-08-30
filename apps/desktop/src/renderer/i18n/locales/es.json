@@ -3209,7 +3209,8 @@
       "scanningRepo": "Escaneando el repositorio…",
       "listingEntries": "Listando entradas SKILL.md…",
       "item": "{{index}} / {{total}}: {{name}}",
-      "processing": "Procesando…"
+      "processing": "Procesando…",
+      "downloadingArchive": "Descargando el archivo del repositorio…"
     },
     "enterGithubUrl": "Ingrese una URL de repositorio Git",
     "invalidGithubUrl": "Formato de URL de repositorio Git no válido",

@@ -26,6 +26,7 @@ import {
 } from "./skill-installer-repo";
 import { saveToLocalRepoBySkillId } from "./skill-installer-replacement";
 import { fetchRemoteBytes } from "./skill-installer-remote";
+import { cloneGitRepoWithCodeloadFallback } from "./skill-git-codeload";
 import { gitClone } from "./skill-installer-utils";
 import {
   assertStagedRemoteSkillPackageSafe,
@@ -185,11 +186,14 @@ export async function saveRemoteGitSkillPackage(
   try {
     const onProgress = options.onProgress;
     onProgress?.({ phase: "staging", message: "cloning-repository" });
-    await gitClone(
-      parsedRepo.cloneUrl,
+    await cloneGitRepoWithCodeloadFallback({
+      host: parsedRepo.host,
+      owner: parsedRepo.owner,
+      repo: parsedRepo.repo,
+      cloneUrl: parsedRepo.cloneUrl,
+      branch: options.branch,
       repoDir,
-      options.branch,
-      onProgress
+      onProgress: onProgress
         ? ({ percent }): void =>
             onProgress({
               phase: "staging",
@@ -197,7 +201,9 @@ export async function saveRemoteGitSkillPackage(
               clonePercent: percent,
             })
         : undefined,
-    );
+      onStageMessage: (message) =>
+        onProgress?.({ phase: "staging", message }),
+    });
     const requestedDirectory =
       normalizeDirectory(options.directory) ??
       normalizeDirectory(skill.source_directory);
@@ -276,7 +282,14 @@ async function withRemoteGitSkillPackage<T>(
   const repoDir = path.join(tempRoot, `${parsedRepo.owner}-${parsedRepo.repo}`);
 
   try {
-    await gitClone(parsedRepo.cloneUrl, repoDir, options.branch);
+    await cloneGitRepoWithCodeloadFallback({
+      host: parsedRepo.host,
+      owner: parsedRepo.owner,
+      repo: parsedRepo.repo,
+      cloneUrl: parsedRepo.cloneUrl,
+      branch: options.branch,
+      repoDir,
+    });
     const skillDir = await resolveSnapshotSkillDirectory(repoDir, options);
     await validateMaterializedSkillPackage(skillDir);
     return await readSnapshot(skillDir, repoDir);

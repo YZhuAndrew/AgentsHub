@@ -3209,7 +3209,8 @@
       "scanningRepo": "Repository wird gescannt…",
       "listingEntries": "SKILL.md-Einträge werden aufgelistet…",
       "item": "{{index}} / {{total}}: {{name}}",
-      "processing": "Verarbeitung…"
+      "processing": "Verarbeitung…",
+      "downloadingArchive": "Repository-Archiv wird heruntergeladen …"
     },
     "enterGithubUrl": "Bitte geben Sie eine Git-Repository-URL ein",
     "invalidGithubUrl": "Ungültiges Git-Repository-URL-Format",
