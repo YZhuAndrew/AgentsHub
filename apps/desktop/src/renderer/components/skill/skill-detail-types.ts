@@ -41,4 +41,4 @@ export interface SkillFullDetailPageProps {
   onBack?: () => void;
 }
 
-export type SkillDetailTab = "preview" | "code" | "files";
+export type SkillDetailTab = "preview" | "code" | "files" | "analysis";

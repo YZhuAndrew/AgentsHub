@@ -28,7 +28,9 @@
     "libraryImported": "Depuis la bibliothèque",
     "platformDeployed": "Déployées sur la plateforme",
     "distribution": "Distribution",
-    "skillStore": "Boutique de skills"
+    "skillStore": "Boutique de skills",
+    "skillIndex": "Index des skills",
+    "skillWorkflows": "Workflows de skills"
   },
   "header": {
     "search": "Rechercher un Prompt...",
@@ -2557,7 +2559,10 @@
     "agentFamilyCodeWork": "Code / Work",
     "agentFamilyClaw": "Claw",
     "agentHistoryAcceleration": "Accélérer la recherche dans l’historique Agent",
-    "agentHistoryAccelerationDesc": "Met en cache sur cet appareil les métadonnées de session expurgées pour accélérer la recherche et la pagination. Le texte reste dans les fichiers d’origine de chaque Agent."
+    "agentHistoryAccelerationDesc": "Met en cache sur cet appareil les métadonnées de session expurgées pour accélérer la recherche et la pagination. Le texte reste dans les fichiers d’origine de chaque Agent.",
+    "aiWorkbenchRouteSkillAnalysis": "Modèle d'analyse des skills",
+    "aiWorkbenchRouteSkillAnalysisDesc": "Modèle utilisé par l'analyse des catégories de l'index des skills. À défaut, le modèle de texte principal est utilisé.",
+    "aiWorkbenchBadgeSkillAnalysis": "Route d'analyse des skills"
   },
   "import": {
     "clipboardTitle": "Importer un Prompt depuis le presse-papiers",
@@ -3045,6 +3050,13 @@
     "checkSourceUpdates": "Rechercher",
     "checkSourceUpdatesAction": "Rechercher les mises a jour de la source",
     "checkingUpdates": "Recherche",
+    "progressCloning": "Clonage du dépôt…",
+    "progressArchive": "Téléchargement de l'archive…",
+    "progressReading": "Lecture des fichiers…",
+    "progressSafetyScan": "Analyse de sécurité…",
+    "progressWriting": "Écriture de la mise à jour…",
+    "progressWorking": "Traitement…",
+    "progressWithPercent": "{{label}} {{percent}}%",
     "updateFromSource": "Mettre a jour depuis la source",
     "updatingFromSource": "Mise a jour",
     "sourceUpdateAvailable": "Mise a jour disponible",
@@ -3570,7 +3582,82 @@
       "testing": "Tests",
       "marketing": "Marketing"
     },
-    "sharedTargetLabelWithConsumers": "Compétences d’agents partagées ({{consumers}})"
+    "sharedTargetLabelWithConsumers": "Compétences d’agents partagées ({{consumers}})",
+    "analysis": {
+      "title": "Index des skills",
+      "cancel": "Annuler l'analyse",
+      "incremental": "Analyse incrémentale",
+      "startFull": "Lancer l'analyse",
+      "stats": {
+        "total": "Total des skills",
+        "analyzed": "Analysés",
+        "unanalyzed": "Non analysés",
+        "categories": "Catégories"
+      },
+      "aiNotConfigured": "Aucun modèle IA utilisable n'est configuré. Configurez un modèle dans les paramètres avant de lancer l'analyse.",
+      "progressLabel": "Analyse {{index}}/{{total}} : {{skills}}",
+      "failedCount": "{{count}} skill(s) ont échoué lors de la dernière analyse. Relancez une analyse incrémentale pour réessayer.",
+      "emptyLibrary": "Aucun skill pour l'instant. Importez d'abord des skills pour générer l'index.",
+      "unanalyzedGroup": "Non analysés",
+      "noSummary": "Aucun résumé",
+      "editCategories": "Modifier les catégories",
+      "editCategoriesTitle": "Modifier les catégories de « {{name}} »",
+      "editCategoriesHint": "Jusqu'à {{max}} catégories. Appuyez sur Entrée pour ajouter. {{state}}",
+      "notAnalyzedHint": "Ce skill n'a pas encore été analysé.",
+      "removeCategory": "Supprimer la catégorie {{category}}",
+      "categoryInputPlaceholder": "Saisir une catégorie, ex. : Rédaction",
+      "renameCategory": "Renommer la catégorie",
+      "renameCategoryTitle": "Renommer la catégorie",
+      "mergeHint": "La catégorie cible existe déjà : les deux seront fusionnées et les doublons supprimés automatiquement.",
+      "renameHint": "Tous les skills portant cette catégorie seront mis à jour.",
+      "tabTitle": "Analyse de l'index",
+      "searchPlaceholder": "Rechercher des skills, résumés ou catégories…",
+      "statusFilterLabel": "Filtrer par statut d'analyse",
+      "filterAll": "Tous",
+      "filterAnalyzed": "Analysés",
+      "filterUnanalyzed": "Non analysés",
+      "sortLabel": "Trier par",
+      "sortUpdated": "Par date de mise à jour",
+      "sortName": "Par nom",
+      "sortAnalyzed": "Par date d'analyse",
+      "noSearchMatches": "Aucun skill correspondant. Ajustez la recherche ou les filtres.",
+      "unanalyzedBadge": "Non analysé",
+      "categoriesLabel": "Catégories",
+      "noCategories": "Pas encore de catégories",
+      "summaryLabel": "Résumé de l'usage",
+      "editSummary": "Modifier le résumé",
+      "summaryPlaceholder": "Décrivez l'usage de ce skill en une phrase (≤200 caractères)",
+      "reanalysisTitle": "Ré-analyse",
+      "reanalyze": "Ré-analyser ce skill",
+      "runningBadge": "Analyse…",
+      "lastAnalyzedAt": "Dernière analyse : {{time}}"
+    },
+    "workflow": {
+      "title": "Workflows de skills",
+      "create": "Nouveau workflow",
+      "defaultName": "Nouveau workflow {{count}}",
+      "edit": "Modifier",
+      "delete": "Supprimer le workflow",
+      "emptyHint": "Aucun workflow pour l'instant. Cliquez sur « Nouveau workflow » pour enchaîner des skills dans votre propre processus.",
+      "notFound": "Ce workflow n'existe pas ou a été supprimé.",
+      "editorTitle": "Modifier le workflow",
+      "back": "Retour",
+      "save": "Enregistrer",
+      "saving": "Enregistrement…",
+      "nameLabel": "Nom",
+      "descriptionLabel": "Description",
+      "addStep": "Ajouter une étape",
+      "moveUp": "Monter",
+      "moveDown": "Descendre",
+      "removeStep": "Supprimer l'étape",
+      "missingSkill": "Skill manquant, à remplacer",
+      "unselectedSkill": "Aucun skill sélectionné",
+      "notePlaceholder": "Convention entrée/sortie (facultatif), ex. : sujet en entrée, brouillon de 800 mots en sortie",
+      "searchPlaceholder": "Rechercher des skills…",
+      "noSkillMatch": "Aucun skill correspondant",
+      "copyScript": "Copier le playbook",
+      "downloadScript": "Télécharger .md"
+    }
   },
   "error": {
     "sha512Desc": "SHA512 checksum mismatch.\nThis is usually caused by CDN cache inconsistencies or network issues.\nThe file may have been downloaded successfully. You can try to install it manually."
@@ -4538,5 +4625,12 @@
     "selectPromptReference": "Sélectionner {{name}} depuis {{prompt}}",
     "showMorePromptReferences": "Afficher plus d’images Prompt",
     "referenceUploadFailed": "Impossible d’ajouter cette image de référence"
+  },
+  "errorLog": {
+    "title": "Centre d'erreurs",
+    "empty": "Aucune erreur enregistrée",
+    "clear": "Tout effacer",
+    "copy": "Copier",
+    "copied": "Copié"
   }
 }

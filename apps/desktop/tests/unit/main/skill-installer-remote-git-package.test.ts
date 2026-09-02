@@ -839,3 +839,125 @@ describe("SkillInstaller.saveRemoteGitSkillToLocalRepoBySkillId", () => {
     expect(await listRemoteImportTempDirs()).toEqual([]);
   });
 });
+
+describe("SkillInstaller.getRemoteGitSkillPackageSnapshot progress", () => {
+  beforeEach(async () => {
+    tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), "skill-remote-git-test-"));
+    configureRuntimePaths({ userDataPath: tmpDir });
+    invalidateCustomPathsCache();
+  });
+
+  afterEach(async () => {
+    invalidateCustomPathsCache();
+    resetRuntimePaths();
+    vi.restoreAllMocks();
+    await fs.rm(tmpDir, { recursive: true, force: true }).catch(() => {});
+  });
+
+  it("forwards clone percent and the reading stage to the caller callback", async () => {
+    await SkillInstaller.init();
+    const onProgress = vi.fn();
+
+    vi.spyOn(skillInstallerUtils, "gitClone").mockImplementation(
+      async (_url, destDir, _branch, progress) => {
+        progress?.({ percent: 42 });
+        const skillDir = path.join(destDir, "solo");
+        await fs.mkdir(skillDir, { recursive: true });
+        await fs.writeFile(
+          path.join(skillDir, "SKILL.md"),
+          "---\nname: solo\n---\n\nSolo body.\n",
+          "utf-8",
+        );
+      },
+    );
+
+    await SkillInstaller.getRemoteGitSkillPackageSnapshot({
+      repoUrl: "https://github.com/example/solo",
+      onProgress,
+    });
+
+    expect(onProgress).toHaveBeenCalledWith({
+      phase: "staging",
+      message: "cloning-repository",
+      clonePercent: 42,
+    });
+    expect(onProgress).toHaveBeenLastCalledWith({
+      phase: "scanning",
+      message: "reading-files",
+    });
+  });
+
+  it("reports the archive fallback stage when the clone fails", async () => {
+    await SkillInstaller.init();
+    const onProgress = vi.fn();
+
+    vi.spyOn(skillInstallerUtils, "gitClone").mockRejectedValue(
+      new Error("clone dead"),
+    );
+    const remoteModule = await import(
+      "../../../src/main/services/skill-installer-remote"
+    );
+    vi.spyOn(remoteModule, "fetchRemoteBytes").mockResolvedValue(
+      new Uint8Array([1]),
+    );
+    const tarModule = await import(
+      "../../../src/main/services/skill-tar-extractor"
+    );
+    vi.spyOn(tarModule, "extractSkillTarGzArchive").mockImplementation(
+      async (_bytes, destDir) => {
+        const skillDir = path.join(destDir, "solo");
+        await fs.mkdir(skillDir, { recursive: true });
+        await fs.writeFile(
+          path.join(skillDir, "SKILL.md"),
+          "---\nname: solo\n---\n\nSolo body.\n",
+          "utf-8",
+        );
+      },
+    );
+
+    await SkillInstaller.getRemoteGitSkillPackageSnapshot({
+      repoUrl: "https://github.com/example/solo",
+      onProgress,
+    });
+
+    expect(onProgress).toHaveBeenCalledWith({
+      phase: "staging",
+      message: "cloning-repository",
+    });
+    expect(onProgress).toHaveBeenCalledWith({
+      phase: "staging",
+      message: "downloading-repository-archive",
+    });
+    expect(onProgress).toHaveBeenLastCalledWith({
+      phase: "scanning",
+      message: "reading-files",
+    });
+  });
+
+  it("does not require a progress callback", async () => {
+    await SkillInstaller.init();
+
+    vi.spyOn(skillInstallerUtils, "gitClone").mockImplementation(
+      async (_url, destDir) => {
+        const skillDir = path.join(destDir, "solo");
+        await fs.mkdir(skillDir, { recursive: true });
+        await fs.writeFile(
+          path.join(skillDir, "SKILL.md"),
+          "---\nname: solo\n---\n\nSolo body.\n",
+          "utf-8",
+        );
+      },
+    );
+
+    await expect(
+      SkillInstaller.getRemoteGitSkillPackageSnapshot({
+        repoUrl: "https://github.com/example/solo",
+      }),
+    ).resolves.toEqual(
+      expect.objectContaining({
+        content: expect.stringContaining("name: solo"),
+        resolvedDirectory: "solo",
+      }),
+    );
+  });
+});

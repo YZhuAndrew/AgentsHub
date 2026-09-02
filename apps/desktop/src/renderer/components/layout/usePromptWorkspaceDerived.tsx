@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { Dispatch, SetStateAction } from "react";
 import type {
   Folder,
@@ -19,6 +19,29 @@ import { getHighlightTerms } from "./PromptVirtualizedList";
 import { renderFolderIcon } from "./folderIconHelper";
 import { getPromptHierarchyMeta } from "../prompt/prompt-drag-utils";
 import { getFlattenedTree } from "./tree/utilities";
+
+export const PROMPT_HIGHLIGHT_DEBOUNCE_MS = 200;
+
+/**
+ * Highlight terms trail the live search query: deriving them per keystroke
+ * re-parses and re-highlights the open detail markdown after every character.
+ * An emptied query clears immediately so dismissing search is instant.
+ */
+export function useDebouncedHighlightQuery(searchQuery: string): string {
+  const [debounced, setDebounced] = useState(searchQuery);
+  useEffect(() => {
+    if (!searchQuery.trim()) {
+      setDebounced(searchQuery);
+      return;
+    }
+    const timer = setTimeout(
+      () => setDebounced(searchQuery),
+      PROMPT_HIGHLIGHT_DEBOUNCE_MS,
+    );
+    return () => clearTimeout(timer);
+  }, [searchQuery]);
+  return debounced;
+}
 
 function usePromptWorkspaceLanguage(language: string | undefined) {
   return useMemo(() => getPromptWorkspaceLanguage(language), [language]);
@@ -201,7 +224,10 @@ function getSelectedRelations(
     : [];
 }
 
-function getPromptChildren(prompts: PromptSummary[], promptId: string | undefined) {
+function getPromptChildren(
+  prompts: PromptSummary[],
+  promptId: string | undefined,
+) {
   if (!promptId) return [];
   return prompts
     .filter((prompt) => prompt.parentId === promptId)
@@ -281,7 +307,7 @@ function getFolderParentPath(
   folderNameById: Map<string, string>,
 ) {
   const ancestors: string[] = [];
-  for (let currentId = parentId; currentId; ) {
+  for (let currentId = parentId; currentId;) {
     const name = folderNameById.get(currentId);
     if (!name) break;
     ancestors.unshift(name);
@@ -358,9 +384,12 @@ export function usePromptWorkspaceDerived(
     params.setShowEnglish,
   );
   const folders = useFolderPresentation(params.folders, params.t);
+  const debouncedHighlightQuery = useDebouncedHighlightQuery(
+    params.searchQuery,
+  );
   const highlightTerms = useMemo(
-    () => getHighlightTerms(params.searchQuery),
-    [params.searchQuery],
+    () => getHighlightTerms(debouncedHighlightQuery),
+    [debouncedHighlightQuery],
   );
   const selectedPromptIdSet = useMemo(
     () => new Set(params.selectedIds),

@@ -6,6 +6,7 @@ import {
   ShieldAlertIcon,
   ShieldCheckIcon,
   ShieldIcon,
+  SparklesIcon,
 } from "lucide-react";
 import type { SkillSafetyReport } from "@agentshub/shared/types";
 import type { SkillDetailTab } from "./skill-detail-types";
@@ -13,6 +14,7 @@ import type { SkillDetailTab } from "./skill-detail-types";
 interface SkillDetailTabsProps {
   activeTab: SkillDetailTab;
   canEditFiles: boolean;
+  showAnalysisTab?: boolean;
   isScanningSafety: boolean;
   safetyReport: SkillSafetyReport | null;
   safetyTone: string;
@@ -24,6 +26,7 @@ interface SkillDetailTabsProps {
 export function SkillDetailTabs({
   activeTab,
   canEditFiles,
+  showAnalysisTab = false,
   isScanningSafety,
   safetyReport,
   safetyTone,
@@ -52,6 +55,14 @@ export function SkillDetailTabs({
           icon={<FolderOpenIcon className="w-4 h-4" aria-hidden="true" />}
           label={t("skill.files", "Files")}
           onClick={() => onSelectTab("files")}
+        />
+      ) : null}
+      {showAnalysisTab ? (
+        <TabButton
+          active={activeTab === "analysis"}
+          icon={<SparklesIcon className="w-4 h-4" aria-hidden="true" />}
+          label={t("skill.analysis.tabTitle", "索引分析")}
+          onClick={() => onSelectTab("analysis")}
         />
       ) : null}
       <button

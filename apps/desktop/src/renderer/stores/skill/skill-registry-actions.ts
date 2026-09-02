@@ -92,13 +92,16 @@ function applyResolvedPackageDirectory(
 async function resolveRegistrySkillRemoteState(
   registrySkill: RegistrySkill,
   installedSkill: Skill | null,
+  requestId?: string,
 ): Promise<{
   registrySkill: RegistrySkill;
   remoteContent: string;
   remotePackageSnapshot: SkillPackageSnapshot;
 }> {
-  const packageSnapshot =
-    await resolveRegistrySkillPackageSnapshot(registrySkill);
+  const packageSnapshot = await resolveRegistrySkillPackageSnapshot(
+    registrySkill,
+    requestId,
+  );
   if (packageSnapshot) {
     const resolvedRegistrySkill = applyResolvedPackageDirectory(
       registrySkill,
@@ -130,6 +133,7 @@ async function resolveRegistrySkillRemoteState(
     : await resolveRemoteRegistryDirectoryFingerprint(registrySkill, {
         remoteContentHash,
         installedSkill,
+        requestId,
       });
   const remotePackageSnapshot = await createTextSkillPackageSnapshot({
     files: cloudPackage
@@ -257,6 +261,7 @@ async function getRegistrySkillUpdateCheck(
 async function getInstalledSkillSourceUpdateCheck(
   get: SkillStoreGet,
   skillId: string,
+  requestId?: string,
 ): Promise<RegistrySkillUpdateCheck | null> {
   let installedSkill = get().skills.find((skill) => skill.id === skillId);
   if (!installedSkill) return null;
@@ -273,6 +278,7 @@ async function getInstalledSkillSourceUpdateCheck(
     const remote = await resolveRegistrySkillRemoteState(
       registrySkill,
       installedSkill,
+      requestId,
     );
     return finalizeRegistryUpdateCheck(
       get,
@@ -315,8 +321,8 @@ function createRegistryStatusActions(get: SkillStoreGet) {
   return {
     getRegistrySkillUpdateStatus: (skill) =>
       getRegistrySkillUpdateCheck(get, skill),
-    getInstalledSkillSourceUpdateStatus: (skillId) =>
-      getInstalledSkillSourceUpdateCheck(get, skillId),
+    getInstalledSkillSourceUpdateStatus: (skillId, options) =>
+      getInstalledSkillSourceUpdateCheck(get, skillId, options?.requestId),
   } satisfies Pick<
     SkillRegistrySlice,
     "getRegistrySkillUpdateStatus" | "getInstalledSkillSourceUpdateStatus"
@@ -367,6 +373,7 @@ type RegistryPackageOperationInput = {
   approvedPackageFingerprint?: string;
   safetyScanMode?: RegistrySkillInstallOptions["safetyScanMode"];
   safetySourceContext: SkillSafetySourceContext;
+  requestId?: string;
 };
 
 function getPackageOperationSafetyScan(
@@ -410,6 +417,7 @@ async function runRegistryPackageOperation(
     note: input.note,
     approvedPackageFingerprint: input.approvedPackageFingerprint,
     safetyScan,
+    requestId: input.requestId,
   };
   const result = await runTrustedSkillPackageOperation(
     request,
@@ -496,6 +504,7 @@ async function materializeRegistryUpdate(
       note: `${notePrefix}: ${check.installedSkill!.version || "unknown"} -> ${operationSkill.version}`,
       approvedPackageFingerprint: options?.approvedPackageFingerprint,
       safetyScanMode: options?.safetyScanMode,
+      requestId: options?.requestId,
       safetySourceContext: getRegistrySkillSafetySourceContext(
         registrySkill,
         get().customStoreSources,

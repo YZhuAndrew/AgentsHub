@@ -5,9 +5,11 @@ import {
   ChevronUpIcon,
   CuboidIcon,
   FolderPlusIcon,
+  LibraryBigIcon,
   LinkIcon,
   PlusIcon,
   StoreIcon,
+  WorkflowIcon,
 } from "lucide-react";
 import type { Skill } from "@agentshub/shared/types";
 import { getRemoteStoreSkillCount } from "../../services/remote-store-entry";
@@ -227,10 +229,16 @@ function SidebarSkillNavigation({
   );
 }
 
-function useSkillViewNavigation(controller: SidebarController) {
-  const openView = (view: "my-skills" | "projects" | "agents") => () => {
+function useSkillViewNavigation(
+  controller: SidebarController,
+  options?: { resetFilterType?: boolean },
+) {
+  const openView = (
+    view: "my-skills" | "projects" | "agents" | "index" | "workflows",
+  ) => () => {
     if (!controller.confirmLeaveDirtySkillEditor()) return;
-    if (view === "my-skills") controller.setSkillFilterType("all");
+    if (options?.resetFilterType && view === "my-skills")
+      controller.setSkillFilterType("all");
     controller.setStoreView(view);
     controller.selectSkill(null);
     if (controller.currentPage !== "home") controller.onNavigate("home");
@@ -243,20 +251,41 @@ function SidebarSkillPrimaryNavigation({
 }: {
   controller: SidebarController;
 }) {
-  const openView = useSkillViewNavigation(controller);
+  const openView = useSkillViewNavigation(controller, { resetFilterType: true });
   return (
-    <SidebarNavigationItem
-      icon={<CuboidIcon className="w-5 h-5" />}
-      label={controller.t("nav.mySkills", "我的 Skills")}
-      count={controller.skills.length}
-      active={
-        (controller.storeView === "distribution" ||
-          controller.storeView === "my-skills") &&
-        controller.currentPage === "home"
-      }
-      collapsed={controller.isCollapsed}
-      onClick={openView("my-skills")}
-    />
+    <>
+      <SidebarNavigationItem
+        icon={<CuboidIcon className="w-5 h-5" />}
+        label={controller.t("nav.mySkills", "我的 Skills")}
+        count={controller.skills.length}
+        active={
+          (controller.storeView === "distribution" ||
+            controller.storeView === "my-skills") &&
+          controller.currentPage === "home"
+        }
+        collapsed={controller.isCollapsed}
+        onClick={openView("my-skills")}
+      />
+      <SidebarNavigationItem
+        icon={<LibraryBigIcon className="w-5 h-5" />}
+        label={controller.t("nav.skillIndex", "技能索引")}
+        active={
+          controller.storeView === "index" && controller.currentPage === "home"
+        }
+        collapsed={controller.isCollapsed}
+        onClick={openView("index")}
+      />
+      <SidebarNavigationItem
+        icon={<WorkflowIcon className="w-5 h-5" />}
+        label={controller.t("nav.skillWorkflows", "技能工作流")}
+        active={
+          controller.storeView === "workflows" &&
+          controller.currentPage === "home"
+        }
+        collapsed={controller.isCollapsed}
+        onClick={openView("workflows")}
+      />
+    </>
   );
 }
 

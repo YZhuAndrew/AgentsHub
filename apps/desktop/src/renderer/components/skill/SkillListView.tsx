@@ -12,6 +12,7 @@ import {
   ShieldIcon,
 } from "lucide-react";
 import { SkillIcon } from "./SkillIcon";
+import { computeSkillIdSignature } from "./skill-install-status";
 import { useState, useEffect, useMemo, useRef } from "react";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { useSkillStore } from "../../stores/skill.store";
@@ -28,7 +29,11 @@ import { CardStatusBadge } from "../ui/CardStatusBadge";
 
 /** Format an epoch-ms timestamp as a compact local date (YYYY-MM-DD). */
 function formatSkillDate(timestamp: number | undefined): string {
-  if (typeof timestamp !== "number" || !Number.isFinite(timestamp) || timestamp <= 0) {
+  if (
+    typeof timestamp !== "number" ||
+    !Number.isFinite(timestamp) ||
+    timestamp <= 0
+  ) {
     return "—";
   }
   try {
@@ -197,7 +202,13 @@ const META_PILL_TONES: Record<string, string> = {
 };
 
 /** Single metadata row of pills (source / author / version / created / updated). */
-function SkillListMetadataRow({ skill, t }: { skill: Skill; t: TranslationFn }) {
+function SkillListMetadataRow({
+  skill,
+  t,
+}: {
+  skill: Skill;
+  t: TranslationFn;
+}) {
   const sourceLabel = getSkillSourceLabel(skill, t);
   const author = skill.author?.trim() ? skill.author : "—";
   const version = skill.version?.trim() ? skill.version : "—";
@@ -214,7 +225,11 @@ function SkillListMetadataRow({ skill, t }: { skill: Skill; t: TranslationFn }) 
         label={t("skill.listCol.author", "Author")}
         value={author}
         tone="author"
-        title={author !== "—" ? `${t("skill.listCol.author", "Author")}: ${author}` : undefined}
+        title={
+          author !== "—"
+            ? `${t("skill.listCol.author", "Author")}: ${author}`
+            : undefined
+        }
       />
       <SkillMetaPill
         label={t("skill.listCol.version", "Version")}
@@ -263,6 +278,10 @@ export function SkillListView({
   const toggleFavorite = useSkillStore((state) => state.toggleFavorite);
   const filterType = useSkillStore((state) => state.filterType);
   const storeView = useSkillStore((state) => state.storeView);
+  const skillPlatformStatusVersion = useSkillStore(
+    (state) => state.skillPlatformStatusVersion,
+  );
+  const lastInstallStatusKeyRef = useRef<string | null>(null);
   const runtimeCapabilities = getRuntimeCapabilities();
   const disabledPlatformIds = useSettingsStore(
     (state) => state.disabledPlatformIds,
@@ -294,12 +313,27 @@ export function SkillListView({
     loadPlatforms();
   }, [runtimeCapabilities.skillPlatformIntegration]);
 
-  // Load install status for all skills
+  // Load install status for all skills. The fetch key is the skill-id
+  // membership signature plus the platform status version, so unrelated
+  // skills-array identity churn (favorite/tag/analysis writes) reuses the
+  // cached statuses instead of re-running the per-platform fs scan.
   useEffect(() => {
     if (!runtimeCapabilities.skillPlatformIntegration) {
       setPlatformStatuses({});
+      lastInstallStatusKeyRef.current = null;
       return;
     }
+    if (skills.length === 0) {
+      setPlatformStatuses({});
+      lastInstallStatusKeyRef.current = null;
+      return;
+    }
+
+    const installStatusKey = `${computeSkillIdSignature(skills)}|${skillPlatformStatusVersion}`;
+    if (lastInstallStatusKeyRef.current === installStatusKey) {
+      return;
+    }
+    lastInstallStatusKeyRef.current = installStatusKey;
 
     const loadStatuses = async () => {
       const nextStatuses = Object.fromEntries(
@@ -338,12 +372,12 @@ export function SkillListView({
         console.error("Failed to load install status batch:", error);
       }
     };
-    if (skills.length > 0) {
-      void loadStatuses();
-    } else {
-      setPlatformStatuses({});
-    }
-  }, [runtimeCapabilities.skillPlatformIntegration, skills]);
+    void loadStatuses();
+  }, [
+    runtimeCapabilities.skillPlatformIntegration,
+    skillPlatformStatusVersion,
+    skills,
+  ]);
 
   const availablePlatforms = useMemo(() => {
     return filterEnabledPlatforms(supportedPlatforms, { disabledPlatformIds });
@@ -417,7 +451,10 @@ export function SkillListView({
 
   return (
     <div ref={scrollParentRef} className="h-full overflow-y-auto">
-      <SkillListColumnHeader t={t} showPlatforms={availablePlatforms.length > 0} />
+      <SkillListColumnHeader
+        t={t}
+        showPlatforms={availablePlatforms.length > 0}
+      />
       <div className="relative w-full" style={{ height: `${totalSize}px` }}>
         {virtualItems.map((virtualRow) => {
           const skill = skills[virtualRow.index];

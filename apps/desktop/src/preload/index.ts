@@ -13,6 +13,7 @@ import { promptApi } from "./api/prompt";
 import { rulesApi } from "./api/rules";
 import { settingsApi } from "./api/settings";
 import { skillApi } from "./api/skill";
+import { workflowApi } from "./api/workflow";
 import { upgradeBackupApi } from "./api/upgrade-backup";
 import { versionApi } from "./api/version";
 import { createBufferedSubscription } from "./app-command-subscription";
@@ -118,6 +119,7 @@ const api = {
   generation: generationApi,
 
   skill: skillApi,
+  workflow: workflowApi,
   settings: settingsApi,
   rules: rulesApi,
   upgradeBackup: upgradeBackupApi,

@@ -96,7 +96,10 @@ vi.mock("../../../src/main/services/skill-package-validation", () => ({
   validateMaterializedSkillPackage: validateMaterializedSkillPackageMock,
 }));
 
-vi.mock("../../../src/main/ipc/skill/shared", () => ({
+vi.mock("../../../src/main/ipc/skill/shared", async (importOriginal) => ({
+  ...(await importOriginal<
+    typeof import("../../../src/main/ipc/skill/shared")
+  >()),
   ensureLocalRepoPath: ensureLocalRepoPathMock,
   readCurrentFilesSnapshot: vi.fn().mockResolvedValue([]),
 }));
@@ -256,6 +259,99 @@ describe("skill local repo IPC", () => {
     });
     expect(getRemoteGitSkillPackageSnapshotMock).toHaveBeenCalledWith(options);
     expect(saveRemoteGitSkillToLocalRepoBySkillIdMock).not.toHaveBeenCalled();
+  });
+
+  it("forwards a progress callback for the snapshot when a requestId is present", async () => {
+    const { handlers, IPC_CHANNELS } = await setupSkillLocalRepoIpc();
+    const send = vi.fn();
+    const event = { sender: { send } };
+
+    await handlers[IPC_CHANNELS.SKILL_GET_REMOTE_GIT_PACKAGE_SNAPSHOT](event, {
+      repoUrl: "https://github.com/example/skills",
+      branch: "main",
+      requestId: "req-check-1",
+    });
+
+    const serviceOptions = getRemoteGitSkillPackageSnapshotMock.mock.calls[0][0];
+    expect(serviceOptions).toEqual({
+      repoUrl: "https://github.com/example/skills",
+      branch: "main",
+      onProgress: expect.any(Function),
+    });
+    serviceOptions.onProgress({
+      phase: "staging",
+      message: "cloning-repository",
+      clonePercent: 42,
+    });
+    expect(send).toHaveBeenCalledWith(
+      IPC_CHANNELS.SKILL_PACKAGE_OPERATION_PROGRESS,
+      {
+        kind: "scan",
+        requestId: "req-check-1",
+        phase: "staging",
+        message: "cloning-repository",
+        clonePercent: 42,
+      },
+    );
+  });
+
+  it("omits the progress callback when no requestId is present", async () => {
+    const { handlers, IPC_CHANNELS } = await setupSkillLocalRepoIpc();
+    const send = vi.fn();
+    const event = { sender: { send } };
+
+    await handlers[IPC_CHANNELS.SKILL_GET_REMOTE_GIT_PACKAGE_SNAPSHOT](event, {
+      repoUrl: "https://github.com/example/skills",
+    });
+
+    expect(getRemoteGitSkillPackageSnapshotMock.mock.calls[0][0]).not.toHaveProperty(
+      "onProgress",
+    );
+    expect(send).not.toHaveBeenCalled();
+  });
+
+  it("forwards a progress callback for the fingerprint when a requestId is present", async () => {
+    const { handlers, IPC_CHANNELS } = await setupSkillLocalRepoIpc();
+    const send = vi.fn();
+    const event = { sender: { send } };
+
+    await handlers[IPC_CHANNELS.SKILL_GET_REMOTE_GIT_PACKAGE_FINGERPRINT](
+      event,
+      {
+        repoUrl: "https://github.com/example/skills",
+        requestId: "req-check-2",
+      },
+    );
+
+    const serviceOptions =
+      getRemoteGitSkillPackageFingerprintMock.mock.calls[0][0];
+    expect(serviceOptions.onProgress).toEqual(expect.any(Function));
+    serviceOptions.onProgress({
+      phase: "scanning",
+      message: "reading-files",
+    });
+    expect(send).toHaveBeenCalledWith(
+      IPC_CHANNELS.SKILL_PACKAGE_OPERATION_PROGRESS,
+      {
+        kind: "scan",
+        requestId: "req-check-2",
+        phase: "scanning",
+        message: "reading-files",
+      },
+    );
+  });
+
+  it.each([
+    "skill:getRemoteGitPackageFingerprint",
+    "skill:getRemoteGitPackageSnapshot",
+  ])("rejects a non-string requestId for %s", async (channel) => {
+    const { handlers } = await setupSkillLocalRepoIpc();
+    await expect(
+      handlers[channel](null, {
+        repoUrl: "https://github.com/team/skills",
+        requestId: 42,
+      }),
+    ).rejects.toThrow(/requestId to be a string/);
   });
 
   it.each([

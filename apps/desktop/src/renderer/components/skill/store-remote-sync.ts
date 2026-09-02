@@ -52,6 +52,7 @@ import { isAgentsHubCloudEnabled } from "../../runtime";
 const MAX_REMOTE_STORE_DEPTH = 3;
 const PRECONFIGURED_STORE_PAGE_SIZE = 24;
 const SKILLS_SH_CONCURRENCY = 4;
+const SKILLS_SH_DETAIL_CACHE_MAX_ENTRIES = 500;
 
 export const BUILTIN_REMOTE_STORES: Record<
   string,
@@ -264,6 +265,25 @@ async function runWithConcurrency<T, R>(
 
 function toStoreLoadResult(skills: RegistrySkill[]): StoreLoadResult {
   return { skills };
+}
+
+/**
+ * Fetch the full public skills.sh directory through its sitemap index.
+ * Page fetches run through the shared concurrency limiter — the index can
+ * reference dozens of pages, and opening them all at once hammers the
+ * main-process fetch path. Failed pages resolve to null and are skipped.
+ */
+export async function fetchSkillsShCatalogEntries(
+  fetchPage: (url: string) => Promise<string | null>,
+): Promise<SkillsShLeaderboardEntry[]> {
+  const indexXml = await fetchPage(SKILLS_SH_SITEMAP_INDEX_URL);
+  const skillsSitemapUrls = parseSkillsShSitemapIndex(indexXml);
+  const sitemapXmls = await runWithConcurrency(
+    skillsSitemapUrls,
+    SKILLS_SH_CONCURRENCY,
+    (url) => fetchPage(url),
+  );
+  return sitemapXmls.flatMap((xml) => parseSkillsShCatalogPaths(xml));
 }
 
 function getOffsetFromCursor(cursor?: string | null): number {
@@ -665,19 +685,8 @@ export function useSkillStoreRemoteSync(
         return cached.entries;
       }
       try {
-        const indexXml = await window.api.skill.fetchRemoteContent(
-          SKILLS_SH_SITEMAP_INDEX_URL,
-        );
-        const skillsSitemapUrls = parseSkillsShSitemapIndex(indexXml);
-        const sitemapXmls = await Promise.all(
-          skillsSitemapUrls.map((url) =>
-            window.api.skill
-              .fetchRemoteContent(url)
-              .catch(() => null),
-          ),
-        );
-        const entries = sitemapXmls.flatMap((xml) =>
-          xml ? parseSkillsShCatalogPaths(xml) : [],
+        const entries = await fetchSkillsShCatalogEntries((url) =>
+          window.api.skill.fetchRemoteContent(url).catch(() => null),
         );
         if (entries.length > 0) {
           skillsShCatalogCacheRef.current = {
@@ -699,6 +708,16 @@ export function useSkillStoreRemoteSync(
     async (entry: SkillsShLeaderboardEntry): Promise<RegistrySkill | null> => {
       if (skillsShDetailCacheRef.current.has(entry.detailUrl)) {
         return skillsShDetailCacheRef.current.get(entry.detailUrl) ?? null;
+      }
+
+      // The cache grows for the lifetime of the hook (failed lookups are
+      // kept as null to dedupe retries), so it is capped with a coarse
+      // clear instead of growing without bound.
+      if (
+        skillsShDetailCacheRef.current.size >=
+        SKILLS_SH_DETAIL_CACHE_MAX_ENTRIES
+      ) {
+        skillsShDetailCacheRef.current.clear();
       }
 
       try {
@@ -1138,8 +1157,7 @@ export function useSkillStoreRemoteSync(
 
     const configure = async () => {
       const settings = (await window.api?.settings?.get?.()) as
-        | Settings
-        | undefined;
+        Settings | undefined;
       if (disposed) {
         return;
       }

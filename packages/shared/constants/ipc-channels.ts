@@ -172,6 +172,13 @@ export const IPC_CHANNELS = {
   SKILL_SCAN_LOCAL_PREVIEW: "skill:scanLocalPreview",
   SKILL_SCAN_SAFETY: "skill:scanSafety",
   SKILL_SAVE_SAFETY_REPORT: "skill:saveSafetyReport",
+
+  // Skill AI category analysis
+  SKILL_ANALYZE_CATEGORIES: "skill:analyzeCategories",
+  SKILL_ANALYZE_CATEGORIES_PROGRESS: "skill:analyzeCategories:progress",
+  SKILL_ANALYZE_CATEGORIES_CANCEL: "skill:analyzeCategories:cancel",
+  SKILL_SET_SKILL_ANALYSIS: "skill:setSkillAnalysis",
+  SKILL_RENAME_ANALYSIS_CATEGORY: "skill:renameAnalysisCategory",
   SKILL_INSTALL_TO_PLATFORM: "skill:installToPlatform",
   SKILL_UNINSTALL_FROM_PLATFORM: "skill:uninstallFromPlatform",
   SKILL_GET_PLATFORM_STATUS: "skill:getPlatformStatus",
@@ -191,6 +198,13 @@ export const IPC_CHANNELS = {
   SKILL_FETCH_REMOTE_CONTENT_BYTES: "skill:fetchRemoteContentBytes",
   SKILL_SCAN_REMOTE_GITHUB: "skill:scanRemoteGithub",
   SKILL_LIST_REMOTE_BRANCHES: "skill:listRemoteBranches",
+
+  // Skill workflows
+  WORKFLOW_CREATE: "workflow:create",
+  WORKFLOW_UPDATE: "workflow:update",
+  WORKFLOW_DELETE: "workflow:delete",
+  WORKFLOW_GET_ALL: "workflow:getAll",
+  WORKFLOW_SAVE_STEPS: "workflow:saveSteps",
 
   // Agent native configuration files
   AGENT_CONFIG_FILES_LIST: "agent:configFiles:list",

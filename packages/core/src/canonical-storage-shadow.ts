@@ -151,14 +151,32 @@ export const LOCAL_DATABASE_AUTHORITY_TABLES = Object.freeze({
   ],
 } as const);
 
-const CANONICAL_DOMAIN_METADATA_FILES: Readonly<
+/**
+ * Resource bundle domains staged from the canonical filesystem. The catalog
+ * fingerprint walk in canonical-storage-fingerprint.ts consumes this list;
+ * when a domain is added here, readCanonicalStorageShadow's per-domain
+ * readers and that walk must both learn about it.
+ */
+export const CANONICAL_RESOURCE_DOMAINS = Object.freeze([
+  "prompts",
+  "skills",
+  "rules",
+  "mcp",
+  "plugins",
+  "agents",
+  "generations",
+] as const);
+
+/** Files tolerated next to a domain's bundles; never staging inputs. */
+export const CANONICAL_DOMAIN_METADATA_FILES: Readonly<
   Record<string, ReadonlySet<string>>
 > = Object.freeze({
   mcp: new Set(["library.json", "market-sources.json"]),
   plugins: new Set(["library.json", "market-cache.json", "versions.json"]),
 });
 
-const CANONICAL_DOMAIN_EMPTY_METADATA_DIRECTORIES: Readonly<
+/** Empty directories tolerated inside a domain; never staging inputs. */
+export const CANONICAL_DOMAIN_EMPTY_METADATA_DIRECTORIES: Readonly<
   Record<string, ReadonlySet<string>>
 > = Object.freeze({
   rules: new Set([".versions", "projects"]),
@@ -411,17 +429,8 @@ export function readCanonicalStorageShadow(
 }
 
 function bundleCatalogRecords(rootPath: string): CanonicalResourceRecord[] {
-  const domains = [
-    "prompts",
-    "skills",
-    "rules",
-    "mcp",
-    "plugins",
-    "agents",
-    "generations",
-  ];
   const records: CanonicalResourceRecord[] = [];
-  for (const domain of domains) {
+  for (const domain of CANONICAL_RESOURCE_DOMAINS) {
     for (const bundlePath of childBundlePaths(rootPath, domain)) {
       const manifest: ResourceBundleManifest =
         readResourceBundle(bundlePath).manifest;

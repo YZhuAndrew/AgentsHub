@@ -182,7 +182,25 @@
   `cache/skill-workspaces/<skill-id>` 可写工作区。SQLite finalize、版本快照和 bundle
   发布任一步失败时必须恢复旧状态，暂存目录由生命周期清理。
 
-### 5. Stable Internal Sources
+### 5. AI Category Analysis Contract
+
+- AI 分类索引是对已安装技能的派生分析层：分析结果持久化在 `skills` 表的 `ai_categories`、`ai_analysis_summary`、`ai_analyzed_at`、`ai_analysis_content_hash` 列，属于 DB-only 派生元数据。
+- 分析字段不得写回 `SKILL.md` frontmatter，不得参与 canonical 文件发布，也不得刷新 `updated_at`；分析写入必须走 `SkillDB.updateAnalysisFields` 专用通道。
+- 增量分析以 `sha256(name + description + content)` 内容哈希为判据；不得以 `ai_analyzed_at` 与 `updated_at` 的时间比较作为增量依据（`updated_at` 存在被无条件刷新的路径）。
+- AI 类别是自由中文短标签，归一化规则统一：trim、去空、单类 ≤24 字符、每技能去重后最多 6 个、摘要 ≤200 字符；手动编辑与 AI 输出走同一归一化。
+- 类别名即字符串（无注册表）；重命名一个已存在的类别名等价于合并，必须在单事务内批量更新所有引用技能。
+- 分析为单飞行任务：同一时刻至多一个分析在跑；单批失败不中断整体，失败技能保留未分析状态并可增量重试；取消在批间生效且保留已写入结果。
+- 索引视图从已加载技能列表派生分组（技能库为单一数据源），已分析技能可归属多个类别，未分析技能单独分组。
+
+### 6. Skill Workflow Contract
+
+- 工作流是用户编排的有序技能链：`skill_workflows` + `skill_workflow_steps` 两表，步骤通过 `skill_id` 引用技能并保存创建时的 `skill_name` 快照。
+- 删除被引用技能时 FK `ON DELETE SET NULL` 置空引用并保留快照名，工作流链条不得被破坏；UI 将该步标记为缺失并支持替换。保存时引用已失效的 `skillId` 由 IPC 层置空并以快照名落库。
+- 步骤只能以"全量替换 + 单事务"方式保存，位置由数组顺序连续分配；重排原子性由该事务保证。每工作流步骤上限 200。
+- 删除工作流级联删除其步骤。工作流属于独立实体，不并入技能列表状态；工作流视图打开时从数据库重新加载。
+- 导出剧本为纯函数拼装的 Markdown（概述 + 每步快照名、用途摘要、输入/输出约定），缺失技能必须以缺失标记呈现而非静默省略。
+
+### 7. Stable Internal Sources
 
 - Skill 体系设计见 `spec/knowledge/structure/skill-system-design.md` 与 `spec/knowledge/structure/skill-system-design-zh.md`
 - Skill 商店需求见 `spec/knowledge/structure/skill-store-requirements.md` 与 `spec/knowledge/structure/skill-store-requirements-zh.md`
@@ -203,6 +221,21 @@ When a user has already translated a Skill detail page:
 
 - reopening the same Skill with unchanged `SKILL.md` content restores the saved sidecar translation by default
 - changing `SKILL.md` content invalidates the old translation and requires a fresh translation before it is shown again
+
+### Scenario: Running incremental AI category analysis
+
+When a user runs the skill index analysis:
+
+- skills whose `name + description + content` hash matches the stored analysis hash are skipped without AI calls
+- a batch failure keeps already-persisted results, reports the failed skills, and a later incremental run retries only them
+- analysis fields change neither `updated_at` ordering nor the canonical skill files
+
+### Scenario: Deleting a skill referenced by a workflow
+
+When a workflow step references a skill that gets deleted:
+
+- the workflow and its step survive with `skill_id` set to null and the snapshot `skill_name` intact
+- the editor marks the step as missing and the exported playbook renders it with an explicit missing marker instead of dropping it
 
 ### Scenario: Recovering Skill knowledge
 

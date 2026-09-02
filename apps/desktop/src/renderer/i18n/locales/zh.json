@@ -29,7 +29,9 @@
     "libraryImported": "来自 Skill 库",
     "platformDeployed": "已部署",
     "distribution": "分发",
-    "skillStore": "Skill 商店"
+    "skillStore": "Skill 商店",
+    "skillIndex": "技能索引",
+    "skillWorkflows": "技能工作流"
   },
   "header": {
     "search": "搜索 Prompt...",
@@ -2566,7 +2568,10 @@
     },
     "desktopModuleMcpDesc": "MCP 服务、市场模板和 Agent 分发目标",
     "agentHistoryAcceleration": "加速 Agent 历史搜索",
-    "agentHistoryAccelerationDesc": "在本机缓存脱敏后的会话元数据，加快历史搜索和分页；对话正文仍保留在各 Agent 的原始文件中。"
+    "agentHistoryAccelerationDesc": "在本机缓存脱敏后的会话元数据，加快历史搜索和分页；对话正文仍保留在各 Agent 的原始文件中。",
+    "aiWorkbenchRouteSkillAnalysis": "技能分析模型",
+    "aiWorkbenchRouteSkillAnalysisDesc": "技能索引的分类分析所使用的模型；未指定时回退到主文本模型。",
+    "aiWorkbenchBadgeSkillAnalysis": "技能分析路由"
   },
   "import": {
     "clipboardTitle": "从剪切板导入 Prompt",
@@ -3054,6 +3059,13 @@
     "checkSourceUpdates": "检查更新",
     "checkSourceUpdatesAction": "检查来源更新",
     "checkingUpdates": "检查中",
+    "progressCloning": "正在克隆仓库…",
+    "progressArchive": "正在下载仓库归档…",
+    "progressReading": "正在读取技能文件…",
+    "progressSafetyScan": "正在安全扫描…",
+    "progressWriting": "正在写入更新…",
+    "progressWorking": "处理中…",
+    "progressWithPercent": "{{label}} {{percent}}%",
     "updateFromSource": "从来源更新",
     "updatingFromSource": "更新中",
     "sourceUpdateAvailable": "有可用更新",
@@ -3579,7 +3591,82 @@
       "testing": "测试",
       "marketing": "营销"
     },
-    "sharedTargetLabelWithConsumers": "共享 Agent 技能（{{consumers}}）"
+    "sharedTargetLabelWithConsumers": "共享 Agent 技能（{{consumers}}）",
+    "analysis": {
+      "title": "技能索引",
+      "cancel": "取消分析",
+      "incremental": "增量分析",
+      "startFull": "开始分析",
+      "stats": {
+        "total": "技能总数",
+        "analyzed": "已分析",
+        "unanalyzed": "未分析",
+        "categories": "类别数"
+      },
+      "aiNotConfigured": "尚未配置可用的 AI 模型，请先在设置中配置模型后再运行分析。",
+      "progressLabel": "正在分析 {{index}}/{{total}}：{{skills}}",
+      "failedCount": "上次分析有 {{count}} 个技能失败，可再次增量分析重试。",
+      "emptyLibrary": "暂无技能，先导入技能后再来生成索引吧。",
+      "unanalyzedGroup": "未分析",
+      "noSummary": "暂无摘要",
+      "editCategories": "编辑类别",
+      "editCategoriesTitle": "编辑「{{name}}」的类别",
+      "editCategoriesHint": "最多 {{max}} 个类别，回车添加。{{state}}",
+      "notAnalyzedHint": "该技能尚未分析过。",
+      "removeCategory": "移除类别 {{category}}",
+      "categoryInputPlaceholder": "输入类别名，如：写作",
+      "renameCategory": "重命名类别",
+      "renameCategoryTitle": "重命名类别",
+      "mergeHint": "目标类别已存在：两者将合并，重复归属会自动去重。",
+      "renameHint": "将更新所有归属该类别的技能。",
+      "tabTitle": "索引分析",
+      "searchPlaceholder": "搜索技能、摘要或类别…",
+      "statusFilterLabel": "按分析状态筛选",
+      "filterAll": "全部",
+      "filterAnalyzed": "已分析",
+      "filterUnanalyzed": "未分析",
+      "sortLabel": "排序方式",
+      "sortUpdated": "按更新时间",
+      "sortName": "按名称",
+      "sortAnalyzed": "按分析时间",
+      "noSearchMatches": "没有匹配的技能，试试调整搜索或筛选条件。",
+      "unanalyzedBadge": "未分析",
+      "categoriesLabel": "类别",
+      "noCategories": "暂无类别",
+      "summaryLabel": "用途摘要",
+      "editSummary": "编辑摘要",
+      "summaryPlaceholder": "一句话描述这个技能的用途（≤200 字）",
+      "reanalysisTitle": "重新分析",
+      "reanalyze": "重新分析此技能",
+      "runningBadge": "分析中…",
+      "lastAnalyzedAt": "上次分析：{{time}}"
+    },
+    "workflow": {
+      "title": "技能工作流",
+      "create": "新建工作流",
+      "defaultName": "新工作流 {{count}}",
+      "edit": "编辑",
+      "delete": "删除工作流",
+      "emptyHint": "还没有工作流。点击「新建工作流」，把技能按顺序串成你自己的流程。",
+      "notFound": "工作流不存在或已被删除。",
+      "editorTitle": "编辑工作流",
+      "back": "返回",
+      "save": "保存",
+      "saving": "保存中…",
+      "nameLabel": "名称",
+      "descriptionLabel": "描述",
+      "addStep": "添加步骤",
+      "moveUp": "上移",
+      "moveDown": "下移",
+      "removeStep": "删除步骤",
+      "missingSkill": "技能已缺失，请替换",
+      "unselectedSkill": "未选择技能",
+      "notePlaceholder": "输入/输出约定（可选），如：输入主题，输出 800 字初稿",
+      "searchPlaceholder": "搜索技能…",
+      "noSkillMatch": "没有匹配的技能",
+      "copyScript": "复制剧本",
+      "downloadScript": "下载 .md"
+    }
   },
   "error": {
     "sha512Desc": "SHA512 校验失败。\n这通常是由于 CDN 缓存不一致或网络劫持导致的。\n文件可能已下载完成，您可以尝试手动安装。"
@@ -4575,5 +4662,12 @@
     "selectPromptReference": "从 {{prompt}} 选择 {{name}}",
     "showMorePromptReferences": "显示更多 Prompt 图片",
     "referenceUploadFailed": "无法添加这张参考图"
+  },
+  "errorLog": {
+    "title": "错误中心",
+    "empty": "暂无错误记录",
+    "clear": "全部清空",
+    "copy": "复制",
+    "copied": "已复制"
   }
 }

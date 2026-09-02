@@ -440,6 +440,14 @@ export function initDatabase(
 
     // Enable foreign key constraints
     db.pragma("foreign_keys = ON");
+
+    // Read/write tuning. Durability stays at SQLite defaults on purpose:
+    // WAL is unavailable in the WASM VFS and synchronous=NORMAL was
+    // rejected for its rollback-journal power-loss window. The page cache
+    // ceiling (64 MB, allocated on demand) and in-memory temp store keep
+    // hot scans and FTS scratch off the disk on large libraries.
+    db.pragma("cache_size = -65536");
+    db.pragma("temp_store = MEMORY");
   } catch (error) {
     resetFailedDatabaseInitialization();
     migrationIntent.release();
@@ -748,6 +756,10 @@ export function initDatabase(
       { name: "safety_score", type: "INTEGER" },
       { name: "safety_report", type: "TEXT" },
       { name: "safety_scanned_at", type: "INTEGER" },
+      { name: "ai_categories", type: "TEXT" },
+      { name: "ai_analysis_summary", type: "TEXT" },
+      { name: "ai_analyzed_at", type: "INTEGER" },
+      { name: "ai_analysis_content_hash", type: "TEXT" },
     ];
 
     for (const col of skillNewColumns) {
@@ -905,6 +917,51 @@ export function initDatabase(
           UNIQUE(skill_id, version)
         )
       `);
+    }
+
+    // ── skill workflow tables ───────────────────────────────────────────────
+    const skillWorkflowsExists = db!.get(
+      "SELECT name FROM sqlite_master WHERE type='table' AND name='skill_workflows'",
+    );
+
+    if (!skillWorkflowsExists) {
+      console.log("Migrating: Creating skill_workflows table");
+      db!.exec(`
+        CREATE TABLE IF NOT EXISTS skill_workflows (
+          id TEXT PRIMARY KEY,
+          name TEXT NOT NULL,
+          description TEXT,
+          icon_emoji TEXT,
+          sort_order INTEGER DEFAULT 0,
+          created_at INTEGER NOT NULL,
+          updated_at INTEGER
+        )
+      `);
+    }
+
+    const skillWorkflowStepsExists = db!.get(
+      "SELECT name FROM sqlite_master WHERE type='table' AND name='skill_workflow_steps'",
+    );
+
+    if (!skillWorkflowStepsExists) {
+      console.log("Migrating: Creating skill_workflow_steps table");
+      db!.exec(`
+        CREATE TABLE IF NOT EXISTS skill_workflow_steps (
+          id TEXT PRIMARY KEY,
+          workflow_id TEXT NOT NULL,
+          skill_id TEXT,
+          skill_name TEXT NOT NULL,
+          position INTEGER NOT NULL,
+          note TEXT,
+          created_at INTEGER NOT NULL,
+          FOREIGN KEY (workflow_id) REFERENCES skill_workflows(id) ON DELETE CASCADE,
+          FOREIGN KEY (skill_id) REFERENCES skills(id) ON DELETE SET NULL,
+          UNIQUE(workflow_id, position)
+        )
+      `);
+      db!.exec(
+        "CREATE INDEX IF NOT EXISTS idx_workflow_steps_workflow ON skill_workflow_steps(workflow_id, position)",
+      );
     }
 
     const rulesExists = db!.get(

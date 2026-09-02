@@ -10,7 +10,8 @@ export type CoreAIModelRoute =
   | "mainText"
   | "fastText"
   | "visionText"
-  | "imageGeneration";
+  | "imageGeneration"
+  | "skillAnalysis";
 
 export interface CoreAIModelCapabilities {
   chat?: boolean;
@@ -93,6 +94,7 @@ const MODEL_ROUTES: CoreAIModelRoute[] = [
   "fastText",
   "visionText",
   "imageGeneration",
+  "skillAnalysis",
 ];
 
 function nowIso(): string {

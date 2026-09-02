@@ -56,6 +56,7 @@ import {
 import { SkillSafetyReportModal } from "./SkillSafetyReportModal";
 import { SkillDetailHeader } from "./SkillDetailHeader";
 import { SkillDetailTabs } from "./SkillDetailTabs";
+import type { SkillDetailTab } from "./skill-detail-types";
 import { useBackToTopVisibility } from "./use-back-to-top";
 import { SkillDetailContent } from "./SkillDetailContent";
 import type { SkillFullDetailPageProps } from "./skill-detail-types";
@@ -136,7 +137,7 @@ export function SkillFullDetailPage({
   >({});
   const isMountedRef = useRef(true);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
-  const [activeTab, setActiveTab] = useState<"preview" | "code" | "files">(
+  const [activeTab, setActiveTab] = useState<SkillDetailTab>(
     "preview",
   );
 
@@ -1077,6 +1078,7 @@ export function SkillFullDetailPage({
           checking: isCheckingSourceUpdate,
           hasMetadata: hasSourceUpdateMetadata,
           updating: isUpdatingSource,
+          progress: sourceUpdate.progress,
           onCheck: handleCheckSourceUpdate,
         }}
         onBack={() =>
@@ -1095,6 +1097,7 @@ export function SkillFullDetailPage({
       <SkillDetailTabs
         activeTab={activeTab}
         canEditFiles={runtimeCapabilities.skillFileEditing}
+        showAnalysisTab={!isExternalDetail && !isProjectDetail}
         isScanningSafety={isScanningSafety}
         safetyReport={safetyReport}
         safetyTone={safetyTone}

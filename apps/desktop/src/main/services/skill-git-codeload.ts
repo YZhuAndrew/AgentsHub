@@ -56,7 +56,16 @@ export async function cloneGitRepoWithCodeloadFallback(
   params: CodeloadFallbackParams,
 ): Promise<void> {
   try {
-    await gitClone(params.cloneUrl, params.repoDir, params.branch);
+    if (params.onProgress) {
+      await gitClone(
+        params.cloneUrl,
+        params.repoDir,
+        params.branch,
+        (percent) => params.onProgress?.({ percent: percent.percent }),
+      );
+    } else {
+      await gitClone(params.cloneUrl, params.repoDir, params.branch);
+    }
     return;
   } catch (cloneError) {
     const tarballUrl = buildCodeloadTarballUrl(params);

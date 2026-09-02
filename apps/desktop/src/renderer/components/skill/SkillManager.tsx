@@ -5,6 +5,7 @@ import React, {
   lazy,
   Suspense,
   useId,
+  useRef,
   useState,
 } from "react";
 import { useTranslation } from "react-i18next";
@@ -46,6 +47,7 @@ import { SkillManagerLibraryHeader } from "./SkillManagerLibraryHeader";
 import { SkillManagerLibraryContent } from "./SkillManagerLibraryContent";
 import { SkillViewTransition } from "./SkillViewTransition";
 import { useSkillManagerBulkActions } from "./useSkillManagerBulkActions";
+import { computeSkillIdSignature } from "./skill-install-status";
 import {
   SkillDeleteConfirmDialog,
   type SkillDeleteConfirmation,
@@ -66,6 +68,7 @@ import {
   isSkillArchivePath,
   type DeleteDistributionSummary,
 } from "./skill-manager-utils";
+import { SkillIndexViewBranch, WorkflowViewBranch } from "./SkillSmartViews";
 import { useSkillBatchImportRequest } from "../../stores/skill-batch-import-request";
 
 const SkillFullDetailPage = lazy(() =>
@@ -103,6 +106,10 @@ export function SkillManager() {
   const deleteCopyInstallationsLabelId = useId();
   const deleteCopyInstallationsHelpId = useId();
   const skills = useSkillStore((state) => state.skills);
+  const skillPlatformStatusVersion = useSkillStore(
+    (state) => state.skillPlatformStatusVersion,
+  );
+  const lastInstallStatusKeyRef = useRef<string | null>(null);
   const loadSkills = useSkillStore((state) => state.loadSkills);
   const deleteSkill = useSkillStore((state) => state.deleteSkill);
   const toggleFavorite = useSkillStore((state) => state.toggleFavorite);
@@ -170,8 +177,7 @@ export function SkillManager() {
     [t],
   );
   const availableSkillPlatforms = useMemo(
-    () =>
-      filterEnabledPlatforms(supportedPlatforms, { disabledPlatformIds }),
+    () => filterEnabledPlatforms(supportedPlatforms, { disabledPlatformIds }),
     [disabledPlatformIds, supportedPlatforms],
   );
   const distributedPlatformsBySkillId = useMemo(() => {
@@ -388,9 +394,7 @@ export function SkillManager() {
     y: number;
     skill: Skill;
   } | null>(null);
-  const remoteStoreEntries = useSkillStore(
-    (state) => state.remoteStoreEntries,
-  );
+  const remoteStoreEntries = useSkillStore((state) => state.remoteStoreEntries);
   const registrySkills = useSkillStore((state) => state.registrySkills);
   const loadRegistry = useSkillStore((state) => state.loadRegistry);
 
@@ -490,6 +494,8 @@ export function SkillManager() {
         showToast(
           t("skill.dropImportFailed", "Failed to scan dropped skill files"),
           "error",
+          false,
+          { detail: error instanceof Error ? error.message : String(error) },
         );
       } finally {
         setIsScanning(false);
@@ -564,13 +570,16 @@ export function SkillManager() {
     () => skills.filter((skill) => selectedSkillIds.has(skill.id)),
     [skills, selectedSkillIds],
   );
-  const { authorFilterOptions, handleCheckAllUpdates, handleBatchUpdateSelected } =
-    useSkillManagerBulkActions({
-      baseFilteredSkills,
-      selectedSkills,
-      setSelectedSkillIds,
-      t,
-    });
+  const {
+    authorFilterOptions,
+    handleCheckAllUpdates,
+    handleBatchUpdateSelected,
+  } = useSkillManagerBulkActions({
+    baseFilteredSkills,
+    selectedSkills,
+    setSelectedSkillIds,
+    t,
+  });
   const allVisibleSelected = useMemo(
     () =>
       visibleSkills.length > 0 &&
@@ -709,8 +718,18 @@ export function SkillManager() {
       setSkillPlatformStatuses((current) =>
         Object.keys(current).length === 0 ? current : {},
       );
+      lastInstallStatusKeyRef.current = null;
       return;
     }
+
+    // Key the full-library scan on skill-id membership plus the platform
+    // status version so favorite/tag/analysis writes that merely replace the
+    // skills array do not re-run the per-platform fs scan.
+    const installStatusKey = `${computeSkillIdSignature(skills)}|${skillPlatformStatusVersion}`;
+    if (lastInstallStatusKeyRef.current === installStatusKey) {
+      return;
+    }
+    lastInstallStatusKeyRef.current = installStatusKey;
 
     let disposed = false;
     void window.api.skill
@@ -746,6 +765,7 @@ export function SkillManager() {
   }, [
     availableSkillPlatforms.length,
     runtimeCapabilities.skillPlatformIntegration,
+    skillPlatformStatusVersion,
     skills,
   ]);
 
@@ -828,6 +848,55 @@ export function SkillManager() {
         </Suspense>
       </SkillViewTransition>
     );
+  }
+
+  if (effectiveStoreView === "index") {
+    // The index view stays mounted while a detail is open on top of it, so
+    // backing out restores the exact previous index state (search, filters,
+    // expanded groups). Do NOT switch storeView here: the detail renders as
+    // an overlay keyed on selectedSkillId alone.
+    return (
+      <div className="relative h-full">
+        <SkillIndexViewBranch onOpenSkill={selectSkill} />
+        {selectedSkillId ? (
+          <div className="absolute inset-0 z-20 overflow-hidden bg-background">
+            <Suspense
+              fallback={
+                <div className="flex h-full items-center justify-center">
+                  <Spinner />
+                </div>
+              }
+            >
+              <SkillRenderBoundary
+                resetKey={selectedSkillId}
+                title={t(
+                  "skill.detailRenderError",
+                  "This skill cannot be opened right now",
+                )}
+                description={t(
+                  "skill.detailRenderErrorHint",
+                  "This render error was contained so the page stays usable. You can go back to the list or retry loading the detail view now.",
+                )}
+                primaryActionLabel={t("common.back", "Back")}
+                onPrimaryAction={() => selectSkill(null)}
+                secondaryActionLabel={t("common.retry", "Retry")}
+                onSecondaryAction={() => {
+                  void loadSkills().then(() =>
+                    loadDeployedStatus({ force: true }),
+                  );
+                }}
+              >
+                <SkillFullDetailPage />
+              </SkillRenderBoundary>
+            </Suspense>
+          </div>
+        ) : null}
+      </div>
+    );
+  }
+
+  if (effectiveStoreView === "workflows") {
+    return <WorkflowViewBranch />;
   }
 
   // If a skill is selected, show full detail page (same behavior for both gallery and list views)
@@ -957,7 +1026,9 @@ export function SkillManager() {
       );
     } catch (error) {
       console.error("Failed to assign skill tag:", error);
-      showToast(t("toast.updateFailed", "Update failed"), "error");
+      showToast(t("toast.updateFailed", "Update failed"), "error", false, {
+        detail: error instanceof Error ? error.message : String(error),
+      });
     }
   };
 

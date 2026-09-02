@@ -15,7 +15,7 @@ import {
 } from "../../services/skill-repo-sync";
 import { validateMaterializedSkillPackage } from "../../services/skill-package-validation";
 import type { SkillIPCContext } from "./shared";
-import { ensureLocalRepoPath } from "./shared";
+import { createSkillProgressSender, ensureLocalRepoPath } from "./shared";
 
 function validateApprovedPackageFingerprint(
   value: unknown,
@@ -283,12 +283,13 @@ export function registerSkillLocalRepoHandlers({ db }: SkillIPCContext): void {
   ipcMain.handle(
     IPC_CHANNELS.SKILL_GET_REMOTE_GIT_PACKAGE_FINGERPRINT,
     async (
-      _,
+      event,
       options?: {
         repoUrl?: string;
         branch?: string;
         directory?: string;
         skillName?: string;
+        requestId?: string;
       },
     ) => {
       if (
@@ -308,12 +309,27 @@ export function registerSkillLocalRepoHandlers({ db }: SkillIPCContext): void {
           "skill:getRemoteGitPackageFingerprint requires skillName to be a string",
         );
       }
+      if (
+        options.requestId !== undefined &&
+        typeof options.requestId !== "string"
+      ) {
+        throw new Error(
+          "skill:getRemoteGitPackageFingerprint requires requestId to be a string",
+        );
+      }
 
+      const emit = createSkillProgressSender(
+        event,
+        IPC_CHANNELS.SKILL_PACKAGE_OPERATION_PROGRESS,
+        "scan",
+        options.requestId,
+      );
       return SkillInstaller.getRemoteGitSkillPackageFingerprint({
         repoUrl: options.repoUrl,
         branch: options.branch,
         directory: options.directory,
         skillName: options.skillName,
+        ...(emit ? { onProgress: (detail) => emit(detail) } : {}),
       });
     },
   );
@@ -321,12 +337,13 @@ export function registerSkillLocalRepoHandlers({ db }: SkillIPCContext): void {
   ipcMain.handle(
     IPC_CHANNELS.SKILL_GET_REMOTE_GIT_PACKAGE_SNAPSHOT,
     async (
-      _,
+      event,
       options?: {
         repoUrl?: string;
         branch?: string;
         directory?: string;
         skillName?: string;
+        requestId?: string;
       },
     ): Promise<SkillPackageSnapshot> => {
       if (!options?.repoUrl?.trim()) {
@@ -342,11 +359,27 @@ export function registerSkillLocalRepoHandlers({ db }: SkillIPCContext): void {
           "skill:getRemoteGitPackageSnapshot requires skillName to be a string",
         );
       }
+      if (
+        options.requestId !== undefined &&
+        typeof options.requestId !== "string"
+      ) {
+        throw new Error(
+          "skill:getRemoteGitPackageSnapshot requires requestId to be a string",
+        );
+      }
+
+      const emit = createSkillProgressSender(
+        event,
+        IPC_CHANNELS.SKILL_PACKAGE_OPERATION_PROGRESS,
+        "scan",
+        options.requestId,
+      );
       return SkillInstaller.getRemoteGitSkillPackageSnapshot({
         repoUrl: options.repoUrl,
         branch: options.branch,
         directory: options.directory,
         skillName: options.skillName,
+        ...(emit ? { onProgress: (detail) => emit(detail) } : {}),
       });
     },
   );

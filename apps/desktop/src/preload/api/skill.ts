@@ -17,6 +17,11 @@ import type {
   SkillLocalFileEntry,
   SkillLocalFileTreeEntry,
   SkillLocalPathStatus,
+  SkillAnalysisProgressDetail,
+  SkillAnalysisRunOptions,
+  SkillAnalysisRunResult,
+  UpdateSkillAnalysisParams,
+  Skill,
   SkillMCPConfig,
   SkillVersion,
   UpdateSkillParams,
@@ -58,6 +63,45 @@ export const skillApi = {
     report: SkillSafetyReport,
   ): Promise<void> =>
     ipcRenderer.invoke(IPC_CHANNELS.SKILL_SAVE_SAFETY_REPORT, skillId, report),
+  analyzeCategories: (
+    options: Omit<SkillAnalysisRunOptions, "requestId"> & {
+      requestId?: string;
+    },
+  ): Promise<SkillAnalysisRunResult> =>
+    ipcRenderer.invoke(IPC_CHANNELS.SKILL_ANALYZE_CATEGORIES, {
+      ...options,
+      requestId: options.requestId || generateSkillRequestId(),
+    }),
+  cancelCategoryAnalysis: (): Promise<boolean> =>
+    ipcRenderer.invoke(IPC_CHANNELS.SKILL_ANALYZE_CATEGORIES_CANCEL),
+  setSkillAnalysis: (
+    skillId: string,
+    params: UpdateSkillAnalysisParams,
+  ): Promise<Skill | null> =>
+    ipcRenderer.invoke(IPC_CHANNELS.SKILL_SET_SKILL_ANALYSIS, skillId, params),
+  renameAnalysisCategory: (
+    fromCategory: string,
+    toCategory: string,
+  ): Promise<{ renamed: number }> =>
+    ipcRenderer.invoke(
+      IPC_CHANNELS.SKILL_RENAME_ANALYSIS_CATEGORY,
+      fromCategory,
+      toCategory,
+    ),
+  onAnalysisCategoriesProgress: (
+    listener: (progress: SkillAnalysisProgressDetail) => void,
+  ): (() => void) => {
+    const handler = (
+      _event: unknown,
+      progress: SkillAnalysisProgressDetail,
+    ) => listener(progress);
+    ipcRenderer.on(IPC_CHANNELS.SKILL_ANALYZE_CATEGORIES_PROGRESS, handler);
+    return () =>
+      ipcRenderer.removeListener(
+        IPC_CHANNELS.SKILL_ANALYZE_CATEGORIES_PROGRESS,
+        handler,
+      );
+  },
   installToPlatform: (
     platform: "claude" | "cursor",
     name: string,
@@ -237,6 +281,7 @@ export const skillApi = {
     branch?: string;
     directory?: string;
     skillName?: string;
+    requestId?: string;
   }): Promise<string | undefined> =>
     ipcRenderer.invoke(
       IPC_CHANNELS.SKILL_GET_REMOTE_GIT_PACKAGE_FINGERPRINT,
@@ -247,6 +292,7 @@ export const skillApi = {
     branch?: string;
     directory?: string;
     skillName?: string;
+    requestId?: string;
   }): Promise<SkillPackageSnapshot> =>
     ipcRenderer.invoke(
       IPC_CHANNELS.SKILL_GET_REMOTE_GIT_PACKAGE_SNAPSHOT,

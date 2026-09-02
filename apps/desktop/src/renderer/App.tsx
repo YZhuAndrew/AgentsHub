@@ -46,6 +46,7 @@ import {
   type AutoSyncReason,
 } from "./services/sync-history";
 import { useToast } from "./components/ui/Toast";
+import { ErrorLogWidget } from "./components/ui/ErrorLogWidget";
 import i18n from "./i18n";
 import { useTranslation } from "react-i18next";
 import type { UpdateStatus } from "./components/UpdateDialog";
@@ -1358,6 +1359,7 @@ function App() {
         settingsContent={settingsContent}
         overlayContent={overlayContent}
       />
+      <ErrorLogWidget />
     </Suspense>
   );
 }

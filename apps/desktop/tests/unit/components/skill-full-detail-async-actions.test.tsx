@@ -458,6 +458,7 @@ describe("SkillFullDetailPage async actions", () => {
 
     expect(storeState.getInstalledSkillSourceUpdateStatus).toHaveBeenCalledWith(
       selectedSkill.id,
+      expect.objectContaining({ requestId: expect.any(String) }),
     );
   });
 
@@ -513,6 +514,7 @@ describe("SkillFullDetailPage async actions", () => {
     expect(updateInstalledSkillFromSource).toHaveBeenCalledTimes(1);
     expect(updateInstalledSkillFromSource).toHaveBeenCalledWith(
       selectedSkill.id,
+      expect.objectContaining({ requestId: expect.any(String) }),
     );
 
     await act(async () => {
@@ -754,7 +756,10 @@ describe("SkillFullDetailPage async actions", () => {
 
     expect(updateInstalledSkillFromSource).toHaveBeenCalledWith(
       selectedSkill.id,
-      { overwriteLocalChanges: true },
+      expect.objectContaining({
+        overwriteLocalChanges: true,
+        requestId: expect.any(String),
+      }),
     );
   });
 

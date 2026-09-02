@@ -28,7 +28,9 @@
     "libraryImported": "Aus der Bibliothek",
     "platformDeployed": "Auf Plattform bereitgestellt",
     "distribution": "Verteilung",
-    "skillStore": "Skill-Store"
+    "skillStore": "Skill-Store",
+    "skillIndex": "Skill-Index",
+    "skillWorkflows": "Skill-Workflows"
   },
   "header": {
     "search": "Prompt suchen...",
@@ -2556,7 +2558,10 @@
     "agentFamilyCodeWork": "Code / Work",
     "agentFamilyClaw": "Claw",
     "agentHistoryAcceleration": "Agent-Verlaufssuche beschleunigen",
-    "agentHistoryAccelerationDesc": "Speichert bereinigte Sitzungsmetadaten auf diesem Gerät, um Suche und Seitennavigation zu beschleunigen. Gesprächsinhalte bleiben in den Originaldateien des jeweiligen Agents."
+    "agentHistoryAccelerationDesc": "Speichert bereinigte Sitzungsmetadaten auf diesem Gerät, um Suche und Seitennavigation zu beschleunigen. Gesprächsinhalte bleiben in den Originaldateien des jeweiligen Agents.",
+    "aiWorkbenchRouteSkillAnalysis": "Skill-Analysemodell",
+    "aiWorkbenchRouteSkillAnalysisDesc": "Modell für die Kategorienanalyse des Skill-Index. Ohne Angabe wird das Haupttextmodell verwendet.",
+    "aiWorkbenchBadgeSkillAnalysis": "Skill-Analyse-Route"
   },
   "import": {
     "clipboardTitle": "Prompt aus Zwischenablage importieren",
@@ -3044,6 +3049,13 @@
     "checkSourceUpdates": "Updates suchen",
     "checkSourceUpdatesAction": "Quellupdates suchen",
     "checkingUpdates": "Pruefen",
+    "progressCloning": "Repository wird geklont…",
+    "progressArchive": "Repository-Archiv wird heruntergeladen…",
+    "progressReading": "Dateien werden gelesen…",
+    "progressSafetyScan": "Sicherheitsprüfung läuft…",
+    "progressWriting": "Update wird geschrieben…",
+    "progressWorking": "Wird verarbeitet…",
+    "progressWithPercent": "{{label}} {{percent}}%",
     "updateFromSource": "Aus Quelle aktualisieren",
     "updatingFromSource": "Aktualisieren",
     "sourceUpdateAvailable": "Update verfuegbar",
@@ -3569,7 +3581,82 @@
       "testing": "Testing",
       "marketing": "Marketing"
     },
-    "sharedTargetLabelWithConsumers": "Geteilte Agent-Skills ({{consumers}})"
+    "sharedTargetLabelWithConsumers": "Geteilte Agent-Skills ({{consumers}})",
+    "analysis": {
+      "title": "Skill-Index",
+      "cancel": "Analyse abbrechen",
+      "incremental": "Inkrementelle Analyse",
+      "startFull": "Analyse starten",
+      "stats": {
+        "total": "Skills gesamt",
+        "analyzed": "Analysiert",
+        "unanalyzed": "Nicht analysiert",
+        "categories": "Kategorien"
+      },
+      "aiNotConfigured": "Es ist noch kein nutzbares KI-Modell konfiguriert. Konfiguriere zuerst ein Modell in den Einstellungen.",
+      "progressLabel": "Analysiere {{index}}/{{total}}: {{skills}}",
+      "failedCount": "{{count}} Skill(s) sind beim letzten Lauf fehlgeschlagen. Führe eine inkrementelle Analyse erneut aus.",
+      "emptyLibrary": "Noch keine Skills. Importiere zuerst Skills, um den Index zu erstellen.",
+      "unanalyzedGroup": "Nicht analysiert",
+      "noSummary": "Keine Zusammenfassung",
+      "editCategories": "Kategorien bearbeiten",
+      "editCategoriesTitle": "Kategorien von „{{name}}“ bearbeiten",
+      "editCategoriesHint": "Bis zu {{max}} Kategorien. Mit Enter hinzufügen. {{state}}",
+      "notAnalyzedHint": "Dieser Skill wurde noch nicht analysiert.",
+      "removeCategory": "Kategorie {{category}} entfernen",
+      "categoryInputPlaceholder": "Kategorie eingeben, z. B. Schreiben",
+      "renameCategory": "Kategorie umbenennen",
+      "renameCategoryTitle": "Kategorie umbenennen",
+      "mergeHint": "Die Zielkategorie existiert bereits: Beide werden zusammengeführt, Duplikate werden automatisch entfernt.",
+      "renameHint": "Alle Skills mit dieser Kategorie werden aktualisiert.",
+      "tabTitle": "Index-Analyse",
+      "searchPlaceholder": "Skills, Zusammenfassungen oder Kategorien suchen…",
+      "statusFilterLabel": "Nach Analysestatus filtern",
+      "filterAll": "Alle",
+      "filterAnalyzed": "Analysiert",
+      "filterUnanalyzed": "Nicht analysiert",
+      "sortLabel": "Sortieren nach",
+      "sortUpdated": "Nach Aktualisierungszeit",
+      "sortName": "Nach Name",
+      "sortAnalyzed": "Nach Analysezeit",
+      "noSearchMatches": "Keine passenden Skills. Suche oder Filter anpassen.",
+      "unanalyzedBadge": "Nicht analysiert",
+      "categoriesLabel": "Kategorien",
+      "noCategories": "Noch keine Kategorien",
+      "summaryLabel": "Verwendungszusammenfassung",
+      "editSummary": "Zusammenfassung bearbeiten",
+      "summaryPlaceholder": "Beschreibe den Zweck dieses Skills in einem Satz (≤200 Zeichen)",
+      "reanalysisTitle": "Erneut analysieren",
+      "reanalyze": "Diesen Skill neu analysieren",
+      "runningBadge": "Analysiere…",
+      "lastAnalyzedAt": "Zuletzt analysiert: {{time}}"
+    },
+    "workflow": {
+      "title": "Skill-Workflows",
+      "create": "Neuer Workflow",
+      "defaultName": "Neuer Workflow {{count}}",
+      "edit": "Bearbeiten",
+      "delete": "Workflow löschen",
+      "emptyHint": "Noch keine Workflows. Klicke auf „Neuer Workflow“, um Skills zu deiner eigenen Kette zu verbinden.",
+      "notFound": "Dieser Workflow existiert nicht oder wurde gelöscht.",
+      "editorTitle": "Workflow bearbeiten",
+      "back": "Zurück",
+      "save": "Speichern",
+      "saving": "Speichern…",
+      "nameLabel": "Name",
+      "descriptionLabel": "Beschreibung",
+      "addStep": "Schritt hinzufügen",
+      "moveUp": "Nach oben",
+      "moveDown": "Nach unten",
+      "removeStep": "Schritt entfernen",
+      "missingSkill": "Skill fehlt, bitte ersetzen",
+      "unselectedSkill": "Kein Skill ausgewählt",
+      "notePlaceholder": "Ein-/Ausgaberegel (optional), z. B.: Thema rein, 800-Wörter-Entwurf raus",
+      "searchPlaceholder": "Skills suchen…",
+      "noSkillMatch": "Keine passenden Skills",
+      "copyScript": "Playbook kopieren",
+      "downloadScript": ".md herunterladen"
+    }
   },
   "error": {
     "sha512Desc": "SHA512 checksum mismatch.\nThis is usually caused by CDN cache inconsistencies or network issues.\nThe file may have been downloaded successfully. You can try to install it manually."
@@ -4537,5 +4624,12 @@
     "selectPromptReference": "{{name}} aus {{prompt}} auswählen",
     "showMorePromptReferences": "Weitere Prompt-Bilder anzeigen",
     "referenceUploadFailed": "Dieses Referenzbild konnte nicht hinzugefügt werden"
+  },
+  "errorLog": {
+    "title": "Fehlercenter",
+    "empty": "Keine Fehler aufgezeichnet",
+    "clear": "Alles löschen",
+    "copy": "Kopieren",
+    "copied": "Kopiert"
   }
 }

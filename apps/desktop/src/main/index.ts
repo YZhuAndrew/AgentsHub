@@ -1380,23 +1380,6 @@ app.whenReady().then(async () => {
     // 初始化数据库
     const db = initDatabase();
     applyE2ESeed(db);
-    await reconcileManagedSkillSymlinksOnStartup(db);
-    try {
-      await applyStoredNetworkProxySettings(db);
-      logStartupEvent({
-        event: "startup:network_proxy_applied",
-        status: "ok",
-      });
-    } catch (error) {
-      console.warn(
-        "[startup] applyStoredNetworkProxySettings failed, continuing:",
-        error,
-      );
-      logStartupEvent({
-        event: "startup:network_proxy_failed",
-        error: error instanceof Error ? error.message : String(error),
-      });
-    }
     // v0.5.3: Log startup diagnostics (userData path, DB emptiness) before
     // any recovery logic runs. Persisted to <userData>/logs/startup.log so
     // users can share it when diagnosing Windows upgrade issues.
@@ -1505,6 +1488,30 @@ app.whenReady().then(async () => {
     await createWindow();
     logStartupEvent({ event: "startup:window_ready" });
     packagedStartupSmoke.controller.onWindowReady();
+
+    // Deferred past window creation so the renderer loads in parallel with
+    // the remaining startup hygiene. All renderer-facing IPC (including the
+    // database-bound groups) was registered above, so early renderer calls
+    // stay valid while these steps finish.
+    await reconcileManagedSkillSymlinksOnStartup(db);
+    try {
+      await applyStoredNetworkProxySettings(db);
+      logStartupEvent({
+        event: "startup:network_proxy_applied",
+        status: "ok",
+      });
+    } catch (error) {
+      console.warn(
+        "[startup] applyStoredNetworkProxySettings failed, continuing:",
+        error,
+      );
+      logStartupEvent({
+        event: "startup:network_proxy_failed",
+        error: error instanceof Error ? error.message : String(error),
+      });
+    }
+    logStartupEvent({ event: "startup:deferred_hygiene_complete" });
+
     if (packagedStartupSmoke.controller.enabled) {
       return;
     }

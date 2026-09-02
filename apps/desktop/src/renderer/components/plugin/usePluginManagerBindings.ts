@@ -1,3 +1,4 @@
+import { useShallow } from "zustand/react/shallow";
 import { useMcpStore } from "../../stores/mcp.store";
 import { usePluginStore } from "../../stores/plugin.store";
 import {
@@ -62,7 +63,48 @@ function usePluginManagerSettingsBindings() {
 }
 
 export function usePluginManagerBindings() {
-  const pluginStore = usePluginStore();
+  // Narrow the subscription to the fields the plugin page consumes: a
+  // whole-store subscribe re-rendered the entire manager on every unrelated
+  // store write (market previews, background loads).
+  const pluginStore = usePluginStore(
+    useShallow((state) => ({
+      addCustomStoreSource: state.addCustomStoreSource,
+      customStoreSources: state.customStoreSources,
+      deletePlugin: state.deletePlugin,
+      distributePlugin: state.distributePlugin,
+      error: state.error,
+      filterTags: state.filterTags,
+      importChildMcpServers: state.importChildMcpServers,
+      importLocalPluginPackage: state.importLocalPluginPackage,
+      importSourcePlugin: state.importSourcePlugin,
+      installMarketPlugin: state.installMarketPlugin,
+      isLoading: state.isLoading,
+      library: state.library,
+      libraryGalleryColumns: state.libraryGalleryColumns,
+      libraryViewMode: state.libraryViewMode,
+      load: state.load,
+      marketEntries: state.marketEntries,
+      marketPreviews: state.marketPreviews,
+      marketSources: state.marketSources,
+      previewMarketPlugin: state.previewMarketPlugin,
+      previewSourcePlugin: state.previewSourcePlugin,
+      removeCustomStoreSource: state.removeCustomStoreSource,
+      removePluginDistribution: state.removePluginDistribution,
+      searchQuery: state.searchQuery,
+      selectedMarketSourceId: state.selectedMarketSourceId,
+      selectedTab: state.selectedTab,
+      setLibraryGalleryColumns: state.setLibraryGalleryColumns,
+      setLibraryViewMode: state.setLibraryViewMode,
+      setSelectedMarketSourceId: state.setSelectedMarketSourceId,
+      setSelectedTab: state.setSelectedTab,
+      sourceUpdateChecks: state.sourceUpdateChecks,
+      targetMatrix: state.targetMatrix,
+      toggleCustomStoreSource: state.toggleCustomStoreSource,
+      updateCustomStoreSource: state.updateCustomStoreSource,
+      updatePluginFromSource: state.updatePluginFromSource,
+      updatePluginMetadata: state.updatePluginMetadata,
+    })),
+  );
   const skillBindings = usePluginManagerSkillBindings();
   const mcpBindings = usePluginManagerMcpBindings();
   const settingsBindings = usePluginManagerSettingsBindings();

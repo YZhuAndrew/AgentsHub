@@ -249,6 +249,7 @@ export async function getRemoteGitSkillPackageFingerprint(options: {
   branch?: string;
   directory?: string;
   skillName?: string;
+  onProgress?: RemoteGitPackageProgressCallback;
 }): Promise<string | undefined> {
   return withRemoteGitSkillPackage(options, computePackageFingerprint);
 }
@@ -271,7 +272,7 @@ async function withRemoteGitSkillPackage<T>(
   options: Pick<
     RemoteGitPackageOptions,
     "repoUrl" | "branch" | "directory" | "skillName"
-  >,
+  > & { onProgress?: RemoteGitPackageProgressCallback },
   readSnapshot: (skillDir: string, repoDir: string) => Promise<T>,
 ): Promise<T> {
   await initSkillsDir();
@@ -282,6 +283,8 @@ async function withRemoteGitSkillPackage<T>(
   const repoDir = path.join(tempRoot, `${parsedRepo.owner}-${parsedRepo.repo}`);
 
   try {
+    const onProgress = options.onProgress;
+    onProgress?.({ phase: "staging", message: "cloning-repository" });
     await cloneGitRepoWithCodeloadFallback({
       host: parsedRepo.host,
       owner: parsedRepo.owner,
@@ -289,9 +292,20 @@ async function withRemoteGitSkillPackage<T>(
       cloneUrl: parsedRepo.cloneUrl,
       branch: options.branch,
       repoDir,
+      onProgress: onProgress
+        ? ({ percent }): void =>
+            onProgress({
+              phase: "staging",
+              message: "cloning-repository",
+              clonePercent: percent,
+            })
+        : undefined,
+      onStageMessage: (message) =>
+        onProgress?.({ phase: "staging", message }),
     });
     const skillDir = await resolveSnapshotSkillDirectory(repoDir, options);
     await validateMaterializedSkillPackage(skillDir);
+    onProgress?.({ phase: "scanning", message: "reading-files" });
     return await readSnapshot(skillDir, repoDir);
   } finally {
     await fs.rm(tempRoot, { recursive: true, force: true }).catch(() => {});
@@ -303,7 +317,7 @@ export async function getRemoteGitSkillPackageSnapshot(
   options: Pick<
     RemoteGitPackageOptions,
     "repoUrl" | "branch" | "directory" | "skillName"
-  >,
+  > & { onProgress?: RemoteGitPackageProgressCallback },
 ): Promise<SkillPackageSnapshot> {
   return withRemoteGitSkillPackage(options, async (skillDir, repoDir) => {
     const snapshot =

@@ -8,6 +8,7 @@ import { registerSettingsIPC } from "./settings.ipc";
 import { registerImageIPC } from "./image.ipc";
 import { registerRulesIPC } from "./rules.ipc";
 import { registerSkillIPC } from "./skill.ipc";
+import { registerWorkflowIPC } from "./workflow.ipc";
 import { registerAIIPC } from "./ai.ipc";
 import { registerAgentIPC } from "./agent.ipc";
 import { registerAgentQwenDefinitionIPC } from "./agent-qwen-definition.ipc";
@@ -39,6 +40,7 @@ import {
 import { PromptDB } from "../database/prompt";
 import { FolderDB } from "../database/folder";
 import { SkillDB } from "../database/skill";
+import { SkillWorkflowDB } from "../database/skill-workflow";
 import { registerSecurityIPC } from "./security.ipc";
 import { registerBackupIPC } from "./backup.ipc";
 import { registerCliIPC } from "./cli.ipc";
@@ -448,6 +450,12 @@ function registerAllIpcGroups(
   );
   registerIpcGroup("cli", () => registerCliIPC());
   registerIpcGroup("skill", () => registerSkillIPC(skillDB));
+  registerIpcGroup("workflow", () =>
+    registerWorkflowIPC({
+      workflowDb: new SkillWorkflowDB(db),
+      skillDb: skillDB,
+    }),
+  );
   registerIpcGroup("mcp", () => registerMcpIPC());
   registerIpcGroup("plugin", () => registerPluginIPC());
   registerIpcGroup("image", () => registerImageIPC());

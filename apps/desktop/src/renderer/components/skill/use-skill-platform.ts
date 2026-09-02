@@ -64,9 +64,7 @@ export function resolveSkillPlatformOrder(
       .slice(0, defaultIndex)
       .reverse()
       .find((candidate) => preferredIdSet.has(candidate));
-    const predecessorIndex = predecessor
-      ? orderedIds.indexOf(predecessor)
-      : -1;
+    const predecessorIndex = predecessor ? orderedIds.indexOf(predecessor) : -1;
     const successor = orderedIds
       .slice(predecessorIndex + 1)
       .find((candidate) => preferredIdSet.has(candidate));
@@ -177,6 +175,9 @@ export function useSkillPlatform(
   installMode: SkillInstallMode,
 ) {
   const loadDeployedStatus = useSkillStore((state) => state.loadDeployedStatus);
+  const bumpSkillPlatformStatusVersion = useSkillStore(
+    (state) => state.bumpSkillPlatformStatusVersion,
+  );
   const skillPlatformOrder =
     useSettingsStore((state) => state.skillPlatformOrder) ?? [];
   const disabledPlatformIds =
@@ -219,8 +220,13 @@ export function useSkillPlatform(
   // the renderer store replaces skill objects on unrelated writes (repo sync,
   // safety report saves), and re-keying the refresh on the object cleared the
   // user's in-progress platform selection. The skill id is the stable key.
+  // A mere detail-view open relies on the deployed-status TTL; only actual
+  // install/uninstall mutations force the full-library deployed refresh.
   const refreshInstallStatus = useCallback(
-    async (targetSkillId: string) => {
+    async (
+      targetSkillId: string,
+      options?: { forceDeployedRefresh?: boolean },
+    ) => {
       if (!runtimeCapabilities.skillPlatformIntegration) {
         setInstallStatus({});
         setInstallDetails({});
@@ -250,7 +256,9 @@ export function useSkillPlatform(
       setSelectedPlatforms((previous) =>
         pruneInstalledPlatforms(previous, status),
       );
-      await loadDeployedStatus({ force: true });
+      await loadDeployedStatus(
+        options?.forceDeployedRefresh ? { force: true } : undefined,
+      );
     },
     [loadDeployedStatus, runtimeCapabilities.skillPlatformIntegration],
   );
@@ -367,7 +375,12 @@ export function useSkillPlatform(
         }
       }
 
-      await refreshInstallStatus(skill.id);
+      await refreshInstallStatus(skill.id, { forceDeployedRefresh: true });
+      if (successCount > 0) {
+        // List-level status effects key on this version; bump so install
+        // badges refresh even though skill membership did not change.
+        bumpSkillPlatformStatusVersion();
+      }
       setSelectedPlatforms(new Set());
       return {
         successCount,
@@ -380,6 +393,7 @@ export function useSkillPlatform(
       setInstallProgress(null);
     }
   }, [
+    bumpSkillPlatformStatusVersion,
     installMode,
     refreshInstallStatus,
     runtimeCapabilities.skillPlatformIntegration,
@@ -391,9 +405,15 @@ export function useSkillPlatform(
     async (platformId: string) => {
       if (!runtimeCapabilities.skillPlatformIntegration || !skill) return;
       await window.api.skill.uninstallMd(skill.id, platformId);
-      await refreshInstallStatus(skill.id);
+      await refreshInstallStatus(skill.id, { forceDeployedRefresh: true });
+      bumpSkillPlatformStatusVersion();
     },
-    [refreshInstallStatus, runtimeCapabilities.skillPlatformIntegration, skill],
+    [
+      bumpSkillPlatformStatusVersion,
+      refreshInstallStatus,
+      runtimeCapabilities.skillPlatformIntegration,
+      skill,
+    ],
   );
 
   return {

@@ -493,6 +493,7 @@ describe("skill i18n smoke", () => {
     await waitFor(() => {
       expect(getInstalledSkillSourceUpdateStatus).toHaveBeenCalledWith(
         githubSkill.id,
+        expect.objectContaining({ requestId: expect.any(String) }),
       );
     });
     await waitFor(() => {
@@ -506,6 +507,7 @@ describe("skill i18n smoke", () => {
     await waitFor(() => {
       expect(updateInstalledSkillFromSource).toHaveBeenCalledWith(
         githubSkill.id,
+        expect.objectContaining({ requestId: expect.any(String) }),
       );
     });
   });

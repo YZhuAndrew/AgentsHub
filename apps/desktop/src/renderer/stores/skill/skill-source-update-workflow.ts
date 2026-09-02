@@ -320,6 +320,7 @@ export async function resolveRegistrySkillContent(
 
 export async function resolveRegistrySkillPackageSnapshot(
   registrySkill: RegistrySkill,
+  requestId?: string,
 ): Promise<SkillPackageSnapshot | null> {
   if (isLocalRegistrySkill(registrySkill)) {
     const localDirectory = normalizeLocalRegistryDirectory(registrySkill);
@@ -338,8 +339,10 @@ export async function resolveRegistrySkillPackageSnapshot(
     ? resolveRegistrySkillGitPackage(registrySkill)
     : null;
   if (!gitPackage) return null;
-  const snapshot =
-    await window.api.skill.getRemoteGitPackageSnapshot(gitPackage);
+  const snapshot = await window.api.skill.getRemoteGitPackageSnapshot({
+    ...gitPackage,
+    requestId,
+  });
   return snapshot;
 }
 
@@ -348,6 +351,7 @@ export async function resolveRemoteRegistryDirectoryFingerprint(
   options: {
     remoteContentHash?: string;
     installedSkill?: Skill | null;
+    requestId?: string;
   } = {},
 ): Promise<string | undefined> {
   if (isLocalRegistrySkill(registrySkill)) {
@@ -390,7 +394,10 @@ export async function resolveRemoteRegistryDirectoryFingerprint(
     });
   }
   const resolvedDirectoryFingerprint =
-    await window.api.skill.getRemoteGitPackageFingerprint(gitPackage);
+    await window.api.skill.getRemoteGitPackageFingerprint({
+      ...gitPackage,
+      requestId: options.requestId,
+    });
   return normalizeRemoteDirectoryFingerprint(registrySkill, {
     remoteContentHash: options.remoteContentHash,
     resolvedDirectoryFingerprint,

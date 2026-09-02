@@ -28,7 +28,9 @@
     "libraryImported": "ライブラリから導入",
     "platformDeployed": "プラットフォーム配布済み",
     "distribution": "配布",
-    "skillStore": "スキルストア"
+    "skillStore": "スキルストア",
+    "skillIndex": "スキル索引",
+    "skillWorkflows": "スキルワークフロー"
   },
   "header": {
     "search": "Prompt を検索...",
@@ -2556,7 +2558,10 @@
     "agentFamilyCodeWork": "Code / Work",
     "agentFamilyClaw": "Claw",
     "agentHistoryAcceleration": "Agent 履歴検索を高速化",
-    "agentHistoryAccelerationDesc": "匿名化されたセッションメタデータをこの端末にキャッシュして、履歴検索とページングを高速化します。会話本文は各 Agent の元ファイルに保持されます。"
+    "agentHistoryAccelerationDesc": "匿名化されたセッションメタデータをこの端末にキャッシュして、履歴検索とページングを高速化します。会話本文は各 Agent の元ファイルに保持されます。",
+    "aiWorkbenchRouteSkillAnalysis": "スキル分析モデル",
+    "aiWorkbenchRouteSkillAnalysisDesc": "スキルインデックスのカテゴリ分析に使うモデル。未設定時は主テキストモデルにフォールバックします。",
+    "aiWorkbenchBadgeSkillAnalysis": "スキル分析ルート"
   },
   "import": {
     "clipboardTitle": "クリップボードから Prompt をインポート",
@@ -3044,6 +3049,13 @@
     "checkSourceUpdates": "更新を確認",
     "checkSourceUpdatesAction": "ソース更新を確認",
     "checkingUpdates": "確認中",
+    "progressCloning": "リポジトリをクローン中…",
+    "progressArchive": "アーカイブをダウンロード中…",
+    "progressReading": "ファイルを読み込み中…",
+    "progressSafetyScan": "安全スキャン中…",
+    "progressWriting": "更新を書き込み中…",
+    "progressWorking": "処理中…",
+    "progressWithPercent": "{{label}} {{percent}}%",
     "updateFromSource": "ソースから更新",
     "updatingFromSource": "更新中",
     "sourceUpdateAvailable": "更新があります",
@@ -3569,7 +3581,82 @@
       "testing": "テスト",
       "marketing": "マーケティング"
     },
-    "sharedTargetLabelWithConsumers": "共有エージェントスキル（{{consumers}}）"
+    "sharedTargetLabelWithConsumers": "共有エージェントスキル（{{consumers}}）",
+    "analysis": {
+      "title": "スキル索引",
+      "cancel": "分析をキャンセル",
+      "incremental": "増分分析",
+      "startFull": "分析を開始",
+      "stats": {
+        "total": "スキル总数",
+        "analyzed": "分析済み",
+        "unanalyzed": "未分析",
+        "categories": "カテゴリ数"
+      },
+      "aiNotConfigured": "利用可能な AI モデルが設定されていません。先に設定でモデルを構成してから分析を実行してください。",
+      "progressLabel": "分析中 {{index}}/{{total}}：{{skills}}",
+      "failedCount": "前回の分析で {{count}} 件のスキルが失敗しました。増分分析で再試行できます。",
+      "emptyLibrary": "スキルがありません。先にスキルを取り込んでから索引を生成しましょう。",
+      "unanalyzedGroup": "未分析",
+      "noSummary": "要約なし",
+      "editCategories": "カテゴリを編集",
+      "editCategoriesTitle": "「{{name}}」のカテゴリを編集",
+      "editCategoriesHint": "最大 {{max}} カテゴリ。Enter で追加。{{state}}",
+      "notAnalyzedHint": "このスキルはまだ分析されていません。",
+      "removeCategory": "カテゴリ {{category}} を削除",
+      "categoryInputPlaceholder": "カテゴリ名を入力（例：執筆）",
+      "renameCategory": "カテゴリ名を変更",
+      "renameCategoryTitle": "カテゴリ名を変更",
+      "mergeHint": "対象カテゴリは既に存在します：両者は統合され、重複は自動的に除去されます。",
+      "renameHint": "このカテゴリに属するすべてのスキルが更新されます。",
+      "tabTitle": "インデックス分析",
+      "searchPlaceholder": "スキル・要約・カテゴリを検索…",
+      "statusFilterLabel": "分析状態で絞り込み",
+      "filterAll": "すべて",
+      "filterAnalyzed": "分析済み",
+      "filterUnanalyzed": "未分析",
+      "sortLabel": "並び順",
+      "sortUpdated": "更新時間順",
+      "sortName": "名前順",
+      "sortAnalyzed": "分析時間順",
+      "noSearchMatches": "一致するスキルがありません。検索や絞り込みを調整してください。",
+      "unanalyzedBadge": "未分析",
+      "categoriesLabel": "カテゴリ",
+      "noCategories": "カテゴリはまだありません",
+      "summaryLabel": "用途の要約",
+      "editSummary": "要約を編集",
+      "summaryPlaceholder": "このスキルの用途を一言で（200 字以内）",
+      "reanalysisTitle": "再分析",
+      "reanalyze": "このスキルを再分析",
+      "runningBadge": "分析中…",
+      "lastAnalyzedAt": "前回の分析：{{time}}"
+    },
+    "workflow": {
+      "title": "スキルワークフロー",
+      "create": "新規ワークフロー",
+      "defaultName": "新規ワークフロー {{count}}",
+      "edit": "編集",
+      "delete": "ワークフローを削除",
+      "emptyHint": "まだワークフローがありません。「新規ワークフロー」をクリックして、スキルを順番に組み合わせましょう。",
+      "notFound": "このワークフローは存在しないか、削除されました。",
+      "editorTitle": "ワークフローを編集",
+      "back": "戻る",
+      "save": "保存",
+      "saving": "保存中…",
+      "nameLabel": "名前",
+      "descriptionLabel": "説明",
+      "addStep": "ステップを追加",
+      "moveUp": "上へ移動",
+      "moveDown": "下へ移動",
+      "removeStep": "ステップを削除",
+      "missingSkill": "スキルが見つかりません。置き換えてください",
+      "unselectedSkill": "スキル未選択",
+      "notePlaceholder": "入力/出力の取り決め（任意）。例：テーマを入力、800字の草稿を出力",
+      "searchPlaceholder": "スキルを検索…",
+      "noSkillMatch": "一致するスキルがありません",
+      "copyScript": "剧本をコピー",
+      "downloadScript": ".md をダウンロード"
+    }
   },
   "error": {
     "sha512Desc": "SHA512 checksum mismatch.\nThis is usually caused by CDN cache inconsistencies or network issues.\nThe file may have been downloaded successfully. You can try to install it manually."
@@ -4537,5 +4624,12 @@
     "selectPromptReference": "{{prompt}} から {{name}} を選択",
     "showMorePromptReferences": "Prompt 画像をさらに表示",
     "referenceUploadFailed": "この参照画像を追加できませんでした"
+  },
+  "errorLog": {
+    "title": "エラーセンター",
+    "empty": "エラー記録はありません",
+    "clear": "すべて消去",
+    "copy": "コピー",
+    "copied": "コピーしました"
   }
 }

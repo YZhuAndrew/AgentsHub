@@ -7,15 +7,53 @@ import {
   OPEN_CREATE_MCP_MODAL_EVENT,
   registerAssetWorkflowEvent,
 } from "../app/app-command-events";
-import {
-  ALL_MCP_SOURCE_FILTER,
-} from "./mcp-manager-utils";
+import { ALL_MCP_SOURCE_FILTER } from "./mcp-manager-utils";
 
 interface McpManagerLifecycleOptions {
   bindings: McpManagerBindings;
   library: McpLibraryModel;
   state: McpManagerState;
   targets: McpManagerTargets;
+}
+
+/**
+ * Trailing debounce for market search keystrokes: remote market sources key
+ * their fetch cache per query, so firing on every keystroke means a network
+ * request per character. Only the final query after this idle window loads.
+ */
+export const MCP_MARKET_SEARCH_DEBOUNCE_MS = 300;
+
+export type McpMarketSourceLoadingStore = Pick<
+  McpManagerBindings["mcpStore"],
+  | "loadMarketSource"
+  | "marketSources"
+  | "searchQuery"
+  | "selectedMarketSourceId"
+  | "selectedTab"
+>;
+
+export function useMcpMarketSourceLoading(store: McpMarketSourceLoadingStore) {
+  const {
+    loadMarketSource,
+    marketSources,
+    searchQuery,
+    selectedMarketSourceId,
+    selectedTab,
+  } = store;
+  useEffect(() => {
+    if (selectedTab === "market" && marketSources.length > 0) {
+      const timer = setTimeout(() => {
+        void loadMarketSource(selectedMarketSourceId);
+      }, MCP_MARKET_SEARCH_DEBOUNCE_MS);
+      return () => clearTimeout(timer);
+    }
+  }, [
+    loadMarketSource,
+    marketSources.length,
+    searchQuery,
+    selectedMarketSourceId,
+    selectedTab,
+  ]);
 }
 
 function useInitialMcpLoad(load: McpManagerBindings["mcpStore"]["load"]) {
@@ -39,27 +77,6 @@ function useMcpAgentDeployVisibility(
     state.agentDeployPreset,
     state.setAgentDeployPreset,
     visibleTargetPresetIds,
-  ]);
-}
-
-function useMcpMarketSourceLoading(bindings: McpManagerBindings) {
-  const {
-    loadMarketSource,
-    marketSources,
-    searchQuery,
-    selectedMarketSourceId,
-    selectedTab,
-  } = bindings.mcpStore;
-  useEffect(() => {
-    if (selectedTab === "market" && marketSources.length > 0) {
-      void loadMarketSource(selectedMarketSourceId);
-    }
-  }, [
-    loadMarketSource,
-    marketSources.length,
-    searchQuery,
-    selectedMarketSourceId,
-    selectedTab,
   ]);
 }
 
@@ -181,7 +198,7 @@ export function useMcpManagerLifecycle(options: McpManagerLifecycleOptions) {
     options.state,
     options.targets.visibleTargetPresetIds,
   );
-  useMcpMarketSourceLoading(options.bindings);
+  useMcpMarketSourceLoading(options.bindings.mcpStore);
   useMcpCreateModalEvent(options.bindings, options.state);
   usePendingPluginChildMcpDeployment(
     options.bindings,

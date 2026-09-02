@@ -62,6 +62,13 @@ export interface Skill {
 
   // Safety fields (persisted to DB)
   safetyReport?: SkillSafetyReport; // Latest safety scan result
+
+  // AI category-analysis fields (persisted to DB; DB-only derived metadata,
+  // never written back to SKILL.md frontmatter or canonical files)
+  ai_categories?: string[]; // stored as JSON string in DB, parsed array in runtime
+  ai_analysis_summary?: string | null; // One-line purpose summary produced by AI
+  ai_analyzed_at?: number | null; // Timestamp of the last category analysis
+  ai_analysis_content_hash?: string | null; // sha256(name+description+content) at analysis time
 }
 
 export type SkillCategory =
@@ -641,6 +648,120 @@ export interface SafetyScanAIConfig {
   apiKey: string;
   apiUrl: string;
   model: string;
+}
+
+/** Options for a skill category-analysis run. */
+export interface SkillAnalysisRunOptions {
+  /** AI model config for classification. Required. */
+  aiConfig: SafetyScanAIConfig;
+  /**
+   * When true, skip skills whose stored `ai_analysis_content_hash` still
+   * matches the current content hash. Defaults to false (full re-analysis).
+   */
+  incremental?: boolean;
+  /**
+   * Restrict the run to these skill ids (e.g. single-skill re-analysis from
+   * the detail page). Explicitly requested skills always re-analyze even in
+   * incremental mode. Unknown ids are ignored.
+   */
+  skillIds?: string[];
+  /** Client-generated correlation id for progress events. */
+  requestId: string;
+}
+
+/**
+ * Progress detail emitted by the main process during a skill category
+ * analysis run. Carried over the dedicated progress IPC channel and
+ * correlated by `requestId`. Non-durable UI state; never persisted.
+ */
+export interface SkillAnalysisProgressDetail {
+  /** Lifecycle phase of the analysis run. */
+  phase: "preparing" | "analyzing" | "completed" | "cancelled" | "failed";
+  /** Batch position (1-based) of the batch being processed. */
+  index?: number;
+  /** Total batches planned for this run. */
+  total?: number;
+  /** Names of the skills in the batch currently being processed. */
+  skillNames?: string[];
+  /** Client-generated correlation id matching the originating request. */
+  requestId: string;
+}
+
+/** Outcome of a completed skill category-analysis run. */
+export interface SkillAnalysisRunResult {
+  /** Skill ids whose analysis was written in this run. */
+  analyzedSkillIds: string[];
+  /** Skill ids that were skipped because content was unchanged. */
+  skippedSkillIds: string[];
+  /** Per-skill failures: skill id plus a sanitized error message. */
+  failed: Array<{ skillId: string; message: string }>;
+  /** True when the run was cancelled before processing every batch. */
+  cancelled: boolean;
+}
+
+/** Manual per-skill analysis edit coming from the index view. */
+export interface UpdateSkillAnalysisParams {
+  /** Normalized category names; empty array clears the categories. */
+  aiCategories: string[];
+  /** Optional manual summary override; null clears it. */
+  aiSummary?: string | null;
+}
+
+// ==================== Skill Workflows ====================
+// ==================== 技能工作流 ====================
+
+/**
+ * One step of a skill workflow. `skillName` is a creation-time snapshot so
+ * the chain stays readable and exportable after the referenced skill is
+ * deleted (the FK sets `skillId` to null in that case).
+ */
+export interface SkillWorkflowStep {
+  id: string;
+  workflowId: string;
+  skillId: string | null;
+  skillName: string;
+  position: number;
+  /** Input/output convention for this step, authored by the user. */
+  note?: string | null;
+  createdAt: number;
+}
+
+export interface SkillWorkflow {
+  id: string;
+  name: string;
+  description?: string | null;
+  iconEmoji?: string | null;
+  sortOrder: number;
+  steps: SkillWorkflowStep[];
+  created_at: number;
+  updated_at: number | null;
+}
+
+export interface CreateWorkflowParams {
+  name: string;
+  description?: string | null;
+  iconEmoji?: string | null;
+  sortOrder?: number;
+}
+
+export interface UpdateWorkflowParams {
+  name?: string;
+  description?: string | null;
+  iconEmoji?: string | null;
+  sortOrder?: number;
+}
+
+/** A step payload as submitted by the editor; positions are assigned in order. */
+export interface WorkflowStepInput {
+  /** Referenced skill id; null only when the step is intentionally skill-less. */
+  skillId: string | null;
+  /** Snapshot name; required, falls back to the referenced skill's name. */
+  skillName: string;
+  note?: string | null;
+}
+
+export interface SaveWorkflowStepsParams {
+  steps: WorkflowStepInput[];
 }
 
 export interface SkillSafetyScanInput {

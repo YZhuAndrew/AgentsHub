@@ -9,6 +9,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { McpManager } from "../../../src/renderer/components/mcp/McpManager";
+import { MCP_MARKET_SEARCH_DEBOUNCE_MS } from "../../../src/renderer/components/mcp/useMcpManagerLifecycle";
 import { useMcpStore } from "../../../src/renderer/stores/mcp.store";
 import { useSettingsStore } from "../../../src/renderer/stores/settings.store";
 import type { McpTargetPreset } from "@agentshub/core";
@@ -716,6 +717,14 @@ describe("McpManager", () => {
 
     await act(async () => {
       await renderWithI18n(<McpManager />, { language: "en" });
+    });
+
+    // Market loads trail a debounce window so search keystrokes coalesce;
+    // let it elapse before asserting the loading state.
+    await act(async () => {
+      await new Promise((resolve) =>
+        setTimeout(resolve, MCP_MARKET_SEARCH_DEBOUNCE_MS + 50),
+      );
     });
 
     await waitFor(() => {

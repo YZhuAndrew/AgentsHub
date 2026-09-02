@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { createSkillAnalysisSlice } from "./skill/skill-analysis-slice";
 import { createSkillLibrarySlice } from "./skill/skill-library-slice";
 import {
   mergePersistedSkillState,
@@ -30,6 +31,7 @@ export const useSkillStore = create<SkillState>()(
       ...createSkillLibrarySlice(set, get),
       ...createSkillScanSlice(set, get),
       ...createSkillRegistrySlice(set, get),
+      ...createSkillAnalysisSlice(set, get),
       ...createSkillTranslationSlice(set, get),
     }),
     {

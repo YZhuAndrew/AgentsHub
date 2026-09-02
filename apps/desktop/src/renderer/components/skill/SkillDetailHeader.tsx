@@ -21,12 +21,19 @@ import type {
   SkillProjectDetailActions,
 } from "./skill-detail-types";
 import type { ProjectDetailSkillContext } from "./project-detail-adapter";
+import { formatSourceUpdateProgressLabel } from "./useSourceUpdateProgress";
+
+interface SourceUpdateProgressDetail {
+  message: string;
+  clonePercent?: number;
+}
 
 interface SourceUpdateHeaderState {
   buttonLabel: string;
   checking: boolean;
   hasMetadata: boolean;
   updating: boolean;
+  progress?: SourceUpdateProgressDetail | null;
   onCheck: () => void | Promise<void>;
 }
 
@@ -327,6 +334,10 @@ function SourceUpdateHeaderAction({
   const { t } = useTranslation();
   if (!sourceUpdate.hasMetadata) return null;
 
+  const progressLabel = sourceUpdate.progress
+    ? formatSourceUpdateProgressLabel(sourceUpdate.progress, t)
+    : null;
+
   return (
     <>
       <button
@@ -343,9 +354,9 @@ function SourceUpdateHeaderAction({
           <CheckCircleIcon className="h-4 w-4" aria-hidden="true" />
         )}
         {sourceUpdate.checking
-          ? t("skill.checkingUpdates", "Checking")
+          ? (progressLabel ?? t("skill.checkingUpdates", "Checking"))
           : sourceUpdate.updating
-            ? t("skill.updatingFromSource", "Updating")
+            ? (progressLabel ?? t("skill.updatingFromSource", "Updating"))
             : t("skill.checkSourceUpdates", "Check Updates")}
       </button>
     </>

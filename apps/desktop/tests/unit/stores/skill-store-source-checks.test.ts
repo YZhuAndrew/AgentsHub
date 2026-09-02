@@ -489,6 +489,107 @@ describe("skill store", () => {
     });
   });
 
+  it("threads the check correlation id into the remote git snapshot call", async () => {
+    const skillContent = "# Threaded Skill\n\nCurrent entrypoint\n";
+    const installedHash = await useSkillStore
+      .getState()
+      .computeRegistrySkillHash(skillContent);
+    const getRemoteGitPackageSnapshot = mockRemoteGitSnapshot(
+      skillContent,
+      "remote-threaded-fingerprint",
+    );
+    const syncedSkill = createSkillFixture({
+      id: "skill-threaded",
+      name: "threaded",
+      source_url:
+        "https://github.com/example/skills/tree/main/skills/threaded",
+      source_branch: "main",
+      source_directory: "skills/threaded",
+      canonical_skill_path: "skills/threaded/SKILL.md",
+      directory_fingerprint: "local-threaded-fingerprint",
+      local_repo_path: "/managed/threaded/repo",
+      content_url:
+        "https://raw.githubusercontent.com/example/skills/main/skills/threaded/SKILL.md",
+      content: skillContent,
+      instructions: skillContent,
+      installed_content_hash: installedHash,
+      installed_version: "source",
+    });
+
+    (window as any).api.skill.syncFromRepo = vi
+      .fn()
+      .mockResolvedValue(syncedSkill);
+    (window as any).api.skill.update = vi.fn();
+
+    useSkillStore.setState({
+      skills: [syncedSkill],
+      registrySkills: [],
+      remoteStoreEntries: {},
+    });
+
+    await useSkillStore
+      .getState()
+      .getInstalledSkillSourceUpdateStatus("skill-threaded", {
+        requestId: "req-threaded-check",
+      });
+
+    expect(getRemoteGitPackageSnapshot).toHaveBeenCalledWith(
+      expect.objectContaining({ requestId: "req-threaded-check" }),
+    );
+  });
+
+  it("threads the update correlation id into the package operation request", async () => {
+    const skillContent = "# Threaded Update Skill\n\nCurrent entrypoint\n";
+    const installedHash = await useSkillStore
+      .getState()
+      .computeRegistrySkillHash(skillContent);
+    mockRemoteGitSnapshot(skillContent, "remote-threaded-update-fingerprint");
+    const syncedSkill = createSkillFixture({
+      id: "skill-threaded-update",
+      name: "threaded-update",
+      source_url:
+        "https://github.com/example/skills/tree/main/skills/threaded-update",
+      source_branch: "main",
+      source_directory: "skills/threaded-update",
+      canonical_skill_path: "skills/threaded-update/SKILL.md",
+      directory_fingerprint: "local-threaded-update-fingerprint",
+      local_repo_path: "/managed/threaded-update/repo",
+      content_url:
+        "https://raw.githubusercontent.com/example/skills/main/skills/threaded-update/SKILL.md",
+      content: skillContent,
+      instructions: skillContent,
+      installed_content_hash: installedHash,
+      installed_version: "source",
+    });
+
+    (window as any).api.skill.syncFromRepo = vi
+      .fn()
+      .mockResolvedValue(syncedSkill);
+    const runPackageOperation = vi.fn().mockResolvedValue({
+      status: "completed",
+      operation: "update",
+      skill: syncedSkill,
+    });
+    (window as any).api.skill.runPackageOperation = runPackageOperation;
+    (window as any).api.skill.update = vi.fn();
+
+    useSkillStore.setState({
+      skills: [syncedSkill],
+      registrySkills: [],
+      remoteStoreEntries: {},
+    });
+
+    await useSkillStore
+      .getState()
+      .updateInstalledSkillFromSource("skill-threaded-update", {
+        requestId: "req-threaded-update",
+      });
+
+    expect(runPackageOperation).toHaveBeenCalledWith(
+      expect.objectContaining({ requestId: "req-threaded-update" }),
+    );
+  });
+
   it("does not report package source updates after the synced package fingerprint matches remote", async () => {
     const skillContent = "# Package Skill\n\nCurrent entrypoint\n";
     const installedHash = await useSkillStore

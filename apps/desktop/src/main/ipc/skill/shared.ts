@@ -15,8 +15,9 @@ export interface SkillIPCContext {
 
 /**
  * Build a never-throwing progress emitter bound to the requesting renderer.
- * Returns `undefined` when no `requestId` is supplied (legacy callers), so
- * progress reporting degrades to a no-op without affecting the operation.
+ * Returns `undefined` when no `requestId` is supplied (legacy callers) or the
+ * event carries no sender (tests, detached frames), so progress reporting
+ * degrades to a no-op without affecting the operation.
  */
 export function createSkillProgressSender(
   event: IpcMainInvokeEvent,
@@ -26,7 +27,7 @@ export function createSkillProgressSender(
 ):
   | ((detail: Omit<SkillImportProgressDetail, "kind" | "requestId">) => void)
   | undefined {
-  if (!requestId) return undefined;
+  if (!requestId || !event?.sender) return undefined;
   const sender = event.sender;
   return (detail) => {
     const payload: SkillImportProgressDetail = {

@@ -28,7 +28,9 @@
     "libraryImported": "來自 Skill 庫",
     "platformDeployed": "已部署",
     "distribution": "分發",
-    "skillStore": "Skill 商店"
+    "skillStore": "Skill 商店",
+    "skillIndex": "技能索引",
+    "skillWorkflows": "技能工作流"
   },
   "header": {
     "search": "搜尋 Prompt...",
@@ -2556,7 +2558,10 @@
     "agentFamilyCodeWork": "Code / Work",
     "agentFamilyClaw": "龍蝦 Claw",
     "agentHistoryAcceleration": "加速 Agent 歷史搜尋",
-    "agentHistoryAccelerationDesc": "在本機快取脫敏後的工作階段中繼資料，加快歷史搜尋與分頁；對話正文仍保留在各 Agent 的原始檔案中。"
+    "agentHistoryAccelerationDesc": "在本機快取脫敏後的工作階段中繼資料，加快歷史搜尋與分頁；對話正文仍保留在各 Agent 的原始檔案中。",
+    "aiWorkbenchRouteSkillAnalysis": "技能分析模型",
+    "aiWorkbenchRouteSkillAnalysisDesc": "技能索引的分類分析所使用的模型；未指定時回退到主文字模型。",
+    "aiWorkbenchBadgeSkillAnalysis": "技能分析路由"
   },
   "import": {
     "clipboardTitle": "從剪貼簿匯入 Prompt",
@@ -3044,6 +3049,13 @@
     "checkSourceUpdates": "檢查更新",
     "checkSourceUpdatesAction": "檢查來源更新",
     "checkingUpdates": "檢查中",
+    "progressCloning": "正在克隆儲存庫…",
+    "progressArchive": "正在下載儲存庫封存檔…",
+    "progressReading": "正在讀取技能檔案…",
+    "progressSafetyScan": "正在安全掃描…",
+    "progressWriting": "正在寫入更新…",
+    "progressWorking": "處理中…",
+    "progressWithPercent": "{{label}} {{percent}}%",
     "updateFromSource": "從來源更新",
     "updatingFromSource": "更新中",
     "sourceUpdateAvailable": "有可用更新",
@@ -3569,7 +3581,82 @@
       "testing": "測試",
       "marketing": "行銷"
     },
-    "sharedTargetLabelWithConsumers": "共享 Agent 技能（{{consumers}}）"
+    "sharedTargetLabelWithConsumers": "共享 Agent 技能（{{consumers}}）",
+    "analysis": {
+      "title": "技能索引",
+      "cancel": "取消分析",
+      "incremental": "增量分析",
+      "startFull": "開始分析",
+      "stats": {
+        "total": "技能總數",
+        "analyzed": "已分析",
+        "unanalyzed": "未分析",
+        "categories": "類別數"
+      },
+      "aiNotConfigured": "尚未設定可用的 AI 模型，請先在設定中設定模型後再執行分析。",
+      "progressLabel": "正在分析 {{index}}/{{total}}：{{skills}}",
+      "failedCount": "上次分析有 {{count}} 個技能失敗，可再次增量分析重試。",
+      "emptyLibrary": "暫無技能，先匯入技能後再來產生索引吧。",
+      "unanalyzedGroup": "未分析",
+      "noSummary": "暫無摘要",
+      "editCategories": "編輯類別",
+      "editCategoriesTitle": "編輯「{{name}}」的類別",
+      "editCategoriesHint": "最多 {{max}} 個類別，按 Enter 新增。{{state}}",
+      "notAnalyzedHint": "該技能尚未分析過。",
+      "removeCategory": "移除類別 {{category}}",
+      "categoryInputPlaceholder": "輸入類別名，如：寫作",
+      "renameCategory": "重新命名類別",
+      "renameCategoryTitle": "重新命名類別",
+      "mergeHint": "目標類別已存在：兩者將合併，重複歸屬會自動去除。",
+      "renameHint": "將更新所有歸屬該類別的技能。",
+      "tabTitle": "索引分析",
+      "searchPlaceholder": "搜尋技能、摘要或類別…",
+      "statusFilterLabel": "按分析狀態篩選",
+      "filterAll": "全部",
+      "filterAnalyzed": "已分析",
+      "filterUnanalyzed": "未分析",
+      "sortLabel": "排序方式",
+      "sortUpdated": "按更新時間",
+      "sortName": "按名稱",
+      "sortAnalyzed": "按分析時間",
+      "noSearchMatches": "沒有符合的技能，試試調整搜尋或篩選條件。",
+      "unanalyzedBadge": "未分析",
+      "categoriesLabel": "類別",
+      "noCategories": "暫無類別",
+      "summaryLabel": "用途摘要",
+      "editSummary": "編輯摘要",
+      "summaryPlaceholder": "的一句話描述這個技能的用途（≤200 字）",
+      "reanalysisTitle": "重新分析",
+      "reanalyze": "重新分析此技能",
+      "runningBadge": "分析中…",
+      "lastAnalyzedAt": "上次分析：{{time}}"
+    },
+    "workflow": {
+      "title": "技能工作流",
+      "create": "新建工作流",
+      "defaultName": "新工作流 {{count}}",
+      "edit": "編輯",
+      "delete": "刪除工作流",
+      "emptyHint": "還沒有工作流。點擊「新建工作流」，把技能按順序串成你自己的流程。",
+      "notFound": "工作流不存在或已被刪除。",
+      "editorTitle": "編輯工作流",
+      "back": "返回",
+      "save": "儲存",
+      "saving": "儲存中…",
+      "nameLabel": "名稱",
+      "descriptionLabel": "描述",
+      "addStep": "新增步驟",
+      "moveUp": "上移",
+      "moveDown": "下移",
+      "removeStep": "刪除步驟",
+      "missingSkill": "技能已缺失，請替換",
+      "unselectedSkill": "未選擇技能",
+      "notePlaceholder": "輸入/輸出約定（可選），如：輸入主題，輸出 800 字初稿",
+      "searchPlaceholder": "搜尋技能…",
+      "noSkillMatch": "沒有符合的技能",
+      "copyScript": "複製劇本",
+      "downloadScript": "下載 .md"
+    }
   },
   "error": {
     "sha512Desc": "SHA512 校验失败。\n这通常是由于 CDN 缓存不一致或网络劫持导致的。\n文件可能已下载完成，您可以尝试手动安装。"
@@ -4537,5 +4624,12 @@
     "selectPromptReference": "從 {{prompt}} 選擇 {{name}}",
     "showMorePromptReferences": "顯示更多 Prompt 圖片",
     "referenceUploadFailed": "無法加入這張參考圖"
+  },
+  "errorLog": {
+    "title": "錯誤中心",
+    "empty": "暫無錯誤記錄",
+    "clear": "全部清空",
+    "copy": "複製",
+    "copied": "已複製"
   }
 }

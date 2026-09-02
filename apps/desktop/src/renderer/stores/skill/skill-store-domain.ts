@@ -3,7 +3,11 @@ import type {
   SkillProject,
   SkillSafetyReport,
 } from "@agentshub/shared/types";
-import type { AIModelConfig } from "../settings/settings-types";
+import type {
+  AIModelConfig,
+  ModelRouteDefaults,
+} from "../settings/settings-types";
+import { resolveRouteModel } from "../../services/ai-defaults";
 
 export function getErrorMessage(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
@@ -26,6 +30,35 @@ export function getSafetyScanAIConfig(
     apiKey: model.apiKey,
     apiUrl: model.apiUrl,
     model: model.model,
+  };
+}
+
+/**
+ * Resolve the AI config for the Skill index category analysis from the
+ * dedicated `skillAnalysis` model route: the explicit route pick wins, then
+ * the default chat model. Returns undefined when no usable chat model is
+ * configured so the view can prompt for setup.
+ * 从独立的 `skillAnalysis` 模型路由解析技能索引分类分析所用配置：
+ * 显式指定的路由模型优先，其次回退默认对话模型；无可用模型时返回 undefined。
+ */
+export function getSkillAnalysisAIConfig(input: {
+  aiModels: AIModelConfig[];
+  modelRouteDefaults?: ModelRouteDefaults;
+}): SafetyScanAIConfig | undefined {
+  const resolved = resolveRouteModel(
+    input.aiModels,
+    input.modelRouteDefaults,
+    "skillAnalysis",
+  );
+  if (!resolved?.apiKey || !resolved.apiUrl || !resolved.model) {
+    return undefined;
+  }
+  return {
+    provider: resolved.provider,
+    apiProtocol: resolved.apiProtocol,
+    apiKey: resolved.apiKey,
+    apiUrl: resolved.apiUrl,
+    model: resolved.model,
   };
 }
 

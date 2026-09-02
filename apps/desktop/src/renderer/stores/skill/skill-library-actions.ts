@@ -630,11 +630,14 @@ function createLibrarySafetyActions(set: SkillStoreSet, get: SkillStoreGet) {
   >;
 }
 
-function createLibraryPlatformActions() {
+function createLibraryPlatformActions(set: SkillStoreSet) {
   return {
     installToPlatform: async (platform, name, mcpConfig) => {
       try {
         await window.api.skill.installToPlatform(platform, name, mcpConfig);
+        set((state) => ({
+          skillPlatformStatusVersion: state.skillPlatformStatusVersion + 1,
+        }));
       } catch (error) {
         console.error(`Failed to install to ${platform}:`, error);
         throw error;
@@ -643,6 +646,9 @@ function createLibraryPlatformActions() {
     uninstallFromPlatform: async (platform, name) => {
       try {
         await window.api.skill.uninstallFromPlatform(platform, name);
+        set((state) => ({
+          skillPlatformStatusVersion: state.skillPlatformStatusVersion + 1,
+        }));
       } catch (error) {
         console.error(`Failed to uninstall from ${platform}:`, error);
         throw error;
@@ -656,9 +662,16 @@ function createLibraryPlatformActions() {
         return { claude: false, cursor: false };
       }
     },
+    bumpSkillPlatformStatusVersion: () =>
+      set((state) => ({
+        skillPlatformStatusVersion: state.skillPlatformStatusVersion + 1,
+      })),
   } satisfies Pick<
     SkillLibrarySlice,
-    "installToPlatform" | "uninstallFromPlatform" | "getPlatformStatus"
+    | "installToPlatform"
+    | "uninstallFromPlatform"
+    | "getPlatformStatus"
+    | "bumpSkillPlatformStatusVersion"
   >;
 }
 
@@ -754,7 +767,7 @@ export function createSkillLibraryActions(
     createLibraryCrudActions(set),
     createLibraryScanActions(set, get),
     createLibrarySafetyActions(set, get),
-    createLibraryPlatformActions(),
+    createLibraryPlatformActions(set),
     createLibraryFavoriteAction(set, get),
     createLibraryViewActions(set, get),
   );

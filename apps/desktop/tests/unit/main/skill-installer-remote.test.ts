@@ -394,10 +394,20 @@ describe("GitHub clone DNS anomaly hint", () => {
       ["20.201.28.159", true],
       ["4.160.170.0", true],
       ["4.160.171.255", true],
+      // Regional /32 addresses published by api.github.com/meta (2026-09-01),
+      // including the address observed during the 2026-09-01 incident.
+      ["20.205.243.166", true],
+      ["20.205.243.160", true],
+      ["172.182.252.133", true],
+      ["172.182.252.135", true],
+      ["48.204.201.5", true],
+      ["143.55.64.0", true],
+      ["143.55.79.255", true],
       // Outside every range: redirected, private, adjacent, garbage.
-      ["172.182.252.133", false],
       ["140.82.111.255", false],
       ["140.82.128.0", false],
+      ["143.55.63.255", false],
+      ["143.55.80.0", false],
       ["143.55.191.255", false],
       ["185.199.107.255", false],
       ["185.199.112.0", false],
@@ -453,14 +463,14 @@ describe("GitHub clone DNS anomaly hint", () => {
 
     it("names the redirected address and suggests a git proxy", async () => {
       vi.mocked(dns.lookup).mockResolvedValue([
-        { address: "172.182.252.133", family: 4 },
+        { address: "203.0.113.77", family: 4 },
       ] as Awaited<ReturnType<typeof dns.lookup>>);
       const { resolveGithubCloneDnsHint } = await load();
 
       const hint = await resolveGithubCloneDnsHint(
         "https://github.com/owner/repo.git",
       );
-      expect(hint).toContain("172.182.252.133");
+      expect(hint).toContain("203.0.113.77");
       expect(hint).toContain("github.com");
       expect(hint!.toLowerCase()).toContain("proxy");
     });

@@ -78,6 +78,7 @@ export { PromptRelationDB } from "./prompt-relation";
 export { PromptOutputFormatDB } from "./prompt-output-format";
 export { FolderDB } from "./folder";
 export { SkillDB } from "./skill";
+export { SkillWorkflowDB, MAX_WORKFLOW_STEPS } from "./skill-workflow";
 export { RuleDB } from "./rule";
 export { AgentProviderProfileDB } from "./agent-provider-profile";
 export {

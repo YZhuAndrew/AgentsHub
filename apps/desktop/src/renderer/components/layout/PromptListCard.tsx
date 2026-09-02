@@ -90,7 +90,7 @@ function PromptCardStatus({
           isCollapsed={isCollapsed}
           label={label}
           childCountLabel={childCountLabel}
-          onToggle={onToggleCollapse}
+          onToggle={() => onToggleCollapse(prompt.id)}
           tone={hierarchyTone}
           isSelected={isSelected}
         />
@@ -285,22 +285,33 @@ export const PromptCard = memo(function PromptCard(props: PromptCardProps) {
   const highlightClassName = props.isSelected
     ? "bg-white/20 text-white rounded px-0.5"
     : "bg-primary/15 text-primary rounded px-0.5";
+  const prompt = props.prompt;
   return (
     <div
       role="button"
       tabIndex={0}
       draggable
       aria-pressed={props.isSelected}
-      onClick={props.onSelect}
-      onDoubleClick={props.onDoubleClick}
-      onKeyDown={(event) => selectWithKeyboard(event, props.onSelect)}
-      onContextMenu={props.onContextMenu}
-      onDragStart={props.onDragStart}
+      onClick={(event) => props.onSelect(prompt, event)}
+      onDoubleClick={
+        props.onDoubleClick
+          ? (event) => props.onDoubleClick?.(prompt, event)
+          : undefined
+      }
+      onKeyDown={(event) =>
+        selectWithKeyboard(event, (mouseEvent) =>
+          props.onSelect(prompt, mouseEvent),
+        )
+      }
+      onContextMenu={(event) => props.onContextMenu(event, prompt)}
+      onDragStart={(event) => props.onDragStart(event, prompt.id)}
       onDragEnd={props.onDragEnd}
-      onDragOver={props.onDragOver}
-      onDragEnter={props.onDragEnter}
+      onDragOver={(event) => props.onDragOver(event, prompt.id)}
+      onDragEnter={(event) => props.onDragEnter(event, prompt.id)}
       onDragLeave={props.onDragLeave}
-      onDrop={props.onDrop}
+      onDrop={(event) => {
+        void props.onDrop(event, prompt.id);
+      }}
       className={getCardClassName(props)}
     >
       <div className="flex items-center justify-between gap-2">

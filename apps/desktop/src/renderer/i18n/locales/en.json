@@ -29,7 +29,9 @@
     "libraryImported": "From Library",
     "platformDeployed": "Deployed",
     "distribution": "Distribution",
-    "skillStore": "Skill Store"
+    "skillStore": "Skill Store",
+    "skillIndex": "Skill Index",
+    "skillWorkflows": "Skill Workflows"
   },
   "header": {
     "search": "Search Prompt...",
@@ -2566,7 +2568,10 @@
     },
     "desktopModuleMcpDesc": "MCP servers, market templates and agent targets",
     "agentHistoryAcceleration": "Accelerate Agent history search",
-    "agentHistoryAccelerationDesc": "Cache redacted session metadata on this device for faster history search and paging. Conversation text remains in each Agent's original files."
+    "agentHistoryAccelerationDesc": "Cache redacted session metadata on this device for faster history search and paging. Conversation text remains in each Agent's original files.",
+    "aiWorkbenchRouteSkillAnalysis": "Skill analysis model",
+    "aiWorkbenchRouteSkillAnalysisDesc": "Model used by the Skill index category analysis. Falls back to the main text model when unset.",
+    "aiWorkbenchBadgeSkillAnalysis": "Skill analysis route"
   },
   "import": {
     "clipboardTitle": "Import Prompt from Clipboard",
@@ -3054,6 +3059,13 @@
     "checkSourceUpdates": "Check Updates",
     "checkSourceUpdatesAction": "Check Source Updates",
     "checkingUpdates": "Checking",
+    "progressCloning": "Cloning repository…",
+    "progressArchive": "Downloading repository archive…",
+    "progressReading": "Reading package files…",
+    "progressSafetyScan": "Scanning package safety…",
+    "progressWriting": "Writing update…",
+    "progressWorking": "Working…",
+    "progressWithPercent": "{{label}} {{percent}}%",
     "updateFromSource": "Update from Source",
     "updatingFromSource": "Updating",
     "sourceUpdateAvailable": "Update available",
@@ -3579,7 +3591,82 @@
       "testing": "Testing",
       "marketing": "Marketing"
     },
-    "sharedTargetLabelWithConsumers": "Shared Agent Skills ({{consumers}})"
+    "sharedTargetLabelWithConsumers": "Shared Agent Skills ({{consumers}})",
+    "analysis": {
+      "title": "Skill Index",
+      "cancel": "Cancel analysis",
+      "incremental": "Incremental analysis",
+      "startFull": "Start analysis",
+      "stats": {
+        "total": "Total skills",
+        "analyzed": "Analyzed",
+        "unanalyzed": "Unanalyzed",
+        "categories": "Categories"
+      },
+      "aiNotConfigured": "No usable AI model is configured yet. Configure a model in Settings before running an analysis.",
+      "progressLabel": "Analyzing {{index}}/{{total}}: {{skills}}",
+      "failedCount": "{{count}} skill(s) failed in the last run. Run an incremental analysis to retry.",
+      "emptyLibrary": "No skills yet. Import skills first, then come back to build the index.",
+      "unanalyzedGroup": "Unanalyzed",
+      "noSummary": "No summary",
+      "editCategories": "Edit categories",
+      "editCategoriesTitle": "Edit categories for “{{name}}”",
+      "editCategoriesHint": "Up to {{max}} categories. Press Enter to add. {{state}}",
+      "notAnalyzedHint": "This skill has not been analyzed yet.",
+      "removeCategory": "Remove category {{category}}",
+      "categoryInputPlaceholder": "Enter a category, e.g. Writing",
+      "renameCategory": "Rename category",
+      "renameCategoryTitle": "Rename category",
+      "mergeHint": "The target category already exists: the two will merge and duplicates are removed automatically.",
+      "renameHint": "Every skill carrying this category will be updated.",
+      "tabTitle": "Index Analysis",
+      "searchPlaceholder": "Search skills, summaries, or categories…",
+      "statusFilterLabel": "Filter by analysis status",
+      "filterAll": "All",
+      "filterAnalyzed": "Analyzed",
+      "filterUnanalyzed": "Unanalyzed",
+      "sortLabel": "Sort by",
+      "sortUpdated": "By updated time",
+      "sortName": "By name",
+      "sortAnalyzed": "By analysis time",
+      "noSearchMatches": "No matching skills. Try adjusting the search or filters.",
+      "unanalyzedBadge": "Unanalyzed",
+      "categoriesLabel": "Categories",
+      "noCategories": "No categories yet",
+      "summaryLabel": "Purpose summary",
+      "editSummary": "Edit summary",
+      "summaryPlaceholder": "One line describing what this skill does (≤200 chars)",
+      "reanalysisTitle": "Re-analysis",
+      "reanalyze": "Re-analyze this skill",
+      "runningBadge": "Analyzing…",
+      "lastAnalyzedAt": "Last analyzed: {{time}}"
+    },
+    "workflow": {
+      "title": "Skill Workflows",
+      "create": "New workflow",
+      "defaultName": "New workflow {{count}}",
+      "edit": "Edit",
+      "delete": "Delete workflow",
+      "emptyHint": "No workflows yet. Click “New workflow” to chain skills into your own process.",
+      "notFound": "This workflow does not exist or has been deleted.",
+      "editorTitle": "Edit workflow",
+      "back": "Back",
+      "save": "Save",
+      "saving": "Saving…",
+      "nameLabel": "Name",
+      "descriptionLabel": "Description",
+      "addStep": "Add step",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "removeStep": "Remove step",
+      "missingSkill": "Skill missing, please replace",
+      "unselectedSkill": "No skill selected",
+      "notePlaceholder": "Input/output convention (optional), e.g.: topic in, 800-word draft out",
+      "searchPlaceholder": "Search skills…",
+      "noSkillMatch": "No matching skills",
+      "copyScript": "Copy playbook",
+      "downloadScript": "Download .md"
+    }
   },
   "error": {
     "sha512Desc": "SHA512 checksum mismatch.\nThis is usually caused by CDN cache inconsistencies or network issues.\nThe file may have been downloaded successfully. You can try to install it manually."
@@ -4577,5 +4664,12 @@
     "selectPromptReference": "Select {{name}} from {{prompt}}",
     "showMorePromptReferences": "Show more Prompt images",
     "referenceUploadFailed": "Could not add this reference image"
+  },
+  "errorLog": {
+    "title": "Error center",
+    "empty": "No errors recorded",
+    "clear": "Clear all",
+    "copy": "Copy",
+    "copied": "Copied"
   }
 }

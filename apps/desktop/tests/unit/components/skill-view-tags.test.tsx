@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import { SkillGalleryCard } from "../../../src/renderer/components/skill/SkillGalleryCard";
 import { SkillListView } from "../../../src/renderer/components/skill/SkillListView";
+import { useSkillStore } from "../../../src/renderer/stores/skill.store";
 import { renderWithI18n } from "../../helpers/i18n";
 import { installWindowMocks } from "../../helpers/window";
 
@@ -92,10 +93,12 @@ describe("skill view tags", () => {
     render(
       <SkillGalleryCard
         animationDelayMs={0}
-        distributedPlatforms={[
-          { id: "codex", name: "Codex CLI" },
-          { id: "claude", name: "Claude Code" },
-        ] as any}
+        distributedPlatforms={
+          [
+            { id: "codex", name: "Codex CLI" },
+            { id: "claude", name: "Claude Code" },
+          ] as any
+        }
         isSelected={false}
         isSelectionMode={false}
         onDelete={vi.fn()}
@@ -453,6 +456,9 @@ describe("skill view tags", () => {
       ).toBeInTheDocument();
     });
 
+    // Install-status refreshes key on skill-id membership plus the platform
+    // status version; an array-identity churn must NOT refetch, while a
+    // version bump (install/uninstall completion) must.
     await act(async () => {
       view.rerender(
         <SkillListView
@@ -460,6 +466,12 @@ describe("skill view tags", () => {
           onQuickInstall={vi.fn()}
         />,
       );
+    });
+    await Promise.resolve();
+    expect(getMdInstallStatusBatch).toHaveBeenCalledTimes(1);
+
+    await act(async () => {
+      useSkillStore.getState().bumpSkillPlatformStatusVersion();
     });
 
     await waitFor(() => {

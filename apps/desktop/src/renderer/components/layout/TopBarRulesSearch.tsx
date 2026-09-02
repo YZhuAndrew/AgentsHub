@@ -49,6 +49,7 @@ export function TopBarRulesSearch({ searchInputRef }: TopBarRulesSearchProps) {
   }, [ruleFiles, rulesSearchQuery]);
 
   const searchResultCount = ruleSearchResults.length;
+  const firstResultId = ruleSearchResults[0]?.id ?? null;
 
   const navigateResult = useCallback(
     (direction: "prev" | "next") => {
@@ -68,20 +69,22 @@ export function TopBarRulesSearch({ searchInputRef }: TopBarRulesSearchProps) {
     [currentResultIndex, ruleSearchResults, searchResultCount, selectRule],
   );
 
+  // Reset the cursor whenever the result set changes…
   useEffect(() => {
     setCurrentResultIndex(0);
-    const firstRule = ruleSearchResults[0];
-    if (firstRule) {
-      void selectRule(firstRule.id);
+  }, [ruleSearchResults]);
+
+  // …but only load a rule from the main process when the top match actually
+  // changes; keying on the array identity fired a selectRule IPC per
+  // keystroke while the first match stayed the same.
+  useEffect(() => {
+    if (firstResultId) {
+      void selectRule(firstResultId);
     }
-  }, [ruleSearchResults, rulesSearchQuery, selectRule]);
+  }, [firstResultId, selectRule]);
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
-    if (
-      event.key === "Tab" &&
-      rulesSearchQuery &&
-      searchResultCount > 0
-    ) {
+    if (event.key === "Tab" && rulesSearchQuery && searchResultCount > 0) {
       event.preventDefault();
       navigateResult(event.shiftKey ? "prev" : "next");
       return;
@@ -113,10 +116,7 @@ export function TopBarRulesSearch({ searchInputRef }: TopBarRulesSearchProps) {
       <input
         ref={searchInputRef}
         type="text"
-        aria-label={t(
-          "rules.searchPlaceholder",
-          "Search rule files...",
-        )}
+        aria-label={t("rules.searchPlaceholder", "Search rule files...")}
         placeholder={t("rules.searchPlaceholder", "Search rule files...")}
         value={rulesSearchQuery}
         onChange={(event) => setRulesSearchQuery(event.target.value)}

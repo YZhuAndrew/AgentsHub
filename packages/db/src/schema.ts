@@ -154,6 +154,10 @@ CREATE TABLE IF NOT EXISTS skills (
   safety_score INTEGER,
   safety_report TEXT,
   safety_scanned_at INTEGER,
+  ai_categories TEXT,
+  ai_analysis_summary TEXT,
+  ai_analyzed_at INTEGER,
+  ai_analysis_content_hash TEXT,
   current_version INTEGER DEFAULT 0,
   version_tracking_enabled INTEGER DEFAULT 0,
   created_at INTEGER NOT NULL,
@@ -171,6 +175,31 @@ CREATE TABLE IF NOT EXISTS skill_versions (
   created_at INTEGER NOT NULL,
   FOREIGN KEY (skill_id) REFERENCES skills(id) ON DELETE CASCADE,
   UNIQUE(skill_id, version)
+);
+
+-- 技能工作流表
+CREATE TABLE IF NOT EXISTS skill_workflows (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  description TEXT,
+  icon_emoji TEXT,
+  sort_order INTEGER DEFAULT 0,
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER
+);
+
+-- 技能工作流步骤表
+CREATE TABLE IF NOT EXISTS skill_workflow_steps (
+  id TEXT PRIMARY KEY,
+  workflow_id TEXT NOT NULL,
+  skill_id TEXT,
+  skill_name TEXT NOT NULL,
+  position INTEGER NOT NULL,
+  note TEXT,
+  created_at INTEGER NOT NULL,
+  FOREIGN KEY (workflow_id) REFERENCES skill_workflows(id) ON DELETE CASCADE,
+  FOREIGN KEY (skill_id) REFERENCES skills(id) ON DELETE SET NULL,
+  UNIQUE(workflow_id, position)
 );
 
 CREATE TABLE IF NOT EXISTS rules (
@@ -411,6 +440,7 @@ CREATE INDEX IF NOT EXISTS idx_skills_visibility ON skills(visibility);
 CREATE INDEX IF NOT EXISTS idx_skills_favorite ON skills(is_favorite);
 CREATE UNIQUE INDEX IF NOT EXISTS idx_skills_source_id ON skills(source_id) WHERE source_id IS NOT NULL AND source_id != '';
 CREATE INDEX IF NOT EXISTS idx_skill_versions_skill ON skill_versions(skill_id);
+CREATE INDEX IF NOT EXISTS idx_workflow_steps_workflow ON skill_workflow_steps(workflow_id, position);
 CREATE INDEX IF NOT EXISTS idx_rules_scope ON rules(scope);
 CREATE INDEX IF NOT EXISTS idx_rules_platform ON rules(platform_id);
 CREATE INDEX IF NOT EXISTS idx_rules_updated ON rules(updated_at DESC);

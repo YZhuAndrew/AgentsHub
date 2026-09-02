@@ -82,6 +82,9 @@ function PromptVirtualizedCard({
   isDropTarget: boolean;
   props: PromptVirtualizedRowsProps;
 }) {
+  // PromptCard binds prompt/promptId internally; passing the stable parent
+  // handlers straight through lets memoized cards bail out on unrelated
+  // parent renders instead of re-rendering the whole visible window.
   return (
     <PromptCard
       prompt={prompt}
@@ -93,16 +96,16 @@ function PromptVirtualizedCard({
       isDragging={props.draggingId === prompt.id}
       isDropTarget={isDropTarget}
       dropPosition={isDropTarget ? props.dropPosition : null}
-      onSelect={(event) => props.onSelect(prompt, event)}
-      onDoubleClick={(event) => props.onDoubleClick(prompt, event)}
-      onContextMenu={(event) => props.onContextMenu(event, prompt)}
-      onDragStart={(event) => props.handleDragStart(event, prompt.id)}
+      onSelect={props.onSelect}
+      onDoubleClick={props.onDoubleClick}
+      onContextMenu={props.onContextMenu}
+      onDragStart={props.handleDragStart}
       onDragEnd={props.resetDropState}
-      onDragOver={(event) => props.updateDropTarget(event, prompt.id)}
-      onDragEnter={(event) => props.updateDropTarget(event, prompt.id)}
+      onDragOver={props.updateDropTarget}
+      onDragEnter={props.updateDropTarget}
       onDragLeave={props.handleDragLeave}
-      onDrop={(event) => props.handleDrop(event, prompt.id)}
-      onToggleCollapse={() => props.togglePromptCollapse(prompt.id)}
+      onDrop={props.handleDrop}
+      onToggleCollapse={props.togglePromptCollapse}
       highlightTerms={props.highlightTerms}
     />
   );

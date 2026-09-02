@@ -555,6 +555,12 @@ export function registerImageIPC(): void {
         if (!(await pathExists(imagePath))) {
           return null;
         }
+        const stats = await fs.stat(imagePath);
+        if (stats.size > MEDIA_SAVE_MAX_BYTES) {
+          throw new Error(
+            `Image exceeds the ${MEDIA_SAVE_MAX_BYTES} byte read cap: ${fileName} (${stats.size} bytes)`,
+          );
+        }
         const buffer = await fs.readFile(imagePath);
         return buffer.toString("base64");
       } catch (error) {
@@ -726,6 +732,12 @@ export function registerImageIPC(): void {
         const videoPath = validateFileName(fileName, videosDir);
         if (!(await pathExists(videoPath))) {
           return null;
+        }
+        const stats = await fs.stat(videoPath);
+        if (stats.size > MEDIA_SAVE_MAX_BYTES) {
+          throw new Error(
+            `Video exceeds the ${MEDIA_SAVE_MAX_BYTES} byte read cap: ${fileName} (${stats.size} bytes)`,
+          );
         }
         const buffer = await fs.readFile(videoPath);
         return buffer.toString("base64");

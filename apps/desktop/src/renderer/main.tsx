@@ -5,7 +5,10 @@ import { ToastProvider } from "./components/ui/Toast";
 import "./styles/globals.css";
 import { i18nReady } from "./i18n";
 
-const App = React.lazy(() => import("./App"));
+// Start the app chunk immediately so its download/parse overlaps the locale
+// bundles instead of waiting for i18n to settle first.
+const appModulePromise = import("./App");
+const App = React.lazy(() => appModulePromise);
 const root = ReactDOM.createRoot(document.getElementById("root")!);
 
 const e2eBackupReady = window.electron?.e2e
@@ -19,6 +22,10 @@ const e2eBackupReady = window.electron?.e2e
     )
   : Promise.resolve();
 
+function StartupPlaceholder() {
+  return <div className="h-screen bg-background" aria-busy="true" />;
+}
+
 function renderRenderer(children: React.ReactNode) {
   root.render(
     <React.StrictMode>
@@ -31,13 +38,19 @@ function RendererBootstrapFailure({ error }: { error: unknown }): never {
   throw error instanceof Error ? error : new Error(String(error));
 }
 
-void Promise.all([i18nReady, e2eBackupReady])
+// Paint the themed placeholder before translations resolve; the i18n-free
+// subtree keeps providers that call useTranslation out of the first frame.
+root.render(
+  <React.StrictMode>
+    <StartupPlaceholder />
+  </React.StrictMode>,
+);
+
+void Promise.all([i18nReady, e2eBackupReady, appModulePromise])
   .then(() => {
     renderRenderer(
       <ToastProvider>
-        <React.Suspense
-          fallback={<div className="h-screen bg-background" aria-busy="true" />}
-        >
+        <React.Suspense fallback={<StartupPlaceholder />}>
           <App />
         </React.Suspense>
       </ToastProvider>,

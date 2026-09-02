@@ -151,6 +151,13 @@ export const MODEL_ROUTE_DEFINITIONS: ScenarioDefinition[] = [
     type: "image",
     badgeKey: "settings.aiWorkbenchBadgeImageGeneration",
   },
+  {
+    key: "skillAnalysis",
+    labelKey: "settings.aiWorkbenchRouteSkillAnalysis",
+    descKey: "settings.aiWorkbenchRouteSkillAnalysisDesc",
+    type: "chat",
+    badgeKey: "settings.aiWorkbenchBadgeSkillAnalysis",
+  },
 ] satisfies Array<{
   key: AIModelRoute;
   labelKey: string;

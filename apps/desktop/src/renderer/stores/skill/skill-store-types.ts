@@ -8,6 +8,8 @@ import type {
   ScanLocalResult,
   ScannedSkill,
   Skill,
+  SkillAnalysisProgressDetail,
+  SkillAnalysisRunResult,
   SkillCategory,
   SkillMCPConfig,
   SkillPlatformScanResult,
@@ -17,6 +19,7 @@ import type {
   SkillSafetyReport,
   SkillStoreSource,
   SkillUpdateSafetyReview,
+  UpdateSkillAnalysisParams,
   UpdateSkillParams,
 } from "@agentshub/shared/types";
 import type { RegistrySkillUpdateCheck } from "../../services/skill-store-update";
@@ -36,25 +39,16 @@ export type {
 } from "../../services/skill-scan-persistence";
 
 export type SkillFilterType =
-  | "all"
-  | "favorites"
-  | "installed"
-  | "deployed"
-  | "pending";
+  "all" | "favorites" | "installed" | "deployed" | "pending";
 export type SkillViewMode = "gallery" | "list";
 export type SkillGalleryColumnMode =
-  | "auto"
-  | "2"
-  | "3"
-  | "4"
-  | "5"
-  | "6"
-  | "7"
-  | "8";
+  "auto" | "2" | "3" | "4" | "5" | "6" | "7" | "8";
 export type SkillStoreView =
   | "my-skills"
   | "projects"
   | "agents"
+  | "index"
+  | "workflows"
   | "distribution"
   | "store";
 
@@ -72,6 +66,15 @@ export interface SkillSafetyBatchSummary {
   highRisk: number;
   blocked: number;
   bySkillId: Record<string, SkillSafetyLevel>;
+}
+
+/** Session-only progress state of a skill category-analysis run. */
+export interface SkillAnalysisProgressState {
+  running: boolean;
+  phase: SkillAnalysisProgressDetail["phase"] | null;
+  index: number;
+  total: number;
+  skillNames: string[];
 }
 
 export type RegistrySkillUpdateResult =
@@ -237,6 +240,7 @@ export interface SkillState {
   ) => Promise<RegistrySkillUpdateCheck>;
   getInstalledSkillSourceUpdateStatus: (
     skillId: string,
+    options?: { requestId?: string },
   ) => Promise<RegistrySkillUpdateCheck | null>;
   /** Check updates for all skills with a remote source; aggregates into state. */
   checkAllSkillUpdates: () => Promise<{
@@ -246,9 +250,7 @@ export interface SkillState {
     failed: number;
   }>;
   /** Update each selected skill from its source sequentially. */
-  batchUpdateSelectedSkills: (
-    skillIds: string[],
-  ) => Promise<{
+  batchUpdateSelectedSkills: (skillIds: string[]) => Promise<{
     succeeded: string[];
     failed: string[];
   }>;
@@ -260,6 +262,7 @@ export interface SkillState {
       overwriteLocalChanges?: boolean;
       approvedPackageFingerprint?: string;
       safetyScanMode?: SkillSafetyScanMode;
+      requestId?: string;
     },
   ) => Promise<RegistrySkillUpdateResult | null>;
   updateInstalledSkillFromSource: (
@@ -268,6 +271,7 @@ export interface SkillState {
       overwriteLocalChanges?: boolean;
       approvedPackageFingerprint?: string;
       safetyScanMode?: SkillSafetyScanMode;
+      requestId?: string;
     },
   ) => Promise<RegistrySkillUpdateResult | null>;
   installRegistrySkill: (
@@ -320,6 +324,35 @@ export interface SkillState {
   // 已分发到平台的技能名称集合
   deployedSkillNames: Set<string>;
   loadDeployedStatus: (options?: { force?: boolean }) => Promise<void>;
+  /**
+   * Install-status invalidation version. List-level install-status effects
+   * key their batch fetch on skill-id membership plus this counter instead
+   * of the skills array identity, so unrelated store writes (favorites,
+   * tags, analysis) do not re-run the per-platform filesystem scan; a
+   * platform install/uninstall completion bumps it.
+   */
+  skillPlatformStatusVersion: number;
+  bumpSkillPlatformStatusVersion: () => void;
+
+  // AI category analysis (session-only; never persisted)
+  // AI 分类分析（会话内状态，不持久化）
+  analysisProgress: SkillAnalysisProgressState;
+  lastAnalysisResult: SkillAnalysisRunResult | null;
+  startCategoryAnalysis: (options: {
+    incremental?: boolean;
+    aiConfig: SafetyScanAIConfig;
+    /** Restrict to these skill ids (single-skill re-analysis). */
+    skillIds?: string[];
+  }) => Promise<SkillAnalysisRunResult | null>;
+  cancelCategoryAnalysis: () => Promise<boolean>;
+  setSkillAnalysis: (
+    skillId: string,
+    params: UpdateSkillAnalysisParams,
+  ) => Promise<Skill | null>;
+  renameAnalysisCategory: (
+    fromCategory: string,
+    toCategory: string,
+  ) => Promise<number>;
 
   // Translation cache (with TTL + size limit)
   // 翻译缓存（带 TTL + 大小限制）
@@ -363,6 +396,8 @@ export type SkillLibrarySlice = Pick<
   | "filterSourceKey"
   | "deployedSkillNames"
   | "pendingPluginChildDeploySkillIds"
+  | "skillPlatformStatusVersion"
+  | "bumpSkillPlatformStatusVersion"
   | "loadSkills"
   | "loadDeployedStatus"
   | "selectSkill"
@@ -405,6 +440,16 @@ export type SkillScanSlice = Pick<
   | "scanAgentPlatformSkills"
   | "setAgentScanState"
   | "getVisibleProjectScannedSkills"
+>;
+
+export type SkillAnalysisSlice = Pick<
+  SkillState,
+  | "analysisProgress"
+  | "lastAnalysisResult"
+  | "startCategoryAnalysis"
+  | "cancelCategoryAnalysis"
+  | "setSkillAnalysis"
+  | "renameAnalysisCategory"
 >;
 
 export type SkillRegistrySlice = Pick<

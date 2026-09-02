@@ -60,6 +60,11 @@ interface SkillRow {
   safety_score: number | null;
   safety_report: string | null;
   safety_scanned_at: number | null;
+  // AI category-analysis columns (added via migration)
+  ai_categories: string | null;
+  ai_analysis_summary: string | null;
+  ai_analyzed_at: number | null;
+  ai_analysis_content_hash: string | null;
 }
 
 interface SkillVersionRow {
@@ -79,6 +84,16 @@ export interface FinalizeSkillPackageResult {
 
 function parseJsonArray<T>(value: string | null | undefined): T[] | undefined {
   return value ? (JSON.parse(value) as T[]) : undefined;
+}
+
+function parseStringArraySafe(value: string | null | undefined): string[] | undefined {
+  if (!value) return undefined;
+  try {
+    const parsed: unknown = JSON.parse(value);
+    return Array.isArray(parsed) ? (parsed.filter((item): item is string => typeof item === "string") as string[]) : undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 export class SkillDB {
@@ -160,6 +175,7 @@ export class SkillDB {
         registry_slug, content_url, installed_content_hash, installed_directory_fingerprint, fingerprint_algorithm, source_last_checked_at, source_last_error, source_binding_state, installed_version, installed_at,
         updated_from_store_at, prerequisites, compatibility, current_version,
         version_tracking_enabled, safety_level, safety_score, safety_report, safety_scanned_at,
+        ai_categories, ai_analysis_summary, ai_analyzed_at, ai_analysis_content_hash,
         created_at, updated_at
       ) VALUES (
         @id, @owner_user_id, @visibility, @name, @description, @content, @mcp_config,
@@ -168,6 +184,7 @@ export class SkillDB {
         @registry_slug, @content_url, @installed_content_hash, @installed_directory_fingerprint, @fingerprint_algorithm, @source_last_checked_at, @source_last_error, @source_binding_state, @installed_version, @installed_at,
         @updated_from_store_at, @prerequisites, @compatibility, @current_version,
         @version_tracking_enabled, @safety_level, @safety_score, @safety_report, @safety_scanned_at,
+        @ai_categories, @ai_analysis_summary, @ai_analyzed_at, @ai_analysis_content_hash,
         @created_at, @updated_at
       )
     `);
@@ -230,6 +247,12 @@ export class SkillDB {
       "@safety_score": safetyReport?.score ?? null,
       "@safety_report": safetyReport ? JSON.stringify(safetyReport) : null,
       "@safety_scanned_at": safetyReport?.scannedAt ?? null,
+      "@ai_categories": data.ai_categories
+        ? JSON.stringify(data.ai_categories)
+        : null,
+      "@ai_analysis_summary": data.ai_analysis_summary ?? null,
+      "@ai_analyzed_at": data.ai_analyzed_at ?? null,
+      "@ai_analysis_content_hash": data.ai_analysis_content_hash ?? null,
       "@created_at": now,
       "@updated_at": now,
     });
@@ -598,6 +621,86 @@ export class SkillDB {
     return updatedSkill;
   }
 
+  // ==================== AI Category Analysis ====================
+  // ==================== AI 分类分析 ====================
+
+  /**
+   * Persist AI category-analysis fields for one skill WITHOUT bumping
+   * `updated_at`. Deliberately NOT routed through the generic `update()`:
+   * analysis output is DB-only derived metadata, so it must not reshuffle
+   * updated-at-ordered lists, trigger version snapshots, or republish
+   * canonical skill files.
+   * 持久化单个技能的 AI 分类分析字段，且不刷新 `updated_at`。
+   * 刻意不走通用 `update()`：分析结果是 DB-only 派生元数据，
+   * 不应打乱 updated_at 排序、触发版本快照或重新发布 canonical 文件。
+   */
+  updateAnalysisFields(
+    id: string,
+    fields: {
+      aiCategories: string[];
+      aiSummary: string | null;
+      analyzedAt: number;
+      contentHash: string | null;
+    },
+  ): Skill | null {
+    const existing = this.getById(id);
+    if (!existing) return null;
+    this.db
+      .prepare(
+        `UPDATE skills
+         SET ai_categories = ?, ai_analysis_summary = ?, ai_analyzed_at = ?, ai_analysis_content_hash = ?
+         WHERE id = ?`,
+      )
+      .run(
+        JSON.stringify(fields.aiCategories),
+        fields.aiSummary,
+        fields.analyzedAt,
+        fields.contentHash,
+        id,
+      );
+    return this.getById(id);
+  }
+
+  /**
+   * Rename an AI category across every skill inside one transaction.
+   * Renaming onto an existing category name merges the two categories.
+   * Returns the number of skills whose categories changed.
+   * 在单事务内对所有技能重命名一个 AI 类别；
+   * 目标名已存在时即为合并。返回受影响的技能数。
+   */
+  renameAnalysisCategory(fromCategory: string, toCategory: string): number {
+    const from = fromCategory.trim();
+    const to = toCategory.trim();
+    if (!from || !to) {
+      throw new Error(
+        "renameAnalysisCategory requires non-empty from/to category names",
+      );
+    }
+
+    const transaction = this.db.transaction(() => {
+      const rows = this.db
+        .prepare(
+          "SELECT id, ai_categories FROM skills WHERE ai_categories IS NOT NULL",
+        )
+        .all() as Array<{ id: string; ai_categories: string }>;
+      let changed = 0;
+      for (const row of rows) {
+        const categories = parseStringArraySafe(row.ai_categories);
+        if (!categories || !categories.includes(from)) continue;
+        const next =
+          to === from
+            ? categories
+            : Array.from(new Set(categories.map((c) => (c === from ? to : c))));
+        this.db
+          .prepare("UPDATE skills SET ai_categories = ? WHERE id = ?")
+          .run(JSON.stringify(next), row.id);
+        changed += 1;
+      }
+      return changed;
+    });
+    return transaction();
+  }
+
   // ==================== Version Management ====================
   // ==================== 版本管理 ====================
 
@@ -851,6 +954,7 @@ export class SkillDB {
           registry_slug, content_url, installed_content_hash, installed_directory_fingerprint, fingerprint_algorithm, source_last_checked_at, source_last_error, source_binding_state, installed_version, installed_at,
           updated_from_store_at, prerequisites, compatibility, current_version,
           version_tracking_enabled, safety_level, safety_score, safety_report, safety_scanned_at,
+          ai_categories, ai_analysis_summary, ai_analyzed_at, ai_analysis_content_hash,
           created_at, updated_at
         ) VALUES (
           @id, @owner_user_id, @visibility, @name, @description, @content, @mcp_config,
@@ -859,6 +963,7 @@ export class SkillDB {
           @registry_slug, @content_url, @installed_content_hash, @installed_directory_fingerprint, @fingerprint_algorithm, @source_last_checked_at, @source_last_error, @source_binding_state, @installed_version, @installed_at,
           @updated_from_store_at, @prerequisites, @compatibility, @current_version,
           @version_tracking_enabled, @safety_level, @safety_score, @safety_report, @safety_scanned_at,
+          @ai_categories, @ai_analysis_summary, @ai_analyzed_at, @ai_analysis_content_hash,
           @created_at, @updated_at
         )`,
       )
@@ -918,6 +1023,12 @@ export class SkillDB {
         "@safety_score": safetyReport?.score ?? null,
         "@safety_report": safetyReport ? JSON.stringify(safetyReport) : null,
         "@safety_scanned_at": safetyReport?.scannedAt ?? null,
+        "@ai_categories": skill.ai_categories
+          ? JSON.stringify(skill.ai_categories)
+          : null,
+        "@ai_analysis_summary": skill.ai_analysis_summary ?? null,
+        "@ai_analyzed_at": skill.ai_analyzed_at ?? null,
+        "@ai_analysis_content_hash": skill.ai_analysis_content_hash ?? null,
         "@created_at": skill.created_at || Date.now(),
         "@updated_at": skill.updated_at || Date.now(),
       });
@@ -1018,6 +1129,16 @@ export class SkillDB {
       compatibility: parseJsonArray<string>(row.compatibility),
       original_tags: parseJsonArray<string>(row.original_tags),
       safetyReport,
+      ...(row.ai_categories !== null && {
+        ai_categories: parseStringArraySafe(row.ai_categories),
+      }),
+      ...(row.ai_analysis_summary !== null && {
+        ai_analysis_summary: row.ai_analysis_summary,
+      }),
+      ...(row.ai_analyzed_at !== null && { ai_analyzed_at: row.ai_analyzed_at }),
+      ...(row.ai_analysis_content_hash !== null && {
+        ai_analysis_content_hash: row.ai_analysis_content_hash,
+      }),
     };
   }
 

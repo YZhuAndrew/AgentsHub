@@ -57,4 +57,28 @@ describe("Electron development lifecycle", () => {
       /function emitWindowVisibility\(isVisible: boolean\) \{\s+if \(isQuitting\) return;/,
     );
   });
+
+  it("registers renderer IPC before window creation and defers startup hygiene past it", () => {
+    const mainEntry = fs.readFileSync(
+      path.join(desktopRoot, "src/main/index.ts"),
+      "utf8",
+    );
+    const registerDatabaseIpc = mainEntry.indexOf(
+      "registerDatabaseBoundIpc(db);",
+    );
+    const windowReady = mainEntry.indexOf(
+      'logStartupEvent({ event: "startup:window_ready" });',
+    );
+    const symlinkReconcile = mainEntry.indexOf(
+      "await reconcileManagedSkillSymlinksOnStartup(db);",
+    );
+    const proxyApply = mainEntry.indexOf(
+      "await applyStoredNetworkProxySettings(db);",
+    );
+
+    expect(registerDatabaseIpc).toBeGreaterThan(-1);
+    expect(windowReady).toBeGreaterThan(registerDatabaseIpc);
+    expect(symlinkReconcile).toBeGreaterThan(windowReady);
+    expect(proxyApply).toBeGreaterThan(windowReady);
+  });
 });

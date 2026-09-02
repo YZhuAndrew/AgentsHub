@@ -523,4 +523,50 @@ describe("image IPC", () => {
     expect(unlinkMock).toHaveBeenCalledWith("/tmp/prompthub-videos/safe.mp4");
     expect(unlinkMock).toHaveBeenCalledWith("/tmp/prompthub-videos/nested");
   });
+
+  describe("base64 read size cap", () => {
+    it("returns base64 for files within the save cap", async () => {
+      const { handlers, IPC_CHANNELS } = await setupImageIpc();
+      accessMock.mockResolvedValue(undefined);
+      statMock.mockResolvedValue({ size: 10 });
+      readFileMock.mockResolvedValue(Buffer.from("tiny-image"));
+
+      await expect(
+        handlers[IPC_CHANNELS.IMAGE_READ_BASE64](null, "tiny.png"),
+      ).resolves.toBe(Buffer.from("tiny-image").toString("base64"));
+      await expect(
+        handlers[IPC_CHANNELS.VIDEO_READ_BASE64](null, "tiny.mp4"),
+      ).resolves.toBe(Buffer.from("tiny-image").toString("base64"));
+    });
+
+    it("rejects over-cap media without reading the file", async () => {
+      const { handlers, IPC_CHANNELS } = await setupImageIpc();
+      const consoleErrorSpy = vi
+        .spyOn(console, "error")
+        .mockImplementation(() => undefined);
+      accessMock.mockResolvedValue(undefined);
+      statMock.mockResolvedValue({ size: 20 * 1024 * 1024 + 1 });
+
+      await expect(
+        handlers[IPC_CHANNELS.IMAGE_READ_BASE64](null, "huge.png"),
+      ).resolves.toBeNull();
+      await expect(
+        handlers[IPC_CHANNELS.VIDEO_READ_BASE64](null, "huge.mp4"),
+      ).resolves.toBeNull();
+
+      expect(readFileMock).not.toHaveBeenCalled();
+      expect(consoleErrorSpy.mock.calls.join("\n")).toContain("huge.png");
+      consoleErrorSpy.mockRestore();
+    });
+
+    it("keeps returning null for missing media", async () => {
+      const { handlers, IPC_CHANNELS } = await setupImageIpc();
+      accessMock.mockRejectedValue(new Error("ENOENT"));
+
+      await expect(
+        handlers[IPC_CHANNELS.IMAGE_READ_BASE64](null, "gone.png"),
+      ).resolves.toBeNull();
+      expect(statMock).not.toHaveBeenCalled();
+    });
+  });
 });

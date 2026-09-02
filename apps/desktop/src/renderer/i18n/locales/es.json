@@ -28,7 +28,9 @@
     "libraryImported": "Desde la biblioteca",
     "platformDeployed": "Distribuidas en la plataforma",
     "distribution": "Distribución",
-    "skillStore": "Tienda de habilidades"
+    "skillStore": "Tienda de habilidades",
+    "skillIndex": "Índice de skills",
+    "skillWorkflows": "Flujos de skills"
   },
   "header": {
     "search": "Buscar Prompt...",
@@ -2556,7 +2558,10 @@
     "agentFamilyCodeWork": "Code / Work",
     "agentFamilyClaw": "Claw",
     "agentHistoryAcceleration": "Acelerar la búsqueda del historial de Agent",
-    "agentHistoryAccelerationDesc": "Guarda en este dispositivo metadatos de sesión depurados para acelerar la búsqueda y la paginación. El texto permanece en los archivos originales de cada Agent."
+    "agentHistoryAccelerationDesc": "Guarda en este dispositivo metadatos de sesión depurados para acelerar la búsqueda y la paginación. El texto permanece en los archivos originales de cada Agent.",
+    "aiWorkbenchRouteSkillAnalysis": "Modelo de análisis de skills",
+    "aiWorkbenchRouteSkillAnalysisDesc": "Modelo usado por el análisis de categorías del índice de skills. Si no se indica, se usa el modelo de texto principal.",
+    "aiWorkbenchBadgeSkillAnalysis": "Ruta de análisis de skills"
   },
   "import": {
     "clipboardTitle": "Importar Prompt desde el portapapeles",
@@ -3044,6 +3049,13 @@
     "checkSourceUpdates": "Buscar actualizaciones",
     "checkSourceUpdatesAction": "Buscar actualizaciones del origen",
     "checkingUpdates": "Buscando",
+    "progressCloning": "Clonando repositorio…",
+    "progressArchive": "Descargando archivo del repositorio…",
+    "progressReading": "Leyendo archivos del paquete…",
+    "progressSafetyScan": "Escaneando seguridad…",
+    "progressWriting": "Escribiendo actualización…",
+    "progressWorking": "Procesando…",
+    "progressWithPercent": "{{label}} {{percent}}%",
     "updateFromSource": "Actualizar desde origen",
     "updatingFromSource": "Actualizando",
     "sourceUpdateAvailable": "Actualizacion disponible",
@@ -3569,7 +3581,82 @@
       "testing": "Pruebas",
       "marketing": "Marketing"
     },
-    "sharedTargetLabelWithConsumers": "Habilidades de agentes compartidas ({{consumers}})"
+    "sharedTargetLabelWithConsumers": "Habilidades de agentes compartidas ({{consumers}})",
+    "analysis": {
+      "title": "Índice de skills",
+      "cancel": "Cancelar análisis",
+      "incremental": "Análisis incremental",
+      "startFull": "Iniciar análisis",
+      "stats": {
+        "total": "Skills totales",
+        "analyzed": "Analizados",
+        "unanalyzed": "Sin analizar",
+        "categories": "Categorías"
+      },
+      "aiNotConfigured": "Todavía no hay un modelo de IA configurado. Configura un modelo en Ajustes antes de ejecutar el análisis.",
+      "progressLabel": "Analizando {{index}}/{{total}}: {{skills}}",
+      "failedCount": "{{count}} skill(s) fallaron en el último análisis. Ejecuta un análisis incremental para reintentar.",
+      "emptyLibrary": "Aún no hay skills. Importa skills primero para generar el índice.",
+      "unanalyzedGroup": "Sin analizar",
+      "noSummary": "Sin resumen",
+      "editCategories": "Editar categorías",
+      "editCategoriesTitle": "Editar categorías de «{{name}}»",
+      "editCategoriesHint": "Hasta {{max}} categorías. Pulsa Enter para añadir. {{state}}",
+      "notAnalyzedHint": "Esta skill aún no ha sido analizada.",
+      "removeCategory": "Eliminar la categoría {{category}}",
+      "categoryInputPlaceholder": "Introduce una categoría, p. ej.: Redacción",
+      "renameCategory": "Renombrar categoría",
+      "renameCategoryTitle": "Renombrar categoría",
+      "mergeHint": "La categoría de destino ya existe: ambas se fusionarán y los duplicados se eliminarán automáticamente.",
+      "renameHint": "Se actualizarán todas las skills con esta categoría.",
+      "tabTitle": "Análisis del índice",
+      "searchPlaceholder": "Buscar skills, resúmenes o categorías…",
+      "statusFilterLabel": "Filtrar por estado de análisis",
+      "filterAll": "Todos",
+      "filterAnalyzed": "Analizados",
+      "filterUnanalyzed": "Sin analizar",
+      "sortLabel": "Ordenar por",
+      "sortUpdated": "Por fecha de actualización",
+      "sortName": "Por nombre",
+      "sortAnalyzed": "Por fecha de análisis",
+      "noSearchMatches": "No hay skills coincidentes. Ajusta la búsqueda o los filtros.",
+      "unanalyzedBadge": "Sin analizar",
+      "categoriesLabel": "Categorías",
+      "noCategories": "Aún no hay categorías",
+      "summaryLabel": "Resumen de uso",
+      "editSummary": "Editar resumen",
+      "summaryPlaceholder": "Describe el uso de esta skill en una frase (≤200 caracteres)",
+      "reanalysisTitle": "Reanálisis",
+      "reanalyze": "Reanalizar esta skill",
+      "runningBadge": "Analizando…",
+      "lastAnalyzedAt": "Último análisis: {{time}}"
+    },
+    "workflow": {
+      "title": "Flujos de skills",
+      "create": "Nuevo flujo",
+      "defaultName": "Nuevo flujo {{count}}",
+      "edit": "Editar",
+      "delete": "Eliminar flujo",
+      "emptyHint": "Todavía no hay flujos. Haz clic en «Nuevo flujo» para encadenar skills en tu propio proceso.",
+      "notFound": "Este flujo no existe o ha sido eliminado.",
+      "editorTitle": "Editar flujo",
+      "back": "Volver",
+      "save": "Guardar",
+      "saving": "Guardando…",
+      "nameLabel": "Nombre",
+      "descriptionLabel": "Descripción",
+      "addStep": "Añadir paso",
+      "moveUp": "Subir",
+      "moveDown": "Bajar",
+      "removeStep": "Eliminar paso",
+      "missingSkill": "Skill ausente, reemplázalo",
+      "unselectedSkill": "Sin skill seleccionado",
+      "notePlaceholder": "Convención de entrada/salida (opcional), p. ej.: entra un tema, sale un borrador de 800 palabras",
+      "searchPlaceholder": "Buscar skills…",
+      "noSkillMatch": "No hay skills coincidentes",
+      "copyScript": "Copiar playbook",
+      "downloadScript": "Descargar .md"
+    }
   },
   "error": {
     "sha512Desc": "SHA512 checksum mismatch.\nThis is usually caused by CDN cache inconsistencies or network issues.\nThe file may have been downloaded successfully. You can try to install it manually."
@@ -4537,5 +4624,12 @@
     "selectPromptReference": "Seleccionar {{name}} desde {{prompt}}",
     "showMorePromptReferences": "Mostrar más imágenes de Prompt",
     "referenceUploadFailed": "No se pudo añadir esta imagen de referencia"
+  },
+  "errorLog": {
+    "title": "Centro de errores",
+    "empty": "No hay errores registrados",
+    "clear": "Borrar todo",
+    "copy": "Copiar",
+    "copied": "Copiado"
   }
 }

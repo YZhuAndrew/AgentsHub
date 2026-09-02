@@ -61,7 +61,8 @@ export type AIModelRoute =
   | "mainText"
   | "fastText"
   | "visionText"
-  | "imageGeneration";
+  | "imageGeneration"
+  | "skillAnalysis";
 export type ModelRouteDefaults = Partial<Record<AIModelRoute, string>>;
 
 export interface AIModelCapabilities {

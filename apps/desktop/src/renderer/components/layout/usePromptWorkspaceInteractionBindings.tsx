@@ -1,4 +1,4 @@
-import { useCallback } from "react";
+import { useCallback, useRef } from "react";
 import type { MouseEvent } from "react";
 import type { Prompt } from "@agentshub/shared/types";
 import type { TFunction } from "i18next";
@@ -226,19 +226,26 @@ function usePromptSelectionAction(
   selectPrompt: (id: string | null) => void,
   setSelectedIds: (ids: string[]) => void,
 ) {
+  // Read the live selection through a ref so the callback identity stays
+  // stable: prompt cards memoize on handler references, and a selection
+  // change would otherwise re-render the whole visible list just to swap
+  // the closure.
+  const selectedIdsRef = useRef(selectedIds);
+  selectedIdsRef.current = selectedIds;
   return useCallback(
     (prompt: Prompt, event: MouseEvent) => {
+      const currentIds = selectedIdsRef.current;
       if (event.metaKey || event.ctrlKey)
         return setSelectedIds(
-          selectedIds.includes(prompt.id)
-            ? selectedIds.filter((id) => id !== prompt.id)
-            : [...selectedIds, prompt.id],
+          currentIds.includes(prompt.id)
+            ? currentIds.filter((id) => id !== prompt.id)
+            : [...currentIds, prompt.id],
         );
-      if (event.shiftKey && !selectedIds.includes(prompt.id))
-        return setSelectedIds([...selectedIds, prompt.id]);
+      if (event.shiftKey && !currentIds.includes(prompt.id))
+        return setSelectedIds([...currentIds, prompt.id]);
       selectPrompt(prompt.id);
     },
-    [selectPrompt, selectedIds, setSelectedIds],
+    [selectPrompt, setSelectedIds],
   );
 }
 

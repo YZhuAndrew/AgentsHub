@@ -15,9 +15,11 @@ const localeLoaders = {
 } as const;
 
 type SupportedLocale = keyof typeof localeLoaders;
+export type { SupportedLocale };
 type LocaleMessages = Awaited<
   ReturnType<(typeof localeLoaders)[SupportedLocale]>
 >;
+export type { LocaleMessages };
 type LocaleResources = Record<string, { translation: LocaleMessages }>;
 type InitialResources = {
   language: SupportedLocale;
@@ -80,22 +82,38 @@ async function loadLocale(lang: string): Promise<LocaleMessages> {
   return messages;
 }
 
-async function loadInitialResources(lang: string): Promise<InitialResources> {
-  const normalized = normalizeLanguage(lang);
-  const resources: LocaleResources = {
-    en: { translation: await loadLocale("en") },
-  };
-
-  if (normalized !== "en") {
-    try {
-      resources[normalized] = { translation: await loadLocale(normalized) };
-    } catch (error) {
-      console.error("Failed to load initial language resources:", error);
-      return { language: "en", resources };
-    }
+/**
+ * Resolve the initial resource bundles. The English fallback bundle and the
+ * target locale load in parallel so first paint does not wait on two serial
+ * locale chunks; a target-load failure falls back to English only.
+ */
+export async function resolveInitialResources(
+  normalized: SupportedLocale,
+  load: (lang: SupportedLocale) => Promise<LocaleMessages>,
+): Promise<InitialResources> {
+  if (normalized === "en") {
+    return {
+      language: "en",
+      resources: { en: { translation: await load("en") } },
+    };
   }
-
+  const [english, target] = await Promise.all([
+    load("en"),
+    load(normalized).catch((error: unknown) => {
+      console.error("Failed to load initial language resources:", error);
+      return null;
+    }),
+  ]);
+  const resources: LocaleResources = { en: { translation: english } };
+  if (!target) {
+    return { language: "en", resources };
+  }
+  resources[normalized] = { translation: target };
   return { language: normalized, resources };
+}
+
+async function loadInitialResources(lang: string): Promise<InitialResources> {
+  return resolveInitialResources(normalizeLanguage(lang), loadLocale);
 }
 
 const initialLanguage = normalizeLanguage(

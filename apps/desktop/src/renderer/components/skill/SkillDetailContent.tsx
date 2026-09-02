@@ -27,6 +27,12 @@ import type {
   SkillProjectDetailActions,
 } from "./skill-detail-types";
 
+const LazySkillAnalysisPanel = lazy(() =>
+  import("./SkillAnalysisPanel").then((module) => ({
+    default: module.SkillAnalysisPanel,
+  })),
+);
+
 const LazySkillFileEditor = lazy(() =>
   import("./SkillFileEditor").then((module) => ({
     default: module.SkillFileEditor,
@@ -61,6 +67,10 @@ interface SkillDetailContentProps {
   onSaveUserNotes: () => void | Promise<void>;
   onScrollToTop: () => void;
   onUserNotesChange: (value: string) => void;
+}
+
+export function SkillAnalysisPanelLazy({ skill }: { skill: Skill }) {
+  return <LazySkillAnalysisPanel skill={skill} />;
 }
 
 export function SkillDetailContent({
@@ -130,6 +140,22 @@ export function SkillDetailContent({
                 onUnsavedChange={onFileEditorUnsavedChange}
                 mode="inline"
               />
+            </Suspense>
+          </div>
+        ) : activeTab === "analysis" ? (
+          <div className="flex-1 overflow-y-auto">
+            <Suspense
+              fallback={
+                <div className="flex flex-1 items-center justify-center">
+                  <Spinner
+                    size="lg"
+                    tone="muted"
+                    label={t("common.loading", "Loading...")}
+                  />
+                </div>
+              }
+            >
+              <SkillAnalysisPanelLazy skill={selectedSkill} />
             </Suspense>
           </div>
         ) : (

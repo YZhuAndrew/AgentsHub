@@ -642,7 +642,9 @@ export function SkillStoreDetail({
       setPendingInstallSafetyReport(report);
       setShowInstallReview(true);
     } catch (e) {
-      showToast(formatSkillInstallError(e, t), "error");
+      showToast(formatSkillInstallError(e, t), "error", false, {
+        detail: e instanceof Error ? e.message : String(e),
+      });
     } finally {
       installInFlightRef.current = false;
       setInstallPending(false);
@@ -716,7 +718,9 @@ export function SkillStoreDetail({
         markInstallComplete(result.skill);
       }
     } catch (error) {
-      showToast(formatSkillInstallError(error, t), "error");
+      showToast(formatSkillInstallError(error, t), "error", false, {
+        detail: error instanceof Error ? error.message : String(error),
+      });
     } finally {
       installInFlightRef.current = false;
       setInstallPending(false);
@@ -732,7 +736,9 @@ export function SkillStoreDetail({
       if (result?.status !== "installed") return;
       markInstallComplete(result.skill);
     } catch (error) {
-      showToast(formatSkillInstallError(error, t), "error");
+      showToast(formatSkillInstallError(error, t), "error", false, {
+        detail: error instanceof Error ? error.message : String(error),
+      });
     } finally {
       installInFlightRef.current = false;
       setInstallPending(false);

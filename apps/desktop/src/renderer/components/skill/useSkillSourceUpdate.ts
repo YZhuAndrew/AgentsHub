@@ -11,6 +11,10 @@ import { useSkillStore } from "../../stores/skill.store";
 import { useToast } from "../ui/Toast";
 import { formatSkillPackageOperationError } from "./detail-utils";
 import { formatSkillSourceUnavailableMessage } from "./skill-source-update-diagnostics";
+import {
+  generateSourceUpdateRequestId,
+  useSourceUpdateProgress,
+} from "./useSourceUpdateProgress";
 
 type ToastKind = "success" | "warning" | "error" | "info";
 interface PendingSafetyReview {
@@ -125,7 +129,12 @@ function useSourceUpdateDependencies() {
 
 function createToastHelpers(
   t: TFunction,
-  showToast: (message: string, type: ToastKind) => void,
+  showToast: (
+    message: string,
+    type: ToastKind,
+    sendSystemNotification?: boolean,
+    options?: { detail?: string },
+  ) => void,
 ) {
   return {
     showStatus(
@@ -147,6 +156,8 @@ function createToastHelpers(
       showToast(
         `${t("skill.updateFailed", "Update failed")}: ${formatSkillPackageOperationError(error, t)}`,
         "error",
+        false,
+        { detail: error instanceof Error ? error.message : String(error) },
       );
     },
     showSuccess() {
@@ -176,13 +187,18 @@ function createCheckAction(
   state: SourceUpdateState,
   dependencies: SourceUpdateDependencies,
   toast: ToastHelpers,
+  progress: ReturnType<typeof useSourceUpdateProgress>,
 ) {
   return async () => {
     if (!selectedSkill || state.checkInFlightRef.current) return;
     state.checkInFlightRef.current = true;
     state.setIsChecking(true);
+    const requestId = generateSourceUpdateRequestId();
+    progress.beginRequest(requestId);
     try {
-      const result = await dependencies.getUpdateStatus(selectedSkill.id);
+      const result = await dependencies.getUpdateStatus(selectedSkill.id, {
+        requestId,
+      });
       const status = result?.status ?? "source-unavailable";
       state.setStatus(status);
       if (result && requiresSourceReview(status)) {
@@ -199,6 +215,7 @@ function createCheckAction(
     } finally {
       state.checkInFlightRef.current = false;
       state.setIsChecking(false);
+      progress.endRequest();
     }
   };
 }
@@ -244,17 +261,23 @@ function createApplyAction(
   state: SourceUpdateState,
   dependencies: SourceUpdateDependencies,
   toast: ToastHelpers,
+  progress: ReturnType<typeof useSourceUpdateProgress>,
 ) {
   return async (overwriteLocalChanges = false) => {
     if (!selectedSkill || state.updateInFlightRef.current) return;
     state.updateInFlightRef.current = true;
     state.setIsUpdating(true);
+    const requestId = generateSourceUpdateRequestId();
+    progress.beginRequest(requestId);
     try {
       const result = overwriteLocalChanges
         ? await dependencies.updateFromSource(selectedSkill.id, {
             overwriteLocalChanges: true,
+            requestId,
           })
-        : await dependencies.updateFromSource(selectedSkill.id);
+        : await dependencies.updateFromSource(selectedSkill.id, {
+            requestId,
+          });
       await handleApplyResult(
         result,
         overwriteLocalChanges,
@@ -268,6 +291,7 @@ function createApplyAction(
     } finally {
       state.updateInFlightRef.current = false;
       state.setIsUpdating(false);
+      progress.endRequest();
     }
   };
 }
@@ -299,21 +323,26 @@ function createConfirmAction(
   state: SourceUpdateState,
   dependencies: SourceUpdateDependencies,
   toast: ToastHelpers,
+  progress: ReturnType<typeof useSourceUpdateProgress>,
 ) {
   return async () => {
     if (!selectedSkill || !state.pendingReview) return;
     const pending = state.pendingReview;
     state.setIsUpdating(true);
+    const requestId = generateSourceUpdateRequestId();
+    progress.beginRequest(requestId);
     try {
       const result = await dependencies.updateFromSource(selectedSkill.id, {
         overwriteLocalChanges: pending.overwriteLocalChanges,
         approvedPackageFingerprint: pending.review.packageFingerprint,
+        requestId,
       });
       await handleConfirmedResult(result, pending, state, dependencies, toast);
     } catch (error) {
       toast.showError(error);
     } finally {
       state.setIsUpdating(false);
+      progress.endRequest();
     }
   };
 }
@@ -323,28 +352,38 @@ export function useSkillSourceUpdate(selectedSkill: Skill | null) {
   const { showToast } = useToast();
   const state = useSourceUpdateState(selectedSkill?.id);
   const dependencies = useSourceUpdateDependencies();
+  const progress = useSourceUpdateProgress();
   const toast = createToastHelpers(t, showToast);
   return {
     isChecking: state.isChecking,
     isUpdating: state.isUpdating,
+    progress: progress.progress,
     pendingReview: state.pendingReview,
     sourceReviewCheck: state.sourceReviewCheck,
     sourceReviewOverwrite: state.sourceReviewOverwrite,
     trustReviewedSource: state.trustReviewedSource,
     setTrustReviewedSource: state.setTrustReviewedSource,
-    check: createCheckAction(selectedSkill, state, dependencies, toast),
+    check: createCheckAction(
+      selectedSkill,
+      state,
+      dependencies,
+      toast,
+      progress,
+    ),
     applySourceReview: () =>
       createApplyAction(
         selectedSkill,
         state,
         dependencies,
         toast,
+        progress,
       )(state.sourceReviewOverwrite),
     confirmReview: createConfirmAction(
       selectedSkill,
       state,
       dependencies,
       toast,
+      progress,
     ),
     closeReview: () => {
       if (!state.isUpdating) state.setPendingReview(null);
