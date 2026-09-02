@@ -68,36 +68,21 @@ import {
   isSkillArchivePath,
   type DeleteDistributionSummary,
 } from "./skill-manager-utils";
-import { SkillIndexViewBranch, WorkflowViewBranch } from "./SkillSmartViews";
-import { useSkillBatchImportRequest } from "../../stores/skill-batch-import-request";
 
-const SkillFullDetailPage = lazy(() =>
-  import("./SkillFullDetailPage").then((m) => ({
-    default: m.SkillFullDetailPage,
-  })),
-);
-const SkillStore = lazy(() =>
-  import("./SkillStore").then((m) => ({ default: m.SkillStore })),
-);
-const SkillProjectsView = lazy(() =>
-  import("./SkillProjectsView").then((m) => ({ default: m.SkillProjectsView })),
-);
-const SkillAgentsView = lazy(() =>
-  import("./SkillAgentsView").then((m) => ({ default: m.SkillAgentsView })),
-);
-const SkillScanPreview = lazy(() =>
-  import("./SkillScanPreview").then((m) => ({ default: m.SkillScanPreview })),
-);
-const SkillBatchDeployDialog = lazy(() =>
-  import("./SkillBatchDeployDialog").then((m) => ({
-    default: m.SkillBatchDeployDialog,
-  })),
-);
-const SkillBatchTagDialog = lazy(() =>
-  import("./SkillBatchTagDialog").then((m) => ({
-    default: m.SkillBatchTagDialog,
-  })),
-);
+import { useSkillBatchImportRequest } from "../../stores/skill-batch-import-request";
+import {
+  LazySkillAgentsView as SkillAgentsView,
+  LazySkillBatchDeployDialog as SkillBatchDeployDialog,
+  LazySkillBatchTagDialog as SkillBatchTagDialog,
+  LazySkillFullDetailPage as SkillFullDetailPage,
+  LazySkillProjectsView as SkillProjectsView,
+  LazySkillScanPreview as SkillScanPreview,
+  LazySkillStore as SkillStore,
+  SkillDropImportOverlay,
+  SkillIndexViewBranch,
+  WorkflowViewBranch,
+} from "./SkillSmartViews";
+
 
 export function SkillManager() {
   const { t } = useTranslation();
@@ -1505,28 +1490,7 @@ export function SkillManager() {
         />
       ) : null}
 
-      {isDropTargetActive ? (
-        <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center bg-background/70 backdrop-blur-sm">
-          <div className="mx-6 w-full max-w-2xl rounded-3xl border border-primary/30 bg-background/95 px-8 py-10 shadow-2xl">
-            <div className="flex flex-col items-center gap-4 text-center">
-              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-primary text-white shadow-lg shadow-primary/25">
-                <InboxIcon className="h-8 w-8" />
-              </div>
-              <div className="space-y-2">
-                <div className="text-lg font-semibold text-foreground">
-                  {t("skill.dropImportTitle", "Drop skills to import")}
-                </div>
-                <div className="text-sm leading-6 text-muted-foreground">
-                  {t(
-                    "skill.dropImportDesc",
-                    "Drop a skill folder or a file named SKILL.md here to open the existing scan preview and import flow.",
-                  )}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      ) : null}
+      <SkillDropImportOverlay active={isDropTargetActive} />
     </SkillViewTransition>
   );
 }

@@ -3,7 +3,7 @@ import http from "http";
 import type { Agent as HttpsAgent } from "https";
 import https from "https";
 import { Readable } from "stream";
-import { session } from "electron";
+import { safeStorage, session } from "electron";
 import { HttpProxyAgent } from "http-proxy-agent";
 import { HttpsProxyAgent } from "https-proxy-agent";
 import { SocksProxyAgent } from "socks-proxy-agent";
@@ -12,7 +12,10 @@ import {
   fetch as undiciFetch,
   type Dispatcher,
 } from "undici";
+import type DatabaseAdapter from "../database/sqlite";
 import type { NetworkProxySettings } from "@agentshub/shared/types";
+import { getUserDataPath } from "../runtime-paths";
+import { readRendererSettingsWithAIRecovery } from "./renderer-ai-config-recovery";
 import {
   buildProxyUrl,
   normalizeNetworkProxySettings,
@@ -488,4 +491,33 @@ export async function applyNetworkProxySettings(
 
 export function getActiveNetworkProxySettings(): NetworkProxySettings {
   return activeNetworkProxy;
+}
+
+/**
+ * Apply the network proxy stored by the renderer settings DB, falling back to
+ * the raw settings row when the canonical recovery migration has not run yet.
+ */
+export async function applyStoredNetworkProxySettings(
+  db: DatabaseAdapter.Database,
+): Promise<void> {
+  const canonical = await readRendererSettingsWithAIRecovery({
+    activeRoot: getUserDataPath(),
+    encryption: safeStorage,
+  });
+  if (canonical.migrationComplete) {
+    await applyNetworkProxySettings(canonical.settings.networkProxy);
+    return;
+  }
+  const row = db
+    .prepare("SELECT value FROM settings WHERE key = ?")
+    .get("networkProxy") as { value: string } | undefined;
+  let value: unknown;
+  if (row) {
+    try {
+      value = JSON.parse(row.value);
+    } catch {
+      value = undefined;
+    }
+  }
+  await applyNetworkProxySettings(value);
 }

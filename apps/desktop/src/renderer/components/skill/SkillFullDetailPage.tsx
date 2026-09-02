@@ -59,12 +59,8 @@ import { SkillDetailTabs } from "./SkillDetailTabs";
 import type { SkillDetailTab } from "./skill-detail-types";
 import { useBackToTopVisibility } from "./use-back-to-top";
 import { SkillDetailContent } from "./SkillDetailContent";
+import { LazyEditSkillModal } from "./SkillSmartViews";
 import type { SkillFullDetailPageProps } from "./skill-detail-types";
-const LazyEditSkillModal = lazy(() =>
-  import("./EditSkillModal").then((module) => ({
-    default: module.EditSkillModal,
-  })),
-);
 
 /**
  * Full-width Skill Detail Page
