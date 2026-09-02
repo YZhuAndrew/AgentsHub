@@ -9,7 +9,7 @@
 
 [![GitHub Stars](https://img.shields.io/github/stars/YZhuAndrew/AgentsHub?style=for-the-badge&logo=github&color=yellow)](https://github.com/YZhuAndrew/AgentsHub/stargazers)
 [![Downloads](https://img.shields.io/github/downloads/YZhuAndrew/AgentsHub/total?style=for-the-badge&logo=github&color=blue)](https://github.com/YZhuAndrew/AgentsHub/releases)
-[![Version](https://img.shields.io/badge/release-v0.8.4_stable-22C55E?style=for-the-badge)](https://github.com/YZhuAndrew/AgentsHub/releases/latest)
+[![Version](https://img.shields.io/badge/release-v0.8.5_stable-22C55E?style=for-the-badge)](https://github.com/YZhuAndrew/AgentsHub/releases/latest)
 [![License](https://img.shields.io/badge/license-AGPL--3.0-blue?style=for-the-badge)](../LICENSE)
 
   <br/>
@@ -317,6 +317,12 @@ Skill のインポート、バージョンスナップショット、配布で�
 ## 変更履歴
 
 完全な変更履歴: **[CHANGELOG.md](../CHANGELOG.md)**
+
+### v0.8.5 (2026-09-02, stable)
+
+- スキル AI インデックス：ライブラリ全体を分析してカテゴリと用途概要を生成し、インデックスビュー（検索/絞り込み/並べ替え）と詳細の分析タブを追加
+- スキルワークフロー：複数のスキルを再利用可能なパイプラインに連結し、プレイブックのコピーや `.md` 出力に対応
+- Cherry Studio 配布修正：WAL データベースへの自動フォールバックとコピーインストール、起動と操作のパフォーマンス改善
 
 ### v0.8.4（2026-08-24、正式版）
 

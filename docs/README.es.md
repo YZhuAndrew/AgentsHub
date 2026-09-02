@@ -9,7 +9,7 @@ Un espacio de trabajo local-first para prompts, skills y assets de codificación
 
 [![GitHub Stars](https://img.shields.io/github/stars/YZhuAndrew/AgentsHub?style=for-the-badge&logo=github&color=yellow)](https://github.com/YZhuAndrew/AgentsHub/stargazers)
 [![Downloads](https://img.shields.io/github/downloads/YZhuAndrew/AgentsHub/total?style=for-the-badge&logo=github&color=blue)](https://github.com/YZhuAndrew/AgentsHub/releases)
-[![Version](https://img.shields.io/badge/release-v0.8.4_stable-22C55E?style=for-the-badge)](https://github.com/YZhuAndrew/AgentsHub/releases/latest)
+[![Version](https://img.shields.io/badge/release-v0.8.5_stable-22C55E?style=for-the-badge)](https://github.com/YZhuAndrew/AgentsHub/releases/latest)
 [![License](https://img.shields.io/badge/license-AGPL--3.0-blue?style=for-the-badge)](../LICENSE)
 
   <br/>
@@ -316,6 +316,12 @@ Flags globales habituales:
 ## Registro de cambios
 
 Changelog completo: **[CHANGELOG.md](../CHANGELOG.md)**
+
+### v0.8.5 (2026-09-02, estable)
+
+- Índice de habilidades con IA: analiza toda la biblioteca en categorías y resúmenes de propósito, con nueva vista de índice (búsqueda/filtro/orden) y pestaña de análisis en el detalle
+- Flujos de trabajo de habilidades: encadena habilidades en pipelines reutilizables con copia de playbook y exportación a `.md`
+- Correcciones de distribución en Cherry Studio: reserva automática para bases de datos WAL con instalación por copia y mejoras de rendimiento
 
 ### v0.8.4 (2026-08-24, estable)
 

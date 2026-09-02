@@ -1,6 +1,6 @@
 {
   "name": "@agentshub/web",
-  "version": "0.8.4",
+  "version": "0.8.5",
   "description": "AgentsHub Web – self-hosted browser-based prompt management app",
   "license": "AGPL-3.0",
   "private": true,

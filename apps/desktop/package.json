@@ -1,6 +1,6 @@
 {
   "name": "@agentshub/desktop",
-  "version": "0.8.4",
+  "version": "0.8.5",
   "private": true,
   "description": "AgentsHub Desktop - Electron application for AI prompt and skill management",
   "main": "out/main/index.js",

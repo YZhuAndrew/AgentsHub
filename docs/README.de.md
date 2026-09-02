@@ -9,7 +9,7 @@ Ein Local-First-Arbeitsbereich für Prompts, Skills und KI-Coding-Assets.
 
 [![GitHub Stars](https://img.shields.io/github/stars/YZhuAndrew/AgentsHub?style=for-the-badge&logo=github&color=yellow)](https://github.com/YZhuAndrew/AgentsHub/stargazers)
 [![Downloads](https://img.shields.io/github/downloads/YZhuAndrew/AgentsHub/total?style=for-the-badge&logo=github&color=blue)](https://github.com/YZhuAndrew/AgentsHub/releases)
-[![Version](https://img.shields.io/badge/release-v0.8.4_stable-22C55E?style=for-the-badge)](https://github.com/YZhuAndrew/AgentsHub/releases/latest)
+[![Version](https://img.shields.io/badge/release-v0.8.5_stable-22C55E?style=for-the-badge)](https://github.com/YZhuAndrew/AgentsHub/releases/latest)
 [![License](https://img.shields.io/badge/license-AGPL--3.0-blue?style=for-the-badge)](../LICENSE)
 
   <br/>
@@ -316,6 +316,12 @@ Häufige globale Flags:
 ## Änderungsprotokoll
 
 Vollständiges Changelog: **[CHANGELOG.md](../CHANGELOG.md)**
+
+### v0.8.5 (2026-09-02, Stable)
+
+- Skill-KI-Index: Die gesamte Bibliothek in Kategorien und Zweckzusammenfassungen analysieren, mit neuer Indexansicht (Suche/Filter/Sortierung) und Analyse-Tab in der Detailansicht
+- Skill-Workflows: Skills zu wiederverwendbaren Pipelines verketten, inklusive Playbook-Kopie und `.md`-Export
+- Cherry Studio-Verbreitungsfixes: automatischer WAL-Datenbank-Fallback mit Kopie-Installationen und Performance-Optimierungen
 
 ### v0.8.4 (2026-08-24, Stable)
 

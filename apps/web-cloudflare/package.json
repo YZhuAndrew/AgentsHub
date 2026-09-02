@@ -1,6 +1,6 @@
 {
   "name": "@agentshub/web-cloudflare",
-  "version": "0.8.4",
+  "version": "0.8.5",
   "description": "Cloudflare Workers self-hosted sync backend for AgentsHub",
   "license": "AGPL-3.0",
   "private": true,

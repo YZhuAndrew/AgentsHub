@@ -1,5 +1,41 @@
 ## [Unreleased]
 
+## [0.8.5] - 2026-09-02
+
+### 技能 / Skills
+
+- 🤖 **技能 AI 索引**：一键分析整个技能库，为每个技能生成类别标签与用途摘要；新增独立的「技能索引」视图（按类别分组展示，支持搜索、分析状态筛选与多种排序），详情页新增「索引分析」标签页可查看/手动编辑类别与摘要、对单个技能重新分析；分析模型可在设置中按场景单独路由（skillAnalysis）
+  - **Skill AI Index**: analyze the whole skill library in one run to generate category tags and purpose summaries per skill; a dedicated "Skill Index" view groups skills by category with search, analysis-status filters, and sorting; the skill detail page gains an "Index Analysis" tab to inspect/manual-edit categories and summaries and re-analyze a single skill; the analysis model can be routed per scenario in settings (skillAnalysis)
+- 🧩 **技能工作流**：把多个技能编排成可复用的流程——步骤可上下移动、写输入/输出约定，步骤行内直接展示技能用途摘要；支持复制剧本与导出 `.md`；修复新建步骤无法打开技能选择器的问题
+  - **Skill Workflows**: chain multiple skills into a reusable pipeline — steps can be reordered, carry input/output conventions, and show the skill's purpose summary inline; the playbook can be copied or exported as `.md`; also fixes newly added steps being unable to open the skill picker
+- ⏱️ **来源更新检查进度可见**：技能来源的更新检查不再卡在无反馈的「检查中」状态，检查进度与结果实时可见
+  - **Visible source update-check progress**: skill source update checks no longer stall on a silent "checking" state — progress and results are visible in real time
+- 🧭 **skills.sh 全量目录与导入回退**：技能市场目录改为经 sitemap 抓取 skills.sh 全量条目；GitHub clone 失败时自动回退 codeload 压缩包通道；共享目录技能目标会列出消费方
+  - **Full skills.sh catalog and import fallback**: the skill marketplace directory now fetches the full skills.sh listing via its sitemap; failed GitHub clones automatically fall back to the codeload tarball channel; shared-directory skill targets list their consumers
+- 🌊 **上游同步**：合并上游 63 个提交，含 Prompt 提交后的同步韧性与技能批量状态单次读取等改进
+  - **Upstream sync**: merges 63 upstream commits, including post-commit prompt sync resilience and single-read batch skill status
+
+### 性能 / Performance
+
+- 🚀 **启动与流畅度批次**：启动路径加入 canonical 目录指纹快速通道（未变化时跳过重扫描）、消除首绘重叠、数据库连接 PRAGMA 调优、媒体读取大小上限；交互侧为索引卡片、市场搜索、关键词高亮加入 memo/防抖，安装状态批量复用激活状态读取
+  - **Startup and smoothness batch**: a canonical catalog fingerprint fast path skips rescans when nothing changed, first-paint overlap is removed, database connection PRAGMAs are tuned, and media reads are size-capped; on the interaction side index cards, marketplace search, and keyword highlighting get memo/debounce treatment, and batch install status reuses activation-state reads
+
+### 修复 / Fixes
+
+- 🍒 **Cherry Studio 分发修复**：新版 Cherry Studio 的主数据库为 WAL 模式（内置 SQLite 引擎无法打开）且技能注册表已迁移至 `Data/agents.db`——候选数据库现在逐个探测、坏库自动跳过并优先选择新式注册表，不可用时错误会列出每个候选的具体原因；同时因 Cherry Studio 会主动删除技能库中的软链接，分发到 Cherry Studio 一律改为拷贝安装并通过既有降级提示告知
+  - **Cherry Studio distribution fixes**: current Cherry Studio releases keep their main database in WAL mode (unopenable by the bundled SQLite engine) and moved the skills registry to `Data/agents.db` — candidate databases are now probed one by one, unusable ones are skipped, the modern registry is preferred, and failures list the per-candidate reason; and because Cherry Studio deletes symlinks from its managed library, distribution to Cherry Studio now always installs a copy with the standard fallback notice
+- 🧰 **错误日志中心**：新增渲染层错误日志组件，可在界面内集中查看最近发生的错误
+  - **Error log center**: a new renderer error-log widget surfaces recent errors in one place
+
+> **macOS 安全说明**
+>
+> AgentsHub 是社区维护的 fork 构建，未配置 Apple Developer 签名。首次启动时
+> macOS Gatekeeper 可能拦截；如提示"已损坏"或"无法验证开发者"，请运行：
+>
+> ```bash
+> sudo xattr -rd com.apple.quarantine /Applications/AgentsHub.app
+> ```
+
 ## [0.8.4] - 2026-08-24
 
 ### 修复 / Fixes

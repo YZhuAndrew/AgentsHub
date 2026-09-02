@@ -1,5 +1,41 @@
 ## [Unreleased]
 
+## [0.8.5] - 2026-09-02
+
+### 技能 / Skills
+
+- 🤖 **技能 AI 索引**：一键分析整个技能库，为每个技能生成类别标签与用途摘要；新增独立的「技能索引」视图（按类别分组展示，支持搜索、分析状态筛选与多种排序），详情页新增「索引分析」标签页可查看/手动编辑类别与摘要、对单个技能重新分析；分析模型可在设置中按场景单独路由（skillAnalysis）
+  - **Skill AI Index**: analyze the whole skill library in one run to generate category tags and purpose summaries per skill; a dedicated "Skill Index" view groups skills by category with search, analysis-status filters, and sorting; the skill detail page gains an "Index Analysis" tab to inspect/manual-edit categories and summaries and re-analyze a single skill; the analysis model can be routed per scenario in settings (skillAnalysis)
+- 🧩 **技能工作流**：把多个技能编排成可复用的流程——步骤可上下移动、写输入/输出约定，步骤行内直接展示技能用途摘要；支持复制剧本与导出 `.md`；修复新建步骤无法打开技能选择器的问题
+  - **Skill Workflows**: chain multiple skills into a reusable pipeline — steps can be reordered, carry input/output conventions, and show the skill's purpose summary inline; the playbook can be copied or exported as `.md`; also fixes newly added steps being unable to open the skill picker
+- ⏱️ **来源更新检查进度可见**：技能来源的更新检查不再卡在无反馈的「检查中」状态，检查进度与结果实时可见
+  - **Visible source update-check progress**: skill source update checks no longer stall on a silent "checking" state — progress and results are visible in real time
+- 🧭 **skills.sh 全量目录与导入回退**：技能市场目录改为经 sitemap 抓取 skills.sh 全量条目；GitHub clone 失败时自动回退 codeload 压缩包通道；共享目录技能目标会列出消费方
+  - **Full skills.sh catalog and import fallback**: the skill marketplace directory now fetches the full skills.sh listing via its sitemap; failed GitHub clones automatically fall back to the codeload tarball channel; shared-directory skill targets list their consumers
+- 🌊 **上游同步**：合并上游 63 个提交，含 Prompt 提交后的同步韧性与技能批量状态单次读取等改进
+  - **Upstream sync**: merges 63 upstream commits, including post-commit prompt sync resilience and single-read batch skill status
+
+### 性能 / Performance
+
+- 🚀 **启动与流畅度批次**：启动路径加入 canonical 目录指纹快速通道（未变化时跳过重扫描）、消除首绘重叠、数据库连接 PRAGMA 调优、媒体读取大小上限；交互侧为索引卡片、市场搜索、关键词高亮加入 memo/防抖，安装状态批量复用激活状态读取
+  - **Startup and smoothness batch**: a canonical catalog fingerprint fast path skips rescans when nothing changed, first-paint overlap is removed, database connection PRAGMAs are tuned, and media reads are size-capped; on the interaction side index cards, marketplace search, and keyword highlighting get memo/debounce treatment, and batch install status reuses activation-state reads
+
+### 修复 / Fixes
+
+- 🍒 **Cherry Studio 分发修复**：新版 Cherry Studio 的主数据库为 WAL 模式（内置 SQLite 引擎无法打开）且技能注册表已迁移至 `Data/agents.db`——候选数据库现在逐个探测、坏库自动跳过并优先选择新式注册表，不可用时错误会列出每个候选的具体原因；同时因 Cherry Studio 会主动删除技能库中的软链接，分发到 Cherry Studio 一律改为拷贝安装并通过既有降级提示告知
+  - **Cherry Studio distribution fixes**: current Cherry Studio releases keep their main database in WAL mode (unopenable by the bundled SQLite engine) and moved the skills registry to `Data/agents.db` — candidate databases are now probed one by one, unusable ones are skipped, the modern registry is preferred, and failures list the per-candidate reason; and because Cherry Studio deletes symlinks from its managed library, distribution to Cherry Studio now always installs a copy with the standard fallback notice
+- 🧰 **错误日志中心**：新增渲染层错误日志组件，可在界面内集中查看最近发生的错误
+  - **Error log center**: a new renderer error-log widget surfaces recent errors in one place
+
+> **macOS 安全说明**
+>
+> AgentsHub 是社区维护的 fork 构建，未配置 Apple Developer 签名。首次启动时
+> macOS Gatekeeper 可能拦截；如提示"已损坏"或"无法验证开发者"，请运行：
+>
+> ```bash
+> sudo xattr -rd com.apple.quarantine /Applications/AgentsHub.app
+> ```
+
 ## [0.8.4] - 2026-08-24
 
 ### 修复 / Fixes
@@ -94,8 +130,8 @@
 
 - 🔌 **MCP 项目配置与 Pi 兼容目标**：My MCP 合并展示全局与项目级目标投影（计数、详情、批量部署），可直接写入 Pi 兼容的 MCP 配置；环境变量与 Header 支持直填值和引用两种取值并按目标插值，引用缺失时给出健康警告，本地明文值在 IPC、备份、CLI 同步与目标结果边界全程脱敏保护（#200 / #201 / #202）
   - **MCP project configs and Pi-compatible targets**: My MCP now merges global and project-level target projection (counts, detail, batch deploy) and writes Pi-compatible MCP configurations; environment variables and headers support direct values or references with target-aware interpolation, reference health warnings, and redaction protecting local literal values across IPC, backup, CLI sync, and target-result boundaries (#200 / #201 / #202)
-- 🤖 **统一 Provider 与模型工作台**：通用配置文件、原生配置与 Pi 共用同一套 Provider/模型外壳、工具栏、列表与详情视图；支持把 AgentsHub 供应商配置一键导入 Pi 原生 `models.json`/`auth.json`（凭据仅主进程解析、摘要校验、原子写入、双文件回滚），Pi 当前配置也可作为保持行为的同 id 覆盖导入
-  - **Unified Provider and Model workbench**: generic profiles, native configuration, and Pi share one provider/model shell, toolbar, list, and detail treatment; AgentsHub provider configurations import into Pi-native models.json/auth.json (main-only credential resolution, digest checks, atomic writes, two-file rollback), and the current Pi configuration imports as a behavior-preserving same-id override
+- 🤖 **统一 Provider 与模型工作台**：通用配置文件、原生配置与 Pi 共用同一套 Provider/模型外壳、工具栏、列表与详情视图；支持把 PromptHub 供应商配置一键导入 Pi 原生 `models.json`/`auth.json`（凭据仅主进程解析、摘要校验、原子写入、双文件回滚），Pi 当前配置也可作为保持行为的同 id 覆盖导入
+  - **Unified Provider and Model workbench**: generic profiles, native configuration, and Pi share one provider/model shell, toolbar, list, and detail treatment; PromptHub provider configurations import into Pi-native models.json/auth.json (main-only credential resolution, digest checks, atomic writes, two-file rollback), and the current Pi configuration imports as a behavior-preserving same-id override
 - 🧪 **Pi 模型目录与测试**：Pi 模型目录支持编辑与探测，可对单个模型发起配额感知的确认测试并内联展示脱敏的耗时与状态
   - **Pi model catalog and tests**: the Pi model catalog supports editing and probes; individual models can be tested through a quota-aware confirmation flow with sanitized timing/status results shown inline
 - 📊 **额度与会话体验**：原生额度弹窗（含 Kimi 续费入口）、会话分页与续读打磨、Agent Pet 管理；按 Agent 的历史索引默认启用加速并以去重的后台预热复用
@@ -130,8 +166,8 @@
   - **Atomic MCP target projection**: external configuration projections now use same-directory temp writes, atomic replace, and rollback on failure instead of leaving persistent backup files in Agent or project directories
 - 🔐 **配置文件编辑隔离**：配置读写限制在平台声明路径或有界发现清单内，按 Agent 来源隔离文件清单与内容缓存，切换 Agent 时未保存修改会请求确认
   - **Config-file edit isolation**: configuration reads/writes are bounded to platform-declared paths or a bounded discovery manifest, file inventories and caches are isolated per Agent source, and unsaved edits prompt for confirmation when switching Agents
-- 📜 **规则冲突对比滚动**：长规则冲突收敛为单一可聚焦滚动区，明确区分 AgentsHub 托管版本与外部文件版本
-  - **Rule-conflict scrolling**: long rule conflicts collapse into one focusable scroll region with explicit AgentsHub-managed versus external-file labels
+- 📜 **规则冲突对比滚动**：长规则冲突收敛为单一可聚焦滚动区，明确区分 PromptHub 托管版本与外部文件版本
+  - **Rule-conflict scrolling**: long rule conflicts collapse into one focusable scroll region with explicit PromptHub-managed versus external-file labels
 - 🛡 **恢复发布加固**：恢复发布日志化、可回滚，保留 canonical 启动状态，自动备份校验与用户数据隔离
   - **Hardened recovery publication**: recovery publication is journaled and rollback-safe, canonical startup state is preserved, and automatic backup verification is isolated from user data
 - 🌐 **启动语言持久化**：区分临时渲染端默认语言与显式保存偏好，启动时不再用默认值覆盖已选语言
@@ -280,10 +316,10 @@
   - **Recoverable SQLite Freelist Corruption Repair**: Startup detects corruption limited to the freelist, safely rebuilds the database, and rechecks integrity while unrecoverable corruption continues through the existing recovery flow
 - 🔄 **应用更新弹窗保持单一状态源**：移除开发环境注入的演示更新状态，一次检查只显示主进程返回的一份真实结果，不再叠出多个更新弹窗
   - **Single Authoritative App Update State**: Removed development-only demo update injection so one check renders one real main-process result instead of stacking multiple update dialogs
-- ☁️ **未完成的 AgentsHub Cloud 入口默认隐藏**：桌面端 Cloud 登录与商店仅在显式能力开关启用时展示，旧选择会回到官方商店，不再向稳定版用户暴露不可用入口
-  - **Unfinished AgentsHub Cloud Surfaces Hidden by Default**: Desktop Cloud login and store surfaces appear only behind an explicit capability flag, and stale selections return to the official store instead of exposing unavailable stable-release UI
-- 🔎 **Skill 来源更新校验更可靠**：更新检查改为 SHA-256 包指纹和三方对账，忽略缓存、隐藏产物和 AgentsHub 自身元数据，并修复远程 registry 指纹误标、content-url 基线和 URL 脱敏问题
-  - **More Reliable Skill Source Update Checks**: Source update checks now use SHA-256 package fingerprints and three-way reconciliation while ignoring caches, hidden artifacts, and AgentsHub metadata, with fixes for remote registry fingerprint labeling, content-url baselines, and URL credential redaction
+- ☁️ **未完成的 PromptHub Cloud 入口默认隐藏**：桌面端 Cloud 登录与商店仅在显式能力开关启用时展示，旧选择会回到官方商店，不再向稳定版用户暴露不可用入口
+  - **Unfinished PromptHub Cloud Surfaces Hidden by Default**: Desktop Cloud login and store surfaces appear only behind an explicit capability flag, and stale selections return to the official store instead of exposing unavailable stable-release UI
+- 🔎 **Skill 来源更新校验更可靠**：更新检查改为 SHA-256 包指纹和三方对账，忽略缓存、隐藏产物和 PromptHub 自身元数据，并修复远程 registry 指纹误标、content-url 基线和 URL 脱敏问题
+  - **More Reliable Skill Source Update Checks**: Source update checks now use SHA-256 package fingerprints and three-way reconciliation while ignoring caches, hidden artifacts, and PromptHub metadata, with fixes for remote registry fingerprint labeling, content-url baselines, and URL credential redaction
 - 🛡️ **Skill 高风险更新可审查、可精确授权**：自建或私有来源的高风险更新现在展示扫描结果，可对当前包一次性确认，或仅信任精确的仓库、分支和目录来源；阻断级风险、路径穿越和结构错误仍不可绕过
   - **Reviewable Skill High-Risk Updates**: High-risk updates from self-hosted or private sources now show their scan results and can be approved once for the exact package or trusted only for the exact repository, branch, and directory; blocked findings, path traversal, and structural failures remain non-overridable
 - 🔄 **Skill 安装与更新生命周期统一**：远程 Git、Zip、内容 URL、本地目录与 Cloud 安装/更新统一经过完整包暂存、扫描、指纹确认、原子写入和回滚；快捷、批量与 Git 导入不再把待复核项目误报为失败
@@ -347,8 +383,8 @@
 
 ### 问题修复 / Fixes
 
-- 🔎 **Skill 来源更新校验更可靠**：更新检查改为内容指纹/目录对比，忽略缓存、隐藏产物和 AgentsHub 自身元数据，减少“本地未修改却提示有修改”以及“远端有更新却显示最新”的误判
-  - **More Reliable Skill Source Update Checks**: Source update checks now use content fingerprints and directory comparison while ignoring caches, generated artifacts, and AgentsHub metadata, reducing false local-change and false up-to-date results
+- 🔎 **Skill 来源更新校验更可靠**：更新检查改为内容指纹/目录对比，忽略缓存、隐藏产物和 PromptHub 自身元数据，减少“本地未修改却提示有修改”以及“远端有更新却显示最新”的误判
+  - **More Reliable Skill Source Update Checks**: Source update checks now use content fingerprints and directory comparison while ignoring caches, generated artifacts, and PromptHub metadata, reducing false local-change and false up-to-date results
 - 🪟 **Windows / Agent 路径兼容**：补齐 `%LOCALAPPDATA%`、Hermes、Trae Work 等平台路径和 shell 打开路径处理，减少 Windows 桌面版 Agent 资产识别失败
   - **Windows / Agent Path Compatibility**: Added `%LOCALAPPDATA%`, Hermes, Trae Work, and shell-open path handling to reduce Agent asset detection failures on Windows desktop
 - 📋 **Prompt 复制与关系树回归修复**：修复 Web Prompt 复制兜底、Prompt 树折叠/标题缩进/关系按钮显著度、子项排序和关系图入口等交互问题
@@ -494,8 +530,8 @@
 
 - 🤖 **Prompt AI 快速编辑工作流**：除了编辑弹窗内嵌 AI 改写，Prompt 详情页、详情弹窗和右键菜单现在共享同一套 `AI 快速编辑` 弹窗，支持先生成草稿、预览后再选择 `应用并保存` 或 `继续编辑`
   - **Prompt AI Quick Rewrite Workflow**: In addition to the editor-embedded AI rewrite flow, Prompt detail pages, detail modals, and context menus now share one `AI Quick Edit` dialog that generates a draft first, lets users preview it, and then choose either `Apply and Save` or `Continue Editing`
-- 🧩 **同名 Skill variant 正式落地**：AgentsHub 现在允许同名但不同来源的 Skill 作为独立 variant 并存，为后续商店 / 本地 / 分支版本共存奠定统一身份模型
-  - **Same-Name Skill Variants Are Now First-Class**: AgentsHub now supports Skills with the same logical name but different sources as independent variants, establishing a unified identity model for store, local, and branch-based variants to coexist
+- 🧩 **同名 Skill variant 正式落地**：PromptHub 现在允许同名但不同来源的 Skill 作为独立 variant 并存，为后续商店 / 本地 / 分支版本共存奠定统一身份模型
+  - **Same-Name Skill Variants Are Now First-Class**: PromptHub now supports Skills with the same logical name but different sources as independent variants, establishing a unified identity model for store, local, and branch-based variants to coexist
 
 ### 问题修复 / Fixes
 
@@ -543,7 +579,7 @@
 ### 新功能 / Features
 
 - 🤖 **统一 Agent 配置模型**：built-in 与 custom agents 现在共用完整配置心智，`Skill Settings` 支持覆盖 `root / skills / rules / agents / commands / config` 路径，并新增 `Cline`、`Trae CN` 内置预设
-  - **Unified Agent Configuration Model**: Built-in and custom agents now share the same full configuration model. `Skill Settings` can override `root / skills / rules / agents / commands / config` paths, and AgentsHub adds built-in `Cline` and `Trae CN` presets
+  - **Unified Agent Configuration Model**: Built-in and custom agents now share the same full configuration model. `Skill Settings` can override `root / skills / rules / agents / commands / config` paths, and PromptHub adds built-in `Cline` and `Trae CN` presets
 - 📁 **项目级 Skill 目录部署**：全局 Skill 和项目内 Skill 现在都可以直接分发到项目本地 agent 目录，支持多目标选择，并默认提供 `.agents/skills`
   - **Project-Local Skill Deployment**: Library Skills and project-scoped Skills can now deploy directly into project-local agent directories, support multi-target selection, and default to `.agents/skills`
 
@@ -601,7 +637,7 @@
 - 🧩 **商店 Skill 更新检测与更新**：商店下载的 Skill 现在会保存安装时的规范化内容哈希与安装版本，可在详情页检查远端 `SKILL.md` 是否变化，并仅对商店来源 Skill 展示更新入口
   - **Store Skill Update Detection and Update**: Store-installed skills now persist the normalized install-time content hash and installed version, can check whether the remote `SKILL.md` changed from the detail view, and only expose update actions for store-origin skills
 - 🚦 **稳定版 / 预览版更新通道**：系统设置新增“加入预览版本”开关；默认只检查 GitHub Latest 稳定版，用户主动加入后才会检查 Releases 中标记为 prerelease 的预览版
-  - **Stable / Preview Update Channels**: System settings now include a “Join Preview Channel” toggle. By default AgentsHub checks only the GitHub Latest stable release; prerelease preview builds are checked only after the user opts in
+  - **Stable / Preview Update Channels**: System settings now include a “Join Preview Channel” toggle. By default PromptHub checks only the GitHub Latest stable release; prerelease preview builds are checked only after the user opts in
 - 🛡️ **本地修改冲突保护**：更新前会同时比较“安装时哈希 / 当前本地哈希 / 最新远端哈希”，本地改过且远端也变化时标记为冲突；用户必须显式选择覆盖本地修改才会继续
   - **Local Edit Conflict Protection**: Updates compare the install-time hash, current local hash, and latest remote hash; if both local and remote changed, the update is marked as a conflict and requires an explicit overwrite action
 - ✏️ **卡片详情快速编辑**：桌面端 card view 的右侧详情标题支持双击进入轻量内联编辑，可直接修改选中 Prompt 的标题和当前可见用户提示词；移除突兀的大按钮，同时继续保留完整编辑弹窗入口
@@ -622,15 +658,15 @@
 - 🔒 **桌面私密文件夹取消加密保护**：编辑私密文件夹时，取消私密状态同样需要先通过主密码解锁，避免未授权直接取消加密
   - **Desktop Private Folder Disable Protection**: Disabling privacy on an encrypted desktop folder now requires unlocking with the master password first
 - ⚙️ **桌面 Skill 设置页与平台顺序回归修复**：Skill 相关设置恢复到独立设置页，不再混入数据设置；同时补齐默认平台顺序并支持拖拽调整优先级，避免桌面配置入口和部署顺序混乱
-  - **Desktop Skill Settings and Platform Order Restored**: Skill-related settings are back in a dedicated settings page instead of being mixed into Data Settings. AgentsHub also restores the intended default platform order and supports drag-and-drop priority changes, preventing confusing desktop configuration and deployment ordering regressions
+  - **Desktop Skill Settings and Platform Order Restored**: Skill-related settings are back in a dedicated settings page instead of being mixed into Data Settings. PromptHub also restores the intended default platform order and supports drag-and-drop priority changes, preventing confusing desktop configuration and deployment ordering regressions
 - 🔄 **预览更新链路加固**：预览通道不再依赖缺失的 `preview.yml`，现在会解析最新 prerelease release 并读取真实存在的 `latest*.yml`；只有关闭预览通道后才会回到 stable 检查，并显式过滤旧 stable 降级候选，避免把正式版错误显示成预览通道的可用更新
-  - **Preview Update Flow Hardened**: The preview lane no longer depends on a missing `preview.yml`; it now resolves the latest prerelease release and reads the actual `latest*.yml` manifest. AgentsHub returns to stable checks only after the preview channel is turned off, and it explicitly filters older stable downgrade candidates so stable builds are never shown as preview-lane updates
+  - **Preview Update Flow Hardened**: The preview lane no longer depends on a missing `preview.yml`; it now resolves the latest prerelease release and reads the actual `latest*.yml` manifest. PromptHub returns to stable checks only after the preview channel is turned off, and it explicitly filters older stable downgrade candidates so stable builds are never shown as preview-lane updates
 - ✨ **预览默认通道推断与状态稳定性**：当应用版本本身带 prerelease 后缀时，客户端会在用户未显式改动前默认使用 preview 通道；后台检查更新也不会再把已显示的 `available` / `downloaded` 状态拉回 `checking`
-  - **Preview Default Inference and UI Stability**: When the installed app version contains a prerelease suffix, AgentsHub defaults to the preview lane until the user explicitly changes it, and background update checks no longer force visible `available` / `downloaded` states back into `checking`
+  - **Preview Default Inference and UI Stability**: When the installed app version contains a prerelease suffix, PromptHub defaults to the preview lane until the user explicitly changes it, and background update checks no longer force visible `available` / `downloaded` states back into `checking`
 - 📝 **Skill 翻译交互与错误提示修复**：翻译按钮现在优先使用可用的翻译模型并回退到旧版 AI 配置；当模型未配置、请求超时或网关返回 `504` 时，会向用户明确提示原因；AI 模型测试提示也改为显示“XX 模型测试成功/失败”
   - **Skill Translation Interaction and Error Feedback Fixed**: Translation now prefers a configured translation model and falls back to the legacy AI config when needed. Missing-model, timeout, and `504` gateway failures now surface explicit user-facing messages, and AI model test toasts now show “<model> test succeeded/failed”
 - 🗂️ **数据目录切换真正重启生效**：数据目录切换不再只是 renderer 侧 `reload`，现在会通过专用 relaunch IPC 重新应用 `userData` 路径；选择当前已生效目录时也不会再误报待重启状态
-  - **Data Path Switch Now Applies on Real Relaunch**: Changing the data directory no longer relies on a renderer-only reload; AgentsHub now relaunches through a dedicated IPC so the new `userData` path really takes effect, and selecting the already-active directory no longer falsely reports a pending restart
+  - **Data Path Switch Now Applies on Real Relaunch**: Changing the data directory no longer relies on a renderer-only reload; PromptHub now relaunches through a dedicated IPC so the new `userData` path really takes effect, and selecting the already-active directory no longer falsely reports a pending restart
 - 🎞️ **视频保存边界与平台部署 sidecar 隐藏**：`video:save` 现在只接受主进程选择器刚返回的目标路径，并限制到受支持的视频扩展名；Skill 平台 symlink 安装也改为只链接 canonical `SKILL.md`，避免 `.prompthub` sidecar 泄露到外部平台技能目录
   - **Video Save Boundary and Platform Sidecar Hiding**: `video:save` now only accepts fresh picker-returned destinations and supported video extensions. Skill platform symlink installs now link only the canonical `SKILL.md`, preventing `.prompthub` sidecars from leaking into external platform skill folders
 
@@ -706,15 +742,15 @@
 
 ### 新功能 / Added
 
-- 🌐 **自部署 AgentsHub Web**：新增轻量级 self-hosted 网页版，支持首次 `/setup` 初始化管理员、Prompt / Folder / Skill / Media / Settings 浏览器访问，以及 Docker、Docker Compose 与 GHCR 镜像部署
-  - **Self-Hosted AgentsHub Web**: Added a lightweight self-hosted web edition with first-run `/setup` bootstrap, browser access for Prompts / Folders / Skills / Media / Settings, plus Docker, Docker Compose, and GHCR image deployment
-- 🔁 **桌面版直连自部署网页版备份 / 恢复**：桌面版 `设置 -> 数据` 现可直接连接 AgentsHub Web，执行测试连接、上传、下载、启动拉取与定时推送，作为单用户场景下比 WebDAV 更直接的备份源 / 恢复源
-  - **Desktop Backup / Restore via Self-Hosted Web**: Desktop can now connect directly to AgentsHub Web from `Settings -> Data` for connection tests, upload, download, startup pull, and scheduled push, providing a simpler backup/restore target than WebDAV for single-user setups
+- 🌐 **自部署 PromptHub Web**：新增轻量级 self-hosted 网页版，支持首次 `/setup` 初始化管理员、Prompt / Folder / Skill / Media / Settings 浏览器访问，以及 Docker、Docker Compose 与 GHCR 镜像部署
+  - **Self-Hosted PromptHub Web**: Added a lightweight self-hosted web edition with first-run `/setup` bootstrap, browser access for Prompts / Folders / Skills / Media / Settings, plus Docker, Docker Compose, and GHCR image deployment
+- 🔁 **桌面版直连自部署网页版备份 / 恢复**：桌面版 `设置 -> 数据` 现可直接连接 PromptHub Web，执行测试连接、上传、下载、启动拉取与定时推送，作为单用户场景下比 WebDAV 更直接的备份源 / 恢复源
+  - **Desktop Backup / Restore via Self-Hosted Web**: Desktop can now connect directly to PromptHub Web from `Settings -> Data` for connection tests, upload, download, startup pull, and scheduled push, providing a simpler backup/restore target than WebDAV for single-user setups
 
 ### 修复 / Fixed
 
 - 🛡️ **升级前自动备份 data 目录**：应用内安装更新前，现会自动为当前 `userData` 目录创建本地快照备份；备份失败时会阻止安装，避免升级过程中出现“没有任何兜底”的数据风险
-  - **Automatic Pre-Upgrade Data Snapshot**: Before installing an in-app update, AgentsHub now creates a local snapshot of the current `userData` directory; if the backup fails, installation is blocked so upgrades are never attempted without a rollback path
+  - **Automatic Pre-Upgrade Data Snapshot**: Before installing an in-app update, PromptHub now creates a local snapshot of the current `userData` directory; if the backup fails, installation is blocked so upgrades are never attempted without a rollback path
 - 🔄 **旧数据恢复链路补强**：当当前数据库为空时，应用会继续扫描旧数据位置并提供一键恢复，覆盖 `0.4.7 -> 0.4.8` 这类因数据路径切换造成“看起来数据丢失”的升级场景
   - **Legacy Data Recovery Hardening**: When the current database is empty, the app scans known legacy data locations and offers one-click recovery, covering upgrade paths like `0.4.7 -> 0.4.8` where data appeared missing because the storage path changed
 - 🧠 **自部署同步改为安全合并**：桌面版与自部署网页版的 Prompt / Folder / Skill 双向同步改为按稳定 `id` 和 `updatedAt` 合并，双方各自新增的内容会保留；同一条记录冲突时以更新时间更新的一端为准；删除不会自动传播，避免误删放大
@@ -729,7 +765,7 @@
 - 📦 **自部署交付链补齐**：补齐 web 专用 README、根脚本、CI 校验、GHCR 镜像发布与 compose 部署说明，self-hosted web 不再是“代码存在但没有正式交付链”的状态
   - **Self-Hosted Delivery Pipeline**: Added dedicated web docs, root scripts, CI verification, GHCR image publishing, and compose deployment guidance so the self-hosted web app now has a real delivery pipeline
 - 🧪 **桌面版 ↔ 自部署网页版联调回归**：补齐桌面版与本地 self-hosted web 的连接、上传、下载、启动拉取与同步合并回归测试
-  - **Desktop ↔ Self-Hosted Web Regression Coverage**: Added regression coverage for desktop-to-web connection, upload, download, startup pull, and merge-safe sync flows against a local self-hosted AgentsHub Web instance
+  - **Desktop ↔ Self-Hosted Web Regression Coverage**: Added regression coverage for desktop-to-web connection, upload, download, startup pull, and merge-safe sync flows against a local self-hosted PromptHub Web instance
 
 ### 维护 / Maintenance
 
@@ -742,8 +778,8 @@
 
 ### 新功能 / Added
 
-- 🔄 **自动数据恢复**：应用启动时自动检测当前数据库是否为空，如果在其他已知路径（`%APPDATA%/AgentsHub`、安装目录 `data/` 等）发现旧数据，弹出恢复对话框让用户一键恢复；支持数据库、图片/视频/技能目录和配置文件的完整迁移；恢复成功后应用自动重启
-  - **Automatic Data Recovery**: On startup the app now detects whether the current database is empty and, if existing data is found at other known paths (`%APPDATA%/AgentsHub`, install-scoped `data/`, etc.), shows a recovery dialog for one-click restoration; supports full migration of the database, image/video/skill directories, and config files; the app restarts automatically after successful recovery
+- 🔄 **自动数据恢复**：应用启动时自动检测当前数据库是否为空，如果在其他已知路径（`%APPDATA%/PromptHub`、安装目录 `data/` 等）发现旧数据，弹出恢复对话框让用户一键恢复；支持数据库、图片/视频/技能目录和配置文件的完整迁移；恢复成功后应用自动重启
+  - **Automatic Data Recovery**: On startup the app now detects whether the current database is empty and, if existing data is found at other known paths (`%APPDATA%/PromptHub`, install-scoped `data/`, etc.), shows a recovery dialog for one-click restoration; supports full migration of the database, image/video/skill directories, and config files; the app restarts automatically after successful recovery
 
 ---
 
@@ -767,8 +803,8 @@
 
 ### 修复 / Fixed
 
-- 🔴 **Windows 自动更新后数据丢失修复**：修复从旧版本（<0.5.0）通过应用内自动更新到 0.5.0 后，数据路径解析可能错误地选择安装目录下的空 `data/` 子目录而忽略 `%APPDATA%/AgentsHub` 中已有数据的严重 bug；`resolveInitialUserDataPath` 现在仅在 install-scoped 路径中已有用户数据时才选用它；`isPathWritable` 不再有创建目录的副作用；`initDatabase` 在运行迁移前会自动备份已有数据库
-  - **Windows Auto-Update Data Loss Fix**: Fixed a critical bug where upgrading from pre-0.5.0 via in-app auto-update could incorrectly resolve the data path to an empty `data/` subdirectory next to the executable, ignoring existing data in `%APPDATA%/AgentsHub`; `resolveInitialUserDataPath` now only selects the install-scoped path when it already contains user data; `isPathWritable` no longer creates directories as a side effect; `initDatabase` now backs up the existing database before running migrations
+- 🔴 **Windows 自动更新后数据丢失修复**：修复从旧版本（<0.5.0）通过应用内自动更新到 0.5.0 后，数据路径解析可能错误地选择安装目录下的空 `data/` 子目录而忽略 `%APPDATA%/PromptHub` 中已有数据的严重 bug；`resolveInitialUserDataPath` 现在仅在 install-scoped 路径中已有用户数据时才选用它；`isPathWritable` 不再有创建目录的副作用；`initDatabase` 在运行迁移前会自动备份已有数据库
+  - **Windows Auto-Update Data Loss Fix**: Fixed a critical bug where upgrading from pre-0.5.0 via in-app auto-update could incorrectly resolve the data path to an empty `data/` subdirectory next to the executable, ignoring existing data in `%APPDATA%/PromptHub`; `resolveInitialUserDataPath` now only selects the install-scoped path when it already contains user data; `isPathWritable` no longer creates directories as a side effect; `initDatabase` now backs up the existing database before running migrations
 
 ### 优化 / Improvements
 
@@ -829,8 +865,8 @@
 
 ### 修复 / Fixed
 
-- 🪟 **Windows 二次启动错误修复**：修复 Windows 上 AgentsHub 已运行时再次点击桌面图标，虽然能唤起主窗口但第二实例仍继续执行启动流程，最终报 `loading file .../app.asar/out/renderer/index.html` 失败的问题
-  - **Windows Relauch Error Fix**: Fixed the Windows case where launching AgentsHub again while it was already running still let the second instance continue bootstrapping, causing a `loading file .../app.asar/out/renderer/index.html` startup error even though the main window was restored
+- 🪟 **Windows 二次启动错误修复**：修复 Windows 上 PromptHub 已运行时再次点击桌面图标，虽然能唤起主窗口但第二实例仍继续执行启动流程，最终报 `loading file .../app.asar/out/renderer/index.html` 失败的问题
+  - **Windows Relauch Error Fix**: Fixed the Windows case where launching PromptHub again while it was already running still let the second instance continue bootstrapping, causing a `loading file .../app.asar/out/renderer/index.html` startup error even though the main window was restored
 - 🧭 **自定义 Skill 商店源支持本地仓库路径**：修复自定义商店源把 `git-repo` 和 `local-dir` 都错误限制为 HTTPS 地址的问题，现已支持本地 git 工作目录和 `file://` 路径
   - **Local Repository Support for Custom Skill Stores**: Fixed custom store source validation incorrectly forcing both `git-repo` and `local-dir` sources to use HTTPS URLs, and added support for local git working directories and `file://` paths
 - 🔄 **本地 SKILL.md 手动修改后同步修复**：新增从本地 repo 回写 Skill 元数据的同步链路，重新打开详情页时会先同步 `SKILL.md` 的最新内容、描述、作者、版本、标签和兼容性，再刷新预览与列表摘要
@@ -854,8 +890,8 @@
 
 - 🗑️ **历史版本删除**：支持删除 Prompt 与 Skill 的单条历史快照，验证通过后可以主动清理不再需要保留的旧版本记录
   - **Version History Deletion**: Added per-entry deletion for both Prompt and Skill version history so users can clean up obsolete snapshots after validating changes
-- 🌐 **skills.sh 社区商店接入**：社区商店现在会实时拉取 skills.sh 热门 Skill 榜单，并在卡片与详情中展示每周安装量、GitHub Star、商店页等信息，支持直接导入到 AgentsHub
-  - **skills.sh Community Store Integration**: The community store now pulls the live skills.sh leaderboard, surfaces weekly installs, GitHub stars, and store-page metadata, and supports direct import into AgentsHub
+- 🌐 **skills.sh 社区商店接入**：社区商店现在会实时拉取 skills.sh 热门 Skill 榜单，并在卡片与详情中展示每周安装量、GitHub Star、商店页等信息，支持直接导入到 PromptHub
+  - **skills.sh Community Store Integration**: The community store now pulls the live skills.sh leaderboard, surfaces weekly installs, GitHub stars, and store-page metadata, and supports direct import into PromptHub
 - 🤖 **AI 工作台实装**：最新 AI 配置界面已接入真实模型管理、端点编辑、连接测试和场景默认模型选择，Quick Add、Prompt 测试、生图测试与翻译链路都会按场景默认模型执行
   - **AI Workbench Implementation**: The latest AI settings UI now drives real model management, endpoint editing, connectivity tests, and scenario-based default model selection for Quick Add, prompt testing, image testing, and translation
 
@@ -923,8 +959,8 @@
   - **Skill White Screen Fix** (closes #66): Fixed blank detail pages for legacy skills with malformed metadata such as tags/compatibility fields; added normalization for legacy data and safer detail rendering
 - 🔄 **分发状态刷新修复**：修复 Skill 分发或卸载后，左侧菜单和过滤状态未及时同步，仍显示“未分发”的问题
   - **Deployment Status Refresh Fix**: Fixed sidebar/filter deployment state staying stale after install or uninstall operations and still showing skills as pending
-- 📁 **本地托管目录扫描修复**：默认本地扫描现在会包含 AgentsHub 自己托管的 `userData/skills` 目录，手动放入的 Skill 可被识别
-  - **Managed Skill Folder Scan Fix**: Default local scan now includes AgentsHub's managed `userData/skills` directory so manually added skills can be discovered
+- 📁 **本地托管目录扫描修复**：默认本地扫描现在会包含 PromptHub 自己托管的 `userData/skills` 目录，手动放入的 Skill 可被识别
+  - **Managed Skill Folder Scan Fix**: Default local scan now includes PromptHub's managed `userData/skills` directory so manually added skills can be discovered
 - 📸 **版本快照交互修复**：修复创建快照按钮依赖原生 `window.prompt()` 导致 Electron 环境下“点击没反应”的问题，改为应用内弹窗
   - **Snapshot Interaction Fix**: Replaced unstable native `window.prompt()` snapshot creation with an in-app modal after the button appeared unresponsive in Electron
 

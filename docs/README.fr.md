@@ -9,7 +9,7 @@ Un espace de travail local-first pour les prompts, les skills et les assets de c
 
 [![GitHub Stars](https://img.shields.io/github/stars/YZhuAndrew/AgentsHub?style=for-the-badge&logo=github&color=yellow)](https://github.com/YZhuAndrew/AgentsHub/stargazers)
 [![Downloads](https://img.shields.io/github/downloads/YZhuAndrew/AgentsHub/total?style=for-the-badge&logo=github&color=blue)](https://github.com/YZhuAndrew/AgentsHub/releases)
-[![Version](https://img.shields.io/badge/release-v0.8.4_stable-22C55E?style=for-the-badge)](https://github.com/YZhuAndrew/AgentsHub/releases/latest)
+[![Version](https://img.shields.io/badge/release-v0.8.5_stable-22C55E?style=for-the-badge)](https://github.com/YZhuAndrew/AgentsHub/releases/latest)
 [![License](https://img.shields.io/badge/license-AGPL--3.0-blue?style=for-the-badge)](../LICENSE)
 
   <br/>
@@ -316,6 +316,12 @@ Options globales courantes :
 ## Journal des modifications
 
 Journal complet : **[CHANGELOG.md](../CHANGELOG.md)**
+
+### v0.8.5 (2026-09-02, stable)
+
+- Index IA des skills : analyse toute la bibliothèque en catégories et résumés d'utilité, avec une nouvelle vue index (recherche/filtre/tri) et un onglet d'analyse dans le détail
+- Workflows de skills : enchaînez les skills en pipelines réutilisables, avec copie du playbook et export `.md`
+- Corrections de distribution Cherry Studio : repli automatique sur les bases WAL avec installation par copie et améliorations de performances
 
 ### v0.8.4 (2026-08-24, stable)
 
