@@ -171,6 +171,36 @@ describe("WorkflowManager", () => {
     });
   });
 
+  it("opens the skill picker for a new step and assigns the picked skill", async () => {
+    const api = getWorkflowApiMock();
+    api.create.mockResolvedValue(makeWorkflow({ id: "wf-new", name: "新工作流 1" }));
+    await setupView({ workflows: [], skills: [makeSkill()] });
+
+    fireEvent.click(screen.getByRole("button", { name: /新建工作流/ }));
+    await waitFor(() => {
+      expect(screen.getByText("编辑工作流")).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: /添加步骤/ }));
+    fireEvent.click(screen.getByText("未选择技能"));
+
+    const search = screen.getByPlaceholderText("搜索技能…");
+    fireEvent.change(search, { target: { value: "wri" } });
+    fireEvent.click(screen.getByRole("button", { name: "writer" }));
+
+    await waitFor(() => {
+      expect(screen.getByText("writer")).toBeInTheDocument();
+      expect(screen.queryByPlaceholderText("搜索技能…")).toBeNull();
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: /^保存$/ }));
+    await waitFor(() => {
+      expect(api.saveSteps).toHaveBeenCalledWith("wf-new", {
+        steps: [{ skillId: "skill-writer", skillName: "writer", note: null }],
+      });
+    });
+  });
+
   it("flags a step whose referenced skill is missing", async () => {
     await setupView({
       workflows: [

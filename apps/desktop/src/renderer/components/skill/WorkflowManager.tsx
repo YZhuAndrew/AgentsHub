@@ -354,7 +354,11 @@ function WorkflowEditor({
                   <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-medium text-primary">
                     {index + 1}
                   </span>
-                  <span className="flex-1 truncate text-sm font-medium">
+                  <button
+                    type="button"
+                    className="flex-1 truncate text-left text-sm font-medium hover:text-primary"
+                    onClick={() => setPickerFor(step.localKey)}
+                  >
                     {step.skillName || t("skill.workflow.unselectedSkill", "未选择技能")}
                     {missing && (
                       <span className="ml-2 text-xs text-amber-600 dark:text-amber-400">
@@ -366,7 +370,7 @@ function WorkflowEditor({
                         {skill.ai_analysis_summary}
                       </span>
                     )}
-                  </span>
+                  </button>
                   <div className="flex items-center gap-0.5">
                     <button
                       type="button"
