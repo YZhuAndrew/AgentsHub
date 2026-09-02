@@ -7,7 +7,7 @@ file manually. Run the generator after adding, moving, or archiving a change.
 
 | State | Count |
 | --- | ---: |
-| Active | 35 |
+| Active | 53 |
 | Archived | 254 |
 | Legacy | 1 |
 
@@ -19,32 +19,50 @@ file manually. Run the generator after adding, moving, or archiving a change.
 | `agent-provider-protocol-bridge` | active | `spec/changes/active/agent-provider-protocol-bridge/` |
 | `canonical-inventory-os-metadata-tolerance` | active | `spec/changes/active/canonical-inventory-os-metadata-tolerance/` |
 | `canonical-workspace-fingerprint-stability` | active | `spec/changes/active/canonical-workspace-fingerprint-stability/` |
+| `cherry-studio-copy-only-install` | active | `spec/changes/active/cherry-studio-copy-only-install/` |
+| `cherry-studio-wal-db-fallthrough` | active | `spec/changes/active/cherry-studio-wal-db-fallthrough/` |
 | `cloud-account-store-client` | active | `spec/changes/active/cloud-account-store-client/` |
+| `db-connection-pragma-tuning` | active | `spec/changes/active/db-connection-pragma-tuning/` |
 | `desktop-arch-trim-mac-arm64-win-x64` | active | `spec/changes/active/desktop-arch-trim-mac-arm64-win-x64/` |
 | `desktop-image-generation-workbench` | active | `spec/changes/active/desktop-image-generation-workbench/` |
 | `desktop-issue-192-copy-action-parity` | active | `spec/changes/active/desktop-issue-192-copy-action-parity/` |
 | `desktop-prompt-list-projection` | active | `spec/changes/active/desktop-prompt-list-projection/` |
 | `desktop-upgrade-snapshot-lock-recovery` | active | `spec/changes/active/desktop-upgrade-snapshot-lock-recovery/` |
+| `error-center-log-widget` | active | `spec/changes/active/error-center-log-widget/` |
 | `grok-build-platform-support` | active | `spec/changes/active/grok-build-platform-support/` |
 | `infistar-sponsor-promotion` | active | `spec/changes/active/infistar-sponsor-promotion/` |
 | `legacy-upgrade-recovery-audit` | active | `spec/changes/active/legacy-upgrade-recovery-audit/` |
 | `mcp-version-history-and-projection-safety` | active | `spec/changes/active/mcp-version-history-and-projection-safety/` |
+| `media-read-size-cap` | active | `spec/changes/active/media-read-size-cap/` |
 | `mobile-prompt-persistence-hardening` | release-pending | `spec/changes/active/mobile-prompt-persistence-hardening/` |
 | `plugin-issue-190-multi-native-manifests` | active | `spec/changes/active/plugin-issue-190-multi-native-manifests/` |
 | `plugin-management` | active | `spec/changes/active/plugin-management/` |
 | `prompt-post-commit-sync-resilience` | active | `spec/changes/active/prompt-post-commit-sync-resilience/` |
 | `r2-direct-downloads` | active | `spec/changes/active/r2-direct-downloads/` |
 | `release-0-8-3-prep` | active | `spec/changes/active/release-0-8-3-prep/` |
+| `renderer-interaction-jank-batch2` | active | `spec/changes/active/renderer-interaction-jank-batch2/` |
 | `renderer-loop-hardening-sync-storms` | active | `spec/changes/active/renderer-loop-hardening-sync-storms/` |
 | `resource-bundle-os-metadata-tolerance` | active | `spec/changes/active/resource-bundle-os-metadata-tolerance/` |
 | `risk-aware-verification-harness` | active | `spec/changes/active/risk-aware-verification-harness/` |
 | `rules-issue-193-missing-project-reconciliation` | active | `spec/changes/active/rules-issue-193-missing-project-reconciliation/` |
 | `runtime-perf-optimizations` | active | `spec/changes/active/runtime-perf-optimizations/` |
 | `self-hosted-skill-sync-reliability` | active | `spec/changes/active/self-hosted-skill-sync-reliability/` |
+| `skill-ai-category-index` | active | `spec/changes/active/skill-ai-category-index/` |
 | `skill-batch-import-zip-and-multi-url` | active | `spec/changes/active/skill-batch-import-zip-and-multi-url/` |
+| `skill-get-all-meta-projection` | missing implementation | `spec/changes/active/skill-get-all-meta-projection/` |
+| `skill-git-codeload-fallback` | active | `spec/changes/active/skill-git-codeload-fallback/` |
 | `skill-install-status-batch-reuse` | active | `spec/changes/active/skill-install-status-batch-reuse/` |
+| `skill-platform-shared-consumers` | active | `spec/changes/active/skill-platform-shared-consumers/` |
+| `skill-source-identity-contract` | active | `spec/changes/active/skill-source-identity-contract/` |
+| `skill-update-check-progress` | active | `spec/changes/active/skill-update-check-progress/` |
+| `skill-workflow-composer` | active | `spec/changes/active/skill-workflow-composer/` |
 | `skills-issue-194-shared-global-target` | active | `spec/changes/active/skills-issue-194-shared-global-target/` |
+| `skills-sh-store-quality` | active | `spec/changes/active/skills-sh-store-quality/` |
+| `skillssh-catalog-fetch-bounds` | missing implementation | `spec/changes/active/skillssh-catalog-fetch-bounds/` |
+| `skillssh-sitemap-catalog` | active | `spec/changes/active/skillssh-sitemap-catalog/` |
+| `startup-catalog-fingerprint-fast-path` | active | `spec/changes/active/startup-catalog-fingerprint-fast-path/` |
 | `startup-db-integrity-consolidation` | active | `spec/changes/active/startup-db-integrity-consolidation/` |
+| `startup-first-paint-overlap` | active | `spec/changes/active/startup-first-paint-overlap/` |
 | `sync-issue-191-safety-report-contract` | active | `spec/changes/active/sync-issue-191-safety-report-contract/` |
 | `update-channel-hardening` | active | `spec/changes/active/update-channel-hardening/` |
 | `web-agent-service-parity` | active | `spec/changes/active/web-agent-service-parity/` |

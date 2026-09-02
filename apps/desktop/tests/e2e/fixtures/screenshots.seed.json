@@ -55,10 +55,21 @@
       "systemPrompt": "You are a senior staff engineer doing a careful, kind code review.",
       "userPrompt": "Review the following diff for {{repo}}. Flag missing tests and unclear naming.\n\n{{diff}}",
       "variables": [
-        { "name": "repo", "type": "text", "required": true },
-        { "name": "diff", "type": "text", "required": true }
+        {
+          "name": "repo",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "diff",
+          "type": "text",
+          "required": true
+        }
       ],
-      "tags": ["engineering", "review"],
+      "tags": [
+        "engineering",
+        "review"
+      ],
       "folderId": "folder_engineering",
       "images": [],
       "videos": [],
@@ -81,11 +92,26 @@
       "systemPrompt": "Write a calm, blameless postmortem.",
       "userPrompt": "Service {{service}} had an incident on {{date}}. Timeline:\n{{timeline}}",
       "variables": [
-        { "name": "service", "type": "text", "required": true },
-        { "name": "date", "type": "text", "required": true },
-        { "name": "timeline", "type": "text", "required": true }
+        {
+          "name": "service",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "date",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "timeline",
+          "type": "text",
+          "required": true
+        }
       ],
-      "tags": ["engineering", "incident"],
+      "tags": [
+        "engineering",
+        "incident"
+      ],
       "folderId": "folder_engineering",
       "images": [],
       "videos": [],
@@ -108,10 +134,21 @@
       "systemPrompt": "You write punchy product launch tweets.",
       "userPrompt": "Write a launch tweet for {{feature}}. Audience: {{audience}}.",
       "variables": [
-        { "name": "feature", "type": "text", "required": true },
-        { "name": "audience", "type": "text", "required": false }
+        {
+          "name": "feature",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "audience",
+          "type": "text",
+          "required": false
+        }
       ],
-      "tags": ["marketing", "social"],
+      "tags": [
+        "marketing",
+        "social"
+      ],
       "folderId": "folder_marketing",
       "images": [],
       "videos": [],
@@ -134,10 +171,21 @@
       "systemPrompt": "Edit changelog entries for clarity, keep them factual.",
       "userPrompt": "Polish this changelog for the {{version}} release:\n\n{{changelog}}",
       "variables": [
-        { "name": "version", "type": "text", "required": true },
-        { "name": "changelog", "type": "text", "required": true }
+        {
+          "name": "version",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "changelog",
+          "type": "text",
+          "required": true
+        }
       ],
-      "tags": ["marketing", "release"],
+      "tags": [
+        "marketing",
+        "release"
+      ],
       "folderId": "folder_marketing",
       "images": [],
       "videos": [],
@@ -160,10 +208,21 @@
       "systemPrompt": "You are a careful SRE assistant.",
       "userPrompt": "Review deploy health for {{service}} in {{env}}.",
       "variables": [
-        { "name": "service", "type": "text", "required": true },
-        { "name": "env", "type": "text", "required": false }
+        {
+          "name": "service",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "env",
+          "type": "text",
+          "required": false
+        }
       ],
-      "tags": ["operations", "deploy"],
+      "tags": [
+        "operations",
+        "deploy"
+      ],
       "folderId": "folder_operations",
       "images": [],
       "videos": [],
@@ -186,12 +245,31 @@
       "systemPrompt": "Summarize an on-call shift in 5 bullet points.",
       "userPrompt": "Shift summary for {{name}} from {{start}} to {{end}}.\n\nNotes:\n{{notes}}",
       "variables": [
-        { "name": "name", "type": "text", "required": true },
-        { "name": "start", "type": "text", "required": true },
-        { "name": "end", "type": "text", "required": true },
-        { "name": "notes", "type": "text", "required": true }
+        {
+          "name": "name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "start",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "end",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "notes",
+          "type": "text",
+          "required": true
+        }
       ],
-      "tags": ["operations", "oncall"],
+      "tags": [
+        "operations",
+        "oncall"
+      ],
       "folderId": "folder_operations",
       "images": [],
       "videos": [],
@@ -213,8 +291,17 @@
       "promptType": "text",
       "systemPrompt": "You are a calm reflection coach.",
       "userPrompt": "Today's date: {{date}}. Walk me through three calm reflections.",
-      "variables": [{ "name": "date", "type": "text", "required": true }],
-      "tags": ["personal", "journal"],
+      "variables": [
+        {
+          "name": "date",
+          "type": "text",
+          "required": true
+        }
+      ],
+      "tags": [
+        "personal",
+        "journal"
+      ],
       "folderId": "folder_personal",
       "images": [],
       "videos": [],
@@ -237,10 +324,21 @@
       "systemPrompt": "You are a patient tutor.",
       "userPrompt": "Make me a 4-week study plan for {{topic}} at the {{level}} level.",
       "variables": [
-        { "name": "topic", "type": "text", "required": true },
-        { "name": "level", "type": "text", "required": false }
+        {
+          "name": "topic",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "level",
+          "type": "text",
+          "required": false
+        }
       ],
-      "tags": ["personal", "learning"],
+      "tags": [
+        "personal",
+        "learning"
+      ],
       "folderId": "folder_personal",
       "images": [],
       "videos": [],
@@ -264,8 +362,16 @@
       "systemPrompt": "You are a senior staff engineer doing a careful, kind code review.",
       "userPrompt": "Review the following diff for {{repo}}. Flag missing tests and unclear naming.\n\n{{diff}}",
       "variables": [
-        { "name": "repo", "type": "text", "required": true },
-        { "name": "diff", "type": "text", "required": true }
+        {
+          "name": "repo",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "diff",
+          "type": "text",
+          "required": true
+        }
       ],
       "note": "Sharpened the missing-tests hint.",
       "aiResponse": null,
@@ -277,7 +383,10 @@
       "name": "write",
       "description": "Helps draft and revise written content with structure and tone.",
       "author": "Anthropic",
-      "tags": ["writing", "general"],
+      "tags": [
+        "writing",
+        "general"
+      ],
       "files": [
         {
           "relativePath": "SKILL.md",
@@ -287,31 +396,55 @@
           "relativePath": "examples/blog-outline.md",
           "content": "# Blog Outline Example\n\n- Hook\n- Stakes\n- Three core ideas\n- Call to action\n"
         }
-      ]
+      ],
+      "aiCategories": [
+        "Writing",
+        "Content"
+      ],
+      "aiAnalysisSummary": "Drafts and revises structured written content with consistent tone and clear structure.",
+      "aiAnalyzedAt": 1788000000000
     },
     {
       "name": "code-review",
       "description": "Walks through diffs and surfaces missing tests, unclear naming, and risky changes.",
       "author": "AgentsHub",
-      "tags": ["engineering", "review"],
+      "tags": [
+        "engineering",
+        "review"
+      ],
       "files": [
         {
           "relativePath": "SKILL.md",
           "content": "---\nname: code-review\ndescription: Walks through diffs and surfaces missing tests, unclear naming, and risky changes.\nversion: 1.0.0\ntags:\n  - engineering\n  - review\nauthor: AgentsHub\n---\n\n# Code Review\n\nReview the diff carefully. Call out:\n\n1. Missing or weak tests\n2. Naming that hides intent\n3. Risk that should land behind a feature flag\n"
         }
-      ]
+      ],
+      "aiCategories": [
+        "Engineering",
+        "Quality"
+      ],
+      "aiAnalysisSummary": "Reviews diffs for correctness, style, and missing test coverage before merge.",
+      "aiAnalyzedAt": 1788000000000
     },
     {
       "name": "release-notes",
       "description": "Compresses a list of merged PRs into clean, customer-facing release notes.",
       "author": "AgentsHub",
-      "tags": ["release", "writing"],
+      "tags": [
+        "release",
+        "writing"
+      ],
       "files": [
         {
           "relativePath": "SKILL.md",
           "content": "---\nname: release-notes\ndescription: Compresses a list of merged PRs into clean, customer-facing release notes.\nversion: 0.5.6\ntags:\n  - release\n  - writing\nauthor: AgentsHub\n---\n\n# Release Notes\n\nGroup changes by user-facing impact. Drop internal refactor noise unless it explains a behavior change.\n"
         }
-      ]
+      ],
+      "aiCategories": [
+        "Writing",
+        "Release"
+      ],
+      "aiAnalysisSummary": "Turns merged changes into clear bilingual release notes for each version.",
+      "aiAnalyzedAt": 1788000000000
     }
   ]
 }

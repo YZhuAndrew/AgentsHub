@@ -24,6 +24,9 @@ interface E2ESkillSeed {
   tags?: string[];
   localRepoName?: string;
   files?: E2ESkillFileSeed[];
+  aiCategories?: string[];
+  aiAnalysisSummary?: string;
+  aiAnalyzedAt?: number;
 }
 
 interface E2ESeedDocument {
@@ -258,6 +261,9 @@ function createSeedSkillInput(skill: E2ESkillSeed, repoDir: string): CreateSkill
     is_favorite: false,
     local_repo_path: repoDir,
     versionTrackingEnabled: true,
+    ai_categories: skill.aiCategories ?? null,
+    ai_analysis_summary: skill.aiAnalysisSummary ?? null,
+    ai_analyzed_at: skill.aiAnalyzedAt ?? null,
   };
 }
 

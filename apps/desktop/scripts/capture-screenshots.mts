@@ -323,6 +323,87 @@ const SURFACES: Surface[] = [
       await settle(page, 500);
     },
   },
+  {
+    filename: "24-skill-index.png",
+    description: "Skill AI index view",
+    async prepare(page) {
+      const skillsNav = page
+        .locator('button[title="Skills"], button[title*="技能"]')
+        .first();
+      await skillsNav.waitFor({ state: "visible", timeout: 5000 });
+      await skillsNav.click();
+      await settle(page);
+      const indexNav = page.locator('button:has-text("Skill Index")').first();
+      await indexNav.waitFor({ state: "visible", timeout: 5000 });
+      await indexNav.click();
+      await settle(page, 700);
+      const firstGroup = page.locator('button:has-text("Writing")').first();
+      if (await firstGroup.isVisible().catch(() => false)) {
+        await firstGroup.click();
+        await settle(page, 500);
+      }
+    },
+  },
+  {
+    filename: "25-skill-workflows.png",
+    description: "Skill workflow composer",
+    async prepare(page) {
+      const workflowsNav = page
+        .locator('button:has-text("Skill Workflows")')
+        .first();
+      await workflowsNav.waitFor({ state: "visible", timeout: 5000 });
+      await workflowsNav.click();
+      await settle(page, 400);
+      const newWorkflow = page.locator('button:has-text("New workflow")').first();
+      if (await newWorkflow.isVisible().catch(() => false)) {
+        await newWorkflow.click();
+      }
+      await settle(page, 700);
+      try {
+        const addStep = page.locator('button:has-text("Add step")').first();
+        await addStep.waitFor({ state: "visible", timeout: 3000 });
+        await addStep.click();
+        const unselected = page
+          .locator('button:has-text("No skill selected")')
+          .first();
+        await unselected.waitFor({ state: "visible", timeout: 3000 });
+        await unselected.click();
+        const searchInput = page
+          .locator('input[placeholder="Search skills…"]')
+          .first();
+        await searchInput.waitFor({ state: "visible", timeout: 3000 });
+        await searchInput.fill("write");
+        const pick = page.locator('button[title="write"]').first();
+        await pick.waitFor({ state: "visible", timeout: 3000 });
+        await pick.click();
+        await settle(page, 500);
+      } catch {
+        // The composer screenshot is still valuable without a picked skill.
+      }
+    },
+  },
+  {
+    filename: "26-skill-analysis.png",
+    description: "Skill detail analysis tab",
+    async prepare(page) {
+      const mySkillsNav = page.locator('button:has-text("My Skills")').first();
+      await mySkillsNav.waitFor({ state: "visible", timeout: 5000 });
+      await mySkillsNav.click();
+      await settle(page);
+      const firstSkill = page
+        .locator("h3, h4")
+        .filter({ hasText: /write|code-review|release-notes/i })
+        .first();
+      await firstSkill.click();
+      await settle(page, 500);
+      const analysisTab = page
+        .locator('button:has-text("Index Analysis")')
+        .first();
+      await analysisTab.waitFor({ state: "visible", timeout: 5000 });
+      await analysisTab.click();
+      await settle(page, 700);
+    },
+  },
 ];
 
 async function captureAll(): Promise<void> {
