@@ -8,6 +8,6 @@
 - [x] `T-SW-006` 实施 IPC 通道 + handlers + preload + workflow store（测试先行：校验、载荷）
 - [x] `T-SW-007` 实施列表/编辑器 UI + i18n ×7
 - [x] `T-SW-008` 完成验证并记录实际命令、失败和跳过项（`pnpm test -- --run`、`pnpm lint`、`pnpm verify:release:quick`）
-- [ ] `T-SW-009` 更新 `implementation.md` 和稳定 workflow/knowledge/rules
-- [ ] `T-SW-010` 完成 Converge 并更新 issues/releases/ADRs/索引
-- [ ] `T-SW-011` 将已完成 change 移出 `active/` 并更新引用路径
+- [x] `T-SW-009` 更新 `implementation.md` 和稳定 workflow/knowledge/rules
+- [x] `T-SW-010` 完成 Converge 并更新 issues/releases/ADRs/索引
+- [x] `T-SW-011` 将已完成 change 移出 `active/` 并更新引用路径

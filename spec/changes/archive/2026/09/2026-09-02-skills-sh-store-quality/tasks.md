@@ -4,12 +4,12 @@
 
 - [x] Tests first: meta fallback precedence in
       `skills-sh-store.test.ts`.
-- [ ] `parseSkillsShDetail` meta-description extraction.
+- [x] `parseSkillsShDetail` meta-description extraction.
 
 ## T2 Filter label i18n (FR-SSH-001)
 
-- [ ] `SKILLS_SH_FILTERS` → `labelKey`; remove plain labels.
-- [ ] `SkillStoreFilterBar` renders `t(labelKey)`.
+- [x] `SKILLS_SH_FILTERS` → `labelKey`; remove plain labels.
+- [x] `SkillStoreFilterBar` renders `t(labelKey)`.
 - [x] 13 keys × 7 locales.
 
 ## T3 Verification
@@ -19,5 +19,5 @@
 
 ## T4 Converge (FR-SSH-003)
 
-- [ ] `implementation.md` with live-verification evidence.
-- [ ] `spec/knowledge/behavior/skills.md` transport sentence.
+- [x] `implementation.md` with live-verification evidence.
+- [x] `spec/knowledge/behavior/skills.md` transport sentence.

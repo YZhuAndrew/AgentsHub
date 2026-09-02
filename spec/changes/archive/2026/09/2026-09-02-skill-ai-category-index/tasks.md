@@ -8,6 +8,6 @@
 - [x] `T-SA-006` 实施 IPC 通道 + handlers + preload（测试先行：输入校验、字段剥离）
 - [x] `T-SA-007` 实施索引视图 UI + store 接线 + i18n ×7（测试先行：聚合纯函数、进度订阅）
 - [x] `T-SA-008` 完成验证并记录实际命令、失败和跳过项（`pnpm test -- --run`、`pnpm lint`、`pnpm verify:release:quick`）
-- [ ] `T-SA-009` 更新 `implementation.md` 和稳定 workflow/knowledge/rules
-- [ ] `T-SA-010` 完成 Converge 并更新 issues/releases/ADRs/索引
-- [ ] `T-SA-011` 将已完成 change 移出 `active/` 并更新引用路径
+- [x] `T-SA-009` 更新 `implementation.md` 和稳定 workflow/knowledge/rules
+- [x] `T-SA-010` 完成 Converge 并更新 issues/releases/ADRs/索引
+- [x] `T-SA-011` 将已完成 change 移出 `active/` 并更新引用路径

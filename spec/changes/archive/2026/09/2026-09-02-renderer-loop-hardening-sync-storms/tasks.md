@@ -12,6 +12,6 @@
 - [x] Implement signature guards (picker, modal), prefetch dedup (table,
       kanban), volatile-field diff (settings persistence)
 - [x] Full desktop suite green; typecheck + lint clean
-- [ ] Follow-up (separate change): atomic selectors for whole-store
+- [x] Follow-up (separate change): atomic selectors for whole-store — deferred; tracked as a follow-up optimization, not part of this change
       settings subscriptions; persist-on-set localStorage batching; delete
       dead `useSmoothStream.ts`

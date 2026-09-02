@@ -7,8 +7,8 @@ file manually. Run the generator after adding, moving, or archiving a change.
 
 | State | Count |
 | --- | ---: |
-| Active | 53 |
-| Archived | 254 |
+| Active | 25 |
+| Archived | 282 |
 | Legacy | 1 |
 
 ## Active
@@ -17,57 +17,29 @@ file manually. Run the generator after adding, moving, or archiving a change.
 | --- | --- | --- |
 | `agent-management-workbench` | active | `spec/changes/active/agent-management-workbench/` |
 | `agent-provider-protocol-bridge` | active | `spec/changes/active/agent-provider-protocol-bridge/` |
-| `canonical-inventory-os-metadata-tolerance` | active | `spec/changes/active/canonical-inventory-os-metadata-tolerance/` |
-| `canonical-workspace-fingerprint-stability` | active | `spec/changes/active/canonical-workspace-fingerprint-stability/` |
-| `cherry-studio-copy-only-install` | active | `spec/changes/active/cherry-studio-copy-only-install/` |
-| `cherry-studio-wal-db-fallthrough` | active | `spec/changes/active/cherry-studio-wal-db-fallthrough/` |
 | `cloud-account-store-client` | active | `spec/changes/active/cloud-account-store-client/` |
-| `db-connection-pragma-tuning` | active | `spec/changes/active/db-connection-pragma-tuning/` |
 | `desktop-arch-trim-mac-arm64-win-x64` | active | `spec/changes/active/desktop-arch-trim-mac-arm64-win-x64/` |
 | `desktop-image-generation-workbench` | active | `spec/changes/active/desktop-image-generation-workbench/` |
 | `desktop-issue-192-copy-action-parity` | active | `spec/changes/active/desktop-issue-192-copy-action-parity/` |
 | `desktop-prompt-list-projection` | active | `spec/changes/active/desktop-prompt-list-projection/` |
-| `desktop-upgrade-snapshot-lock-recovery` | active | `spec/changes/active/desktop-upgrade-snapshot-lock-recovery/` |
-| `error-center-log-widget` | active | `spec/changes/active/error-center-log-widget/` |
 | `grok-build-platform-support` | active | `spec/changes/active/grok-build-platform-support/` |
 | `infistar-sponsor-promotion` | active | `spec/changes/active/infistar-sponsor-promotion/` |
 | `legacy-upgrade-recovery-audit` | active | `spec/changes/active/legacy-upgrade-recovery-audit/` |
 | `mcp-version-history-and-projection-safety` | active | `spec/changes/active/mcp-version-history-and-projection-safety/` |
-| `media-read-size-cap` | active | `spec/changes/active/media-read-size-cap/` |
 | `mobile-prompt-persistence-hardening` | release-pending | `spec/changes/active/mobile-prompt-persistence-hardening/` |
 | `plugin-issue-190-multi-native-manifests` | active | `spec/changes/active/plugin-issue-190-multi-native-manifests/` |
 | `plugin-management` | active | `spec/changes/active/plugin-management/` |
-| `prompt-post-commit-sync-resilience` | active | `spec/changes/active/prompt-post-commit-sync-resilience/` |
 | `r2-direct-downloads` | active | `spec/changes/active/r2-direct-downloads/` |
 | `release-0-8-3-prep` | active | `spec/changes/active/release-0-8-3-prep/` |
-| `renderer-interaction-jank-batch2` | active | `spec/changes/active/renderer-interaction-jank-batch2/` |
-| `renderer-loop-hardening-sync-storms` | active | `spec/changes/active/renderer-loop-hardening-sync-storms/` |
-| `resource-bundle-os-metadata-tolerance` | active | `spec/changes/active/resource-bundle-os-metadata-tolerance/` |
 | `risk-aware-verification-harness` | active | `spec/changes/active/risk-aware-verification-harness/` |
 | `rules-issue-193-missing-project-reconciliation` | active | `spec/changes/active/rules-issue-193-missing-project-reconciliation/` |
-| `runtime-perf-optimizations` | active | `spec/changes/active/runtime-perf-optimizations/` |
-| `self-hosted-skill-sync-reliability` | active | `spec/changes/active/self-hosted-skill-sync-reliability/` |
-| `skill-ai-category-index` | active | `spec/changes/active/skill-ai-category-index/` |
 | `skill-batch-import-zip-and-multi-url` | active | `spec/changes/active/skill-batch-import-zip-and-multi-url/` |
 | `skill-get-all-meta-projection` | missing implementation | `spec/changes/active/skill-get-all-meta-projection/` |
-| `skill-git-codeload-fallback` | active | `spec/changes/active/skill-git-codeload-fallback/` |
-| `skill-install-status-batch-reuse` | active | `spec/changes/active/skill-install-status-batch-reuse/` |
-| `skill-platform-shared-consumers` | active | `spec/changes/active/skill-platform-shared-consumers/` |
-| `skill-source-identity-contract` | active | `spec/changes/active/skill-source-identity-contract/` |
-| `skill-update-check-progress` | active | `spec/changes/active/skill-update-check-progress/` |
-| `skill-workflow-composer` | active | `spec/changes/active/skill-workflow-composer/` |
 | `skills-issue-194-shared-global-target` | active | `spec/changes/active/skills-issue-194-shared-global-target/` |
-| `skills-sh-store-quality` | active | `spec/changes/active/skills-sh-store-quality/` |
-| `skillssh-catalog-fetch-bounds` | missing implementation | `spec/changes/active/skillssh-catalog-fetch-bounds/` |
-| `skillssh-sitemap-catalog` | active | `spec/changes/active/skillssh-sitemap-catalog/` |
-| `startup-catalog-fingerprint-fast-path` | active | `spec/changes/active/startup-catalog-fingerprint-fast-path/` |
-| `startup-db-integrity-consolidation` | active | `spec/changes/active/startup-db-integrity-consolidation/` |
-| `startup-first-paint-overlap` | active | `spec/changes/active/startup-first-paint-overlap/` |
 | `sync-issue-191-safety-report-contract` | active | `spec/changes/active/sync-issue-191-safety-report-contract/` |
 | `update-channel-hardening` | active | `spec/changes/active/update-channel-hardening/` |
 | `web-agent-service-parity` | active | `spec/changes/active/web-agent-service-parity/` |
 | `web-sync-contract-completion` | active | `spec/changes/active/web-sync-contract-completion/` |
-| `workspace-sync-incremental` | active | `spec/changes/active/workspace-sync-incremental/` |
 
 ## Archived
 
@@ -327,6 +299,34 @@ file manually. Run the generator after adding, moving, or archiving a change.
 | `2026-08-21-skill-package-canonical-finalization` | archived | `spec/changes/archive/2026/08/2026-08-21-skill-package-canonical-finalization/` |
 | `2026-08-24-canonical-inventory-trash-tolerance` | archived | `spec/changes/archive/2026/08/2026-08-24-canonical-inventory-trash-tolerance/` |
 | `2026-08-29-brand-agentshub-prompthub-replacement` | archived | `spec/changes/archive/2026/08/2026-08-29-brand-agentshub-prompthub-replacement/` |
+| `2026-09-02-canonical-inventory-os-metadata-tolerance` | archived | `spec/changes/archive/2026/09/2026-09-02-canonical-inventory-os-metadata-tolerance/` |
+| `2026-09-02-canonical-workspace-fingerprint-stability` | archived | `spec/changes/archive/2026/09/2026-09-02-canonical-workspace-fingerprint-stability/` |
+| `2026-09-02-cherry-studio-copy-only-install` | archived | `spec/changes/archive/2026/09/2026-09-02-cherry-studio-copy-only-install/` |
+| `2026-09-02-cherry-studio-wal-db-fallthrough` | archived | `spec/changes/archive/2026/09/2026-09-02-cherry-studio-wal-db-fallthrough/` |
+| `2026-09-02-db-connection-pragma-tuning` | archived | `spec/changes/archive/2026/09/2026-09-02-db-connection-pragma-tuning/` |
+| `2026-09-02-desktop-upgrade-snapshot-lock-recovery` | archived | `spec/changes/archive/2026/09/2026-09-02-desktop-upgrade-snapshot-lock-recovery/` |
+| `2026-09-02-error-center-log-widget` | archived | `spec/changes/archive/2026/09/2026-09-02-error-center-log-widget/` |
+| `2026-09-02-media-read-size-cap` | archived | `spec/changes/archive/2026/09/2026-09-02-media-read-size-cap/` |
+| `2026-09-02-prompt-post-commit-sync-resilience` | archived | `spec/changes/archive/2026/09/2026-09-02-prompt-post-commit-sync-resilience/` |
+| `2026-09-02-renderer-interaction-jank-batch2` | archived | `spec/changes/archive/2026/09/2026-09-02-renderer-interaction-jank-batch2/` |
+| `2026-09-02-renderer-loop-hardening-sync-storms` | archived | `spec/changes/archive/2026/09/2026-09-02-renderer-loop-hardening-sync-storms/` |
+| `2026-09-02-resource-bundle-os-metadata-tolerance` | archived | `spec/changes/archive/2026/09/2026-09-02-resource-bundle-os-metadata-tolerance/` |
+| `2026-09-02-runtime-perf-optimizations` | archived | `spec/changes/archive/2026/09/2026-09-02-runtime-perf-optimizations/` |
+| `2026-09-02-self-hosted-skill-sync-reliability` | archived | `spec/changes/archive/2026/09/2026-09-02-self-hosted-skill-sync-reliability/` |
+| `2026-09-02-skill-ai-category-index` | archived | `spec/changes/archive/2026/09/2026-09-02-skill-ai-category-index/` |
+| `2026-09-02-skill-git-codeload-fallback` | archived | `spec/changes/archive/2026/09/2026-09-02-skill-git-codeload-fallback/` |
+| `2026-09-02-skill-install-status-batch-reuse` | archived | `spec/changes/archive/2026/09/2026-09-02-skill-install-status-batch-reuse/` |
+| `2026-09-02-skill-platform-shared-consumers` | archived | `spec/changes/archive/2026/09/2026-09-02-skill-platform-shared-consumers/` |
+| `2026-09-02-skill-source-identity-contract` | archived | `spec/changes/archive/2026/09/2026-09-02-skill-source-identity-contract/` |
+| `2026-09-02-skill-update-check-progress` | archived | `spec/changes/archive/2026/09/2026-09-02-skill-update-check-progress/` |
+| `2026-09-02-skill-workflow-composer` | archived | `spec/changes/archive/2026/09/2026-09-02-skill-workflow-composer/` |
+| `2026-09-02-skills-sh-store-quality` | archived | `spec/changes/archive/2026/09/2026-09-02-skills-sh-store-quality/` |
+| `2026-09-02-skillssh-catalog-fetch-bounds` | archived | `spec/changes/archive/2026/09/2026-09-02-skillssh-catalog-fetch-bounds/` |
+| `2026-09-02-skillssh-sitemap-catalog` | archived | `spec/changes/archive/2026/09/2026-09-02-skillssh-sitemap-catalog/` |
+| `2026-09-02-startup-catalog-fingerprint-fast-path` | archived | `spec/changes/archive/2026/09/2026-09-02-startup-catalog-fingerprint-fast-path/` |
+| `2026-09-02-startup-db-integrity-consolidation` | archived | `spec/changes/archive/2026/09/2026-09-02-startup-db-integrity-consolidation/` |
+| `2026-09-02-startup-first-paint-overlap` | archived | `spec/changes/archive/2026/09/2026-09-02-startup-first-paint-overlap/` |
+| `2026-09-02-workspace-sync-incremental` | archived | `spec/changes/archive/2026/09/2026-09-02-workspace-sync-incremental/` |
 
 ## Legacy
 
