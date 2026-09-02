@@ -32,9 +32,18 @@ interface CherryStudioDbHandle {
   path: string;
 }
 
+interface CherryStudioDbCandidateFailure {
+  path: string;
+  reason: string;
+}
+
+interface CherryStudioDbSelection {
+  schema: CherryStudioDbSchema;
+  path: string;
+}
+
 export interface CherryStudioPlatformOptions {
   overrides?: Record<string, string>;
-  mode?: "copy" | "symlink";
 }
 
 export interface CherryStudioPlatformSkillMetadata {
@@ -123,15 +132,6 @@ async function copySkillRepoToCherryStudio(
   });
 }
 
-async function symlinkSkillRepoToCherryStudio(
-  sourceDir: string,
-  targetDir: string,
-): Promise<void> {
-  await fs.rm(targetDir, { recursive: true, force: true });
-  const symlinkType = process.platform === "win32" ? "junction" : "dir";
-  await fs.symlink(sourceDir, targetDir, symlinkType);
-}
-
 async function readSkillMd(sourceDir: string): Promise<string> {
   const skillMdPath = path.join(sourceDir, "SKILL.md");
   return fs.readFile(skillMdPath, "utf-8");
@@ -151,53 +151,110 @@ function parseJsonStringArray(rawValue: string | null | undefined): string[] {
   }
 }
 
-async function openCherryStudioDb(
+/**
+ * Probe an opened candidate database for a supported skills registry schema.
+ * Returns null when the file opens but holds neither registry generation.
+ */
+function probeCherryStudioSchema(
+  db: DatabaseAdapter.Database,
+): CherryStudioDbSchema | null {
+  const modernTable = db.get(
+    "SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'skills'",
+  );
+  if (modernTable) {
+    return "modern";
+  }
+
+  const legacyTable = db.get(
+    "SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'agent_global_skill'",
+  );
+  if (legacyTable) {
+    return "legacy";
+  }
+
+  return null;
+}
+
+/**
+ * Classify every existing candidate in configured order and pick the registry
+ * Cherry Studio currently reads. A candidate that cannot be opened (for
+ * example a WAL-mode main database, which node-sqlite3-wasm cannot service) or
+ * holds no supported skills table is recorded as a failure and must not abort
+ * the scan. Within one schema generation the configured path order decides;
+ * across generations the modern `skills` registry beats the legacy
+ * `agent_global_skill` registry so rows never land in an obsolete database.
+ */
+async function selectCherryStudioDb(
   platform: SkillPlatform,
   options?: CherryStudioPlatformOptions,
-): Promise<CherryStudioDbHandle | null> {
+  failures?: CherryStudioDbCandidateFailure[],
+): Promise<CherryStudioDbSelection | null> {
+  let legacySelection: CherryStudioDbSelection | null = null;
+
   for (const dbPath of getCherryStudioDbPaths(platform, options)) {
     if (!(await pathExists(dbPath))) {
       continue;
     }
 
-    const db = new DatabaseAdapter(dbPath);
-    let handoff = false;
+    let db: DatabaseAdapter.Database | null = null;
     try {
-      const modernTable = db.get(
-        "SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'skills'",
-      );
-      if (modernTable) {
-        handoff = true;
-        return { db, schema: "modern", path: dbPath };
+      db = new DatabaseAdapter(dbPath);
+      const schema = probeCherryStudioSchema(db);
+      if (schema === "modern") {
+        return { schema, path: dbPath };
       }
-
-      const legacyTable = db.get(
-        "SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'agent_global_skill'",
-      );
-      if (legacyTable) {
-        handoff = true;
-        return { db, schema: "legacy", path: dbPath };
+      if (schema === "legacy" && !legacySelection) {
+        legacySelection = { schema, path: dbPath };
       }
-
-      throw new Error(
-        `Cherry Studio database is missing supported skills table: ${dbPath}`,
-      );
+      if (!schema) {
+        failures?.push({
+          path: dbPath,
+          reason: "no supported skills table",
+        });
+      }
+    } catch (error) {
+      failures?.push({
+        path: dbPath,
+        reason: error instanceof Error ? error.message : String(error),
+      });
     } finally {
-      if (!handoff) db.close();
+      if (db) {
+        db.close();
+      }
     }
   }
 
-  return null;
+  return legacySelection;
+}
+
+async function openCherryStudioDb(
+  platform: SkillPlatform,
+  options?: CherryStudioPlatformOptions,
+  failures?: CherryStudioDbCandidateFailure[],
+): Promise<CherryStudioDbHandle | null> {
+  const selection = await selectCherryStudioDb(platform, options, failures);
+  if (!selection) {
+    return null;
+  }
+
+  const db = new DatabaseAdapter(selection.path);
+  return { db, schema: selection.schema, path: selection.path };
 }
 
 async function requireCherryStudioDb(
   platform: SkillPlatform,
   options?: CherryStudioPlatformOptions,
 ): Promise<CherryStudioDbHandle> {
-  const handle = await openCherryStudioDb(platform, options);
+  const failures: CherryStudioDbCandidateFailure[] = [];
+  const handle = await openCherryStudioDb(platform, options, failures);
   if (!handle) {
+    const detail = failures.length
+      ? `; rejected candidates: ${failures
+          .map((failure) => `${failure.path} (${failure.reason})`)
+          .join(", ")}`
+      : "";
     throw new Error(
-      `Cherry Studio database not found: ${getCherryStudioDbPaths(platform, options).join(", ")}`,
+      `Cherry Studio database not found: ${getCherryStudioDbPaths(platform, options).join(", ")}${detail}`,
     );
   }
   return handle;
@@ -309,6 +366,16 @@ function upsertCherryStudioSkillRow(
   );
 }
 
+/**
+ * Install a Skill package into Cherry Studio's managed library.
+ *
+ * Cherry Studio is copy-only by design: its library reconcile
+ * (SkillService.reconcileLibraryToDb) unlinks any symlinked entry in
+ * `Data/Skills` and prunes the orphaned catalog row, so a symlink install
+ * would silently vanish on the next Cherry Studio launch. Callers that
+ * received a symlink request report the copy fallback themselves (see
+ * installSkillMdSymlink in skill-installer-platform.ts).
+ */
 export async function installCherryStudioSkill(
   platform: SkillPlatform,
   skillName: string,
@@ -323,11 +390,7 @@ export async function installCherryStudioSkill(
 
   try {
     await fs.mkdir(skillsDir, { recursive: true });
-    if (options?.mode === "symlink") {
-      await symlinkSkillRepoToCherryStudio(sourceDir, targetDir);
-    } else {
-      await copySkillRepoToCherryStudio(sourceDir, targetDir);
-    }
+    await copySkillRepoToCherryStudio(sourceDir, targetDir);
     upsertCherryStudioSkillRow(
       db,
       schema,

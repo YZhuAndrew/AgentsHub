@@ -2,6 +2,7 @@
  * @vitest-environment node
  */
 import * as crypto from "crypto";
+import { closeSync, openSync, readSync, writeSync } from "fs";
 import * as fs from "fs/promises";
 import * as os from "os";
 import * as path from "path";
@@ -154,6 +155,25 @@ function modernDbPath(): string {
 
 function modernSingularDbPath(): string {
   return path.join(tempRoot, "Data", "agent.db");
+}
+
+/**
+ * Flip the SQLite header read/write version bytes (offsets 18-19) so the
+ * database reports WAL journal mode. The bundled node-sqlite3-wasm engine
+ * cannot service WAL shared-memory access, mirroring real Cherry Studio
+ * main databases on current releases.
+ */
+function setSqliteJournalVersion(databasePath: string, version: number): void {
+  const fd = openSync(databasePath, "r+");
+  try {
+    const header = Buffer.alloc(2);
+    readSync(fd, header, 0, 2, 18);
+    header[0] = version;
+    header[1] = version;
+    writeSync(fd, header, 0, 2, 18);
+  } finally {
+    closeSync(fd);
+  }
 }
 
 async function writeSkillPackage(
@@ -369,7 +389,7 @@ describe("cherry-studio-skill-platform", () => {
     ).resolves.toBe(true);
   });
 
-  it("closes the database when capability probing throws", async () => {
+  it("closes the database and reports not installed when a capability probe throws", async () => {
     const sourceDir = await writeSkillPackage(
       "probe-failure",
       "---\nname: probe-failure\n---\ncontent",
@@ -388,8 +408,141 @@ describe("cherry-studio-skill-platform", () => {
 
     await expect(
       getCherryStudioSkillStatus(CHERRY_PLATFORM, "probe-failure", options()),
-    ).rejects.toThrow("capability probe failed");
+    ).resolves.toBe(false);
     expect(close).toHaveBeenCalledOnce();
+  });
+
+  it("falls through a WAL-mode legacy main database to the modern agents.db registry", async () => {
+    await fs.mkdir(path.dirname(currentDbPath()), { recursive: true });
+    await fs.rename(dbPath(), currentDbPath());
+    setSqliteJournalVersion(currentDbPath(), 2);
+    await fs.mkdir(path.dirname(modernDbPath()), { recursive: true });
+    const modernDatabase = new DatabaseAdapter(modernDbPath());
+    createModernCherryStudioSchema(modernDatabase);
+    modernDatabase.close();
+
+    const sourceDir = await writeSkillPackage(
+      "huashu-excel",
+      "---\nname: huashu-excel\ndescription: demo\n---\ncontent",
+    );
+    await installCherryStudioSkill(CHERRY_PLATFORM, "huashu-excel", sourceDir, options());
+
+    expect(
+      getModernSqlRow(
+        "SELECT folder_name FROM skills WHERE folder_name = ?",
+        "huashu-excel",
+      ),
+    ).toMatchObject({ folder_name: "huashu-excel" });
+    // Cherry Studio deletes symlinks from its managed library, so installs
+    // are always real copies.
+    expect(
+      (
+        await fs.lstat(path.join(tempRoot, "Data", "Skills", "huashu-excel"))
+      ).isSymbolicLink(),
+    ).toBe(false);
+    await expect(
+      getCherryStudioSkillStatus(CHERRY_PLATFORM, "huashu-excel", options()),
+    ).resolves.toBe(true);
+
+    setSqliteJournalVersion(currentDbPath(), 1);
+    const legacyDatabase = new DatabaseAdapter(currentDbPath());
+    try {
+      expect(
+        legacyDatabase.get(
+          "SELECT count(*) AS c FROM agent_global_skill WHERE folder_name = ?",
+          "huashu-excel",
+        ),
+      ).toEqual({ c: 0 });
+    } finally {
+      legacyDatabase.close();
+    }
+  });
+
+  it("prefers the modern skills registry over an openable legacy registry", async () => {
+    await fs.mkdir(path.dirname(currentDbPath()), { recursive: true });
+    const legacyInData = new DatabaseAdapter(currentDbPath());
+    createCherryStudioSchema(legacyInData);
+    legacyInData.close();
+    await fs.mkdir(path.dirname(modernDbPath()), { recursive: true });
+    const modernDatabase = new DatabaseAdapter(modernDbPath());
+    createModernCherryStudioSchema(modernDatabase);
+    modernDatabase.close();
+
+    const sourceDir = await writeSkillPackage(
+      "modern-first",
+      "---\nname: modern-first\n---\ncontent",
+    );
+    await installCherryStudioSkill(CHERRY_PLATFORM, "modern-first", sourceDir, {
+      ...options(),
+      mode: "symlink",
+    });
+
+    expect(
+      getModernSqlRow(
+        "SELECT folder_name FROM skills WHERE folder_name = ?",
+        "modern-first",
+      ),
+    ).toMatchObject({ folder_name: "modern-first" });
+    const legacyDatabase = new DatabaseAdapter(currentDbPath());
+    try {
+      expect(
+        legacyDatabase.get(
+          "SELECT count(*) AS c FROM agent_global_skill WHERE folder_name = ?",
+          "modern-first",
+        ),
+      ).toEqual({ c: 0 });
+    } finally {
+      legacyDatabase.close();
+    }
+  });
+
+  it("skips a candidate database without a supported skills table", async () => {
+    await fs.rm(dbPath(), { force: true });
+    await fs.mkdir(path.dirname(modernSingularDbPath()), { recursive: true });
+    const unrelatedDatabase = new DatabaseAdapter(modernSingularDbPath());
+    unrelatedDatabase.exec("CREATE TABLE unrelated (x integer)");
+    unrelatedDatabase.close();
+    await fs.mkdir(path.dirname(modernDbPath()), { recursive: true });
+    const modernDatabase = new DatabaseAdapter(modernDbPath());
+    createModernCherryStudioSchema(modernDatabase);
+    modernDatabase.close();
+
+    const sourceDir = await writeSkillPackage(
+      "table-fallthrough",
+      "---\nname: table-fallthrough\n---\ncontent",
+    );
+    await installCherryStudioSkill(
+      CHERRY_PLATFORM,
+      "table-fallthrough",
+      sourceDir,
+      options(),
+    );
+
+    expect(
+      getModernSqlRow(
+        "SELECT folder_name FROM skills WHERE folder_name = ?",
+        "table-fallthrough",
+      ),
+    ).toMatchObject({ folder_name: "table-fallthrough" });
+  });
+
+  it("fails with per-candidate reasons when every candidate database is unusable", async () => {
+    await fs.mkdir(path.dirname(currentDbPath()), { recursive: true });
+    await fs.rename(dbPath(), currentDbPath());
+    setSqliteJournalVersion(currentDbPath(), 2);
+
+    const sourceDir = await writeSkillPackage(
+      "wal-only",
+      "---\nname: wal-only\n---\ncontent",
+    );
+    await expect(
+      installCherryStudioSkill(CHERRY_PLATFORM, "wal-only", sourceDir, options()),
+    ).rejects.toThrow(
+      /Cherry Studio database not found[\s\S]*cherrystudio\.sqlite[\s\S]*unable to open database file/,
+    );
+    await expect(
+      fs.access(path.join(tempRoot, "Data", "Skills", "wal-only")),
+    ).rejects.toThrow();
   });
 
   it("prefers the current Data/cherrystudio.sqlite registry over a compatible legacy database", async () => {
@@ -428,42 +581,29 @@ describe("cherry-studio-skill-platform", () => {
     ).resolves.toBeUndefined();
   });
 
-  it("registers symlink installs in Cherry Studio DB and uninstalls only the link", async () => {
+  it("replaces a symlink install left by an older AgentsHub version with a real copy", async () => {
     const sourceDir = await writeSkillPackage(
       "linked-writer",
       "---\nname: linked-writer\n---\ncontent",
     );
+    const targetDir = path.join(tempRoot, "Data", "Skills", "linked-writer");
+    await fs.mkdir(path.dirname(targetDir), { recursive: true });
+    await fs.symlink(sourceDir, targetDir, "dir");
 
     await installCherryStudioSkill(
       CHERRY_PLATFORM,
       "linked-writer",
       sourceDir,
-      {
-        ...options(),
-        mode: "symlink",
-      },
-    );
-
-    const targetDir = path.join(tempRoot, "Data", "Skills", "linked-writer");
-    await expect(
-      getCherryStudioSkillStatus(CHERRY_PLATFORM, "linked-writer", options()),
-    ).resolves.toBe(true);
-    expect((await fs.lstat(targetDir)).isSymbolicLink()).toBe(true);
-    await expect(
-      fs.readFile(path.join(targetDir, "SKILL.md"), "utf-8"),
-    ).resolves.toContain("linked-writer");
-    expect(readGlobalSkill("linked-writer")).toMatchObject({
-      folder_name: "linked-writer",
-    });
-
-    await uninstallCherryStudioSkill(
-      CHERRY_PLATFORM,
-      "linked-writer",
       options(),
     );
 
-    expect(readGlobalSkill("linked-writer")).toBeFalsy();
-    await expect(fs.lstat(targetDir)).rejects.toThrow();
+    expect((await fs.lstat(targetDir)).isSymbolicLink()).toBe(false);
+    await expect(
+      fs.readFile(path.join(targetDir, "SKILL.md"), "utf-8"),
+    ).resolves.toContain("linked-writer");
+    await expect(
+      getCherryStudioSkillStatus(CHERRY_PLATFORM, "linked-writer", options()),
+    ).resolves.toBe(true);
     await expect(
       fs.readFile(path.join(sourceDir, "SKILL.md"), "utf-8"),
     ).resolves.toContain("linked-writer");
@@ -514,111 +654,6 @@ describe("cherry-studio-skill-platform", () => {
         "utf-8",
       ),
     ).resolves.toBe("updated asset");
-  });
-
-  it("updates an existing symlink install to the new source while preserving the DB row", async () => {
-    const initial = await writeSkillPackage(
-      "linked-writer-v1",
-      "---\nname: linked-writer\n---\nfirst",
-    );
-    await installCherryStudioSkill(CHERRY_PLATFORM, "linked-writer", initial, {
-      ...options(),
-      mode: "symlink",
-    });
-    const originalId = readGlobalSkill("linked-writer")?.id;
-
-    const updated = await writeSkillPackage(
-      "linked-writer-v2",
-      "---\nname: linked-writer\n---\nsecond",
-    );
-    await installCherryStudioSkill(CHERRY_PLATFORM, "linked-writer", updated, {
-      ...options(),
-      mode: "symlink",
-    });
-
-    const targetDir = path.join(tempRoot, "Data", "Skills", "linked-writer");
-    expect(readGlobalSkill("linked-writer")?.id).toBe(originalId);
-    expect(readGlobalSkill("linked-writer")?.content_hash).toBe(
-      crypto
-        .createHash("sha256")
-        .update("---\nname: linked-writer\n---\nsecond")
-        .digest("hex"),
-    );
-    expect((await fs.lstat(targetDir)).isSymbolicLink()).toBe(true);
-    await expect(fs.readlink(targetDir)).resolves.toBe(updated);
-    await expect(
-      fs.readFile(path.join(targetDir, "SKILL.md"), "utf-8"),
-    ).resolves.toContain("second");
-    await expect(
-      fs.readFile(path.join(initial, "SKILL.md"), "utf-8"),
-    ).resolves.toContain("first");
-  });
-
-  it("switches an existing copied install to a symlink without deleting the new source", async () => {
-    const copied = await writeSkillPackage(
-      "mode-writer-copy",
-      "---\nname: mode-writer\n---\ncopied",
-    );
-    await installCherryStudioSkill(
-      CHERRY_PLATFORM,
-      "mode-writer",
-      copied,
-      options(),
-    );
-
-    const linked = await writeSkillPackage(
-      "mode-writer-link",
-      "---\nname: mode-writer\n---\nlinked",
-    );
-    await installCherryStudioSkill(CHERRY_PLATFORM, "mode-writer", linked, {
-      ...options(),
-      mode: "symlink",
-    });
-
-    const targetDir = path.join(tempRoot, "Data", "Skills", "mode-writer");
-    expect((await fs.lstat(targetDir)).isSymbolicLink()).toBe(true);
-    await expect(fs.readlink(targetDir)).resolves.toBe(linked);
-    await expect(
-      fs.readFile(path.join(linked, "SKILL.md"), "utf-8"),
-    ).resolves.toContain("linked");
-  });
-
-  it("switches an existing symlink install back to a copy without deleting the source", async () => {
-    const linked = await writeSkillPackage(
-      "mode-writer-link-first",
-      "---\nname: mode-writer-copy\n---\nlinked",
-    );
-    await installCherryStudioSkill(
-      CHERRY_PLATFORM,
-      "mode-writer-copy",
-      linked,
-      {
-        ...options(),
-        mode: "symlink",
-      },
-    );
-
-    const copied = await writeSkillPackage(
-      "mode-writer-copy-second",
-      "---\nname: mode-writer-copy\n---\ncopied",
-    );
-    await installCherryStudioSkill(
-      CHERRY_PLATFORM,
-      "mode-writer-copy",
-      copied,
-      options(),
-    );
-
-    const targetDir = path.join(tempRoot, "Data", "Skills", "mode-writer-copy");
-    const stat = await fs.lstat(targetDir);
-    expect(stat.isSymbolicLink()).toBe(false);
-    expect(stat.isDirectory()).toBe(true);
-    await expect(
-      fs.readFile(path.join(targetDir, "SKILL.md"), "utf-8"),
-    ).resolves.toContain("copied");
-    await expect(
-      fs.readFile(path.join(linked, "SKILL.md"), "utf-8"),
-    ).resolves.toContain("linked");
   });
 
   it("uninstalls the registry row, copied folder, and enabled agent symlink", async () => {

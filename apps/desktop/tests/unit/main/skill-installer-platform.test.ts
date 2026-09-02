@@ -227,7 +227,7 @@ describe("skill-installer-platform symlink install", () => {
     });
   });
 
-  it("registers Cherry Studio symlink requests through its database-backed adapter", async () => {
+  it("installs Cherry Studio symlink requests as copies and reports the fallback", async () => {
     const result = await installSkillMdSymlink(
       "demo-skill",
       "# skill",
@@ -239,46 +239,13 @@ describe("skill-installer-platform symlink install", () => {
       expect.objectContaining({ id: "cherry-studio" }),
       "demo-skill",
       "/prompthub/skills/demo-skill",
-      { mode: "symlink" },
     );
     expect(fsMocks.symlink).not.toHaveBeenCalled();
     expect(result).toEqual({
       requestedMode: "symlink",
-      effectiveMode: "symlink",
-    });
-  });
-
-  it("falls back to Cherry Studio copy registration when DB-backed symlink creation is not permitted", async () => {
-    cherryStudioMocks.installCherryStudioSkill
-      .mockRejectedValueOnce(
-        Object.assign(new Error("operation not permitted"), { code: "EPERM" }),
-      )
-      .mockResolvedValueOnce(undefined);
-
-    const result = await installSkillMdSymlink(
-      "demo-skill",
-      "# skill",
-      "cherry-studio",
-      "/prompthub/skills/demo-skill",
-    );
-
-    expect(cherryStudioMocks.installCherryStudioSkill).toHaveBeenNthCalledWith(
-      1,
-      expect.objectContaining({ id: "cherry-studio" }),
-      "demo-skill",
-      "/prompthub/skills/demo-skill",
-      { mode: "symlink" },
-    );
-    expect(cherryStudioMocks.installCherryStudioSkill).toHaveBeenNthCalledWith(
-      2,
-      expect.objectContaining({ id: "cherry-studio" }),
-      "demo-skill",
-      "/prompthub/skills/demo-skill",
-    );
-    expect(result).toEqual({
-      requestedMode: "symlink",
       effectiveMode: "copy",
-      fallbackReason: "EPERM: operation not permitted",
+      fallbackReason:
+        "Cherry Studio deletes symlinks from its managed skill library during reconcile",
     });
   });
 

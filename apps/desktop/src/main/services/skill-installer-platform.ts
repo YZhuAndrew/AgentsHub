@@ -825,9 +825,11 @@ export async function installSkillMdSymlink(
 
   try {
     if (isCherryStudioPlatform(platform.id)) {
-      await installCherryStudioSkill(platform, skillName, canonicalDir, {
-        mode: "symlink",
-      });
+      // Cherry Studio's library reconcile deletes symlinked entries from
+      // Data/Skills and prunes their rows, so symlink requests must land as
+      // real copies. The renderer's copy-fallback pipeline surfaces the
+      // reason to the user.
+      await installCherryStudioSkill(platform, skillName, canonicalDir);
       await cleanupLegacyCherryStudioSkills(
         platform,
         skillName,
@@ -835,7 +837,9 @@ export async function installSkillMdSymlink(
       );
       return {
         requestedMode: "symlink",
-        effectiveMode: "symlink",
+        effectiveMode: "copy",
+        fallbackReason:
+          "Cherry Studio deletes symlinks from its managed skill library during reconcile",
       };
     }
 
