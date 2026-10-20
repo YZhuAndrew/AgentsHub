@@ -2,7 +2,7 @@
 
 ## Status
 
-Design complete; implementation has not started.
+Implementation locally complete for the registry, selection, executor, reporting, and CI command ownership paths; release and platform package execution remain release-candidate gates.
 
 ## Why
 

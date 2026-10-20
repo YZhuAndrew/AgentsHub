@@ -17,13 +17,14 @@
 - `active/ISS-20260710-001-spec-governance-debt.md`：spec-init 对齐后发现的 active-change、生命周期和索引治理欠账。
 - `active/ISS-20260809-001-remaining-open-issues-roadmap.md`：当前 open GitHub issues 的真实剩余工作分类、优先级与 authoritative change 路由。
 - `archive/github-closed.md`：当前 `legeling/AgentsHub` 仓库 closed issues 快照。
+- `archive/2026/10/`：2026-10-20 批量归档的 9 个已解决内部 issue（`ISS-20260825-001` ~ `007`、`009` 与 `ISS-20260806-001`），修复均已随 v0.8.5 发布。
 
 ## Internal Record Index
 
 | ID                 | Title                         | Status | Path                                                                   | Related change/issue                                                   | Updated    |
 | ------------------ | ----------------------------- | ------ | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------- |
 | `ISS-20260710-001` | Spec Governance Debt          | open   | `spec/issues/active/ISS-20260710-001-spec-governance-debt.md`          | `2026-07-10-spec-init-upstream-alignment`                              | 2026-07-10 |
-| `ISS-20260806-001` | MCP Issues 200-202 Triage     | open   | `spec/issues/active/ISS-20260806-001-mcp-issue-triage.md`              | `spec/changes/archive/2026/08/2026-08-06-mcp-issues-200-202-analysis/` | 2026-08-06 |
+| `ISS-20260806-001` | MCP Issues 200-202 Triage     | released (v0.8.5) | `spec/issues/archive/2026/10/ISS-20260806-001-mcp-issue-triage.md`     | `spec/changes/archive/2026/08/2026-08-06-mcp-issues-200-202-analysis/` | 2026-10-20 |
 | `ISS-20260809-001` | Remaining Open Issues Roadmap | open   | `spec/issues/active/ISS-20260809-001-remaining-open-issues-roadmap.md` | Multiple routed active changes                                         | 2026-08-09 |
 
 ## GitHub vs Local State
@@ -47,7 +48,7 @@ This prevents the project from closing user-reported issues before users can dow
 - 当前实施范围已收缩到历史升级与恢复问题 #89、#97、#98。移动端、
   Windows 签名、云端协作、外部商店和 Git 远端备份保留设计记录，但本地
   状态为 `accepted`，不表示实现已经开始。
-- MCP issue triage 记录见 `active/ISS-20260806-001-mcp-issue-triage.md`，覆盖 #200、#201、#202 的当前边界和后续门禁。
+- MCP issue triage 记录见 `archive/2026/10/ISS-20260806-001-mcp-issue-triage.md`（已随 v0.8.5 发布，2026-10-20 归档），覆盖 #200、#201、#202 的当前边界和后续门禁。
 - 如果 GitHub issue 状态发生明显变化，或某个 active change 依赖 issue 上下文，应优先刷新这里的快照。
 - 如果只是本地实现状态变化，更新 `active/local-github-status.md`，不要手改 GitHub 快照文件。
 

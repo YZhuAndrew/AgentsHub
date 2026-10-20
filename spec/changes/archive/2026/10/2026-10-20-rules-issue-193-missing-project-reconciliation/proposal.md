@@ -3,7 +3,7 @@
 ## Phase And Status
 
 - Phase: analyze
-- Status: design-ready
+- Status: superseded (upstream legeling/PromptHub closed #193 as completed on 2026-10-14, implementing the behavior there; this local design was never implemented)
 - Primary requirement: `FR-RULE193-001`
 - Exit condition: rescan persists missing-target state, the list clearly
   distinguishes missing rules, and explicit cleanup removes only selected

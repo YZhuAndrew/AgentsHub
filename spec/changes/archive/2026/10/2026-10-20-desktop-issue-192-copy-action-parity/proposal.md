@@ -3,7 +3,7 @@
 ## Phase And Status
 
 - Phase: analyze
-- Status: design-ready
+- Status: superseded (upstream legeling/PromptHub closed #192 as completed on 2026-10-14, implementing the behavior there; this local design was never implemented)
 - Primary requirement: `FR-COPY192-001`
 - Exit condition: every user-facing action named "Copy Prompt" invokes one
   canonical copy pipeline and produces identical clipboard content, variable

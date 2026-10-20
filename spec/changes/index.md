@@ -7,8 +7,8 @@ file manually. Run the generator after adding, moving, or archiving a change.
 
 | State | Count |
 | --- | ---: |
-| Active | 25 |
-| Archived | 282 |
+| Active | 36 |
+| Archived | 290 |
 | Legacy | 1 |
 
 ## Active
@@ -17,27 +17,38 @@ file manually. Run the generator after adding, moving, or archiving a change.
 | --- | --- | --- |
 | `agent-management-workbench` | active | `spec/changes/active/agent-management-workbench/` |
 | `agent-provider-protocol-bridge` | active | `spec/changes/active/agent-provider-protocol-bridge/` |
+| `canonical-domain-os-metadata-tolerance` | active | `spec/changes/active/canonical-domain-os-metadata-tolerance/` |
+| `canonical-skill-package-wipe-defense` | active | `spec/changes/active/canonical-skill-package-wipe-defense/` |
+| `catalog-rebuild-preserves-skill-analysis` | active | `spec/changes/active/catalog-rebuild-preserves-skill-analysis/` |
 | `cloud-account-store-client` | active | `spec/changes/active/cloud-account-store-client/` |
-| `desktop-arch-trim-mac-arm64-win-x64` | active | `spec/changes/active/desktop-arch-trim-mac-arm64-win-x64/` |
 | `desktop-image-generation-workbench` | active | `spec/changes/active/desktop-image-generation-workbench/` |
-| `desktop-issue-192-copy-action-parity` | active | `spec/changes/active/desktop-issue-192-copy-action-parity/` |
 | `desktop-prompt-list-projection` | active | `spec/changes/active/desktop-prompt-list-projection/` |
+| `doubao-work-agent-platform` | active | `spec/changes/active/doubao-work-agent-platform/` |
+| `git-spawn-proxy-resolution` | active | `spec/changes/active/git-spawn-proxy-resolution/` |
 | `grok-build-platform-support` | active | `spec/changes/active/grok-build-platform-support/` |
-| `infistar-sponsor-promotion` | active | `spec/changes/active/infistar-sponsor-promotion/` |
 | `legacy-upgrade-recovery-audit` | active | `spec/changes/active/legacy-upgrade-recovery-audit/` |
 | `mcp-version-history-and-projection-safety` | active | `spec/changes/active/mcp-version-history-and-projection-safety/` |
 | `mobile-prompt-persistence-hardening` | release-pending | `spec/changes/active/mobile-prompt-persistence-hardening/` |
 | `plugin-issue-190-multi-native-manifests` | active | `spec/changes/active/plugin-issue-190-multi-native-manifests/` |
 | `plugin-management` | active | `spec/changes/active/plugin-management/` |
+| `project-skill-agent-dimension` | active | `spec/changes/active/project-skill-agent-dimension/` |
 | `r2-direct-downloads` | active | `spec/changes/active/r2-direct-downloads/` |
-| `release-0-8-3-prep` | active | `spec/changes/active/release-0-8-3-prep/` |
 | `risk-aware-verification-harness` | active | `spec/changes/active/risk-aware-verification-harness/` |
-| `rules-issue-193-missing-project-reconciliation` | active | `spec/changes/active/rules-issue-193-missing-project-reconciliation/` |
-| `skill-batch-import-zip-and-multi-url` | active | `spec/changes/active/skill-batch-import-zip-and-multi-url/` |
+| `rule-source-symlink-follow` | active | `spec/changes/active/rule-source-symlink-follow/` |
+| `skill-batch-update-dialog` | implemented | `spec/changes/active/skill-batch-update-dialog/` |
+| `skill-category-hierarchy` | active | `spec/changes/active/skill-category-hierarchy/` |
+| `skill-deploy-dirty-target-guard` | active | `spec/changes/active/skill-deploy-dirty-target-guard/` |
+| `skill-external-editor-open` | active | `spec/changes/active/skill-external-editor-open/` |
 | `skill-get-all-meta-projection` | missing implementation | `spec/changes/active/skill-get-all-meta-projection/` |
+| `skill-github-repo-sources` | active | `spec/changes/active/skill-github-repo-sources/` |
+| `skill-index-management-page` | active | `spec/changes/active/skill-index-management-page/` |
+| `skill-md-preview-local-images` | active | `spec/changes/active/skill-md-preview-local-images/` |
+| `skill-my-repos-sync-back` | active | `spec/changes/active/skill-my-repos-sync-back/` |
+| `skill-package-file-limit-config` | implemented | `spec/changes/active/skill-package-file-limit-config/` |
+| `skill-scan-filter-affordance` | implemented | `spec/changes/active/skill-scan-filter-affordance/` |
+| `skill-scan-list-batch-and-link-info` | active | `spec/changes/active/skill-scan-list-batch-and-link-info/` |
+| `skill-source-update-clone-reuse` | active | `spec/changes/active/skill-source-update-clone-reuse/` |
 | `skills-issue-194-shared-global-target` | active | `spec/changes/active/skills-issue-194-shared-global-target/` |
-| `sync-issue-191-safety-report-contract` | active | `spec/changes/active/sync-issue-191-safety-report-contract/` |
-| `update-channel-hardening` | active | `spec/changes/active/update-channel-hardening/` |
 | `web-agent-service-parity` | active | `spec/changes/active/web-agent-service-parity/` |
 | `web-sync-contract-completion` | active | `spec/changes/active/web-sync-contract-completion/` |
 
@@ -327,6 +338,14 @@ file manually. Run the generator after adding, moving, or archiving a change.
 | `2026-09-02-startup-db-integrity-consolidation` | archived | `spec/changes/archive/2026/09/2026-09-02-startup-db-integrity-consolidation/` |
 | `2026-09-02-startup-first-paint-overlap` | archived | `spec/changes/archive/2026/09/2026-09-02-startup-first-paint-overlap/` |
 | `2026-09-02-workspace-sync-incremental` | archived | `spec/changes/archive/2026/09/2026-09-02-workspace-sync-incremental/` |
+| `2026-10-20-desktop-arch-trim-mac-arm64-win-x64` | archived | `spec/changes/archive/2026/10/2026-10-20-desktop-arch-trim-mac-arm64-win-x64/` |
+| `2026-10-20-desktop-issue-192-copy-action-parity` | archived | `spec/changes/archive/2026/10/2026-10-20-desktop-issue-192-copy-action-parity/` |
+| `2026-10-20-infistar-sponsor-promotion` | archived | `spec/changes/archive/2026/10/2026-10-20-infistar-sponsor-promotion/` |
+| `2026-10-20-release-0-8-3-prep` | archived | `spec/changes/archive/2026/10/2026-10-20-release-0-8-3-prep/` |
+| `2026-10-20-rules-issue-193-missing-project-reconciliation` | archived | `spec/changes/archive/2026/10/2026-10-20-rules-issue-193-missing-project-reconciliation/` |
+| `2026-10-20-skill-batch-import-zip-and-multi-url` | archived | `spec/changes/archive/2026/10/2026-10-20-skill-batch-import-zip-and-multi-url/` |
+| `2026-10-20-sync-issue-191-safety-report-contract` | archived | `spec/changes/archive/2026/10/2026-10-20-sync-issue-191-safety-report-contract/` |
+| `2026-10-20-update-channel-hardening` | archived | `spec/changes/archive/2026/10/2026-10-20-update-channel-hardening/` |
 
 ## Legacy
 

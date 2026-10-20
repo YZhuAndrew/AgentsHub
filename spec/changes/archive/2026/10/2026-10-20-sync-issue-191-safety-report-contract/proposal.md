@@ -3,7 +3,7 @@
 ## Phase And Status
 
 - Phase: analyze
-- Status: design-ready
+- Status: superseded (upstream legeling/PromptHub closed #191 as completed on 2026-10-19, implementing the behavior there; this local design was never implemented)
 - Primary requirement: `FR-SYNC191-001`
 - Exit condition: the current desktop `preflight` payload and supported legacy
   payloads pass the Web sync contract without weakening validation of the
