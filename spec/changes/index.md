@@ -7,8 +7,8 @@ file manually. Run the generator after adding, moving, or archiving a change.
 
 | State | Count |
 | --- | ---: |
-| Active | 36 |
-| Archived | 290 |
+| Active | 31 |
+| Archived | 296 |
 | Legacy | 1 |
 
 ## Active
@@ -21,18 +21,15 @@ file manually. Run the generator after adding, moving, or archiving a change.
 | `canonical-skill-package-wipe-defense` | active | `spec/changes/active/canonical-skill-package-wipe-defense/` |
 | `catalog-rebuild-preserves-skill-analysis` | active | `spec/changes/active/catalog-rebuild-preserves-skill-analysis/` |
 | `cloud-account-store-client` | active | `spec/changes/active/cloud-account-store-client/` |
-| `desktop-image-generation-workbench` | active | `spec/changes/active/desktop-image-generation-workbench/` |
 | `desktop-prompt-list-projection` | active | `spec/changes/active/desktop-prompt-list-projection/` |
 | `doubao-work-agent-platform` | active | `spec/changes/active/doubao-work-agent-platform/` |
 | `git-spawn-proxy-resolution` | active | `spec/changes/active/git-spawn-proxy-resolution/` |
 | `grok-build-platform-support` | active | `spec/changes/active/grok-build-platform-support/` |
 | `legacy-upgrade-recovery-audit` | active | `spec/changes/active/legacy-upgrade-recovery-audit/` |
 | `mcp-version-history-and-projection-safety` | active | `spec/changes/active/mcp-version-history-and-projection-safety/` |
-| `mobile-prompt-persistence-hardening` | release-pending | `spec/changes/active/mobile-prompt-persistence-hardening/` |
-| `plugin-issue-190-multi-native-manifests` | active | `spec/changes/active/plugin-issue-190-multi-native-manifests/` |
-| `plugin-management` | active | `spec/changes/active/plugin-management/` |
 | `project-skill-agent-dimension` | active | `spec/changes/active/project-skill-agent-dimension/` |
 | `r2-direct-downloads` | active | `spec/changes/active/r2-direct-downloads/` |
+| `repository-slimming-2026-10` | missing implementation | `spec/changes/active/repository-slimming-2026-10/` |
 | `risk-aware-verification-harness` | active | `spec/changes/active/risk-aware-verification-harness/` |
 | `rule-source-symlink-follow` | active | `spec/changes/active/rule-source-symlink-follow/` |
 | `skill-batch-update-dialog` | implemented | `spec/changes/active/skill-batch-update-dialog/` |
@@ -49,8 +46,6 @@ file manually. Run the generator after adding, moving, or archiving a change.
 | `skill-scan-list-batch-and-link-info` | active | `spec/changes/active/skill-scan-list-batch-and-link-info/` |
 | `skill-source-update-clone-reuse` | active | `spec/changes/active/skill-source-update-clone-reuse/` |
 | `skills-issue-194-shared-global-target` | active | `spec/changes/active/skills-issue-194-shared-global-target/` |
-| `web-agent-service-parity` | active | `spec/changes/active/web-agent-service-parity/` |
-| `web-sync-contract-completion` | active | `spec/changes/active/web-sync-contract-completion/` |
 
 ## Archived
 
@@ -346,6 +341,12 @@ file manually. Run the generator after adding, moving, or archiving a change.
 | `2026-10-20-skill-batch-import-zip-and-multi-url` | archived | `spec/changes/archive/2026/10/2026-10-20-skill-batch-import-zip-and-multi-url/` |
 | `2026-10-20-sync-issue-191-safety-report-contract` | archived | `spec/changes/archive/2026/10/2026-10-20-sync-issue-191-safety-report-contract/` |
 | `2026-10-20-update-channel-hardening` | archived | `spec/changes/archive/2026/10/2026-10-20-update-channel-hardening/` |
+| `2026-10-28-desktop-image-generation-workbench` | archived | `spec/changes/archive/2026/10/2026-10-28-desktop-image-generation-workbench/` |
+| `2026-10-28-mobile-prompt-persistence-hardening` | archived | `spec/changes/archive/2026/10/2026-10-28-mobile-prompt-persistence-hardening/` |
+| `2026-10-28-plugin-issue-190-multi-native-manifests` | archived | `spec/changes/archive/2026/10/2026-10-28-plugin-issue-190-multi-native-manifests/` |
+| `2026-10-28-plugin-management` | archived | `spec/changes/archive/2026/10/2026-10-28-plugin-management/` |
+| `2026-10-28-web-agent-service-parity` | archived | `spec/changes/archive/2026/10/2026-10-28-web-agent-service-parity/` |
+| `2026-10-28-web-sync-contract-completion` | archived | `spec/changes/archive/2026/10/2026-10-28-web-sync-contract-completion/` |
 
 ## Legacy
 
