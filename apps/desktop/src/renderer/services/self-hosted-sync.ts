@@ -572,13 +572,7 @@ function toWebSettings(backup: DatabaseBackup): Settings {
       ? state.themeMode
       : "system";
   const language =
-    state.language === "zh" ||
-    state.language === "zh-TW" ||
-    state.language === "en" ||
-    state.language === "ja" ||
-    state.language === "fr" ||
-    state.language === "de" ||
-    state.language === "es"
+    state.language === "zh" || state.language === "en"
       ? state.language
       : "zh";
 

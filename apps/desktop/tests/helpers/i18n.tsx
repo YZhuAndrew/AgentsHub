@@ -3,12 +3,7 @@ import { createInstance } from "i18next";
 import { initReactI18next, I18nextProvider } from "react-i18next";
 import type { PropsWithChildren, ReactElement } from "react";
 
-import de from "../../src/renderer/i18n/locales/de.json";
 import en from "../../src/renderer/i18n/locales/en.json";
-import es from "../../src/renderer/i18n/locales/es.json";
-import fr from "../../src/renderer/i18n/locales/fr.json";
-import ja from "../../src/renderer/i18n/locales/ja.json";
-import zhTW from "../../src/renderer/i18n/locales/zh-TW.json";
 import zh from "../../src/renderer/i18n/locales/zh.json";
 import { withAgentDefinitionMessages } from "../../src/renderer/i18n/locales/agent-definitions";
 import { withAgentDeepSeekHarnessMessages } from "../../src/renderer/i18n/locales/agent-deepseek-harness";
@@ -27,13 +22,6 @@ function withAgentMessages<
 const resources = {
   en: { translation: withAgentMessages("en", en) },
   zh: { translation: withAgentMessages("zh", zh) },
-  "zh-TW": {
-    translation: withAgentMessages("zh-TW", zhTW),
-  },
-  ja: { translation: withAgentMessages("ja", ja) },
-  es: { translation: withAgentMessages("es", es) },
-  de: { translation: withAgentMessages("de", de) },
-  fr: { translation: withAgentMessages("fr", fr) },
 };
 
 export async function createTestI18n(language = "en") {

@@ -1,15 +1,7 @@
 import type { Language } from "@agentshub/shared/types";
 import type Database from "../database/sqlite";
 
-const SUPPORTED_LANGUAGES = new Set<Language>([
-  "en",
-  "zh",
-  "zh-TW",
-  "ja",
-  "fr",
-  "de",
-  "es",
-]);
+const SUPPORTED_LANGUAGES = new Set<Language>(["en", "zh"]);
 
 export function readLanguageSetting(db: Database.Database): Language | null {
   try {

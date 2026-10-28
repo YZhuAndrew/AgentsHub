@@ -2,11 +2,6 @@ import { describe, expect, it } from "vitest";
 
 import en from "../../../src/renderer/i18n/locales/en.json";
 import zh from "../../../src/renderer/i18n/locales/zh.json";
-import zhTw from "../../../src/renderer/i18n/locales/zh-TW.json";
-import ja from "../../../src/renderer/i18n/locales/ja.json";
-import fr from "../../../src/renderer/i18n/locales/fr.json";
-import de from "../../../src/renderer/i18n/locales/de.json";
-import es from "../../../src/renderer/i18n/locales/es.json";
 
 type TranslationTree = Record<string, unknown>;
 
@@ -69,14 +64,7 @@ describe("mcp i18n smoke", () => {
   });
 
   it("keeps all locale MCP keys aligned with english", () => {
-    const locales = {
-      zh,
-      "zh-TW": zhTw,
-      ja,
-      fr,
-      de,
-      es,
-    } as const;
+    const locales = { zh } as const;
     const expectedKeys = flattenKeys(
       (en as TranslationTree).mcp as TranslationTree,
     );
@@ -91,14 +79,7 @@ describe("mcp i18n smoke", () => {
   });
 
   it("localizes the shared installed label used by MCP store states", () => {
-    const locales = {
-      zh,
-      "zh-TW": zhTw,
-      ja,
-      fr,
-      de,
-      es,
-    } as const;
+    const locales = { zh } as const;
 
     for (const [locale, messages] of Object.entries(locales)) {
       const installed = getPathValue(

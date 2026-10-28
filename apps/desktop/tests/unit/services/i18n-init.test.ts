@@ -25,13 +25,13 @@ describe("i18n initialization", () => {
     setNavigatorLanguage("fr-FR");
     localStorage.setItem(
       "prompthub-settings",
-      JSON.stringify({ state: { language: "de" } }),
+      JSON.stringify({ state: { language: "zh" } }),
     );
 
     const module = await import("../../../src/renderer/i18n");
     await module.i18nReady;
 
-    expect(module.default.language).toBe("de");
+    expect(module.default.language).toBe("zh");
   });
 
   it("maps system language prefixes when no persisted language exists", async () => {
@@ -40,7 +40,7 @@ describe("i18n initialization", () => {
     const module = await import("../../../src/renderer/i18n");
     await module.i18nReady;
 
-    expect(module.default.language).toBe("zh-TW");
+    expect(module.default.language).toBe("zh");
   });
 
   it("loads non-initial locale resources before switching language", async () => {
@@ -50,12 +50,10 @@ describe("i18n initialization", () => {
     await module.i18nReady;
 
     expect(module.default.language).toBe("en");
-    expect(module.default.hasResourceBundle("fr", "translation")).toBe(false);
+    await module.changeLanguage("zh-CN");
 
-    await module.changeLanguage("fr-FR");
-
-    expect(module.default.language).toBe("fr");
-    expect(module.default.hasResourceBundle("fr", "translation")).toBe(true);
+    expect(module.default.language).toBe("zh");
+    expect(module.default.hasResourceBundle("zh", "translation")).toBe(true);
   });
 
   it("falls back to English when the initial non-English locale fails to load", async () => {
@@ -65,9 +63,9 @@ describe("i18n initialization", () => {
     setNavigatorLanguage("en-US");
     localStorage.setItem(
       "prompthub-settings",
-      JSON.stringify({ state: { language: "de" } }),
+      JSON.stringify({ state: { language: "zh" } }),
     );
-    vi.doMock("../../../src/renderer/i18n/locales/de.json", () => {
+    vi.doMock("../../../src/renderer/i18n/locales/zh.json", () => {
       throw new Error("locale unavailable");
     });
 

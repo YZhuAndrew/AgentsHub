@@ -10,12 +10,7 @@ import {
 import { describe, expect, it, vi } from "vitest";
 
 import { RuleMarkdownWorkspace } from "../../../src/renderer/components/rules/RuleMarkdownWorkspace";
-import de from "../../../src/renderer/i18n/locales/de.json";
 import en from "../../../src/renderer/i18n/locales/en.json";
-import es from "../../../src/renderer/i18n/locales/es.json";
-import fr from "../../../src/renderer/i18n/locales/fr.json";
-import ja from "../../../src/renderer/i18n/locales/ja.json";
-import zhTW from "../../../src/renderer/i18n/locales/zh-TW.json";
 import zh from "../../../src/renderer/i18n/locales/zh.json";
 import { renderWithI18n } from "../../helpers/i18n";
 
@@ -270,7 +265,7 @@ describe("RuleMarkdownWorkspace", () => {
     await new Promise((resolve) => requestAnimationFrame(resolve));
   });
 
-  it("defines every Markdown view label in all seven locales", () => {
+  it("defines every Markdown view label in every locale", () => {
     const keys = [
       "viewModeLabel",
       "viewEdit",
@@ -280,7 +275,7 @@ describe("RuleMarkdownWorkspace", () => {
       "previewEmpty",
       "backToTop",
     ] as const;
-    const locales = { de, en, es, fr, ja, zh, zhTW };
+    const locales = { en, zh };
 
     for (const [locale, messages] of Object.entries(locales)) {
       for (const key of keys) {

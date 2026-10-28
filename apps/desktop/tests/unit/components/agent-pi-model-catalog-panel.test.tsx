@@ -7,12 +7,7 @@ import type {
   ManagedAgentSummary,
 } from "@agentshub/shared/types";
 import { AgentPiModelCatalogPanel } from "../../../src/renderer/components/agent/AgentPiModelCatalogPanel";
-import de from "../../../src/renderer/i18n/locales/de.json";
 import en from "../../../src/renderer/i18n/locales/en.json";
-import es from "../../../src/renderer/i18n/locales/es.json";
-import fr from "../../../src/renderer/i18n/locales/fr.json";
-import ja from "../../../src/renderer/i18n/locales/ja.json";
-import zhTw from "../../../src/renderer/i18n/locales/zh-TW.json";
 import zh from "../../../src/renderer/i18n/locales/zh.json";
 import { renderWithI18n } from "../../helpers/i18n";
 import { installWindowMocks } from "../../helpers/window";
@@ -107,7 +102,7 @@ describe("AgentPiModelCatalogPanel", () => {
     vi.restoreAllMocks();
   });
 
-  it.each(Object.entries({ de, en, es, fr, ja, "zh-TW": zhTw, zh }))(
+  it.each(Object.entries({ en, zh }))(
     "defines every Pi workbench label in %s",
     (_locale, messages) => {
       const labels = messages.agents.piModels;
@@ -144,12 +139,7 @@ describe("AgentPiModelCatalogPanel", () => {
   );
 
   it.each([
-    ["de", de, /profil/i],
     ["en", en, /profile/i],
-    ["es", es, /perfil/i],
-    ["fr", fr, /profil/i],
-    ["ja", ja, /プロファイル/],
-    ["zh-TW", zhTw, /設定檔/],
     ["zh", zh, /配置档案/],
   ] as const)(
     "uses provider terminology and omits native import actions in %s",

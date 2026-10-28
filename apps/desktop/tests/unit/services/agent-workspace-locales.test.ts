@@ -1,22 +1,12 @@
 import { describe, expect, it } from "vitest";
 
-import de from "../../../src/renderer/i18n/locales/de.json";
 import en from "../../../src/renderer/i18n/locales/en.json";
-import es from "../../../src/renderer/i18n/locales/es.json";
-import fr from "../../../src/renderer/i18n/locales/fr.json";
-import ja from "../../../src/renderer/i18n/locales/ja.json";
-import zhTW from "../../../src/renderer/i18n/locales/zh-TW.json";
 import zh from "../../../src/renderer/i18n/locales/zh.json";
 
 type TranslationTree = Record<string, unknown>;
 
 const localeTrees = {
-  de: de.agents,
   en: en.agents,
-  es: es.agents,
-  fr: fr.agents,
-  ja: ja.agents,
-  "zh-TW": zhTW.agents,
   zh: zh.agents,
 } satisfies Record<string, TranslationTree>;
 

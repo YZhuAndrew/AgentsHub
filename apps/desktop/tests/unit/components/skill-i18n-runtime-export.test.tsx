@@ -12,11 +12,6 @@ import { installWindowMocks } from "../../helpers/window";
 
 import en from "../../../src/renderer/i18n/locales/en.json";
 import zh from "../../../src/renderer/i18n/locales/zh.json";
-import zhTw from "../../../src/renderer/i18n/locales/zh-TW.json";
-import ja from "../../../src/renderer/i18n/locales/ja.json";
-import fr from "../../../src/renderer/i18n/locales/fr.json";
-import de from "../../../src/renderer/i18n/locales/de.json";
-import es from "../../../src/renderer/i18n/locales/es.json";
 import type { ScannedSkill, Skill } from "@agentshub/shared/types";
 import { SkillFullDetailPage } from "../../../src/renderer/components/skill/SkillFullDetailPage";
 import { SkillManager } from "../../../src/renderer/components/skill/SkillManager";

@@ -560,12 +560,12 @@ describe("tray menu localization", () => {
 
   it.each([
     ["zh-CN", "zh"],
-    ["zh-Hant-HK", "zh-TW"],
-    ["zh-TW", "zh-TW"],
-    ["ja-JP", "ja"],
-    ["fr-CA", "fr"],
-    ["de-DE", "de"],
-    ["es-MX", "es"],
+    ["zh-Hant-HK", "zh"],
+    ["zh-TW", "zh"],
+    ["ja-JP", "en"],
+    ["fr-CA", "en"],
+    ["de-DE", "en"],
+    ["es-MX", "en"],
     ["pt-BR", "en"],
     ["", "en"],
   ] as const)("normalizes %s to %s", (locale, expected) => {

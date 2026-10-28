@@ -17,16 +17,16 @@ describe("LanguageSettings", () => {
     const trigger = screen.getByRole("button", { name: "Language" });
     await user.click(trigger);
 
-    const labels = ["简体中文", "繁體中文", "English", "日本語", "Español", "Deutsch", "Français"];
+    const labels = ["简体中文", "English"];
     for (const label of labels) {
       expect(screen.getByRole("option", { name: label })).toBeInTheDocument();
     }
   });
 
   it("reflects the current language from the settings store on the trigger", async () => {
-    useSettingsStore.getState().setLanguage("ja");
-    await renderWithI18n(<LanguageSettings />, { language: "ja" });
-    expect(screen.getByText("日本語")).toBeInTheDocument();
+    useSettingsStore.getState().setLanguage("en");
+    await renderWithI18n(<LanguageSettings />, { language: "en" });
+    expect(screen.getByText("English")).toBeInTheDocument();
   });
 
   it("updates the store when the user picks a different language", async () => {
@@ -34,8 +34,8 @@ describe("LanguageSettings", () => {
     await renderWithI18n(<LanguageSettings />, { language: "en" });
 
     await user.click(screen.getByRole("button", { name: "Language" }));
-    await user.click(await screen.findByRole("option", { name: "Français" }));
+    await user.click(await screen.findByRole("option", { name: "简体中文" }));
 
-    expect(useSettingsStore.getState().language).toBe("fr");
+    expect(useSettingsStore.getState().language).toBe("zh");
   });
 });

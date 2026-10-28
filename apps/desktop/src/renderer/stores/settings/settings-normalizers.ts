@@ -48,12 +48,7 @@ export function normalizeLanguage(lang: string): SupportedLanguage {
     return lang as SupportedLanguage;
   }
   const lower = (lang || "").toLowerCase();
-  if (lower === "zh-tw" || lower === "zh-hant") return "zh-TW";
   if (lower.startsWith("zh")) return "zh";
-  if (lower.startsWith("ja")) return "ja";
-  if (lower.startsWith("es")) return "es";
-  if (lower.startsWith("de")) return "de";
-  if (lower.startsWith("fr")) return "fr";
   return "en";
 }
 

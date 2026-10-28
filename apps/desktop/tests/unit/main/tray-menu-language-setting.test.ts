@@ -20,11 +20,6 @@ describe("readLanguageSetting", () => {
   it.each([
     ['"en"', "en"],
     ['"zh"', "zh"],
-    ['"zh-TW"', "zh-TW"],
-    ['"ja"', "ja"],
-    ['"fr"', "fr"],
-    ['"de"', "de"],
-    ['"es"', "es"],
     ["en", "en"],
   ] as const)("reads supported value %s", (stored, expected) => {
     expect(readLanguageSetting(createDatabase(stored) as never)).toBe(expected);

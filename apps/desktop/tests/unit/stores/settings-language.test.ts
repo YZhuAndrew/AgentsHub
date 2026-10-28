@@ -31,10 +31,10 @@ describe("settings language actions", () => {
 
     useSettingsStore.getState().setLanguage("fr-FR");
 
-    expect(useSettingsStore.getState().language).toBe("fr");
-    expect(changeLanguageMock).toHaveBeenCalledWith("fr");
+    expect(useSettingsStore.getState().language).toBe("en");
+    expect(changeLanguageMock).toHaveBeenCalledWith("en");
     await vi.waitFor(() => {
-      expect(setSettings).toHaveBeenCalledWith({ language: "fr" });
+      expect(setSettings).toHaveBeenCalledWith({ language: "en" });
     });
   });
 
@@ -94,7 +94,7 @@ describe("settings language actions", () => {
     localStorage.setItem(
       "prompthub-settings",
       JSON.stringify({
-        state: { language: "de" },
+        state: { language: "unsupported-legacy" },
         version: 19,
       }),
     );
@@ -103,8 +103,8 @@ describe("settings language actions", () => {
 
     await loadSettingsFromMainProcess();
 
-    expect(useSettingsStore.getState().language).toBe("de");
-    expect(changeLanguageMock).not.toHaveBeenCalledWith("zh");
+    expect(useSettingsStore.getState().language).toBe("zh");
+    expect(changeLanguageMock).toHaveBeenCalledWith("zh");
   });
 
   it("treats an unsupported persisted renderer language as absent", async () => {
@@ -170,14 +170,14 @@ describe("settings language actions", () => {
     consoleError.mockRestore();
   });
 
-  it("maps traditional chinese locale aliases to zh-TW", async () => {
+  it("maps traditional chinese locale aliases to zh", async () => {
     const { useSettingsStore } =
       await import("../../../src/renderer/stores/settings.store");
 
     useSettingsStore.getState().setLanguage("zh-Hant");
 
-    expect(useSettingsStore.getState().language).toBe("zh-TW");
-    expect(changeLanguageMock).toHaveBeenCalledWith("zh-TW");
+    expect(useSettingsStore.getState().language).toBe("zh");
+    expect(changeLanguageMock).toHaveBeenCalledWith("zh");
   });
 
   it("handles async i18n switch failures without reverting persisted settings", async () => {
@@ -190,11 +190,11 @@ describe("settings language actions", () => {
     const { useSettingsStore } =
       await import("../../../src/renderer/stores/settings.store");
 
-    useSettingsStore.getState().setLanguage("de");
+    useSettingsStore.getState().setLanguage("en");
     await Promise.resolve();
 
-    expect(useSettingsStore.getState().language).toBe("de");
-    expect(changeLanguageMock).toHaveBeenCalledWith("de");
+    expect(useSettingsStore.getState().language).toBe("en");
+    expect(changeLanguageMock).toHaveBeenCalledWith("en");
     expect(consoleErrorSpy).toHaveBeenCalledWith(
       "Failed to change language:",
       error,

@@ -6,12 +6,6 @@ import { withAgentDeepSeekHarnessMessages } from "./locales/agent-deepseek-harne
 const localeLoaders = {
   en: () => import("./locales/en.json").then((module) => module.default),
   zh: () => import("./locales/zh.json").then((module) => module.default),
-  "zh-TW": () =>
-    import("./locales/zh-TW.json").then((module) => module.default),
-  ja: () => import("./locales/ja.json").then((module) => module.default),
-  es: () => import("./locales/es.json").then((module) => module.default),
-  de: () => import("./locales/de.json").then((module) => module.default),
-  fr: () => import("./locales/fr.json").then((module) => module.default),
 } as const;
 
 type SupportedLocale = keyof typeof localeLoaders;
@@ -32,12 +26,7 @@ const localeCache = new Map<string, LocaleMessages>();
 function normalizeLanguage(lang: string): SupportedLocale {
   if (lang in localeLoaders) return lang as SupportedLocale;
   const lower = (lang || "").toLowerCase();
-  if (lower === "zh-tw" || lower === "zh-hant") return "zh-TW";
   if (lower.startsWith("zh")) return "zh";
-  if (lower.startsWith("ja")) return "ja";
-  if (lower.startsWith("es")) return "es";
-  if (lower.startsWith("de")) return "de";
-  if (lower.startsWith("fr")) return "fr";
   return "en";
 }
 
