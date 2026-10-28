@@ -1,7 +1,6 @@
 import { lazy, Suspense } from "react";
 import { Spinner } from "../ui/Spinner";
 import { SidebarMcpPanel } from "./SidebarMcpPanel";
-import { SidebarPluginPanel } from "./SidebarPluginPanel";
 import { SidebarPromptPanel } from "./SidebarPromptPanel";
 import { SidebarSkillPanel } from "./SidebarSkillPanel";
 import type { SidebarController } from "./sidebar-view-types";
@@ -52,9 +51,7 @@ export function SidebarPanel({
       <AgentsSidebarPanel />
     ) : controller.activeModule === "mcp" ? (
       <SidebarMcpPanel controller={controller} />
-    ) : controller.activeModule === "plugin" ? (
-      <SidebarPluginPanel controller={controller} />
-    ) : (
+) : (
       <SidebarRulesPanel controller={controller} />
     );
   return (

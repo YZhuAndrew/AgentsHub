@@ -10,6 +10,8 @@ export const settingsApi = {
   get: () => ipcRenderer.invoke(IPC_CHANNELS.SETTINGS_GET),
   set: (settings: Partial<Settings>) =>
     ipcRenderer.invoke(IPC_CHANNELS.SETTINGS_SET, settings),
+  detectLocalProxy: (): Promise<{ proxyUrl: string | null }> =>
+    ipcRenderer.invoke(IPC_CHANNELS.SETTINGS_DETECT_LOCAL_PROXY),
   rendererPersistence: {
     migrate: (input: RendererPersistenceMigrationInput) =>
       ipcRenderer.invoke(

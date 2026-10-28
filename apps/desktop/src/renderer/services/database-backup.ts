@@ -692,11 +692,9 @@ export async function exportDatabase(options?: {
           pluginLibrary: undefined,
           pluginPackages: undefined,
         }),
-    (include("mcp") && !options?.skipMcpAssetFileContent) ||
-    (include("plugins") && !options?.skipPluginAssetFileContent)
+    include("mcp") && !options?.skipMcpAssetFileContent
       ? collectAgentAssetFilesSnapshot({
           mcp: include("mcp") && !options?.skipMcpAssetFileContent,
-          plugins: include("plugins") && !options?.skipPluginAssetFileContent,
         })
       : Promise.resolve(undefined),
     options?.skipAgentManagement || !include("agents")
@@ -1021,35 +1019,12 @@ export async function importDatabase(backup: DatabaseBackup): Promise<void> {
     }
   }
 
-  if (normalizedBackup.agentAssetFiles?.plugins) {
-    try {
-      await window.api?.plugin?.restoreDataFiles?.(
-        normalizedBackup.agentAssetFiles.plugins,
-      );
-    } catch (error) {
-      restoreFailures.push("plugin asset files restore");
-      console.warn("Failed to restore plugin asset files:", error);
-    }
-  }
-
   if (normalizedBackup.mcpLibrary) {
     try {
       await window.api?.mcp?.replaceLibrary?.(normalizedBackup.mcpLibrary);
     } catch (error) {
       restoreFailures.push("MCP library restore");
       console.warn("Failed to restore MCP library:", error);
-    }
-  }
-
-  if (normalizedBackup.pluginLibrary) {
-    try {
-      await window.api?.plugin?.restoreLibrarySnapshot?.({
-        library: normalizedBackup.pluginLibrary,
-        packages: normalizedBackup.pluginPackages,
-      });
-    } catch (error) {
-      restoreFailures.push("plugin library restore");
-      console.warn("Failed to restore plugin library:", error);
     }
   }
 

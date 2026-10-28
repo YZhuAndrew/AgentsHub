@@ -15,6 +15,11 @@ import {
   resolveGithubCloneDnsHint,
   resolvePublicAddress,
 } from "./skill-installer-remote";
+import {
+  buildGitSpawnEnv,
+  detectLocalProxy,
+  getActiveNetworkProxySettings,
+} from "./network-proxy";
 import type { MCPServerConfig } from "@agentshub/shared/types/skill";
 import {
   getPlatformById,
@@ -241,7 +246,7 @@ async function validateRemoteGitTransportUrl(
  * variables read by the secret-free askpass script — never in argv, the
  * clone URL, or .git/config.
  */
-interface GithubCloneAuth {
+export interface GithubCloneAuth {
   argvPrefix: string[];
   env: NodeJS.ProcessEnv;
   cleanup: () => Promise<void>;
@@ -264,7 +269,7 @@ function isGithubHttpsUrl(url: string): boolean {
   }
 }
 
-async function createGithubCloneAuth(
+export async function createGithubCloneAuth(
   url: string,
 ): Promise<GithubCloneAuth | null> {
   if (!isGithubHttpsUrl(url)) return null;
@@ -331,13 +336,43 @@ export function parseGitClonePercent(chunk: string): number | null {
   return lastPercent;
 }
 
+/**
+ * Best-effort network diagnostics for a failed git clone: the GitHub DNS
+ * redirection hint plus, when no manual proxy is configured, a suggestion to
+ * use a locally detected proxy. Both lookups are bounded and never mask the
+ * original failure message.
+ */
+async function resolveCloneNetworkHints(url: string): Promise<string[]> {
+  const hints: string[] = [];
+  try {
+    const dnsHint = await resolveGithubCloneDnsHint(url);
+    if (dnsHint) {
+      hints.push(`DNS hint: ${dnsHint}`);
+    }
+  } catch {
+    // DNS diagnostics are best-effort.
+  }
+  try {
+    if (getActiveNetworkProxySettings().mode !== "manual") {
+      const detected = await detectLocalProxy();
+      if (detected) {
+        hints.push(
+          `local proxy detected at ${detected} - configure it under Settings > Network Proxy to route through it`,
+        );
+      }
+    }
+  } catch {
+    // Proxy detection is best-effort.
+  }
+  return hints;
+}
+
 export function gitClone(
   url: string,
   destDir: string,
   branch?: string,
   onProgress?: GitCloneProgressCallback,
-): Promise<void> {
-  if (!url.trim()) {
+): Promise<void> {  if (!url.trim()) {
     throw new Error("Git clone URL cannot be empty");
   }
   if (url.startsWith("-")) {
@@ -349,8 +384,16 @@ export function gitClone(
   return validateRemoteGitTransportUrl(normalizedUrl, "clone")
     .then(() => createGithubCloneAuth(normalizedUrl))
     .then(
-      (auth) =>
-        new Promise((resolve, reject) => {
+      async (auth) => {
+        // Proxy resolution is async and promise executors are synchronous,
+        // so the child env is built before the executor runs. Auth variables
+        // are spread last so they win over proxy conflicts.
+        const gitEnv = {
+          ...process.env,
+          ...(await buildGitSpawnEnv(normalizedUrl)),
+          ...auth?.env,
+        };
+        return new Promise((resolve, reject) => {
         // `--progress` forces git to emit object-transfer progress to stderr
         // even though stdout/stderr are pipes (non-TTY). Without it git stays
         // silent and we cannot report clone percentage.
@@ -367,7 +410,7 @@ export function gitClone(
         cloneArgs.push("--", normalizedUrl, destDir);
         const proc = childProcess.spawn("git", cloneArgs, {
           stdio: ["ignore", "pipe", "pipe"],
-          ...(auth ? { env: { ...process.env, ...auth.env } } : {}),
+          env: gitEnv,
         });
         const cleanupAuth = (): void => {
           void auth?.cleanup();
@@ -383,13 +426,9 @@ export function gitClone(
           if (settled) return;
           settled = true;
           proc.kill("SIGKILL");
-          void resolveGithubCloneDnsHint(url)
-            .then((hint) => {
-              reject(
-                new Error(hint ? `${message} ; DNS hint: ${hint}` : message),
-              );
-            })
-            .catch(() => reject(new Error(message)));
+          void resolveCloneNetworkHints(url).then((hints) => {
+            reject(new Error([message, ...hints].join(" ; ")));
+          });
         };
 
         const guard = createCloneTimeoutGuard({
@@ -438,23 +477,15 @@ export function gitClone(
             }
             resolve();
           } else {
-            void resolveGithubCloneDnsHint(url)
-              .then((hint) => {
-                reject(
-                  new Error(
-                    hint
-                      ? `Git clone failed with code ${code}: ${sanitizeSkillPackageDiagnostic(stderr)} ; DNS hint: ${hint}`
-                      : `Git clone failed with code ${code}: ${sanitizeSkillPackageDiagnostic(stderr)}`,
-                  ),
-                );
-              })
-              .catch(() => {
-                reject(
-                  new Error(
-                    `Git clone failed with code ${code}: ${sanitizeSkillPackageDiagnostic(stderr)}`,
-                  ),
-                );
-              });
+            void resolveCloneNetworkHints(url).then((hints) => {
+              reject(
+                new Error(
+                  `Git clone failed with code ${code}: ${sanitizeSkillPackageDiagnostic(stderr)}${
+                    hints.length > 0 ? ` ; ${hints.join(" ; ")}` : ""
+                  }`,
+                ),
+              );
+            });
           }
         });
 
@@ -469,7 +500,8 @@ export function gitClone(
             ),
           );
         });
-        }),
+        });
+      },
     );
 }
 
@@ -486,8 +518,13 @@ export function gitListRemoteBranches(url: string): Promise<string[]> {
   return validateRemoteGitTransportUrl(normalizedUrl, "remote")
     .then(() => createGithubCloneAuth(normalizedUrl))
     .then(
-      (auth) =>
-        new Promise((resolve, reject) => {
+      async (auth) => {
+        const gitEnv = {
+          ...process.env,
+          ...(await buildGitSpawnEnv(normalizedUrl)),
+          ...auth?.env,
+        };
+        return new Promise((resolve, reject) => {
         const proc = childProcess.spawn(
           "git",
           [
@@ -499,7 +536,7 @@ export function gitListRemoteBranches(url: string): Promise<string[]> {
           ],
           {
             stdio: ["ignore", "pipe", "pipe"],
-            ...(auth ? { env: { ...process.env, ...auth.env } } : {}),
+            env: gitEnv,
           },
         );
         const cleanupAuth = (): void => {
@@ -568,7 +605,8 @@ export function gitListRemoteBranches(url: string): Promise<string[]> {
             ),
           );
         });
-        }),
+        });
+      },
     );
 }
 

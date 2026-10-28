@@ -268,7 +268,7 @@ describe("SkillProjectsView", () => {
       screen.getByRole("button", { name: /Advanced Import Settings/i }),
     );
     fireEvent.click(screen.getByRole("button", { name: /library-skill/i }));
-    fireEvent.click(screen.getByRole("button", { name: /.claude\/skills/i }));
+    fireEvent.click(screen.getByRole("button", { name: /tmp\/novel\/\.claude\/skills/i }));
     fireEvent.click(screen.getByRole("button", { name: "Add Folder" }));
 
     await waitFor(() => {
@@ -435,7 +435,7 @@ describe("SkillProjectsView", () => {
         name: /Symlink.*Link the project folder to My Skills/i,
       }),
     );
-    fireEvent.click(screen.getByRole("button", { name: /.claude\/skills/i }));
+    fireEvent.click(screen.getByRole("button", { name: /tmp\/novel\/\.claude\/skills/i }));
     fireEvent.click(screen.getByRole("button", { name: "Add Folder" }));
 
     await waitFor(() => {
@@ -460,7 +460,7 @@ describe("SkillProjectsView", () => {
       }),
     ).toHaveClass("border-primary/40");
     expect(
-      screen.getByRole("button", { name: /.claude\/skills/i }),
+      screen.getByRole("button", { name: /tmp\/novel\/\.claude\/skills/i }),
     ).toHaveClass("border-primary/40");
     expect(
       screen.getByRole("button", {

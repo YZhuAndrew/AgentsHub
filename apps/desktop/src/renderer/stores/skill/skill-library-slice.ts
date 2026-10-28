@@ -19,6 +19,7 @@ function createSkillLibraryState(): Pick<
   | "filterAuthor"
   | "filterSourceKey"
   | "deployedSkillNames"
+  | "deployedPlatformsBySkillId"
   | "pendingPluginChildDeploySkillIds"
   | "skillPlatformStatusVersion"
 > {
@@ -35,6 +36,7 @@ function createSkillLibraryState(): Pick<
     filterAuthor: null,
     filterSourceKey: "all",
     deployedSkillNames: new Set<string>(),
+    deployedPlatformsBySkillId: {},
     pendingPluginChildDeploySkillIds: [],
     skillPlatformStatusVersion: 0,
   };

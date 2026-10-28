@@ -5,7 +5,6 @@ import {
   getActiveMentionQuery,
   insertPromptReference,
 } from "./prompt-description-refs";
-import { searchRelationCandidates } from "./prompt-relation-suggestions";
 
 interface PromptDescriptionInputProps {
   value: string;
@@ -40,14 +39,9 @@ export function PromptDescriptionInput({
   const [activeIndex, setActiveIndex] = useState(0);
   const caretRef = useRef(0);
 
-  const candidates =
-    mentionQuery === null
-      ? []
-      : searchRelationCandidates(
-          mentionQuery,
-          prompts.filter((prompt) => prompt.id !== currentPromptId),
-          MAX_MENTION_RESULTS,
-        );
+  void prompts;
+  void currentPromptId;
+  const candidates: PromptSummary[] = [];
   const isOpen = mentionQuery !== null && candidates.length > 0;
 
   const refreshMentionState = (text: string, caret: number) => {

@@ -10,7 +10,6 @@ import {
 
 import { getSkillScanStatus } from "./skill-scan-status";
 import { useMcpStore } from "../stores/mcp.store";
-import { usePluginStore } from "../stores/plugin.store";
 import { useRulesStore } from "../stores/rules.store";
 import { useSkillStore } from "../stores/skill.store";
 
@@ -102,24 +101,6 @@ function listRules(platformId: string): AgentAssetTargetState[] {
     }));
 }
 
-function listPlugins(platformId: string): AgentAssetTargetState[] {
-  const target = usePluginStore
-    .getState()
-    .targetMatrix.find((candidate) => candidate.id === platformId);
-  if (!target) return [];
-  return (target.installedPlugins ?? []).map((plugin) => ({
-    id: plugin.id,
-    kind: "plugin",
-    platformId,
-    label: plugin.displayName || plugin.name,
-    state: "installed",
-    metadata: {
-      targetStatus: target.status,
-      version: plugin.version ?? null,
-    },
-  }));
-}
-
 const DOMAIN_READERS: Array<{
   kind: AgentAssetKind;
   listForTarget: (platformId: string) => AgentAssetTargetState[];
@@ -127,7 +108,6 @@ const DOMAIN_READERS: Array<{
   { kind: "skill", listForTarget: listSkills },
   { kind: "mcp", listForTarget: listMcpServers },
   { kind: "rule", listForTarget: listRules },
-  { kind: "plugin", listForTarget: listPlugins },
 ];
 
 export function readAgentAssetAggregate(

@@ -1,5 +1,7 @@
 import type { Skill } from "@agentshub/shared/types";
 
+import { splitCategoryPath } from "@agentshub/shared/utils/skill-category-path";
+
 /**
  * Pure aggregation for the skill category-analysis index view. All data is
  * derived from the loaded skill list (DB rows already carry the AI analysis
@@ -91,4 +93,83 @@ export function buildSkillCategoryIndex(skills: Skill[]): SkillCategoryIndex {
     groups,
     unanalyzedSkillIds,
   };
+}
+
+export interface SkillCategoryMinorNode {
+  /** Full "major/minor" path as stored on the skill. */
+  path: string;
+  minor: string;
+  count: number;
+  skillIds: string[];
+}
+
+export interface SkillCategoryMajorNode {
+  major: string;
+  /** Skills tagged with the major itself or any of its minors (deduped). */
+  count: number;
+  skillIds: string[];
+  minors: SkillCategoryMinorNode[];
+}
+
+/**
+ * Aggregate the flat exact-path groups into a two-level tree (major →
+ * minors). A major counts each skill once no matter how many of its paths
+ * tag that skill; minors keep exact-path membership. Both levels sort by
+ * count descending, then name.
+ */
+export function buildSkillCategoryHierarchy(
+  index: SkillCategoryIndex,
+): SkillCategoryMajorNode[] {
+  interface MajorBucket {
+    skillIds: Set<string>;
+    minors: Map<string, SkillCategoryMinorNode>;
+  }
+
+  const majors = new Map<string, MajorBucket>();
+  for (const group of index.groups) {
+    const { major, minor } = splitCategoryPath(group.category);
+    if (!major) continue;
+    let bucket = majors.get(major);
+    if (!bucket) {
+      bucket = { skillIds: new Set<string>(), minors: new Map() };
+      majors.set(major, bucket);
+    }
+    for (const skillId of group.skillIds) {
+      bucket.skillIds.add(skillId);
+    }
+    if (!minor) continue;
+    const existing = bucket.minors.get(group.category);
+    if (existing) {
+      existing.skillIds.push(...group.skillIds);
+      existing.count += group.count;
+    } else {
+      bucket.minors.set(group.category, {
+        path: group.category,
+        minor,
+        count: group.count,
+        skillIds: [...group.skillIds],
+      });
+    }
+  }
+
+  const sortSkillIds = (a: string, b: string) => a.localeCompare(b);
+  return [...majors.entries()]
+    .map(([major, bucket]) => ({
+      major,
+      count: bucket.skillIds.size,
+      skillIds: [...bucket.skillIds].sort(sortSkillIds),
+      minors: [...bucket.minors.values()]
+        .map((minorNode) => ({
+          ...minorNode,
+          skillIds: [...minorNode.skillIds].sort(sortSkillIds),
+        }))
+        .sort((a, b) => {
+          if (b.count !== a.count) return b.count - a.count;
+          return a.minor.localeCompare(b.minor, "zh");
+        }),
+    }))
+    .sort((a, b) => {
+      if (b.count !== a.count) return b.count - a.count;
+      return a.major.localeCompare(b.major, "zh");
+    });
 }

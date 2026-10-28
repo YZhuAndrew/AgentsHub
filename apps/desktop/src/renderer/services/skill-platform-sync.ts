@@ -4,6 +4,8 @@ import type {
   SkillPlatformInstallResult,
 } from "@agentshub/shared/types";
 
+import { extractDeployDirtyTarget } from "./skill-deploy-dirty-target";
+
 export type { SkillInstallMode } from "@agentshub/shared/types";
 
 export interface BatchSkillSyncFallback {
@@ -20,6 +22,12 @@ export interface BatchSkillSyncFailure {
   reason: string;
 }
 
+export interface BatchSkillSyncDirtyTarget {
+  skillId: string;
+  platformId: string;
+  targetPath: string;
+}
+
 export interface BatchSkillSyncProgress {
   current: number;
   total: number;
@@ -32,6 +40,11 @@ export interface BatchSkillSyncResult {
   totalCount: number;
   failures: BatchSkillSyncFailure[];
   fallbacks: BatchSkillSyncFallback[];
+  /**
+   * Deployment targets modified outside AgentsHub deploys. Batch syncs never
+   * overwrite them silently; they are reported so the user can decide.
+   */
+  dirty: BatchSkillSyncDirtyTarget[];
 }
 
 function isCopyFallback(
@@ -62,7 +75,7 @@ export async function syncSkillsToPlatforms(
   onProgress?: (progress: BatchSkillSyncProgress) => void,
 ): Promise<BatchSkillSyncResult> {
   if (skills.length === 0 || platformIds.length === 0) {
-    return { successCount: 0, totalCount: 0, failures: [], fallbacks: [] };
+    return { successCount: 0, totalCount: 0, failures: [], fallbacks: [], dirty: [] };
   }
 
   const totalCount = skills.length * platformIds.length;
@@ -70,6 +83,7 @@ export async function syncSkillsToPlatforms(
   let successCount = 0;
   const failures: BatchSkillSyncFailure[] = [];
   const fallbacks: BatchSkillSyncFallback[] = [];
+  const dirty: BatchSkillSyncDirtyTarget[] = [];
 
   for (const skill of skills) {
     const skillMdContent = await window.api.skill.export(skill.id, "skillmd");
@@ -84,25 +98,37 @@ export async function syncSkillsToPlatforms(
       });
 
         try {
-          if (installMode === "symlink") {
-            const result = await window.api.skill.installMdSymlink(
-              skill.id,
-              skillMdContent,
+          const result =
+            installMode === "symlink"
+              ? await window.api.skill.installMdSymlink(
+                  skill.id,
+                  skillMdContent,
+                  platformId,
+                )
+              : await window.api.skill.installMd(
+                  skill.id,
+                  skillMdContent,
+                  platformId,
+                );
+          const dirtyTarget = extractDeployDirtyTarget(result);
+          if (dirtyTarget) {
+            dirty.push({
+              skillId: skill.id,
               platformId,
-            );
-            if (isCopyFallback(result)) {
-              fallbacks.push({
-                skillId: skill.id,
-                platformId,
-                requestedMode: result.requestedMode,
-                effectiveMode: result.effectiveMode,
-                reason: result.fallbackReason,
-              });
-            }
-          } else {
-            await window.api.skill.installMd(skill.id, skillMdContent, platformId);
+              targetPath: dirtyTarget.targetPath,
+            });
+            continue;
           }
-        successCount += 1;
+          if (installMode === "symlink" && result && isCopyFallback(result)) {
+            fallbacks.push({
+              skillId: skill.id,
+              platformId,
+              requestedMode: result.requestedMode,
+              effectiveMode: result.effectiveMode,
+              reason: result.fallbackReason,
+            });
+          }
+          successCount += 1;
       } catch (error) {
         failures.push({
           skillId: skill.id,
@@ -118,6 +144,7 @@ export async function syncSkillsToPlatforms(
     totalCount,
     failures,
     fallbacks,
+    dirty,
   };
 }
 
@@ -127,7 +154,7 @@ export async function unsyncSkillsFromPlatforms(
   onProgress?: (progress: BatchSkillSyncProgress) => void,
 ): Promise<BatchSkillSyncResult> {
   if (skills.length === 0 || platformIds.length === 0) {
-    return { successCount: 0, totalCount: 0, failures: [], fallbacks: [] };
+    return { successCount: 0, totalCount: 0, failures: [], fallbacks: [], dirty: [] };
   }
 
   const totalCount = skills.length * platformIds.length;
@@ -163,5 +190,6 @@ export async function unsyncSkillsFromPlatforms(
     totalCount,
     failures,
     fallbacks: [],
+    dirty: [],
   };
 }

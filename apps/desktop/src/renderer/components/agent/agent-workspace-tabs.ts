@@ -36,7 +36,6 @@ export const AGENT_ASSET_DOMAINS: AgentAssetDomain[] = [
   "skills",
   "mcp",
   "rules",
-  "plugins",
 ];
 
 export function isAgentAssetDomain(
@@ -65,13 +64,6 @@ export const AGENT_WORKSPACE_TABS: AgentWorkspaceTab[] = [
     capability: "assets",
     labelKey: "agents.mcp",
     fallback: "MCP",
-  },
-  {
-    key: "plugins",
-    assetDomain: "plugins",
-    capability: "assets",
-    labelKey: "agents.plugins",
-    fallback: "Plugins",
   },
   {
     key: "rules",
@@ -122,12 +114,6 @@ export function getAgentTabStatus(
   }
   if (
     tab.assetDomain &&
-    !(
-      tab.assetDomain === "plugins" &&
-      (agent.workspaceKind === "plugin-harness" ||
-        agent.id === "deepseek-harness") &&
-      agent.paths.profiles
-    ) &&
     !agent.paths[tab.assetDomain] &&
     !(tab.assetDomain === "rules" && agent.paths.projectRules)
   ) {
@@ -144,7 +130,7 @@ export function getAgentWorkspaceTabs(
     agent.id === "deepseek-harness"
   ) {
     return AGENT_WORKSPACE_TABS.filter(
-      (tab) => tab.key === "overview" || tab.key === "plugins",
+      (tab) => tab.key === "overview",
     );
   }
   return AGENT_WORKSPACE_TABS.filter(

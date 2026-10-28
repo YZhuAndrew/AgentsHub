@@ -797,3 +797,11 @@
     transform: rotate(360deg);
   }
 }
+
+.skill-file-editor__external-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.75rem 0.5rem;
+  border-top: 1px dashed var(--border);
+}

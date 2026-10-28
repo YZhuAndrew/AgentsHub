@@ -173,7 +173,8 @@ function normalizeModelRoute(value: unknown): AIModelRoute | null {
   return value === "mainText" ||
     value === "fastText" ||
     value === "visionText" ||
-    value === "imageGeneration"
+    value === "imageGeneration" ||
+    value === "skillAnalysis"
     ? value
     : null;
 }

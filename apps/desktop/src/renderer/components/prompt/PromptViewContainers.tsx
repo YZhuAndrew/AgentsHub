@@ -1,7 +1,7 @@
 import { Suspense, lazy } from "react";
 import { Spinner } from "../ui/Spinner";
 import { PromptListHeader } from "../prompt/PromptListHeader";
-import type { Prompt, PromptSummary, PromptRelation } from "@agentshub/shared/types";
+import type { Prompt, PromptSummary } from "@agentshub/shared/types";
 import type { ViewMode } from "../../stores/prompt.store";
 
 const PromptTableView = lazy(() =>
@@ -17,16 +17,6 @@ const PromptGalleryView = lazy(() =>
 const PromptKanbanView = lazy(() =>
   import("../prompt/PromptKanbanView").then((m) => ({
     default: m.PromptKanbanView,
-  })),
-);
-const PromptGraphView = lazy(() =>
-  import("../prompt/PromptGraphView").then((m) => ({
-    default: m.PromptGraphView,
-  })),
-);
-const ImageGenerationWorkbench = lazy(() =>
-  import("./ImageGenerationWorkbench").then((module) => ({
-    default: module.ImageGenerationWorkbench,
   })),
 );
 
@@ -68,9 +58,7 @@ interface PromptViewContainersProps {
   viewMode: ViewMode;
   /** Prompt list projection (graph view). */
   prompts: PromptSummary[];
-  relations: PromptRelation[];
   selectedId: string | null;
-  onGraphSelectPrompt: (promptId: string) => void;
   /** Sorted list for table; visible (filtered) list for gallery/kanban. */
   sortedPrompts: PromptSummary[];
   visiblePrompts: PromptSummary[];
@@ -82,9 +70,7 @@ interface PromptViewContainersProps {
 export function PromptViewContainers({
   viewMode,
   prompts,
-  relations,
   selectedId,
-  onGraphSelectPrompt,
   sortedPrompts,
   visiblePrompts,
   highlightTerms,
@@ -92,31 +78,6 @@ export function PromptViewContainers({
   tableActions,
 }: PromptViewContainersProps) {
   if (viewMode === "card") return null;
-
-  if (viewMode === "generation") {
-    return (
-      <div className="absolute inset-0 flex flex-col">
-        <Suspense fallback={loadingFallback}>
-          <ImageGenerationWorkbench />
-        </Suspense>
-      </div>
-    );
-  }
-
-  if (viewMode === "graph") {
-    return (
-      <div className="absolute inset-0 flex flex-col">
-        <Suspense fallback={loadingFallback}>
-          <PromptGraphView
-            prompts={prompts}
-            relations={relations}
-            selectedPromptId={selectedId}
-            onSelectPrompt={onGraphSelectPrompt}
-          />
-        </Suspense>
-      </div>
-    );
-  }
 
   if (viewMode === "list") {
     return (

@@ -67,8 +67,7 @@ describe("index → detail navigation", () => {
   it("opens the detail as an overlay and returns to the preserved index", async () => {
     render(<SkillManager />);
 
-    // Expand the 写作 group and see the skill card
-    fireEvent.click(await screen.findByText("写作"));
+    // Default scope (全部技能) lists every skill card, including the fixture.
     const card = await screen.findByText("writer");
 
     // Type a search filter first so we can verify state preservation later.

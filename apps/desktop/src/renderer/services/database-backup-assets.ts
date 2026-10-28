@@ -115,19 +115,12 @@ export async function collectStoreSourcesSnapshot(): Promise<
 
 export async function collectAgentAssetFilesSnapshot(options: {
   mcp: boolean;
-  plugins: boolean;
 }): Promise<AgentAssetFilesSnapshot | undefined> {
-  const [mcpFiles, pluginFiles] = await Promise.all([
-    options.mcp
-      ? (window.api?.mcp?.exportDataFiles?.() ?? Promise.resolve([]))
-      : Promise.resolve([]),
-    options.plugins
-      ? (window.api?.plugin?.exportDataFiles?.() ?? Promise.resolve([]))
-      : Promise.resolve([]),
-  ]);
+  const mcpFiles = await (options.mcp
+    ? (window.api?.mcp?.exportDataFiles?.() ?? Promise.resolve([]))
+    : Promise.resolve([]));
   const snapshot: AgentAssetFilesSnapshot = {};
   if (mcpFiles.length > 0) snapshot.mcp = mcpFiles;
-  if (pluginFiles.length > 0) snapshot.plugins = pluginFiles;
   return Object.keys(snapshot).length > 0 ? snapshot : undefined;
 }
 
@@ -208,16 +201,7 @@ export async function collectMcpLibrary(): Promise<
 }
 
 export async function collectPluginSnapshot(
-  includePackages = true,
+  _includePackages = true,
 ): Promise<Pick<DatabaseBackup, "pluginLibrary" | "pluginPackages">> {
-  if (!includePackages) {
-    const library = await window.api?.plugin?.getLibrary?.();
-    return library ? { pluginLibrary: library } : {};
-  }
-  const snapshot = await window.api?.plugin?.exportLibrarySnapshot?.();
-  if (!snapshot?.library) return {};
-  return {
-    pluginLibrary: snapshot.library,
-    pluginPackages: snapshot.packages?.length ? snapshot.packages : undefined,
-  };
+  return {};
 }

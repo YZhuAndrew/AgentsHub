@@ -15,6 +15,10 @@ import {
   useSkillPackageInstall,
 } from "./useSkillPackageInstall";
 import { SkillStoreCustomSources } from "./SkillStoreCustomSources";
+import {
+  SkillGithubRepoSources,
+} from "./SkillGithubRepoSources";
+import { useGithubRepoSources } from "./useGithubRepoSources";
 import { parseFrontmatter } from "../../services/github-skill-store";
 import { normalizeSkillsShFilterKey } from "../../services/skills-sh-store";
 import { useSkillStore } from "../../stores/skill.store";
@@ -131,6 +135,14 @@ export function SkillStore() {
     selectedStoreSourceId,
     storeSearchQuery,
   });
+  const {
+    addGitHubRepo,
+    addingRepo,
+    checkRepoUpdates,
+    checkingSourceId,
+    refreshAllRepos,
+    refreshingAll,
+  } = useGithubRepoSources({ loadStoreSource, t });
 
   useEffect(() => {
     setStoreSearchDraft(storeSearchQuery);
@@ -276,6 +288,7 @@ export function SkillStore() {
     selectedStoreSourceId === "prompthub-cloud" ||
     Boolean(selectedCustomSource);
   const hasReliableStoreCategoryFilter = selectedStoreSourceId !== "clawhub";
+  const showGithubRepoPanel = selectedStoreSourceId === "my-github";
 
   useEffect(() => {
     if (!isSelectedSourceRemote) return;
@@ -1144,6 +1157,28 @@ export function SkillStore() {
         </div>
       </div>
 
+      {showGithubRepoPanel ? (
+        <div className="flex-1 overflow-y-auto scrollbar-hide p-6">
+          <SkillGithubRepoSources
+            addingRepo={addingRepo}
+            checkSourceSkillUpdates={checkRepoUpdates}
+            checkingSourceId={checkingSourceId}
+            customStoreSources={customStoreSources}
+            loadStoreSource={loadStoreSource}
+            loadingSourceId={loadingSourceId}
+            onAddGitHubRepo={addGitHubRepo}
+            onEditCustomStoreSource={setEditingCustomSourceId}
+            onRequestDeleteCustomStoreSource={requestDeleteCustomSource}
+            onRefreshAllRepos={refreshAllRepos}
+            refreshingAll={refreshingAll}
+            remoteStoreEntries={remoteStoreEntries}
+            selectStoreSource={selectStoreSource}
+            t={t}
+            toggleCustomStoreSource={toggleCustomStoreSource}
+          />
+        </div>
+      ) : (
+        <>
       <SkillStoreFilterBar
         t={t}
         visible={
@@ -1345,6 +1380,8 @@ export function SkillStore() {
           </section>
         )}
       </div>
+        </>
+      )}
 
       {isStoreBatchMode && sourceMeta.showCatalog && (
         <SkillStoreBatchToolbar

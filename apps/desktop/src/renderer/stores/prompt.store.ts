@@ -14,10 +14,6 @@ import type {
 import * as db from "../services/database";
 import { promptToSummary } from "../services/database";
 import { scheduleAllSaveSync } from "../services/webdav-save-sync";
-import {
-  reconcileDescriptionRelations,
-  MENTION_RELATION_NOTE,
-} from "../components/prompt/prompt-description-relation-sync";
 
 // Sort method
 // 排序方式
@@ -35,15 +31,13 @@ export type ViewMode =
   | "list"
   | "gallery"
   | "kanban"
-  | "graph"
-  | "generation";
+  | "graph";
 const VIEW_MODES: readonly ViewMode[] = [
   "card",
   "list",
   "gallery",
   "kanban",
   "graph",
-  "generation",
 ];
 export type GalleryImageSize = "small" | "medium" | "large";
 export type KanbanColumns = 2 | 3 | 4;
@@ -205,37 +199,6 @@ export const usePromptStore = create<PromptState>()(
             [id]: updated,
           },
         }));
-
-        // Derive related_to relations from [[id]] mentions in the description,
-        // so @-mentions made anywhere (inline edit, edit modal) stay in sync.
-        if (data.description !== undefined) {
-          const { prompts, relations } = get();
-          const { toCreate, toDelete } = reconcileDescriptionRelations(
-            id,
-            data.description,
-            prompts,
-            relations,
-          );
-          if (toCreate.length > 0 || toDelete.length > 0) {
-            try {
-              await Promise.all([
-                ...toCreate.map((targetPromptId) =>
-                  get().createRelation({
-                    sourcePromptId: id,
-                    targetPromptId,
-                    kind: "related_to",
-                    note: MENTION_RELATION_NOTE,
-                  }),
-                ),
-                ...toDelete.map((relationId) =>
-                  get().deleteRelation(relationId),
-                ),
-              ]);
-            } catch (error) {
-              console.error("Failed to sync description relations:", error);
-            }
-          }
-        }
 
         if (
           data.usageCount === undefined &&

@@ -13,6 +13,7 @@ import { useSkillStore } from "../../stores/skill.store";
 import { useSettingsStore } from "../../stores/settings.store";
 import { getRuntimeCapabilities } from "../../runtime";
 import { filterEnabledPlatforms } from "../../services/platform-visibility";
+import { extractDeployDirtyTarget } from "../../services/skill-deploy-dirty-target";
 import { appendSharedSkillDistributionTarget } from "../../services/shared-skill-distribution-target";
 
 export type { SkillInstallMode } from "@agentshub/shared/types";
@@ -42,6 +43,16 @@ export interface BatchInstallResult {
    */
   failures: BatchInstallFailure[];
   fallbacks: BatchInstallFallback[];
+  /**
+   * Deployment targets modified outside AgentsHub deploys. Batch installs
+   * never overwrite them silently; they are reported so the user can decide.
+   */
+  dirty: BatchInstallDirtyTarget[];
+}
+
+export interface BatchInstallDirtyTarget {
+  platformId: string;
+  targetPath: string;
 }
 
 export function resolveSkillPlatformOrder(
@@ -98,7 +109,7 @@ export function resolveSkillPlatformOrder(
   return orderedIds;
 }
 
-function isCopyFallback(
+export function isCopyFallback(
   result: SkillPlatformInstallResult | void,
 ): result is SkillPlatformInstallResult & {
   requestedMode: "symlink";
@@ -322,7 +333,7 @@ export function useSkillPlatform(
       !skill ||
       selectedPlatforms.size === 0
     ) {
-      return { successCount: 0, totalCount: 0, failures: [], fallbacks: [] };
+      return { successCount: 0, totalCount: 0, failures: [], fallbacks: [], dirty: [] };
     }
 
     setIsBatchInstalling(true);
@@ -334,32 +345,41 @@ export function useSkillPlatform(
       let successCount = 0;
       const failures: BatchInstallFailure[] = [];
       const fallbacks: BatchInstallFallback[] = [];
+      const dirty: BatchInstallDirtyTarget[] = [];
 
       for (let index = 0; index < platformIds.length; index++) {
         const platformId = platformIds[index];
         setInstallProgress({ current: index + 1, total: platformIds.length });
 
         try {
-          if (installMode === "symlink") {
-            const result = await window.api.skill.installMdSymlink(
-              skill.id,
-              skillMdContent,
+          const result =
+            installMode === "symlink"
+              ? await window.api.skill.installMdSymlink(
+                  skill.id,
+                  skillMdContent,
+                  platformId,
+                )
+              : await window.api.skill.installMd(
+                  skill.id,
+                  skillMdContent,
+                  platformId,
+                );
+          const dirtyTarget = extractDeployDirtyTarget(result);
+          if (dirtyTarget) {
+            dirty.push({ platformId, targetPath: dirtyTarget.targetPath });
+            continue;
+          }
+          if (
+            installMode === "symlink" &&
+            result &&
+            isCopyFallback(result)
+          ) {
+            fallbacks.push({
               platformId,
-            );
-            if (isCopyFallback(result)) {
-              fallbacks.push({
-                platformId,
-                requestedMode: result.requestedMode,
-                effectiveMode: result.effectiveMode,
-                reason: result.fallbackReason,
-              });
-            }
-          } else {
-            await window.api.skill.installMd(
-              skill.id,
-              skillMdContent,
-              platformId,
-            );
+              requestedMode: result.requestedMode,
+              effectiveMode: result.effectiveMode,
+              reason: result.fallbackReason,
+            });
           }
           successCount++;
         } catch (error) {
@@ -387,6 +407,7 @@ export function useSkillPlatform(
         totalCount: platformIds.length,
         failures,
         fallbacks,
+        dirty,
       };
     } finally {
       setIsBatchInstalling(false);

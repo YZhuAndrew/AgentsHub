@@ -30,6 +30,8 @@ interface SkillStoreUpdateReviewDialogProps {
   overwriteLocalChanges: boolean;
   decisionMode?: boolean;
   isLoading: boolean;
+  /** Localized live progress phase shown next to the spinner while loading. */
+  progressLabel?: string | null;
   t: TFunction;
   onClose: () => void;
   onConfirm: () => void;
@@ -107,6 +109,7 @@ export function SkillStoreUpdateReviewDialog({
   overwriteLocalChanges,
   decisionMode = false,
   isLoading,
+  progressLabel,
   t,
   onClose,
   onConfirm,
@@ -458,10 +461,20 @@ export function SkillStoreUpdateReviewDialog({
             className="inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {isLoading ? (
-              <Loader2Icon
-                className="h-4 w-4 animate-spin"
-                aria-hidden="true"
-              />
+              <>
+                <Loader2Icon
+                  className="h-4 w-4 animate-spin"
+                  aria-hidden="true"
+                />
+                {progressLabel ? (
+                  <span
+                    className="max-w-[14rem] truncate"
+                    title={progressLabel}
+                  >
+                    {progressLabel}
+                  </span>
+                ) : null}
+              </>
             ) : (
               <DownloadIcon className="h-4 w-4" aria-hidden="true" />
             )}

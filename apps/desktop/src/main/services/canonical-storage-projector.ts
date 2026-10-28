@@ -237,11 +237,12 @@ function collectSkills(
 function readOptionalRuleFile(filePath: string): string | undefined {
   try {
     const stats = fs.lstatSync(filePath);
-    if (
-      !stats.isFile() ||
-      stats.isSymbolicLink() ||
-      stats.size > MAX_RULE_FILE_BYTES
-    ) {
+    // 软链规则源是常见的 Agent 共用形态（一份 AGENTS.md 多端复用、云盘
+    // vault）。部署侧 writeFile 本就写穿软链，这里的回读是只读拷贝，
+    // 因此解析到普通文件的软链必须放行；悬空软链按缺失处理，软链循环
+    // 等解析错误仍然大声失败。大小限制按解析后的真实文件计算。
+    const resolved = stats.isSymbolicLink() ? fs.statSync(filePath) : stats;
+    if (!resolved.isFile() || resolved.size > MAX_RULE_FILE_BYTES) {
       throw new Error(`Canonical Rule source is invalid: ${filePath}`);
     }
     return fs.readFileSync(filePath, "utf8");

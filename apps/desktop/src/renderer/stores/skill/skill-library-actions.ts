@@ -53,6 +53,7 @@ async function refreshDeployedStatus(
   get: SkillStoreGet,
 ): Promise<void> {
   const deployedSkillNames = new Set<string>();
+  let deployedPlatformsBySkillId: Record<string, Record<string, boolean>> = {};
   try {
     const skillIds = get().skills.map((skill) => skill.id);
     if (skillIds.length > 0) {
@@ -61,12 +62,13 @@ async function refreshDeployedStatus(
         if (Object.values(status).some(Boolean))
           deployedSkillNames.add(skillId);
       }
+      deployedPlatformsBySkillId = statuses;
     }
     deployedStatusLoadedAt = Date.now();
   } catch (error) {
     console.warn("Failed to load deployed status:", error);
   }
-  set({ deployedSkillNames });
+  set({ deployedSkillNames, deployedPlatformsBySkillId });
 }
 
 async function loadDeployedStatus(
@@ -758,6 +760,7 @@ export function createSkillLibraryActions(
   | "filterType"
   | "filterTags"
   | "deployedSkillNames"
+  | "deployedPlatformsBySkillId"
   | "pendingPluginChildDeploySkillIds"
 > {
   return Object.assign(

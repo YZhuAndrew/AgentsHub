@@ -328,7 +328,7 @@ describe("database-backup restore", () => {
     expect(backup.settings).toEqual({ state: { language: "zh" } });
   });
 
-  it("exports and restores My MCP, My Plugins, and custom agent store sources", async () => {
+  it("exports and restores My MCP and custom agent store sources", async () => {
     const mcpLibrary = {
       kind: "prompthub-mcp-library" as const,
       version: 1 as const,
@@ -336,24 +336,6 @@ describe("database-backup restore", () => {
       servers: [{ id: "mcp-1", name: "Local MCP" }],
       bindings: [],
     };
-    const pluginLibrary = {
-      kind: "prompthub-plugin-library" as const,
-      version: 1 as const,
-      updatedAt: "2026-06-21T00:00:00.000Z",
-      plugins: [{ id: "plugin-1", name: "writer-kit" }],
-    };
-    const pluginPackages = [
-      {
-        pluginId: "plugin-1",
-        files: [
-          {
-            relativePath: "skill.json",
-            contentBase64: "e30=",
-            size: 2,
-          },
-        ],
-      },
-    ];
     const customSource = {
       id: "source-1",
       name: "Team Store",
@@ -386,16 +368,6 @@ describe("database-backup restore", () => {
         version: 0,
       }),
     );
-    localStorage.setItem(
-      "plugin-store",
-      JSON.stringify({
-        state: {
-          customStoreSources: [customSource],
-          selectedMarketSourceId: "source-1",
-        },
-        version: 0,
-      }),
-    );
     installWindowMocks({
       api: {
         mcp: {
@@ -410,44 +382,14 @@ describe("database-backup restore", () => {
           ]),
           restoreDataFiles: vi.fn().mockResolvedValue(undefined),
         },
-        plugin: {
-          exportLibrarySnapshot: vi.fn().mockResolvedValue({
-            library: pluginLibrary,
-            packages: pluginPackages,
-          }),
-          restoreLibrarySnapshot: vi.fn().mockResolvedValue(pluginLibrary),
-          exportDataFiles: vi.fn().mockResolvedValue([
-            {
-              relativePath: "market-cache.json",
-              contentBase64: "e30=",
-              size: 2,
-            },
-            {
-              relativePath: "writer-kit/package/skill.json",
-              contentBase64: "e30=",
-              size: 2,
-            },
-          ]),
-          restoreDataFiles: vi.fn().mockResolvedValue(undefined),
-        },
       },
     });
 
     const backup = await exportDatabase();
 
     expect(backup.mcpLibrary).toEqual(mcpLibrary);
-    expect(backup.pluginLibrary).toEqual(pluginLibrary);
-    expect(backup.pluginPackages).toEqual(pluginPackages);
     expect(backup.agentAssetFiles).toEqual({
       mcp: [{ relativePath: "library.json", contentBase64: "e30=", size: 2 }],
-      plugins: [
-        { relativePath: "market-cache.json", contentBase64: "e30=", size: 2 },
-        {
-          relativePath: "writer-kit/package/skill.json",
-          contentBase64: "e30=",
-          size: 2,
-        },
-      ],
     });
     expect(backup.storeSources).toEqual({
       skills: {
@@ -455,10 +397,6 @@ describe("database-backup restore", () => {
         selectedSourceId: "source-1",
       },
       mcp: {
-        customStoreSources: [customSource],
-        selectedSourceId: "source-1",
-      },
-      plugins: {
         customStoreSources: [customSource],
         selectedSourceId: "source-1",
       },
@@ -470,14 +408,7 @@ describe("database-backup restore", () => {
     expect(window.api.mcp.restoreDataFiles).toHaveBeenCalledWith(
       backup.agentAssetFiles?.mcp,
     );
-    expect(window.api.plugin.restoreDataFiles).toHaveBeenCalledWith(
-      backup.agentAssetFiles?.plugins,
-    );
     expect(window.api.mcp.replaceLibrary).toHaveBeenCalledWith(mcpLibrary);
-    expect(window.api.plugin.restoreLibrarySnapshot).toHaveBeenCalledWith({
-      library: pluginLibrary,
-      packages: pluginPackages,
-    });
     expect(
       JSON.parse(localStorage.getItem("skill-store") ?? "{}"),
     ).toMatchObject({
@@ -494,14 +425,6 @@ describe("database-backup restore", () => {
         },
       },
     );
-    expect(
-      JSON.parse(localStorage.getItem("plugin-store") ?? "{}"),
-    ).toMatchObject({
-      state: {
-        customStoreSources: [customSource],
-        selectedMarketSourceId: "source-1",
-      },
-    });
   });
 
   it("blocks graph restore before clearing when direct restore IPC is unavailable", async () => {
@@ -1347,75 +1270,6 @@ describe("database-backup restore", () => {
     expect(window.electron.readVideoBase64).not.toHaveBeenCalled();
     expect(window.api.skill.readLocalFiles).not.toHaveBeenCalled();
     expect(embedded.payload.settingsUpdatedAt).toBe("2026-04-21T00:00:00.000Z");
-  });
-
-  it("exports MCP and Plugin data independently from Skill scope", async () => {
-    const mcpLibrary = {
-      version: 1,
-      updatedAt: "2026-07-15T00:00:00.000Z",
-      servers: [{ id: "mcp-1", name: "filesystem", transport: "stdio" }],
-      bindings: [],
-    };
-    const pluginLibrary = {
-      version: 1,
-      updatedAt: "2026-07-15T00:00:00.000Z",
-      plugins: [{ id: "plugin-1", name: "writer-kit", enabled: true }],
-    };
-    installWindowMocks({
-      electron: { exportZip: vi.fn().mockResolvedValue({ canceled: false }) },
-      api: {
-        mcp: {
-          getLibrary: vi.fn().mockResolvedValue(mcpLibrary),
-          exportDataFiles: vi
-            .fn()
-            .mockResolvedValue([
-              { relativePath: "library.json", contentBase64: "e30=", size: 2 },
-            ]),
-        },
-        plugin: {
-          exportLibrarySnapshot: vi.fn().mockResolvedValue({
-            library: pluginLibrary,
-            packages: [],
-          }),
-          exportDataFiles: vi
-            .fn()
-            .mockResolvedValue([
-              { relativePath: "library.json", contentBase64: "e30=", size: 2 },
-            ]),
-        },
-      },
-    });
-
-    await downloadSelectiveExport({
-      prompts: false,
-      folders: false,
-      versions: false,
-      images: false,
-      videos: false,
-      aiConfig: false,
-      settings: false,
-      rules: false,
-      skills: false,
-      mcp: true,
-      plugins: false,
-    } as any);
-
-    const exportZipArg = window.electron.exportZip.mock.calls[0]?.[0] as {
-      scope: { exportJson?: string };
-    };
-    const embedded = JSON.parse(String(exportZipArg.scope.exportJson)) as {
-      payload: {
-        skills?: unknown;
-        mcpLibrary?: unknown;
-        pluginLibrary?: unknown;
-        agentAssetFiles?: { mcp?: unknown; plugins?: unknown };
-      };
-    };
-    expect(embedded.payload.skills).toBeUndefined();
-    expect(embedded.payload.mcpLibrary).toEqual(mcpLibrary);
-    expect(embedded.payload.agentAssetFiles?.mcp).toBeDefined();
-    expect(embedded.payload.pluginLibrary).toBeUndefined();
-    expect(embedded.payload.agentAssetFiles?.plugins).toBeUndefined();
   });
 
   it("rejects arbitrary JSON files without clearing existing data", async () => {

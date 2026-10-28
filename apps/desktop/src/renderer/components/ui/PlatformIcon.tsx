@@ -27,6 +27,7 @@ import antigravityIcon from "../../assets/platforms/antigravity.svg";
 import clineIcon from "../../assets/platforms/cline.svg";
 import traeIcon from "../../assets/platforms/trae.png";
 import workbuddyIcon from "../../assets/platforms/workbuddy.svg";
+import doubaoIcon from "../../assets/platforms/doubao.png";
 import opencodeIcon from "../../assets/platforms/opencode.png";
 import codexIcon from "../../assets/platforms/codex.png";
 import codexDarkIcon from "../../assets/platforms/codex-dark.png";
@@ -80,6 +81,7 @@ const PLATFORM_ICONS: Record<string, PlatformIconSource> = {
   "trae-cn": traeIcon,
   "trae-work-cn": traeIcon,
   workbuddy: workbuddyIcon,
+  doubao: doubaoIcon,
   opencode: opencodeIcon,
   codex: {
     light: codexIcon,
@@ -159,6 +161,7 @@ const FALLBACK_ICONS: Record<string, React.ReactNode> = {
   reasonix: <CodeIcon />,
   augment: <BracesIcon />,
   workbuddy: <BotIcon />,
+  doubao: <BotIcon />,
   codebuddy: <BotIcon />,
   hermes: <BotIcon />,
   "cherry-studio": <BotIcon />,

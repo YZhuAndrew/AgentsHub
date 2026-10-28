@@ -14,6 +14,8 @@ import type {
   SkillMCPConfig,
   SkillPlatformScanResult,
   SkillProject,
+  SkillRepoPublishPreview,
+  SkillRepoPublishResult,
   SkillSafetyLevel,
   SkillSafetyScanMode,
   SkillSafetyReport,
@@ -50,6 +52,7 @@ export type SkillStoreView =
   | "index"
   | "workflows"
   | "distribution"
+  | "my-repos"
   | "store";
 
 export interface ScannedImportResult {
@@ -66,6 +69,51 @@ export interface SkillSafetyBatchSummary {
   highRisk: number;
   blocked: number;
   bySkillId: Record<string, SkillSafetyLevel>;
+}
+
+/** Options for one sequential batch update of selected skills. */
+export interface SkillBatchUpdateOptions {
+  /** Update conflict/local-modified skills by overwriting local changes. */
+  overwriteLocalChanges?: boolean;
+  /** Invoked before each item starts; index is 0-based. */
+  onProgress?: (progress: {
+    index: number;
+    total: number;
+    skillId: string;
+    skillName?: string;
+    /** Correlation id for the item's package-operation progress events. */
+    requestId: string;
+  }) => void;
+}
+
+/** Terminal per-item outcome of a batch update run. */
+export type SkillBatchUpdateItemStatus =
+  | "updated"
+  | "up-to-date"
+  | "conflict"
+  | "local-modified"
+  | "safety-review-required"
+  | "linked-local-blocked"
+  | "not-installed"
+  | "no-source"
+  | "source-unavailable"
+  | "baseline-missing"
+  | "failed";
+
+/** Result record for one skill inside a batch update run. */
+export interface SkillBatchUpdateItemResult {
+  skillId: string;
+  skillName?: string;
+  status: SkillBatchUpdateItemStatus;
+  /** Human-readable failure reason; present for failed items. */
+  reason?: string;
+}
+
+/** Aggregate outcome of one batch update run. */
+export interface SkillBatchUpdateSummary {
+  succeeded: string[];
+  failed: string[];
+  itemResults: SkillBatchUpdateItemResult[];
 }
 
 /** Session-only progress state of a skill category-analysis run. */
@@ -243,17 +291,40 @@ export interface SkillState {
     options?: { requestId?: string },
   ) => Promise<RegistrySkillUpdateCheck | null>;
   /** Check updates for all skills with a remote source; aggregates into state. */
-  checkAllSkillUpdates: () => Promise<{
+  checkAllSkillUpdates: (
+    onProgress?: (done: number, total: number) => void,
+  ) => Promise<{
+    checked: number;
+    updated: number;
+    upToDate: number;
+    failed: number;
+  }>;
+  /**
+   * Check updates for the skills installed from one custom store source;
+   * merges results into the existing per-skill statuses.
+   */
+  checkSourceSkillUpdates: (sourceId: string) => Promise<{
     checked: number;
     updated: number;
     upToDate: number;
     failed: number;
   }>;
   /** Update each selected skill from its source sequentially. */
-  batchUpdateSelectedSkills: (skillIds: string[]) => Promise<{
-    succeeded: string[];
-    failed: string[];
-  }>;
+  batchUpdateSelectedSkills: (
+    skillIds: string[],
+    options?: SkillBatchUpdateOptions,
+  ) => Promise<SkillBatchUpdateSummary>;
+  /** Skill ids with a local → repository publish currently in flight. */
+  repoPublishInFlight: Record<string, true>;
+  /** Preview the local → repository file diff for one managed skill. */
+  previewSkillRepoPublish: (
+    skillId: string,
+  ) => Promise<SkillRepoPublishPreview>;
+  /** Commit and push the local skill directory to its GitHub source. */
+  publishSkillToRepo: (
+    skillId: string,
+    options?: { message?: string; requestId?: string },
+  ) => Promise<SkillRepoPublishResult>;
   /** Clear cached per-skill update statuses (session state). */
   clearSkillUpdateStatuses: () => void;
   updateRegistrySkill: (
@@ -288,12 +359,21 @@ export interface SkillState {
   selectRegistrySkill: (sourceId: string | null) => void;
   selectStoreSource: (id: string) => void;
   upsertRegistrySkills: (skills: RegistrySkill[]) => void;
+  /**
+   * Create a custom store source. Returns the created id (or null when the
+   * input was rejected). `selectAfterAdd: false` keeps the current
+   * selection, e.g. when adding from the GitHub repos panel.
+   */
   addCustomStoreSource: (
     name: string,
     url: string,
     type?: CustomStoreSourceType,
-    options?: { branch?: string; directory?: string },
-  ) => void;
+    options?: {
+      branch?: string;
+      directory?: string;
+      selectAfterAdd?: boolean;
+    },
+  ) => string | null;
   removeCustomStoreSource: (id: string) => void;
   toggleCustomStoreSource: (id: string) => void;
   setRemoteStoreEntry: (
@@ -323,6 +403,10 @@ export interface SkillState {
   // Deployed tracking
   // 已分发到平台的技能名称集合
   deployedSkillNames: Set<string>;
+  /** Per-skill install-status map keyed by platform id; refreshed with
+   *  `deployedSkillNames` from the same batch fetch. */
+  // 每个技能在各平台的安装状态明细，与 deployedSkillNames 同批刷新
+  deployedPlatformsBySkillId: Record<string, Record<string, boolean>>;
   loadDeployedStatus: (options?: { force?: boolean }) => Promise<void>;
   /**
    * Install-status invalidation version. List-level install-status effects
@@ -395,6 +479,7 @@ export type SkillLibrarySlice = Pick<
   | "filterAuthor"
   | "filterSourceKey"
   | "deployedSkillNames"
+  | "deployedPlatformsBySkillId"
   | "pendingPluginChildDeploySkillIds"
   | "skillPlatformStatusVersion"
   | "bumpSkillPlatformStatusVersion"
@@ -470,6 +555,7 @@ export type SkillRegistrySlice = Pick<
   | "getRegistrySkillUpdateStatus"
   | "getInstalledSkillSourceUpdateStatus"
   | "checkAllSkillUpdates"
+  | "checkSourceSkillUpdates"
   | "batchUpdateSelectedSkills"
   | "clearSkillUpdateStatuses"
   | "updateRegistrySkill"

@@ -322,7 +322,15 @@ describe("SkillAgentsView", () => {
     expect(screen.queryByText("linked-skill")).not.toBeInTheDocument();
     fireEvent.click(screen.getByTestId("agent-skill-filter-copy"));
     expect(screen.queryAllByTestId("agent-skill-card")).toHaveLength(0);
-    expect(screen.getByText("No skills in this agent")).toBeInTheDocument();
+    expect(screen.queryByText("No skills in this agent")).not.toBeInTheDocument();
+    expect(screen.getByTestId("scan-filtered-empty")).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId("scan-filtered-empty-clear"));
+    expect(useSkillStore.getState().searchQuery).toBe("");
+    expect(screen.getAllByTestId("agent-skill-card")).toHaveLength(2);
+    expect(screen.getByTestId("agent-skill-filter-all")).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
     fireEvent.click(screen.getByTestId("agent-skill-filter-all"));
     expect(screen.getAllByTestId("agent-skill-card")).toHaveLength(2);
     expect(screen.getByTestId("agent-sidebar-header")).toHaveClass("h-[132px]");
@@ -356,7 +364,7 @@ describe("SkillAgentsView", () => {
         "items-stretch",
       );
       expect(card.firstElementChild?.className).toContain(
-        "grid-cols-[minmax(0,1fr)_12rem]",
+        "grid-cols-[auto_minmax(0,1fr)_12rem]",
       );
       expect(card.firstElementChild?.className).not.toContain(
         "grid-cols-[minmax(0,1fr)_9.5rem]",
@@ -616,6 +624,33 @@ describe("SkillAgentsView", () => {
     expect(await screen.findByText("linked-skill")).toBeInTheDocument();
     expect(screen.queryByText("copy-skill")).not.toBeInTheDocument();
     expect(screen.queryByPlaceholderText("Search")).not.toBeInTheDocument();
+  });
+
+  it("shows a filtered-empty state instead of the empty-agent state when the global search hides every skill", async () => {
+    useSkillStore.setState({
+      searchQuery: "no-match-at-all",
+    } as Partial<ReturnType<typeof useSkillStore.getState>>);
+
+    render(<SkillAgentsView />);
+
+    expect(
+      await screen.findByTestId("scan-filtered-empty"),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByTestId("scan-filtered-empty-clear"),
+    ).toBeInTheDocument();
+    expect(screen.queryAllByTestId("agent-skill-card")).toHaveLength(0);
+    expect(
+      screen.queryByText("No skills in this agent"),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getAllByText("2 skills").length,
+    ).toBeGreaterThan(0);
+
+    fireEvent.click(screen.getByTestId("scan-filtered-empty-clear"));
+
+    expect(useSkillStore.getState().searchQuery).toBe("");
+    expect(await screen.findAllByTestId("agent-skill-card")).toHaveLength(2);
   });
 
   it("opens a full-width detail view after clicking an agent skill", async () => {
@@ -886,6 +921,7 @@ describe("SkillAgentsView", () => {
         "library-fresh",
         "# Linked Skill",
         "claude",
+        undefined,
       );
     });
     expect(showToastMock).toHaveBeenCalledWith(

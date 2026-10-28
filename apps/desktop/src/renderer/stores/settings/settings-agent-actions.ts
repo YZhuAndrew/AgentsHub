@@ -2,6 +2,7 @@ import type {
   AgentIdentityPreference,
   SkillProject,
 } from "@agentshub/shared/types";
+import { normalizeSkillPackageMaxFileMb } from "@agentshub/shared/types";
 import { normalizeNetworkProxySettings } from "@agentshub/shared/utils/network-proxy";
 import {
   normalizeAgentRootPath,
@@ -58,6 +59,7 @@ type AgentActionKey =
   | "moveSkillPlatformOrder"
   | "resetSkillPlatformOrder"
   | "setSkillInstallMethod"
+  | "setSkillPackageMaxFileMb"
   | "setAutoScanInstalledSkills"
   | "setAutoScanStoreSkillsBeforeInstall"
   | "setSkillSafetyChannelPolicy"
@@ -540,6 +542,11 @@ function createSkillUpdateSettingsActions(context: SettingsActionContext) {
   return {
     setSkillInstallMethod: (skillInstallMethod) =>
       setTouched({ skillInstallMethod }),
+    setSkillPackageMaxFileMb: (valueMb) => {
+      const skillPackageMaxFileMb = normalizeSkillPackageMaxFileMb(valueMb);
+      setTouched({ skillPackageMaxFileMb });
+      void context.syncSettingsToMain({ skillPackageMaxFileMb });
+    },
     setAutoScanInstalledSkills: (autoScanInstalledSkills) =>
       setTouched({ autoScanInstalledSkills }),
     setAutoScanStoreSkillsBeforeInstall: (autoScanStoreSkillsBeforeInstall) =>
@@ -600,6 +607,7 @@ function createSkillUpdateSettingsActions(context: SettingsActionContext) {
     },
   } satisfies SettingsActionGroup<
     | "setSkillInstallMethod"
+    | "setSkillPackageMaxFileMb"
     | "setAutoScanInstalledSkills"
     | "setAutoScanStoreSkillsBeforeInstall"
     | "setSkillSafetyChannelPolicy"

@@ -6,6 +6,7 @@ import type {
   SkillSafetyReport,
 } from "@agentshub/shared/types";
 import { SkillInstaller } from "../../services/skill-installer";
+import { parseInstallOverwriteOptions } from "../../services/skill-deploy-target-guard";
 import { getPlatformRootDir } from "../../services/skill-installer-utils";
 import { scanSkillSafety } from "../../services/skill-safety-scan";
 import type { SkillIPCContext } from "./shared";
@@ -151,7 +152,13 @@ export function registerSkillPlatformHandlers(context: SkillIPCContext): void {
 
   ipcMain.handle(
     IPC_CHANNELS.SKILL_INSTALL_MD,
-    async (_, skillId: string, skillMdContent: string, platformId: string) => {
+    async (
+      _,
+      skillId: string,
+      skillMdContent: string,
+      platformId: string,
+      options: unknown,
+    ) => {
       if (typeof skillId !== "string" || skillId.trim().length === 0) {
         throw new Error("skill:installMd requires a non-empty skillId");
       }
@@ -163,6 +170,7 @@ export function registerSkillPlatformHandlers(context: SkillIPCContext): void {
       if (typeof platformId !== "string" || platformId.trim().length === 0) {
         throw new Error("skill:installMd requires a non-empty platformId");
       }
+      const overwriteOptions = parseInstallOverwriteOptions(options);
       const skill = db.getById(skillId);
       if (!skill) {
         throw new Error(`Skill not found: ${skillId}`);
@@ -174,6 +182,7 @@ export function registerSkillPlatformHandlers(context: SkillIPCContext): void {
         platformId,
         repoPath ?? undefined,
         [skill.name],
+        overwriteOptions,
       );
     },
   );
@@ -273,7 +282,13 @@ export function registerSkillPlatformHandlers(context: SkillIPCContext): void {
 
   ipcMain.handle(
     IPC_CHANNELS.SKILL_INSTALL_MD_SYMLINK,
-    async (_, skillId: string, skillMdContent: string, platformId: string) => {
+    async (
+      _,
+      skillId: string,
+      skillMdContent: string,
+      platformId: string,
+      options: unknown,
+    ) => {
       if (typeof skillId !== "string" || skillId.trim().length === 0) {
         throw new Error("skill:installMdSymlink requires a non-empty skillId");
       }
@@ -287,6 +302,7 @@ export function registerSkillPlatformHandlers(context: SkillIPCContext): void {
           "skill:installMdSymlink requires a non-empty platformId",
         );
       }
+      const overwriteOptions = parseInstallOverwriteOptions(options);
       const skill = db.getById(skillId);
       if (!skill) {
         throw new Error(`Skill not found: ${skillId}`);
@@ -298,6 +314,7 @@ export function registerSkillPlatformHandlers(context: SkillIPCContext): void {
         platformId,
         repoPath ?? undefined,
         [skill.name],
+        overwriteOptions,
       );
     },
   );

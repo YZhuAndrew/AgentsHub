@@ -1,4 +1,11 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  Suspense,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { useTranslation } from "react-i18next";
 import {
   BookOpenIcon,
@@ -25,14 +32,21 @@ import { useSettingsStore } from "../../stores/settings.store";
 import { useSkillStore } from "../../stores/skill.store";
 import { useToast } from "../ui/Toast";
 import { Modal } from "../ui/Modal";
+import { Checkbox } from "../ui/Checkbox";
 import { ConfirmDialog } from "../ui/ConfirmDialog";
 import { Input } from "../ui/Input";
 import { SkillQuickInstall } from "./SkillQuickInstall";
 import { filterVisibleScannedSkills } from "../../services/skill-filter";
+import { inferScannedSkillDisplayPath } from "../../services/skill-path-display";
 import { SkillFullDetailPage } from "./SkillFullDetailPage";
 import { buildProjectDetailSkill } from "./project-detail-adapter";
 import { SkillLibraryImportModal } from "./SkillLibraryImportModal";
 import { ProjectFormModal } from "./SkillProjectFormModal";
+import {
+  SkillScanFilterBar,
+  type SkillScanListFilter,
+} from "./SkillScanFilterBar";
+import { SkillScanBatchBar } from "./SkillScanBatchBar";
 import {
   getDeployableProjectTargetDirs,
   getProjectTargetDirsRequiringDeployment,
@@ -43,6 +57,15 @@ import {
   isExternalScannedSkillInstall,
   matchScannedSkillWithLookup,
 } from "../../services/skill-scan-status";
+import {
+  matchesProjectAgentFilter,
+  resolveDeployedPlatformIds,
+  type ProjectSkillAgentFilter,
+} from "../../services/project-skill-agent-presence";
+import { ProjectSkillAgentToggleRow } from "./ProjectSkillAgentToggleRow";
+import { ScanFilteredEmptyState } from "./ScanFilteredEmptyState";
+import { useProjectAgentDistribution } from "./use-project-agent-distribution";
+import { LazySkillBatchDeployDialog } from "./SkillSmartViews";
 
 const OPEN_CREATE_SKILL_PROJECT_MODAL_EVENT = "open-create-skill-project-modal";
 const PROJECT_SECTION_HEADER_CLASS =
@@ -103,20 +126,12 @@ function getTargetSummary(
   return labels.join(", ");
 }
 
-function inferDisplayPath(localPath: string): string {
-  const parts = localPath.replace(/\\/g, "/").split("/").filter(Boolean);
-  if (parts.length < 2) {
-    return localPath;
-  }
-
-  return `.../${parts[parts.length - 2]}/${parts[parts.length - 1]}`;
-}
-
 export function SkillProjectsView() {
   const { t } = useTranslation();
   const { showToast } = useToast();
   const skills = useSkillStore((state) => state.skills);
   const searchQuery = useSkillStore((state) => state.searchQuery);
+  const setSearchQuery = useSkillStore((state) => state.setSearchQuery);
   const scanProjectSkills = useSkillStore((state) => state.scanProjectSkills);
   const projectScanState = useSkillStore((state) => state.projectScanState);
   const selectedProjectId = useSkillStore((state) => state.selectedProjectId);
@@ -135,14 +150,33 @@ export function SkillProjectsView() {
   const removeSkillProject = useSettingsStore(
     (state) => state.removeSkillProject,
   );
+  const deployedPlatformsBySkillId = useSkillStore(
+    (state) => state.deployedPlatformsBySkillId,
+  );
+
+  const {
+    availablePlatformIds,
+    availablePlatforms,
+    batchDeploySkills,
+    busyDeployKeys,
+    closeBatchDeploy,
+    confirmImportAndDistribute,
+    cancelImportAndDistribute,
+    isBatchDistributing,
+    isImportingForDistribute,
+    pendingImportSkill,
+    quickInstallSkill,
+    renderDirtyOverwriteDialog,
+    requestBatchDistribute,
+    requestSingleDistribute,
+    setQuickInstallSkill,
+    togglePlatformDeploy,
+  } = useProjectAgentDistribution();
 
   const [editingProject, setEditingProject] = useState<SkillProject | null>(
     null,
   );
   const [isProjectModalOpen, setIsProjectModalOpen] = useState(false);
-  const [quickInstallSkill, setQuickInstallSkill] = useState<Skill | null>(
-    null,
-  );
   const [isImportingPath, setIsImportingPath] = useState<string | null>(null);
   const [isDeployingPath, setIsDeployingPath] = useState<string | null>(null);
   const [isRemovingPath, setIsRemovingPath] = useState<string | null>(null);
@@ -155,6 +189,17 @@ export function SkillProjectsView() {
   >(null);
   const [projectPendingDelete, setProjectPendingDelete] =
     useState<SkillProject | null>(null);
+  const [projectSkillFilter, setProjectSkillFilter] =
+    useState<SkillScanListFilter>("all");
+  const [projectAgentFilter, setProjectAgentFilter] =
+    useState<ProjectSkillAgentFilter>("all");
+  const [selectedProjectPaths, setSelectedProjectPaths] = useState<
+    Set<string>
+  >(new Set());
+  const [isBatchImportingSkills, setIsBatchImportingSkills] = useState(false);
+  const [isBatchRemovingSkills, setIsBatchRemovingSkills] = useState(false);
+  const [isBatchRemoveConfirmOpen, setIsBatchRemoveConfirmOpen] =
+    useState(false);
   const autoScannedProjectIdsRef = useRef<Set<string>>(new Set());
 
   useEffect(() => {
@@ -188,12 +233,108 @@ export function SkillProjectsView() {
     () => (selectedProject ? getProjectDeployTargets(selectedProject) : []),
     [selectedProject],
   );
-  const visibleProjectSkills = useMemo(() => {
-    return filterVisibleScannedSkills(
-      currentProjectState?.scannedSkills || [],
-      searchQuery,
+
+  const importedLibrarySkillLookup = useMemo(() => {
+    return buildSkillLibraryIdentityLookup(skills);
+  }, [skills]);
+
+  const getImportedLibrarySkill = useCallback(
+    (scannedSkill: ScannedSkill): Skill | null => {
+      return matchScannedSkillWithLookup(
+        scannedSkill,
+        importedLibrarySkillLookup,
+      );
+    },
+    [importedLibrarySkillLookup],
+  );
+
+  const projectSkillRows = useMemo(() => {
+    return (currentProjectState?.scannedSkills || []).map((scannedSkill) => {
+      const importedSkill = getImportedLibrarySkill(scannedSkill);
+      const isInMySkills = Boolean(importedSkill);
+      const isExternalInstall = isExternalScannedSkillInstall(
+        scannedSkill,
+        isInMySkills,
+      );
+      return { scannedSkill, importedSkill, isInMySkills, isExternalInstall };
+    });
+  }, [currentProjectState?.scannedSkills, getImportedLibrarySkill]);
+
+  const projectSkillStats = useMemo(() => {
+    return projectSkillRows.reduce(
+      (stats, { scannedSkill, isInMySkills, isExternalInstall }) => {
+        stats.total += 1;
+        if (isInMySkills) {
+          stats.managed += 1;
+        } else {
+          stats.unmanaged += 1;
+        }
+        if (!isExternalInstall && scannedSkill.installMode === "symlink") {
+          stats.symlink += 1;
+        }
+        if (!isExternalInstall && scannedSkill.installMode !== "symlink") {
+          stats.copy += 1;
+        }
+        return stats;
+      },
+      {
+        total: 0,
+        managed: 0,
+        unmanaged: 0,
+        copy: 0,
+        symlink: 0,
+      },
     );
-  }, [currentProjectState?.scannedSkills, searchQuery]);
+  }, [projectSkillRows]);
+
+  const visibleProjectSkills = useMemo(() => {
+    const searchVisible = new Set(
+      filterVisibleScannedSkills(
+        projectSkillRows.map(({ scannedSkill }) => scannedSkill),
+        searchQuery,
+      ),
+    );
+    return projectSkillRows.filter(
+      ({ scannedSkill, importedSkill, isInMySkills, isExternalInstall }) => {
+        if (!searchVisible.has(scannedSkill)) {
+          return false;
+        }
+        if (projectSkillFilter === "managed" && !isInMySkills) {
+          return false;
+        }
+        if (projectSkillFilter === "unmanaged" && isInMySkills) {
+          return false;
+        }
+        if (
+          projectSkillFilter === "copy" &&
+          (isExternalInstall || scannedSkill.installMode === "symlink")
+        ) {
+          return false;
+        }
+        if (
+          projectSkillFilter === "symlink" &&
+          (isExternalInstall || scannedSkill.installMode !== "symlink")
+        ) {
+          return false;
+        }
+        return matchesProjectAgentFilter(
+          {
+            isInMySkills,
+            deployedPlatforms: importedSkill
+              ? deployedPlatformsBySkillId[importedSkill.id]
+              : null,
+          },
+          projectAgentFilter,
+        );
+      },
+    );
+  }, [
+    deployedPlatformsBySkillId,
+    projectAgentFilter,
+    projectSkillFilter,
+    projectSkillRows,
+    searchQuery,
+  ]);
 
   useEffect(() => {
     if (!visibleProjectSkills.length && selectedProjectSkillPath !== null) {
@@ -206,7 +347,7 @@ export function SkillProjectsView() {
     }
 
     const stillExists = visibleProjectSkills.some(
-      (skill) => skill.localPath === selectedProjectSkillPath,
+      (row) => row.scannedSkill.localPath === selectedProjectSkillPath,
     );
     if (!stillExists) {
       setSelectedProjectSkillPath(null);
@@ -215,7 +356,41 @@ export function SkillProjectsView() {
 
   useEffect(() => {
     setSelectedProjectSkillPath(null);
+    setProjectSkillFilter("all");
+    setProjectAgentFilter("all");
+    setSelectedProjectPaths(new Set());
   }, [selectedProjectId]);
+
+  useEffect(() => {
+    setSelectedProjectPaths((current) => {
+      if (current.size === 0) {
+        return current;
+      }
+      const existing = new Set(
+        projectSkillRows.map((row) => row.scannedSkill.localPath),
+      );
+      const next = new Set([...current].filter((path) => existing.has(path)));
+      return next.size === current.size ? current : next;
+    });
+  }, [projectSkillRows]);
+
+  const toggleProjectSkillSelected = useCallback((localPath: string) => {
+    setSelectedProjectPaths((current) => {
+      const next = new Set(current);
+      if (next.has(localPath)) {
+        next.delete(localPath);
+      } else {
+        next.add(localPath);
+      }
+      return next;
+    });
+  }, []);
+
+  const handleSelectAllVisibleProjectSkills = useCallback(() => {
+    setSelectedProjectPaths(
+      new Set(visibleProjectSkills.map((row) => row.scannedSkill.localPath)),
+    );
+  }, [visibleProjectSkills]);
 
   const handleOpenCreate = useCallback(() => {
     setEditingProject(null);
@@ -352,31 +527,35 @@ export function SkillProjectsView() {
     [scanProjectSkills, showToast, t, updateSkillProject],
   );
 
+  const hydrateScannedSkillInstructions = async (
+    scannedSkill: ScannedSkill,
+  ): Promise<ScannedSkill> => {
+    if (scannedSkill.instructions.trim()) {
+      return scannedSkill;
+    }
+    try {
+      const repoSkillMd =
+        (await window.api.skill.readLocalFileByPath?.(
+          scannedSkill.localPath,
+          "SKILL.md",
+        )) ?? null;
+      return repoSkillMd?.content && repoSkillMd.content.trim().length > 0
+        ? { ...scannedSkill, instructions: repoSkillMd.content }
+        : scannedSkill;
+    } catch {
+      return scannedSkill;
+    }
+  };
+
   const handleImportProjectSkill = async (
     scannedSkill: ScannedSkill,
     importMode: "copy" | "symlink",
   ) => {
     setIsImportingPath(scannedSkill.localPath);
     try {
-      let repoSkillMd: { content?: string } | null = null;
-      if (!scannedSkill.instructions.trim()) {
-        try {
-          repoSkillMd =
-            (await window.api.skill.readLocalFileByPath?.(
-              scannedSkill.localPath,
-              "SKILL.md",
-            )) ?? null;
-        } catch {
-          repoSkillMd = null;
-        }
-      }
-      const hydratedScannedSkill =
-        repoSkillMd?.content && repoSkillMd.content.trim().length > 0
-          ? {
-              ...scannedSkill,
-              instructions: repoSkillMd.content,
-            }
-          : scannedSkill;
+      const hydratedScannedSkill = await hydrateScannedSkillInstructions(
+        scannedSkill,
+      );
       const result = await importScannedSkills(
         [hydratedScannedSkill],
         undefined,
@@ -410,6 +589,141 @@ export function SkillProjectsView() {
       );
     } finally {
       setIsImportingPath(null);
+    }
+  };
+
+  const selectedImportableRows = useMemo(
+    () =>
+      visibleProjectSkills.filter(
+        ({ scannedSkill, isInMySkills }) =>
+          selectedProjectPaths.has(scannedSkill.localPath) && !isInMySkills,
+      ),
+    [selectedProjectPaths, visibleProjectSkills],
+  );
+
+  const selectedRemovableRows = useMemo(
+    () =>
+      visibleProjectSkills.filter(({ scannedSkill }) =>
+        selectedProjectPaths.has(scannedSkill.localPath),
+      ),
+    [selectedProjectPaths, visibleProjectSkills],
+  );
+
+  const handleBatchImportProjectSkills = async () => {
+    if (selectedImportableRows.length === 0) {
+      return;
+    }
+    setIsBatchImportingSkills(true);
+    try {
+      const hydratedSkills = await Promise.all(
+        selectedImportableRows.map(({ scannedSkill }) =>
+          hydrateScannedSkillInstructions(scannedSkill),
+        ),
+      );
+      const result = await importScannedSkills(
+        hydratedSkills,
+        undefined,
+        "copy",
+      );
+      if (result.importedCount === 0) {
+        throw new Error(
+          result.failed[0]?.reason ||
+            result.skipped[0]?.reason ||
+            t("skill.importFailed", "Failed to import skills"),
+        );
+      }
+      setSelectedProjectPaths(new Set());
+      await loadDeployedStatus({ force: true });
+      const notImportedCount = result.failed.length + result.skipped.length;
+      if (notImportedCount > 0) {
+        showToast(
+          t("skill.scanBatchPartialFailure", {
+            succeeded: result.importedCount,
+            failed: notImportedCount,
+            defaultValue: `${result.importedCount} succeeded, ${notImportedCount} failed`,
+          }),
+          "warning",
+        );
+      } else {
+        showToast(
+          t("skill.scanBatchImportSuccess", {
+            count: result.importedCount,
+            defaultValue: `Imported ${result.importedCount} skill(s) to My Skills`,
+          }),
+          "success",
+        );
+      }
+    } catch (error) {
+      showToast(
+        error instanceof Error
+          ? error.message
+          : t("skill.importFailed", "Failed to import skills"),
+        "error",
+      );
+    } finally {
+      setIsBatchImportingSkills(false);
+    }
+  };
+
+  const handleBatchDistribute = useCallback(async () => {
+    const rows = visibleProjectSkills.filter((row) =>
+      selectedProjectPaths.has(row.scannedSkill.localPath),
+    );
+    const opened = await requestBatchDistribute(rows);
+    if (opened) {
+      setSelectedProjectPaths(new Set());
+    }
+  }, [requestBatchDistribute, selectedProjectPaths, visibleProjectSkills]);
+
+  const handleConfirmBatchRemoveProjectSkills = async () => {    if (!selectedProject || selectedRemovableRows.length === 0) {
+      setIsBatchRemoveConfirmOpen(false);
+      return;
+    }
+    setIsBatchRemovingSkills(true);
+    let succeeded = 0;
+    let failed = 0;
+    try {
+      for (const { scannedSkill } of selectedRemovableRows) {
+        try {
+          await window.api.skill.deleteLocalFileByPath(
+            scannedSkill.localPath,
+            ".",
+          );
+          succeeded += 1;
+        } catch (error) {
+          console.error(
+            `Failed to remove project skill at ${scannedSkill.localPath}:`,
+            error,
+          );
+          failed += 1;
+        }
+      }
+      if (succeeded > 0) {
+        setSelectedProjectPaths(new Set());
+        setSelectedProjectSkillPath(null);
+        await handleScanProject(selectedProject, { suppressToast: true });
+      }
+      if (failed > 0) {
+        showToast(
+          t("skill.scanBatchPartialFailure", {
+            succeeded,
+            failed,
+            defaultValue: `${succeeded} succeeded, ${failed} failed`,
+          }),
+          "warning",
+        );
+      } else {
+        showToast(
+          t("skill.scanBatchRemoveSuccess", {
+            count: succeeded,
+            defaultValue: `Removed ${succeeded} skill(s) from project`,
+          }),
+          "success",
+        );
+      }
+    } finally {
+      setIsBatchRemovingSkills(false);
+      setIsBatchRemoveConfirmOpen(false);
     }
   };
 
@@ -476,35 +790,17 @@ export function SkillProjectsView() {
     );
   }, [handleScanProject, projectScanState, selectedProject]);
 
-  const importedLibrarySkillLookup = useMemo(() => {
-    return buildSkillLibraryIdentityLookup(skills);
-  }, [skills]);
-
-  const getImportedLibrarySkill = useCallback(
-    (scannedSkill: ScannedSkill): Skill | null => {
-      return matchScannedSkillWithLookup(
-        scannedSkill,
-        importedLibrarySkillLookup,
-      );
-    },
-    [importedLibrarySkillLookup],
-  );
-
-  const selectedScannedSkill = useMemo(
+  const selectedRow = useMemo(
     () =>
       visibleProjectSkills.find(
-        (skill) => skill.localPath === selectedProjectSkillPath,
+        (row) => row.scannedSkill.localPath === selectedProjectSkillPath,
       ) ?? null,
     [selectedProjectSkillPath, visibleProjectSkills],
   );
 
-  const selectedImportedSkill = useMemo(
-    () =>
-      selectedScannedSkill
-        ? getImportedLibrarySkill(selectedScannedSkill)
-        : null,
-    [getImportedLibrarySkill, selectedScannedSkill],
-  );
+  const selectedScannedSkill = selectedRow?.scannedSkill ?? null;
+
+  const selectedImportedSkill = selectedRow?.importedSkill ?? null;
 
   const selectedDetailSkill = useMemo(() => {
     if (!selectedProject || !selectedScannedSkill) {
@@ -968,7 +1264,95 @@ export function SkillProjectsView() {
                     </div>
                   ) : null}
 
+                  {(currentProjectState?.scannedSkills.length || 0) > 0 ? (
+                    <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-border px-6 py-2.5">
+                      <SkillScanFilterBar
+                        stats={projectSkillStats}
+                        value={projectSkillFilter}
+                        onChange={setProjectSkillFilter}
+                        testIdPrefix="project-skill-filter"
+                        t={t}
+                      />
+                      <select
+                        data-testid="project-skill-agent-filter"
+                        aria-label={t(
+                          "skill.projectAgentFilterLabel",
+                          "Filter by agent distribution",
+                        )}
+                        value={projectAgentFilter}
+                        onChange={(event) =>
+                          setProjectAgentFilter(
+                            event.target.value as ProjectSkillAgentFilter,
+                          )
+                        }
+                        className="h-8 shrink-0 rounded-lg border border-border bg-background/60 px-2 text-xs text-foreground transition-colors hover:border-primary/30 focus:outline-none"
+                      >
+                        <option value="all">
+                          {t("skill.projectAgentFilterAll", "All agents")}
+                        </option>
+                        <option value="undeployed">
+                          {t(
+                            "skill.projectAgentFilterUndeployed",
+                            "Not distributed",
+                          )}
+                        </option>
+                        {availablePlatforms.map((platform) => (
+                          <option key={platform.id} value={platform.id}>
+                            {platform.name}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  ) : null}
+
                   <div className="min-h-0 flex-1 overflow-y-auto p-6">
+                    <SkillScanBatchBar
+                      selectedCount={selectedProjectPaths.size}
+                      visibleCount={visibleProjectSkills.length}
+                      busy={
+                        isBatchImportingSkills ||
+                        isBatchRemovingSkills ||
+                        isBatchDistributing
+                      }
+                      onSelectAll={handleSelectAllVisibleProjectSkills}
+                      onClearSelection={() =>
+                        setSelectedProjectPaths(new Set())
+                      }
+                      t={t}
+                      actions={[
+                        {
+                          id: "import",
+                          label: t(
+                            "skill.scanBatchImportToLibrary",
+                            "Import to My Skills",
+                          ),
+                          onClick: () =>
+                            void handleBatchImportProjectSkills(),
+                          disabled: selectedImportableRows.length === 0,
+                          variant: "primary",
+                        },
+                        {
+                          id: "distribute",
+                          label: t(
+                            "skill.scanBatchDistributeToAgents",
+                            "Distribute to Agents",
+                          ),
+                          onClick: () => void handleBatchDistribute(),
+                          disabled: selectedRemovableRows.length === 0,
+                          variant: "primary",
+                        },
+                        {
+                          id: "remove",
+                          label: t(
+                            "skill.scanBatchRemoveFromProject",
+                            "Remove from Project",
+                          ),
+                          onClick: () => setIsBatchRemoveConfirmOpen(true),
+                          disabled: selectedRemovableRows.length === 0,
+                          variant: "destructive",
+                        },
+                      ]}
+                    />
                     {(currentProjectState?.scannedSkills.length || 0) === 0 ? (
                       <div className="flex min-h-[280px] flex-col items-center justify-center rounded-3xl border border-dashed border-border bg-accent/10 px-6 text-center text-muted-foreground">
                         <SearchIcon className="mb-4 h-10 w-10 opacity-30" />
@@ -986,26 +1370,42 @@ export function SkillProjectsView() {
                         </div>
                       </div>
                     ) : visibleProjectSkills.length === 0 ? (
-                      <div className="flex min-h-[240px] flex-col items-center justify-center rounded-3xl border border-dashed border-border bg-accent/10 px-6 text-center text-muted-foreground">
-                        <SearchIcon className="mb-4 h-10 w-10 opacity-30" />
-                        <div className="text-base font-semibold text-foreground">
-                          {t("skill.noResults", "No skills found")}
-                        </div>
-                      </div>
+                      <ScanFilteredEmptyState
+                        className="flex min-h-[240px] flex-col items-center justify-center rounded-3xl bg-accent/10"
+                        onClearFilters={() => {
+                          setProjectSkillFilter("all");
+                          setProjectAgentFilter("all");
+                          setSearchQuery("");
+                        }}
+                      />
                     ) : (
                       <div
                         data-testid="project-skills-list"
                         className="space-y-2"
                       >
-                        {visibleProjectSkills.map((scannedSkill) => {
-                          const importedSkill =
-                            getImportedLibrarySkill(scannedSkill);
-                          const isInMySkills = Boolean(importedSkill);
-                          const isExternalInstall =
-                            isExternalScannedSkillInstall(
-                              scannedSkill,
-                              isInMySkills,
-                            );
+                        {visibleProjectSkills.map((row) => {
+                          const { scannedSkill } = row;
+                          const importedSkill = row.importedSkill;
+                          const isInMySkills = row.isInMySkills;
+                          const isExternalInstall = row.isExternalInstall;
+                          const deployedPlatforms =
+                            isInMySkills && importedSkill
+                              ? resolveDeployedPlatformIds(
+                                  deployedPlatformsBySkillId[
+                                    importedSkill.id
+                                  ],
+                                  availablePlatformIds,
+                                )
+                              : [];
+                          const busyPlatformIds = importedSkill
+                            ? Array.from(busyDeployKeys)
+                                .filter((key) =>
+                                  key.startsWith(`${importedSkill.id}:`),
+                                )
+                                .map((key) =>
+                                  key.slice(importedSkill.id.length + 1),
+                                )
+                            : [];
 
                           return (
                             <article
@@ -1013,76 +1413,150 @@ export function SkillProjectsView() {
                               data-testid="project-skill-card"
                               className="group rounded-2xl border border-border app-wallpaper-surface transition-colors hover:border-primary/30 hover:bg-accent/30"
                             >
-                              <div className="grid min-h-[124px] grid-cols-[minmax(0,1fr)_12rem] items-stretch gap-4 px-4 py-4 max-[760px]:grid-cols-1 max-[760px]:items-start">
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    handleOpenProjectSkillDetail(scannedSkill)
-                                  }
-                                  className="min-w-0 self-stretch text-left"
-                                >
-                                  <div className="flex min-w-0 items-start gap-3">
-                                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-sm font-semibold text-primary">
-                                      {getProjectInitial(scannedSkill.name)}
-                                    </div>
-                                    <div className="min-w-0 flex-1">
-                                      <div className="flex min-w-0 flex-wrap items-center gap-2">
-                                        <div className="truncate text-base font-semibold text-foreground">
-                                          {scannedSkill.name}
+                              <div className="grid min-h-[124px] grid-cols-[auto_minmax(0,1fr)_12rem] items-stretch gap-4 px-4 py-4 max-[760px]:grid-cols-1 max-[760px]:items-start">
+                                <div className="flex items-start pt-1">
+                                  <Checkbox
+                                    checked={selectedProjectPaths.has(
+                                      scannedSkill.localPath,
+                                    )}
+                                    onChange={() =>
+                                      toggleProjectSkillSelected(
+                                        scannedSkill.localPath,
+                                      )
+                                    }
+                                    ariaLabel={`${t("skill.scanBatchSelect", "Select skill")}: ${scannedSkill.name}`}
+                                  />
+                                </div>
+                                <div className="flex min-w-0 flex-col self-stretch">
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      handleOpenProjectSkillDetail(
+                                        scannedSkill,
+                                      )
+                                    }
+                                    className="min-w-0 text-left"
+                                  >
+                                    <div className="flex min-w-0 items-start gap-3">
+                                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-sm font-semibold text-primary">
+                                        {getProjectInitial(scannedSkill.name)}
+                                      </div>
+                                      <div className="min-w-0 flex-1">
+                                        <div className="flex min-w-0 flex-wrap items-center gap-2">
+                                          <div className="truncate text-base font-semibold text-foreground">
+                                            {scannedSkill.name}
+                                          </div>
+                                          {scannedSkill.version ? (
+                                            <span className="rounded-md bg-primary/10 px-1.5 py-0.5 text-[10px] font-medium text-primary">
+                                              v{scannedSkill.version}
+                                            </span>
+                                          ) : null}
+                                          {isInMySkills ? (
+                                            <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/10 px-1.5 py-0.5 text-[10px] font-medium text-emerald-600 dark:text-emerald-300">
+                                              <CheckCircle2Icon
+                                                aria-hidden="true"
+                                                className="h-3 w-3"
+                                              />
+                                              {t(
+                                                "skill.inMySkillsBadge",
+                                                "In My Skills",
+                                              )}
+                                            </span>
+                                          ) : null}
                                         </div>
-                                        {scannedSkill.version ? (
-                                          <span className="rounded-md bg-primary/10 px-1.5 py-0.5 text-[10px] font-medium text-primary">
-                                            v{scannedSkill.version}
-                                          </span>
-                                        ) : null}
-                                        {isInMySkills ? (
-                                          <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/10 px-1.5 py-0.5 text-[10px] font-medium text-emerald-600 dark:text-emerald-300">
-                                            <CheckCircle2Icon
-                                              aria-hidden="true"
-                                              className="h-3 w-3"
-                                            />
+                                        <div className="mt-1.5 line-clamp-2 min-h-12 max-w-3xl text-sm leading-6 text-muted-foreground">
+                                          {scannedSkill.description ||
+                                            scannedSkill.author}
+                                        </div>
+                                        <div className="mt-2 truncate font-mono text-[11px] text-muted-foreground">
+                                          {inferScannedSkillDisplayPath(
+                                            scannedSkill.localPath,
+                                          )}
+                                        </div>
+                                        {scannedSkill.installMode ===
+                                          "symlink" &&
+                                        scannedSkill.symlinkTargetPath ? (
+                                          <div
+                                            data-testid="project-skill-symlink-target"
+                                            className="mt-1 truncate font-mono text-[11px] text-muted-foreground"
+                                            title={scannedSkill.symlinkTargetPath}
+                                          >
+                                            <span className="text-primary/70">
+                                              ↳
+                                            </span>{" "}
                                             {t(
-                                              "skill.inMySkillsBadge",
-                                              "In My Skills",
+                                              "skill.symlinkTargetLabel",
+                                              "Links to",
                                             )}
-                                          </span>
+                                            : {scannedSkill.symlinkTargetPath}
+                                          </div>
                                         ) : null}
-                                      </div>
-                                      <div className="mt-1.5 line-clamp-2 min-h-12 max-w-3xl text-sm leading-6 text-muted-foreground">
-                                        {scannedSkill.description ||
-                                          scannedSkill.author}
-                                      </div>
-                                      <div className="mt-2 truncate font-mono text-[11px] text-muted-foreground">
-                                        {inferDisplayPath(
-                                          scannedSkill.localPath,
-                                        )}
-                                      </div>
-                                      <div className="mt-3 flex flex-wrap gap-1.5">
-                                        {isExternalInstall ? (
-                                          <span className="rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[11px] font-medium text-amber-700 dark:text-amber-300">
-                                            {t(
-                                              "skill.externalInstall",
-                                              "External install",
-                                            )}
-                                          </span>
-                                        ) : (
-                                          <span className="rounded-full border border-border px-2 py-0.5 text-[11px] text-muted-foreground">
-                                            {scannedSkill.installMode ===
-                                            "symlink"
-                                              ? t(
-                                                  "skill.installModeSymlink",
-                                                  "Symlink install",
-                                                )
-                                              : t(
-                                                  "skill.installModeCopy",
-                                                  "Copy install",
-                                                )}
-                                          </span>
-                                        )}
                                       </div>
                                     </div>
+                                  </button>
+                                  <div className="mt-3 flex flex-wrap items-center gap-1.5">
+                                    {isExternalInstall ? (
+                                      <span className="rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[11px] font-medium text-amber-700 dark:text-amber-300">
+                                        {t(
+                                          "skill.externalInstall",
+                                          "External install",
+                                        )}
+                                      </span>
+                                    ) : (
+                                      <span className="rounded-full border border-border px-2 py-0.5 text-[11px] text-muted-foreground">
+                                        {scannedSkill.installMode ===
+                                        "symlink"
+                                          ? t(
+                                              "skill.installModeSymlink",
+                                              "Symlink install",
+                                            )
+                                          : t(
+                                              "skill.installModeCopy",
+                                              "Copy install",
+                                            )}
+                                      </span>
+                                    )}
+                                    {availablePlatforms.length > 0 ? (
+                                      <ProjectSkillAgentToggleRow
+                                        platforms={availablePlatforms.map(
+                                          (platform) => ({
+                                            id: platform.id,
+                                            name: platform.name,
+                                          }),
+                                        )}
+                                        deployedPlatformIds={deployedPlatforms}
+                                        busyPlatformIds={busyPlatformIds}
+                                        onToggle={(platformId, next) => {
+                                          if (row.importedSkill) {
+                                            void togglePlatformDeploy(
+                                              row.importedSkill,
+                                              platformId,
+                                              next,
+                                            );
+                                            return;
+                                          }
+                                          if (next) {
+                                            requestSingleDistribute(
+                                              row,
+                                              platformId,
+                                            );
+                                          }
+                                        }}
+                                        labelFor={(name, next) =>
+                                          next
+                                            ? t("skill.projectAgentUndeployFrom", {
+                                                name,
+                                                defaultValue: `Undeploy from ${name}`,
+                                              })
+                                            : t("skill.projectAgentDeployTo", {
+                                                name,
+                                                defaultValue: `Deploy to ${name}`,
+                                              })
+                                        }
+                                      />
+                                    ) : null}
                                   </div>
-                                </button>
+                                </div>
                                 <div
                                   data-testid="project-skill-actions"
                                   className="flex w-full shrink-0 items-end justify-end gap-2 self-end justify-self-end max-[760px]:justify-start"
@@ -1135,7 +1609,7 @@ export function SkillProjectsView() {
                                       <button
                                         type="button"
                                         onClick={() =>
-                                          setQuickInstallSkill(importedSkill)
+                                          requestSingleDistribute(row)
                                         }
                                         aria-label={t(
                                           "skill.importAndDistribute",
@@ -1154,41 +1628,65 @@ export function SkillProjectsView() {
                                       </button>
                                     </>
                                   ) : (
-                                    <button
-                                      type="button"
-                                      onClick={() =>
-                                        void handleImportProjectSkill(
-                                          scannedSkill,
-                                          "copy",
-                                        )
-                                      }
-                                      disabled={
-                                        isImportingPath ===
-                                        scannedSkill.localPath
-                                      }
-                                      aria-label={t(
-                                        "skill.addToLibrary",
-                                        "Import to My Skills",
-                                      )}
-                                      title={t(
-                                        "skill.addToLibrary",
-                                        "Import to My Skills",
-                                      )}
-                                      className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary text-white transition-colors hover:bg-primary/90 disabled:opacity-60"
-                                    >
-                                      {isImportingPath ===
-                                      scannedSkill.localPath ? (
-                                        <Loader2Icon
-                                          aria-hidden="true"
-                                          className="h-4 w-4 animate-spin"
-                                        />
-                                      ) : (
-                                        <DownloadIcon
+                                    <>
+                                      <button
+                                        type="button"
+                                        data-testid="project-skill-distribute"
+                                        onClick={() =>
+                                          requestSingleDistribute(row)
+                                        }
+                                        disabled={isImportingForDistribute}
+                                        aria-label={t(
+                                          "skill.projectDistributeToAgents",
+                                          "Distribute to Agents",
+                                        )}
+                                        title={t(
+                                          "skill.projectDistributeToAgents",
+                                          "Distribute to Agents",
+                                        )}
+                                        className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-primary/30 bg-primary/5 text-primary transition-colors hover:bg-primary/10 disabled:opacity-60"
+                                      >
+                                        <SendIcon
                                           aria-hidden="true"
                                           className="h-4 w-4"
                                         />
-                                      )}
-                                    </button>
+                                      </button>
+                                      <button
+                                        type="button"
+                                        onClick={() =>
+                                          void handleImportProjectSkill(
+                                            scannedSkill,
+                                            "copy",
+                                          )
+                                        }
+                                        disabled={
+                                          isImportingPath ===
+                                          scannedSkill.localPath
+                                        }
+                                        aria-label={t(
+                                          "skill.addToLibrary",
+                                          "Import to My Skills",
+                                        )}
+                                        title={t(
+                                          "skill.addToLibrary",
+                                          "Import to My Skills",
+                                        )}
+                                        className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary text-white transition-colors hover:bg-primary/90 disabled:opacity-60"
+                                      >
+                                        {isImportingPath ===
+                                        scannedSkill.localPath ? (
+                                          <Loader2Icon
+                                            aria-hidden="true"
+                                            className="h-4 w-4 animate-spin"
+                                          />
+                                        ) : (
+                                          <DownloadIcon
+                                            aria-hidden="true"
+                                            className="h-4 w-4"
+                                          />
+                                        )}
+                                      </button>
+                                    </>
                                   )}
                                   <button
                                     type="button"
@@ -1272,6 +1770,21 @@ export function SkillProjectsView() {
       />
 
       <ConfirmDialog
+        isOpen={isBatchRemoveConfirmOpen}
+        onClose={() => setIsBatchRemoveConfirmOpen(false)}
+        onConfirm={() => void handleConfirmBatchRemoveProjectSkills()}
+        variant="destructive"
+        title={t("skill.scanBatchRemoveConfirmTitle", "Remove selected skills")}
+        message={t("skill.scanBatchRemoveConfirmMessage", {
+          count: selectedRemovableRows.length,
+          defaultValue: `Delete ${selectedRemovableRows.length} selected skill folder(s) from the project directory? This cannot be undone.`,
+        })}
+        confirmText={t("common.delete", "Delete")}
+        cancelText={t("common.cancel", "Cancel")}
+        isLoading={isBatchRemovingSkills}
+      />
+
+      <ConfirmDialog
         isOpen={projectPendingDelete !== null}
         onClose={() => setProjectPendingDelete(null)}
         onConfirm={handleConfirmDeleteProject}
@@ -1292,6 +1805,37 @@ export function SkillProjectsView() {
           onClose={() => setQuickInstallSkill(null)}
         />
       ) : null}
+
+      <ConfirmDialog
+        isOpen={pendingImportSkill !== null}
+        onClose={cancelImportAndDistribute}
+        onConfirm={() => void confirmImportAndDistribute()}
+        title={t(
+          "skill.projectDistributeImportConfirmTitle",
+          "Import and distribute",
+        )}
+        message={t("skill.projectDistributeImportConfirmMessage", {
+          name: pendingImportSkill?.name ?? "",
+          defaultValue: `"${pendingImportSkill?.name ?? ""}" is not in My Skills yet. Import it (copy) first, then choose the agents to distribute to?`,
+        })}
+        confirmText={t(
+          "skill.projectDistributeImportConfirmAction",
+          "Import and continue",
+        )}
+        cancelText={t("common.cancel", "Cancel")}
+        isLoading={isImportingForDistribute}
+      />
+
+      {batchDeploySkills ? (
+        <Suspense fallback={null}>
+          <LazySkillBatchDeployDialog
+            skills={batchDeploySkills}
+            onClose={closeBatchDeploy}
+          />
+        </Suspense>
+      ) : null}
+
+      {renderDirtyOverwriteDialog()}
 
       <SkillLibraryImportModal
         isOpen={isLibraryImportModalOpen}

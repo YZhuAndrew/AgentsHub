@@ -88,7 +88,10 @@ export function SkillCategoryEditModal({
           </div>
           <Input
             value={draft}
-            placeholder={t("skill.analysis.categoryInputPlaceholder", "输入类别名，如：写作")}
+            placeholder={t(
+              "skill.analysis.categoryInputPlaceholder",
+              "输入类别名，如：写作 或 写作/博客",
+            )}
             onChange={(event) => setDraft(event.target.value)}
             onKeyDown={(event) => {
               if (event.key === "Enter") {

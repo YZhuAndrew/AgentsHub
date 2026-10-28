@@ -49,6 +49,7 @@ import { copyTextToClipboard } from "../../utils/clipboard";
 import { SkillUpdateSafetyReviewDialog } from "./SkillUpdateSafetyReviewDialog";
 import { SkillStoreUpdateReviewDialog } from "./SkillStoreUpdateReviewDialog";
 import { useSkillSourceUpdate } from "./useSkillSourceUpdate";
+import { formatSourceUpdateProgressLabel } from "./useSourceUpdateProgress";
 import {
   getProjectDeployTargets,
   useSkillProjectDistribution,
@@ -102,6 +103,9 @@ export function SkillFullDetailPage({
   const sourceUpdate = useSkillSourceUpdate(selectedSkill ?? null);
   const isCheckingSourceUpdate = sourceUpdate.isChecking;
   const isUpdatingSource = sourceUpdate.isUpdating;
+  const sourceUpdateProgressLabel = sourceUpdate.progress
+    ? formatSourceUpdateProgressLabel(sourceUpdate.progress, t)
+    : null;
   const handleCheckSourceUpdate = sourceUpdate.check;
   const projectDistribution = useSkillProjectDistribution(
     selectedSkill ?? null,
@@ -1209,6 +1213,7 @@ export function SkillFullDetailPage({
         overwriteLocalChanges={sourceUpdate.sourceReviewOverwrite}
         decisionMode
         isLoading={isUpdatingSource}
+        progressLabel={sourceUpdateProgressLabel}
         t={t}
         onClose={sourceUpdate.closeSourceReview}
         onConfirm={() => void sourceUpdate.applySourceReview()}

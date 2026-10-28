@@ -172,7 +172,9 @@ function useSidebarRailItems(
   const { t } = useTranslation();
   return useMemo(
     () =>
-      modules.visibleDesktopModules.map((module) => ({
+      modules.visibleDesktopModules
+        .filter((module) => module !== "plugin")
+        .map((module) => ({
         key: module,
         label: getRailItemLabel(module, t),
         icon: getRailItemIcon(module),
@@ -216,11 +218,7 @@ export function useSidebarShellController(
     closeTagPopover,
   );
   const confirmLeaveDirtySkillEditor = useConfirmLeaveDirtySkillEditor();
-  const workbenchActive =
-    ui.appModule === "prompt" && promptViewMode === "generation";
-  const isCollapsed = workbenchActive
-    ? !ui.isWorkbenchSidebarExpanded
-    : ui.isCollapsed;
+  const isCollapsed = ui.isCollapsed;
   const layoutStyle = getSidebarLayoutStyle(
     layout,
     isCollapsed,
@@ -232,9 +230,7 @@ export function useSidebarShellController(
     ...modules,
     ...layoutStyle,
     isCollapsed,
-    showPanel:
-      layoutStyle.showPanel &&
-      (!workbenchActive || ui.isWorkbenchSidebarExpanded),
+    showPanel: layoutStyle.showPanel,
     activeModule: ui.appModule,
     runtimeCapabilities,
     webRuntime,

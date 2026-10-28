@@ -9,10 +9,15 @@ import {
   type MouseEvent as ReactMouseEvent,
 } from "react";
 import {
+  isRelativeMarkdownImagePath,
   resolveGitHubMarkdownBase,
   resolveGitHubMarkdownUrl,
   type GitHubMarkdownBase,
 } from "./detail-utils";
+import {
+  LocalMarkdownImage,
+  type LocalMarkdownImageResolver,
+} from "./SkillMarkdownLocalImage";
 
 interface SkillMarkdownProps {
   content: string;
@@ -20,6 +25,9 @@ interface SkillMarkdownProps {
   contentUrl?: string;
   enableHighlight?: boolean;
   trackSourceLines?: boolean;
+  /** Resolves bare relative image paths against a local skill repo. Only
+   *  consulted when no GitHub base rewrote the path first. */
+  resolveLocalImage?: LocalMarkdownImageResolver;
 }
 
 interface MarkdownTreeNode {
@@ -126,6 +134,7 @@ function scrollToMarkdownAnchor(
 
 function createMarkdownComponentOverrides(
   markdownBase: GitHubMarkdownBase | null,
+  resolveLocalImage?: LocalMarkdownImageResolver,
 ) {
   return {
     a: ({
@@ -175,6 +184,20 @@ function createMarkdownComponentOverrides(
         return alt ? <span>{alt}</span> : null;
       }
 
+      if (
+        resolveLocalImage &&
+        typeof safeSrc === "string" &&
+        isRelativeMarkdownImagePath(safeSrc)
+      ) {
+        return (
+          <LocalMarkdownImage
+            src={safeSrc}
+            alt={alt || ""}
+            resolver={resolveLocalImage}
+          />
+        );
+      }
+
       return <img {...props} src={safeSrc} alt={alt || ""} loading="lazy" />;
     },
   };
@@ -203,14 +226,15 @@ export const SkillMarkdown = memo(function SkillMarkdown({
   contentUrl,
   enableHighlight = false,
   trackSourceLines = false,
+  resolveLocalImage,
 }: SkillMarkdownProps) {
   const markdownBase = useMemo(
     () => resolveGitHubMarkdownBase(sourceUrl, contentUrl),
     [sourceUrl, contentUrl],
   );
   const components = useMemo(
-    () => createMarkdownComponentOverrides(markdownBase),
-    [markdownBase],
+    () => createMarkdownComponentOverrides(markdownBase, resolveLocalImage),
+    [markdownBase, resolveLocalImage],
   );
   const rehypePlugins = useMemo(() => {
     const plugins = enableHighlight

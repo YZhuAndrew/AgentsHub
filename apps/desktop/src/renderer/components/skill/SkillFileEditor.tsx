@@ -38,10 +38,19 @@ import {
   type SkillFileContextMenuAction,
 } from "./SkillFileContextMenu";
 import { SkillFileMutationDialogs } from "./SkillFileMutationDialogs";
+import {
+  SkillFileExternalEditorBanner,
+  SkillFileExternalEditorButton,
+} from "./SkillFileExternalEditor";
+import { useSkillFileExternalEditor } from "./useSkillFileExternalEditor";
 import { SkillFileTree } from "./SkillFileTree";
 import { SkillMarkdown } from "./SkillMarkdown";
+import type { LocalMarkdownImageResolver } from "./SkillMarkdownLocalImage";
 import { SkillRenderBoundary } from "./SkillRenderBoundary";
-import { stripFrontmatter } from "./detail-utils";
+import {
+  resolveSkillRelativeImagePath,
+  stripFrontmatter,
+} from "./detail-utils";
 import {
   MAX_RESOURCE_ZOOM,
   MIN_RESOURCE_ZOOM,
@@ -49,11 +58,14 @@ import {
   buildTree,
   clampResourceZoom,
   formatFileSize,
+  getInitialSelectedFile,
   isEditableFile,
   isHiddenSkillRepoEntry,
   isMarkdownFile,
   normalizeFileTreeEntry,
   normalizeSkillRelativePath,
+  retainLoadedFiles,
+  selectVisibleFileEntries,
   type ContextMenuState,
   type FileEntry,
   type FileTreeEntry,
@@ -120,56 +132,6 @@ function getFileIcon(name: string, isDirectory: boolean, isOpen: boolean) {
       className="skill-file-editor__tree-item-icon"
       draggable={false}
     />
-  );
-}
-
-function selectVisibleFileEntries(
-  result: SkillLocalFileTreeEntry[],
-  visiblePaths: string[],
-  hasAllowlist: boolean,
-  includeMissing: boolean,
-): FileTreeEntry[] {
-  const publicEntries = result
-    .map(normalizeFileTreeEntry)
-    .filter((entry) => !isHiddenSkillRepoEntry(entry.path));
-  if (!hasAllowlist) return publicEntries;
-  const allowlisted = publicEntries.filter(
-    (entry) => !entry.isDirectory && visiblePaths.includes(entry.path),
-  );
-  if (!includeMissing) return allowlisted;
-  const missing = visiblePaths
-    .filter((filePath) => !allowlisted.some((entry) => entry.path === filePath))
-    .map((filePath) => ({
-      path: filePath,
-      isDirectory: false,
-      size: 0,
-    }));
-  return [...allowlisted, ...missing];
-}
-
-function getInitialSelectedFile(
-  entries: FileTreeEntry[],
-  preferredPath?: string,
-): string | null {
-  return (
-    entries.find((entry) => !entry.isDirectory && entry.path === preferredPath)
-      ?.path ||
-    entries.find(
-      (entry) => !entry.isDirectory && entry.path.toLowerCase() === "skill.md",
-    )?.path ||
-    entries.find((entry) => !entry.isDirectory)?.path ||
-    null
-  );
-}
-
-function retainLoadedFiles(
-  entries: FileTreeEntry[],
-  loaded: Record<string, FileEntry>,
-): Record<string, FileEntry> {
-  return Object.fromEntries(
-    entries
-      .filter((entry) => !entry.isDirectory && loaded[entry.path])
-      .map((entry) => [entry.path, loaded[entry.path]]),
   );
 }
 
@@ -280,6 +242,43 @@ export function SkillFileEditor({
       return window.api.skill.readLocalFile(skillId, relativePath);
     },
     [fileSource, localPath, skillId],
+  );
+
+  const markdownImageCacheRef = useRef(
+    new Map<string, Promise<string | null>>(),
+  );
+
+  /** Resolves a markdown image reference to a data URL relative to the
+   *  selected markdown file's directory, memoized per repo path. */
+  const resolveLocalMarkdownImage = useCallback<LocalMarkdownImageResolver>(
+    (src) => {
+      const markdownFile = selectedFile;
+      if (!markdownFile) {
+        return Promise.resolve(null);
+      }
+      const markdownDir = markdownFile.includes("/")
+        ? markdownFile.slice(0, markdownFile.lastIndexOf("/"))
+        : "";
+      const relativePath = resolveSkillRelativeImagePath(markdownDir, src);
+      if (!relativePath) {
+        return Promise.resolve(null);
+      }
+      const cacheKey = `${sourceKey}::${relativePath}`;
+      const cached = markdownImageCacheRef.current.get(cacheKey);
+      if (cached) {
+        return cached;
+      }
+      const pending = readFile(relativePath)
+        .then((entry) =>
+          entry.encoding === "data-url" && entry.content.startsWith("data:")
+            ? entry.content
+            : null,
+        )
+        .catch(() => null);
+      markdownImageCacheRef.current.set(cacheKey, pending);
+      return pending;
+    },
+    [readFile, selectedFile, sourceKey],
   );
 
   const writeFile = useCallback(
@@ -544,13 +543,16 @@ export function SkillFileEditor({
   );
 
   const loadSelectedFileContent = useCallback(
-    async (path: string) => {
+    async (path: string, options?: { force?: boolean }) => {
       const expectedSourceKey = sourceKey;
       const expectedGeneration = sourceGenerationRef.current;
       if (inventorySourceKeyRef.current !== expectedSourceKey) {
         return;
       }
-      if (path in modifiedFiles || loadedFiles[path]) {
+      if (
+        !options?.force &&
+        (path in modifiedFiles || loadedFiles[path])
+      ) {
         return;
       }
       setLoadingFilePath(path);
@@ -750,6 +752,8 @@ export function SkillFileEditor({
       if (!isPathMode) {
         scheduleAllSaveSync("skill:file-save");
       }
+      // Saved content may include images referenced by markdown previews.
+      markdownImageCacheRef.current.clear();
       showToast(t("skill.fileSaved", "File saved"), "success");
       if (onSave) {
         await onSave();
@@ -1013,6 +1017,23 @@ export function SkillFileEditor({
     }
   }, [fileSource, localPath, skillId, showToast, t]);
 
+  // ─── External editor (open on disk + watch for external saves) ───
+  const externalEditor = useSkillFileExternalEditor({
+    enabled: !fileSource && !readOnly,
+    localPath,
+    skillId,
+    getEditingState: () => ({ selectedFile, modifiedFiles }),
+    loadFileContent: loadSelectedFileContent,
+    discardLocalEdits: (relativePath) =>
+      setModifiedFiles((prev) => {
+        if (!(relativePath in prev)) return prev;
+        const next = { ...prev };
+        delete next[relativePath];
+        return next;
+      }),
+    onSave,
+  });
+
   const handleCreateFileFromRoot = useCallback(() => {
     setDialogInput("");
     setCreateParentPath(null);
@@ -1206,7 +1227,24 @@ export function SkillFileEditor({
                       )}
                     </button>
                   ) : null}
+                  {externalEditor.available && selectedFile ? (
+                    <SkillFileExternalEditorButton
+                      disabled={Boolean(externalEditor.editorName)}
+                      onOpened={externalEditor.handleOpened}
+                      resolveFilePath={externalEditor.resolveFilePath}
+                    />
+                  ) : null}
                 </div>
+                {externalEditor.editorName ? (
+                  <SkillFileExternalEditorBanner
+                    conflict={externalEditor.conflict}
+                    editorName={externalEditor.editorName}
+                    file={selectedFile}
+                    onAccept={externalEditor.acceptExternalVersion}
+                    onDismiss={() => externalEditor.setConflict(false)}
+                    onStop={externalEditor.stopSession}
+                  />
+                ) : null}
               </div>
 
               {/* Editor content */}
@@ -1257,6 +1295,7 @@ export function SkillFileEditor({
                       <SkillMarkdown
                         content={stripFrontmatter(currentContent)}
                         enableHighlight
+                        resolveLocalImage={resolveLocalMarkdownImage}
                       />
                     </div>
                   </SkillRenderBoundary>

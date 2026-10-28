@@ -9,7 +9,6 @@ import { useFolderStore } from "../../../src/renderer/stores/folder.store";
 import { useRulesStore } from "../../../src/renderer/stores/rules.store";
 import { useSkillStore } from "../../../src/renderer/stores/skill.store";
 import { useMcpStore } from "../../../src/renderer/stores/mcp.store";
-import { usePluginStore } from "../../../src/renderer/stores/plugin.store";
 import { useUIStore } from "../../../src/renderer/stores/ui.store";
 import { renderWithI18n } from "../../helpers/i18n";
 import { installWindowMocks } from "../../helpers/window";
@@ -132,18 +131,6 @@ describe("TopBar", () => {
       searchQuery: "",
     } as Partial<ReturnType<typeof useMcpStore.getState>>);
 
-    usePluginStore.setState({
-      library: null,
-      marketEntries: [],
-      marketPreviews: {},
-      marketSources: [],
-      targetMatrix: [],
-      selectedTab: "market",
-      selectedMarketSourceId: "openai-curated",
-      searchQuery: "",
-      isLoading: false,
-      error: null,
-    } as Partial<ReturnType<typeof usePluginStore.getState>>);
 
     useUIStore.setState({
       appModule: "prompt",
@@ -231,53 +218,6 @@ describe("TopBar", () => {
     ).toBeInTheDocument();
   });
 
-  it("uses plugin search and keeps quick add controls hidden on the Plugins module", async () => {
-    usePromptStore.setState({ searchQuery: "prompt query" });
-    useUIStore.setState({
-      appModule: "plugin",
-      viewMode: "prompt",
-      isSidebarCollapsed: false,
-    });
-
-    await act(async () => {
-      await renderWithI18n(
-        <ToastProvider><TopBar onOpenSettings={vi.fn()} updateAvailable={null} /></ToastProvider>,
-        { language: "en" },
-      );
-    });
-
-    const searchInput = screen.getByPlaceholderText("Search Plugins");
-    fireEvent.change(searchInput, { target: { value: "linear" } });
-
-    expect(usePluginStore.getState().searchQuery).toBe("linear");
-    expect(usePromptStore.getState().searchQuery).toBe("prompt query");
-    expect(screen.queryByText("Quick Add")).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "New" })).toBeInTheDocument();
-    expect(screen.queryByText(/results/i)).not.toBeInTheDocument();
-  });
-
-  it("uses the top bar New button to open Plugin creation", async () => {
-    const addPluginListener = vi.fn();
-    document.addEventListener("open-add-plugin-modal", addPluginListener);
-
-    useUIStore.setState({
-      appModule: "plugin",
-      viewMode: "prompt",
-      isSidebarCollapsed: false,
-    });
-
-    await act(async () => {
-      await renderWithI18n(
-        <ToastProvider><TopBar onOpenSettings={vi.fn()} updateAvailable={null} /></ToastProvider>,
-        { language: "zh" },
-      );
-    });
-
-    fireEvent.click(screen.getByRole("button", { name: "新建" }));
-
-    expect(addPluginListener).toHaveBeenCalledTimes(1);
-    document.removeEventListener("open-add-plugin-modal", addPluginListener);
-  });
 
   it("creates a child prompt when a prompt node is selected", async () => {
     const parentPrompt = {
@@ -940,40 +880,6 @@ describe("TopBar", () => {
     expect(searchInput).toHaveValue("");
   });
 
-  it("clears only the Plugin top bar search query", async () => {
-    usePromptStore.setState({ searchQuery: "prompt query" });
-    useUIStore.setState({
-      appModule: "plugin",
-      viewMode: "prompt",
-      isSidebarCollapsed: false,
-    });
-    usePluginStore.setState({
-      searchQuery: "linear",
-      selectedTab: "market",
-      marketEntries: [],
-      marketPreviews: {},
-      marketSources: [],
-      targetMatrix: [],
-      library: null,
-    } as Partial<ReturnType<typeof usePluginStore.getState>>);
-
-    await act(async () => {
-      await renderWithI18n(
-        <ToastProvider><TopBar onOpenSettings={vi.fn()} updateAvailable={null} /></ToastProvider>,
-        { language: "en" },
-      );
-    });
-
-    const searchInput = screen.getByPlaceholderText("Search Plugins");
-    expect(searchInput).toHaveValue("linear");
-
-    fireEvent.click(screen.getByRole("button", { name: "Clear search" }));
-
-    expect(usePluginStore.getState().searchQuery).toBe("");
-    expect(usePromptStore.getState().searchQuery).toBe("prompt query");
-    expect(searchInput).toHaveValue("");
-  });
-
   it("hides the top search box in the skill store catalog", async () => {
     useUIStore.setState({
       appModule: "skill",
@@ -1276,30 +1182,4 @@ describe("TopBar", () => {
     expect(useUIStore.getState().isSidebarCollapsed).toBe(true);
   });
 
-  it("temporarily expands the Prompt panel in the image workbench", async () => {
-    useUIStore.setState({
-      appModule: "prompt",
-      viewMode: "prompt",
-      isSidebarCollapsed: false,
-      isWorkbenchSidebarExpanded: false,
-    });
-    usePromptStore.setState({ viewMode: "generation" });
-
-    await act(async () => {
-      await renderWithI18n(
-        <ToastProvider><TopBar onOpenSettings={vi.fn()} updateAvailable={null} /></ToastProvider>,
-        { language: "en" },
-      );
-    });
-
-    fireEvent.click(screen.getByRole("button", { name: "Expand" }));
-
-    expect(useUIStore.getState().isWorkbenchSidebarExpanded).toBe(true);
-    expect(useUIStore.getState().isSidebarCollapsed).toBe(false);
-    fireEvent.click(screen.getByRole("button", { name: "Collapse" }));
-
-    expect(useUIStore.getState().isWorkbenchSidebarExpanded).toBe(false);
-    expect(useUIStore.getState().isSidebarCollapsed).toBe(false);
-    expect(screen.getByRole("button", { name: "Expand" })).toBeVisible();
-  });
 });

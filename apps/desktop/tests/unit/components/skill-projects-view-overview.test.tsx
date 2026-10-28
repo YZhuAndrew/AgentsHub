@@ -255,7 +255,7 @@ describe("SkillProjectsView", () => {
     for (const card of projectSkillCards) {
       expect(card.firstElementChild).toHaveClass("grid", "min-h-[124px]");
       expect(card.firstElementChild?.className).toContain(
-        "grid-cols-[minmax(0,1fr)_12rem]",
+        "grid-cols-[auto_minmax(0,1fr)_12rem]",
       );
       expect(card.firstElementChild).toHaveClass("items-stretch");
       expect(card.firstElementChild?.className).toContain(
@@ -324,6 +324,29 @@ describe("SkillProjectsView", () => {
     expect(screen.queryByText("Source / Content")).not.toBeInTheDocument();
     expect(screen.getByText("novel-auditor")).toBeInTheDocument();
     expect(screen.getByText("novel-builder")).toBeInTheDocument();
+  });
+
+  it("shows a filtered-empty state with a clear action when the search hides every project skill", async () => {
+    useSkillStore.setState({
+      searchQuery: "no-match-at-all",
+    } as Partial<ReturnType<typeof useSkillStore.getState>>);
+
+    await act(async () => {
+      render(<SkillProjectsView />);
+    });
+
+    expect(screen.getByTestId("scan-filtered-empty")).toBeInTheDocument();
+    expect(screen.getByTestId("scan-filtered-empty-clear")).toBeInTheDocument();
+    expect(screen.queryByTestId("project-skills-list")).not.toBeInTheDocument();
+    expect(
+      screen.queryByText("No scanned skills yet"),
+    ).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByTestId("scan-filtered-empty-clear"));
+
+    expect(useSkillStore.getState().searchQuery).toBe("");
+    expect(screen.getByTestId("project-skills-list")).toBeInTheDocument();
+    expect(screen.getByText("novel-auditor")).toBeInTheDocument();
   });
 
   it("keeps project action icons decorative and actions non-submit", async () => {

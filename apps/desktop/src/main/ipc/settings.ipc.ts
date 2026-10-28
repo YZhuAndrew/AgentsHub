@@ -19,17 +19,21 @@ import type {
   RendererPersistenceStore,
 } from '@agentshub/core';
 import {
+  applySkillPackageSizeLimitSetting,
   getMinimizeOnLaunchSetting,
   readGithubTokenSetting,
 } from '../settings/settings-readers';
 import { invalidateCustomPathsCache } from '../services/skill-installer-utils';
-import { applyNetworkProxySettings } from '../services/network-proxy';
+import {
+  applyNetworkProxySettings,
+  detectLocalProxy,
+} from '../services/network-proxy';
 
 export {
+  applySkillPackageSizeLimitSetting,
   getMinimizeOnLaunchSetting,
   readGithubTokenSetting as getGithubTokenSetting,
 } from '../settings/settings-readers';
-
 function isTraeCnLikePath(value: string | undefined): boolean {
   if (typeof value !== 'string') {
     return false;
@@ -252,10 +256,18 @@ export function registerSettingsIPC(
     ) => void;
   } = {},
 ): void {
+  // Probe common local proxy ports so the settings UI can suggest one.
+  // 主进程 TCP 探测本机常见代理端口，供设置页建议填入。
+  ipcMain.handle(
+    IPC_CHANNELS.SETTINGS_DETECT_LOCAL_PROXY,
+    async (): Promise<{ proxyUrl: string | null }> => ({
+      proxyUrl: await detectLocalProxy(),
+    }),
+  );
+
   // Get settings
   ipcMain.handle(IPC_CHANNELS.SETTINGS_GET, async () => {
     const settings: Settings = { ...DEFAULT_SETTINGS };
-
     const stmt = db.prepare('SELECT key, value FROM settings');
     const rows = stmt.all() as { key: string; value: string }[];
 
@@ -390,6 +402,11 @@ export function registerSettingsIPC(
     }
     if (Object.prototype.hasOwnProperty.call(newSettings, 'networkProxy')) {
       await applyNetworkProxySettings(newSettings.networkProxy);
+    }
+    if (
+      Object.prototype.hasOwnProperty.call(newSettings, 'skillPackageMaxFileMb')
+    ) {
+      applySkillPackageSizeLimitSetting(db);
     }
     return true;
   });

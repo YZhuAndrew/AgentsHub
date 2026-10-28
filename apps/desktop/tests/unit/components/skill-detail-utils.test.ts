@@ -9,6 +9,7 @@ import {
   resolveGitHubMarkdownBase,
   resolveGitHubMarkdownUrl,
   resolveSkillExternalUrl,
+  resolveSkillRelativeImagePath,
   resolveSkillDescription,
   restoreSkillVersion,
   stripFrontmatter,
@@ -300,6 +301,95 @@ Body`;
     expect(
       resolveGitHubMarkdownUrl("data:image/svg+xml,boom", base, "image"),
     ).toBe("");
+  });
+
+  describe("resolveSkillRelativeImagePath", () => {
+    it("resolves plain and dot-prefixed names against the markdown directory", () => {
+      expect(resolveSkillRelativeImagePath("docs", "flow.png")).toBe(
+        "docs/flow.png",
+      );
+      expect(resolveSkillRelativeImagePath("docs", "./flow.png")).toBe(
+        "docs/flow.png",
+      );
+      expect(resolveSkillRelativeImagePath("docs", "./assets/flow.png")).toBe(
+        "docs/assets/flow.png",
+      );
+      expect(resolveSkillRelativeImagePath("", "SKILL.md.png")).toBe(
+        "SKILL.md.png",
+      );
+    });
+
+    it("collapses parent and current segments", () => {
+      expect(resolveSkillRelativeImagePath("docs", "../assets/flow.png")).toBe(
+        "assets/flow.png",
+      );
+      expect(
+        resolveSkillRelativeImagePath("docs/sub", "../assets/flow.png"),
+      ).toBe("docs/assets/flow.png");
+      expect(resolveSkillRelativeImagePath("docs", "a/../b.png")).toBe(
+        "docs/b.png",
+      );
+      expect(resolveSkillRelativeImagePath("docs", "./a/./b.png")).toBe(
+        "docs/a/b.png",
+      );
+      expect(resolveSkillRelativeImagePath("docs", "a//b.png")).toBe(
+        "docs/a/b.png",
+      );
+    });
+
+    it("percent-decodes and strips query or hash suffixes", () => {
+      expect(resolveSkillRelativeImagePath("docs", "%20space%20.png")).toBe(
+        "docs/ space .png",
+      );
+      expect(resolveSkillRelativeImagePath("docs", "flow.png?v=2")).toBe(
+        "docs/flow.png",
+      );
+      expect(resolveSkillRelativeImagePath("docs", "flow.png#top")).toBe(
+        "docs/flow.png",
+      );
+      expect(resolveSkillRelativeImagePath("docs", "a b.png")).toBe(
+        "docs/a b.png",
+      );
+    });
+
+    it("trims surrounding whitespace", () => {
+      expect(resolveSkillRelativeImagePath("docs", "  ./flow.png  ")).toBe(
+        "docs/flow.png",
+      );
+    });
+
+    it("rejects paths escaping the skill repo root", () => {
+      expect(resolveSkillRelativeImagePath("", "../out.png")).toBeNull();
+      expect(
+        resolveSkillRelativeImagePath("docs", "../../../../etc/hosts.png"),
+      ).toBeNull();
+      expect(resolveSkillRelativeImagePath("docs", "a/../../../../x.png")).toBeNull();
+    });
+
+    it("rejects absolute paths, scheme URLs, and anchors", () => {
+      expect(resolveSkillRelativeImagePath("docs", "/etc/hosts.png")).toBeNull();
+      expect(
+        resolveSkillRelativeImagePath("docs", "https://example.com/x.png"),
+      ).toBeNull();
+      expect(
+        resolveSkillRelativeImagePath("docs", "http://example.com/x.png"),
+      ).toBeNull();
+      expect(
+        resolveSkillRelativeImagePath("docs", "file:///tmp/x.png"),
+      ).toBeNull();
+      expect(
+        resolveSkillRelativeImagePath("docs", "data:image/png;base64,QUJD"),
+      ).toBeNull();
+      expect(
+        resolveSkillRelativeImagePath("docs", "local-image://x.png"),
+      ).toBeNull();
+      expect(resolveSkillRelativeImagePath("docs", "#section")).toBeNull();
+    });
+
+    it("returns null for empty sources", () => {
+      expect(resolveSkillRelativeImagePath("docs", "")).toBeNull();
+      expect(resolveSkillRelativeImagePath("docs", "   ")).toBeNull();
+    });
   });
 
   it("groups repeated safety findings by code and severity", () => {

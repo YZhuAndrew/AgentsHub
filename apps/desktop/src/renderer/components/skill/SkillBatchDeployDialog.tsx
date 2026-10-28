@@ -213,6 +213,16 @@ export function SkillBatchDeployDialog({
         );
       }
 
+      if (result.dirty.length > 0) {
+        showToast(
+          t("skill.installDirtySkippedCount", {
+            count: result.dirty.length,
+            defaultValue: `${result.dirty.length} target(s) skipped: their deployed copies were modified outside AgentsHub`,
+          }),
+          "warning",
+        );
+      }
+
       if (result.failures.length > 0) {
         const preview = result.failures
           .slice(0, 2)

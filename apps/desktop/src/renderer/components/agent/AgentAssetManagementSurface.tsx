@@ -16,7 +16,7 @@ export interface AgentAssetFailureState {
 }
 
 interface AgentAssetManagementSurfaceProps<T> {
-  domain: "skills" | "mcp" | "plugins";
+  domain: "skills" | "mcp";
   query: string;
   onQueryChange: (value: string) => void;
   searchLabel: string;

@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useSkillStore } from "../../stores/skill.store";
 import { useMcpStore } from "../../stores/mcp.store";
-import { usePluginStore } from "../../stores/plugin.store";
 import { useSettingsStore } from "../../stores/settings.store";
 import { getRemoteStoreSkillCount } from "../../services/remote-store-entry";
 import { buildSkillStats } from "../../services/skill-stats";
@@ -121,47 +120,6 @@ function useSidebarMcpBindings() {
   };
 }
 
-function useSidebarPluginBindings() {
-  const pluginLibrary = usePluginStore((state) => state.library);
-  const pluginMarketSources = usePluginStore((state) => state.marketSources);
-  const pluginTargetMatrix = usePluginStore((state) => state.targetMatrix);
-  const pluginSelectedTab = usePluginStore((state) => state.selectedTab);
-  const pluginSelectedMarketSourceId = usePluginStore(
-    (state) => state.selectedMarketSourceId,
-  );
-  const pluginFilterTags = usePluginStore((state) => state.filterTags);
-  const togglePluginFilterTag = usePluginStore(
-    (state) => state.toggleFilterTag,
-  );
-  const clearPluginFilterTags = usePluginStore(
-    (state) => state.clearFilterTags,
-  );
-  const setPluginSelectedTab = usePluginStore((state) => state.setSelectedTab);
-  const setPluginSelectedMarketSourceId = usePluginStore(
-    (state) => state.setSelectedMarketSourceId,
-  );
-  const [isPluginStoreGroupExpanded, setIsPluginStoreGroupExpanded] = useState(
-    () => pluginSelectedTab === "market",
-  );
-  useEffect(() => {
-    if (pluginSelectedTab === "market") setIsPluginStoreGroupExpanded(true);
-  }, [pluginSelectedTab]);
-  return {
-    pluginLibrary,
-    pluginMarketSources,
-    pluginTargetMatrix,
-    pluginSelectedTab,
-    pluginSelectedMarketSourceId,
-    pluginFilterTags,
-    togglePluginFilterTag,
-    clearPluginFilterTags,
-    setPluginSelectedTab,
-    setPluginSelectedMarketSourceId,
-    isPluginStoreGroupExpanded,
-    setIsPluginStoreGroupExpanded,
-  };
-}
-
 function useSidebarResourceSettings() {
   const skillProjects = useSettingsStore((state) => state.skillProjects);
   const disabledPlatformIds = useSettingsStore(
@@ -254,8 +212,7 @@ function useSidebarStoreCounts(
 
 function useSidebarResourceTags(
   skill: ReturnType<typeof useSidebarSkillBindings>,
-  mcp: ReturnType<typeof useSidebarMcpBindings>,
-  plugin: ReturnType<typeof useSidebarPluginBindings>,
+  mcp: ReturnType<typeof useSidebarMcpBindings>
 ) {
   const skillStats = useMemo(
     () => buildSkillStats(skill.skills, skill.deployedSkillNames),
@@ -268,16 +225,6 @@ function useSidebarResourceTags(
       ),
     [mcp.mcpLibrary?.servers],
   );
-  const uniquePluginTags = useMemo(
-    () =>
-      collectUniqueTags(
-        (plugin.pluginLibrary?.plugins ?? []).map((item) => [
-          ...(item.tags ?? []),
-          ...(item.userTags ?? []),
-        ]),
-      ),
-    [plugin.pluginLibrary?.plugins],
-  );
   return {
     uniqueSkillTags: skillStats.uniqueUserTags,
     shouldShowSkillTags:
@@ -285,9 +232,6 @@ function useSidebarResourceTags(
     uniqueMcpTags,
     shouldShowMcpTags:
       mcp.mcpSelectedTab === "library" && uniqueMcpTags.length > 0,
-    uniquePluginTags,
-    shouldShowPluginTags:
-      plugin.pluginSelectedTab === "library" && uniquePluginTags.length > 0,
   };
 }
 
@@ -317,11 +261,10 @@ function useSidebarMcpTargetCounts(
 function useSidebarResourceMetrics(
   skill: ReturnType<typeof useSidebarSkillBindings>,
   mcp: ReturnType<typeof useSidebarMcpBindings>,
-  plugin: ReturnType<typeof useSidebarPluginBindings>,
   settings: ReturnType<typeof useSidebarResourceSettings>,
 ) {
   const counts = useSidebarStoreCounts(skill.remoteStoreEntries);
-  const tags = useSidebarResourceTags(skill, mcp, plugin);
+  const tags = useSidebarResourceTags(skill, mcp);
   const targets = useSidebarMcpTargetCounts(mcp, settings);
   return { ...counts, ...tags, ...targets };
 }
@@ -473,40 +416,11 @@ function useSidebarMcpStoreNavigation(
   return { openMcpStoreSource, handleMcpStoreNavClick };
 }
 
-function useSidebarPluginStoreNavigation(
-  currentPage: PageType,
-  onNavigate: (page: PageType) => void,
-  plugin: ReturnType<typeof useSidebarPluginBindings>,
-) {
-  const openPluginStoreSource = useCallback(
-    (sourceId?: string) => {
-      if (sourceId) plugin.setPluginSelectedMarketSourceId(sourceId);
-      plugin.setIsPluginStoreGroupExpanded(true);
-      plugin.setPluginSelectedTab("market");
-      if (currentPage !== "home") onNavigate("home");
-    },
-    [currentPage, onNavigate, plugin],
-  );
-  const handlePluginStoreNavClick = useCallback(() => {
-    if (
-      plugin.isPluginStoreGroupExpanded &&
-      plugin.pluginSelectedTab === "market" &&
-      currentPage === "home"
-    ) {
-      plugin.setIsPluginStoreGroupExpanded(false);
-      return;
-    }
-    openPluginStoreSource();
-  }, [currentPage, openPluginStoreSource, plugin]);
-  return { openPluginStoreSource, handlePluginStoreNavClick };
-}
-
 function useSidebarStoreNavigation(
   currentPage: PageType,
   onNavigate: (page: PageType) => void,
   skill: ReturnType<typeof useSidebarSkillBindings>,
   mcp: ReturnType<typeof useSidebarMcpBindings>,
-  plugin: ReturnType<typeof useSidebarPluginBindings>,
   confirmLeaveDirtySkillEditor: () => boolean,
 ) {
   const skillNavigation = useSidebarSkillStoreNavigation(
@@ -520,12 +434,7 @@ function useSidebarStoreNavigation(
     onNavigate,
     mcp,
   );
-  const pluginNavigation = useSidebarPluginStoreNavigation(
-    currentPage,
-    onNavigate,
-    plugin,
-  );
-  return { ...skillNavigation, ...mcpNavigation, ...pluginNavigation };
+  return { ...skillNavigation, ...mcpNavigation };
 }
 
 export function useSidebarResourceController(
@@ -537,9 +446,8 @@ export function useSidebarResourceController(
 ) {
   const skill = useSidebarSkillBindings();
   const mcp = useSidebarMcpBindings();
-  const plugin = useSidebarPluginBindings();
   const settings = useSidebarResourceSettings();
-  const metrics = useSidebarResourceMetrics(skill, mcp, plugin, settings);
+  const metrics = useSidebarResourceMetrics(skill, mcp, settings);
   const visibleSkillAgentCount = useSidebarSkillAgentCount(
     skill,
     settings.disabledPlatformIds,
@@ -551,7 +459,6 @@ export function useSidebarResourceController(
     onNavigate,
     skill,
     mcp,
-    plugin,
     confirmLeaveDirtySkillEditor,
   );
   const mcpMarketSourceCounts = useMemo(
@@ -561,7 +468,6 @@ export function useSidebarResourceController(
   return {
     ...skill,
     ...mcp,
-    ...plugin,
     ...settings,
     ...metrics,
     ...storeNavigation,

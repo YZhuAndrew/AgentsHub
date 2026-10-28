@@ -91,6 +91,19 @@ export function resolveSkillStoreSourceMeta(
 ): SkillStoreSourceMeta {
   const remoteCopy = REMOTE_SOURCE_COPY[options.selectedStoreSourceId];
   if (remoteCopy) return buildRemoteSourceMeta(remoteCopy, options);
+  if (options.selectedStoreSourceId === "my-github") {
+    return {
+      title: options.t("skill.myGithubRepos", "My GitHub repositories"),
+      hint: options.t(
+        "skill.myGithubReposHint",
+        "Manage your own GitHub repositories as fixed skill sources.",
+      ),
+      count: options.customStoreSourcesCount,
+      countLabel: `${options.customStoreSourcesCount} ${options.t("skill.skillsCount", "skills")}`,
+      showCatalog: false,
+      canRefresh: false,
+    };
+  }
   if (options.selectedStoreSourceId === "new-custom") {
     return {
       title: options.t("skill.addStoreSource", "Add Store"),

@@ -6,14 +6,24 @@ import type {
   MCPServerConfig,
   RemoteSkillPackageSaveResult,
   SkillPlatformInstallResult,
+  SkillPlatformInstallOverwriteOptions,
   SkillPlatformInstallStatusMap,
   SkillSafetyReport,
   SkillSafetyScanInput,
   SkillFileSnapshot,
   SkillPlatformScanResult,
   SkillImportProgressDetail,
+  ExternalEditorInfo,
+  SkillExternalEditorFileChangedEvent,
+  SkillOpenWithExternalEditorRequest,
+  SkillOpenWithExternalEditorResult,
   SkillPackageOperationRequest,
   SkillPackageOperationResult,
+  SkillRepoPublishPreview,
+  SkillRepoPublishPreviewRequest,
+  SkillRepoPublishProgressDetail,
+  SkillRepoPublishRequest,
+  SkillRepoPublishResult,
   SkillLocalFileEntry,
   SkillLocalFileTreeEntry,
   SkillLocalPathStatus,
@@ -142,12 +152,18 @@ export const skillApi = {
       platformId,
       platformSkillPath,
     ),
-  installMd: (skillId: string, skillMdContent: string, platformId: string) =>
+  installMd: (
+    skillId: string,
+    skillMdContent: string,
+    platformId: string,
+    options?: SkillPlatformInstallOverwriteOptions,
+  ): Promise<SkillPlatformInstallResult> =>
     ipcRenderer.invoke(
       IPC_CHANNELS.SKILL_INSTALL_MD,
       skillId,
       skillMdContent,
       platformId,
+      options,
     ),
   uninstallMd: (skillId: string, platformId: string) =>
     ipcRenderer.invoke(IPC_CHANNELS.SKILL_UNINSTALL_MD, skillId, platformId),
@@ -169,12 +185,14 @@ export const skillApi = {
     skillId: string,
     skillMdContent: string,
     platformId: string,
+    options?: SkillPlatformInstallOverwriteOptions,
   ): Promise<SkillPlatformInstallResult> =>
     ipcRenderer.invoke(
       IPC_CHANNELS.SKILL_INSTALL_MD_SYMLINK,
       skillId,
       skillMdContent,
       platformId,
+      options,
     ),
   fetchRemoteContent: (url: string) =>
     ipcRenderer.invoke(IPC_CHANNELS.SKILL_FETCH_REMOTE_CONTENT, url),
@@ -451,6 +469,55 @@ export const skillApi = {
     ipcRenderer.invoke(IPC_CHANNELS.SKILL_GET_REPO_PATH, skillId),
   syncFromRepo: (skillId: string) =>
     ipcRenderer.invoke(IPC_CHANNELS.SKILL_SYNC_FROM_REPO, skillId),
+  previewRepoPublish: (
+    request: SkillRepoPublishPreviewRequest,
+  ): Promise<SkillRepoPublishPreview> =>
+    ipcRenderer.invoke(IPC_CHANNELS.SKILL_PREVIEW_REPO_PUBLISH, request),
+  publishSkillToRepo: (
+    request: SkillRepoPublishRequest,
+  ): Promise<SkillRepoPublishResult> =>
+    ipcRenderer.invoke(IPC_CHANNELS.SKILL_PUBLISH_TO_REPO, {
+      ...request,
+      requestId: request.requestId ?? generateSkillRequestId(),
+    }),
+  onRepoPublishProgress: (
+    listener: (progress: SkillRepoPublishProgressDetail) => void,
+  ): (() => void) => {
+    const handler = (
+      _event: unknown,
+      progress: SkillRepoPublishProgressDetail,
+    ) => listener(progress);
+    ipcRenderer.on(IPC_CHANNELS.SKILL_REPO_PUBLISH_PROGRESS, handler);
+    return () =>
+      ipcRenderer.removeListener(
+        IPC_CHANNELS.SKILL_REPO_PUBLISH_PROGRESS,
+        handler,
+      );
+  },
+  listExternalEditors: (): Promise<ExternalEditorInfo[]> =>
+    ipcRenderer.invoke(IPC_CHANNELS.SKILL_LIST_EXTERNAL_EDITORS),
+  openWithExternalEditor: (
+    request: SkillOpenWithExternalEditorRequest,
+  ): Promise<SkillOpenWithExternalEditorResult> =>
+    ipcRenderer.invoke(IPC_CHANNELS.SKILL_OPEN_WITH_EXTERNAL_EDITOR, request),
+  stopExternalEditorWatch: (filePath: string) =>
+    ipcRenderer.invoke(IPC_CHANNELS.SKILL_STOP_EXTERNAL_EDITOR_WATCH, filePath),
+  selectExternalEditorApp: (): Promise<string | null> =>
+    ipcRenderer.invoke(IPC_CHANNELS.SKILL_SELECT_EXTERNAL_EDITOR_APP),
+  onExternalEditorFileChanged: (
+    listener: (event: SkillExternalEditorFileChangedEvent) => void,
+  ): (() => void) => {
+    const handler = (
+      _event: unknown,
+      payload: SkillExternalEditorFileChangedEvent,
+    ) => listener(payload);
+    ipcRenderer.on(IPC_CHANNELS.SKILL_EXTERNAL_EDITOR_FILE_CHANGED, handler);
+    return () =>
+      ipcRenderer.removeListener(
+        IPC_CHANNELS.SKILL_EXTERNAL_EDITOR_FILE_CHANGED,
+        handler,
+      );
+  },
   versionGetAll: (skillId: string) =>
     ipcRenderer.invoke(IPC_CHANNELS.SKILL_VERSION_GET_ALL, skillId),
   versionCreate: (

@@ -3,6 +3,7 @@ import http from "http";
 import type { Agent as HttpsAgent } from "https";
 import https from "https";
 import { Readable } from "stream";
+import net from "node:net";
 import { safeStorage, session } from "electron";
 import { HttpProxyAgent } from "http-proxy-agent";
 import { HttpsProxyAgent } from "https-proxy-agent";
@@ -520,4 +521,148 @@ export async function applyStoredNetworkProxySettings(
     }
   }
   await applyNetworkProxySettings(value);
+}
+
+const GIT_PROXY_ENV_KEYS = [
+  "HTTPS_PROXY",
+  "HTTP_PROXY",
+  "ALL_PROXY",
+  "https_proxy",
+  "http_proxy",
+  "all_proxy",
+] as const;
+
+const DEFAULT_LOCAL_PROXY_PORTS = [7890, 7897, 1087, 1080, 8118, 10809];
+const DEFAULT_LOCAL_PROXY_PROBE_TIMEOUT_MS = 300;
+
+/**
+ * Parse an Electron `session.resolveProxy` PAC-style response
+ * ("PROXY host:port", "HTTPS PROXY host:port", "SOCKS5 host:port", "DIRECT")
+ * into a proxy URL usable by git/HTTP clients, or null for direct
+ * connections and unparseable responses.
+ */
+export function parseResolveProxyString(raw: string): string | null {
+  const trimmed = raw.trim();
+  if (!trimmed || /^direct\b/i.test(trimmed)) {
+    return null;
+  }
+  const firstEntry = trimmed.split(";")[0]?.trim() ?? "";
+  const match = /^(?:(?:HTTPS|HTTP)\s+PROXY|PROXY|SOCKS5|SOCKS)\s+(\S+)$/i.exec(
+    firstEntry,
+  );
+  if (!match) {
+    return null;
+  }
+  const scheme = /^socks/i.test(match[0]) ? "socks5" : "http";
+  return `${scheme}://${match[1]}`;
+}
+
+async function resolveSystemProxyUrl(targetUrl: string): Promise<string | null> {
+  try {
+    const raw = await session.defaultSession.resolveProxy(targetUrl);
+    return parseResolveProxyString(raw);
+  } catch (error) {
+    console.warn("Failed to resolve system proxy for git spawn:", error);
+    return null;
+  }
+}
+
+function buildGitProxyEnv(proxyUrl: string, bypass: string): NodeJS.ProcessEnv {
+  const env: NodeJS.ProcessEnv = {};
+  for (const key of GIT_PROXY_ENV_KEYS) {
+    env[key] = proxyUrl;
+  }
+  if (bypass) {
+    env.NO_PROXY = bypass;
+    env.no_proxy = bypass;
+  }
+  return env;
+}
+
+/**
+ * Proxy environment variables to inject into spawned git processes. Unlike
+ * the ambient process env (which `applyProxyEnvironment` restores to its
+ * original state in system mode), this resolves the effective proxy for the
+ * target explicitly: manual settings win, system mode resolves the session
+ * proxy, direct mode adds nothing.
+ */
+export async function buildGitSpawnEnv(
+  targetUrl?: string,
+): Promise<NodeJS.ProcessEnv> {
+  const target = targetUrl ?? "https://github.com";
+
+  if (activeNetworkProxy.mode === "manual") {
+    let parsedTarget: URL | null = null;
+    try {
+      parsedTarget = new URL(target);
+    } catch {
+      parsedTarget = null;
+    }
+    const proxyUrl = parsedTarget
+      ? getManualProxyUrlForTarget(parsedTarget)
+      : buildProxyUrl(activeNetworkProxy);
+    if (!proxyUrl) {
+      return {};
+    }
+    return buildGitProxyEnv(proxyUrl, activeNetworkProxy.bypass);
+  }
+
+  if (activeNetworkProxy.mode === "system") {
+    const proxyUrl = await resolveSystemProxyUrl(target);
+    if (!proxyUrl) {
+      return {};
+    }
+    return buildGitProxyEnv(proxyUrl, "");
+  }
+
+  return {};
+}
+
+export interface DetectLocalProxyOptions {
+  host?: string;
+  timeoutMs?: number;
+}
+
+/**
+ * Probe common local proxy ports on the loopback interface and return the
+ * first reachable endpoint as an HTTP proxy URL, or null when nothing
+ * accepts a connection. Heuristic only: callers surface the result as a
+ * suggestion, never as an automatic configuration change.
+ */
+export async function detectLocalProxy(
+  portCandidates: number[] = DEFAULT_LOCAL_PROXY_PORTS,
+  options?: DetectLocalProxyOptions,
+): Promise<string | null> {
+  const host = options?.host ?? "127.0.0.1";
+  const timeoutMs = options?.timeoutMs ?? DEFAULT_LOCAL_PROXY_PROBE_TIMEOUT_MS;
+  for (const port of portCandidates) {
+    if (await probeLocalProxyPort(host, port, timeoutMs)) {
+      return `http://${host}:${port}`;
+    }
+  }
+  return null;
+}
+
+function probeLocalProxyPort(
+  host: string,
+  port: number,
+  timeoutMs: number,
+): Promise<boolean> {
+  return new Promise((resolve) => {
+    const socket = new net.Socket();
+    let settled = false;
+    const finish = (result: boolean): void => {
+      if (settled) {
+        return;
+      }
+      settled = true;
+      socket.destroy();
+      resolve(result);
+    };
+    socket.setTimeout(timeoutMs);
+    socket.once("connect", () => finish(true));
+    socket.once("timeout", () => finish(false));
+    socket.once("error", () => finish(false));
+    socket.connect(port, host);
+  });
 }

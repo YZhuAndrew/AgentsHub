@@ -1,4 +1,4 @@
-import { useMemo, useState, type DragEvent } from "react";
+import { useEffect, useMemo, useState, type DragEvent } from "react";
 import {
   ArrowDownIcon,
   ArrowUpIcon,
@@ -40,7 +40,7 @@ import {
   type BuiltinAgentEditDraft,
 } from "./BuiltinAgentEditor";
 import { BuiltinAgentDetails } from "./BuiltinAgentDetails";
-import { SettingSection, ToggleSwitch } from "./shared";
+import { SettingSection, SettingItem, ToggleSwitch } from "./shared";
 import { useToast } from "../ui/Toast";
 import {
   resolveSkillPlatformOrder,
@@ -176,6 +176,62 @@ function reorderPlatformIds(
   }
 
   return nextOrder;
+}
+
+export function SkillPackageSizeLimitSettings() {
+  const { t } = useTranslation();
+  const settings = useSettingsStore();
+  const [draft, setDraft] = useState(
+    String(settings.skillPackageMaxFileMb),
+  );
+
+  useEffect(() => {
+    setDraft(String(settings.skillPackageMaxFileMb));
+  }, [settings.skillPackageMaxFileMb]);
+
+  const commitDraft = () => {
+    const trimmed = draft.trim();
+    const parsed = Number(trimmed);
+    if (trimmed === "" || !Number.isFinite(parsed)) {
+      setDraft(String(settings.skillPackageMaxFileMb));
+      return;
+    }
+    settings.setSkillPackageMaxFileMb(parsed);
+  };
+
+  return (
+    <SettingSection
+      title={t("settings.skillPackageMaxFileMb", "Skill Package File Size Limit")}
+    >
+      <SettingItem
+        label={t(
+          "settings.skillPackageMaxFileMbItem",
+          "Maximum single-file size (MB)",
+        )}
+        description={t(
+          "settings.skillPackageMaxFileMbDesc",
+          "Files larger than this limit reject a Skill package import (e.g. bundled demo videos). Range 1-1024 MB, default 64 MB.",
+        )}
+      >
+        <input
+          aria-label={t(
+            "settings.skillPackageMaxFileMbItem",
+            "Maximum single-file size (MB)",
+          )}
+          className="h-10 w-24 rounded-lg app-settings-input px-3 text-sm"
+          inputMode="numeric"
+          value={draft}
+          onChange={(event) => setDraft(event.target.value)}
+          onBlur={commitDraft}
+          onKeyDown={(event) => {
+            if (event.key === "Enter") {
+              event.currentTarget.blur();
+            }
+          }}
+        />
+      </SettingItem>
+    </SettingSection>
+  );
 }
 
 export function SkillSettings() {
@@ -505,6 +561,8 @@ export function SkillSettings() {
           </div>
         </div>
       </SettingSection>
+
+      <SkillPackageSizeLimitSettings />
 
       <SettingSection
         title={t("settings.platformDisplayOrder", "Platform Display Order")}

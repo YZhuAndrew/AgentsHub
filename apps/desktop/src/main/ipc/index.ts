@@ -45,10 +45,8 @@ import { registerSecurityIPC } from "./security.ipc";
 import { registerBackupIPC } from "./backup.ipc";
 import { registerCliIPC } from "./cli.ipc";
 import { registerMcpIPC } from "./mcp.ipc";
-import { registerPluginIPC } from "./plugin.ipc";
 import { IPC_CHANNELS } from "@agentshub/shared/constants/ipc-channels";
 import { registerCloudIPC } from "./cloud.ipc";
-import { registerGenerationIPC } from "./generation.ipc";
 import { SkillInstaller } from "../services/skill-installer";
 import { launchAgentPlatform } from "../services/agent-launch-service";
 import { createAgentProviderSourceService } from "../services/agent-provider-source-service";
@@ -457,7 +455,6 @@ function registerAllIpcGroups(
     }),
   );
   registerIpcGroup("mcp", () => registerMcpIPC());
-  registerIpcGroup("plugin", () => registerPluginIPC());
   registerIpcGroup("image", () => registerImageIPC());
   registerIpcGroup("ai", () => registerAIIPC());
   registerIpcGroup("agent", () => {
@@ -620,7 +617,6 @@ function registerAllIpcGroups(
     registerAgentProviderCurrentStateIPC(runtime.trayService);
     registerAgentAppearanceIPC();
   });
-  registerIpcGroup("generation", () => registerGenerationIPC(db));
 }
 
 export function registerAllIPC(

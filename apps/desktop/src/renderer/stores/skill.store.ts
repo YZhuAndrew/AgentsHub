@@ -7,6 +7,7 @@ import {
   partializeSkillState,
 } from "./skill/skill-store-persistence";
 import { createSkillRegistrySlice } from "./skill/skill-registry-slice";
+import { createSkillRepoPublishSlice } from "./skill/skill-repo-publish-slice";
 import { createSkillScanSlice } from "./skill/skill-scan-slice";
 import { getProjectScanPaths } from "./skill/skill-store-domain";
 import { createSkillTranslationSlice } from "./skill/skill-translation-slice";
@@ -31,6 +32,7 @@ export const useSkillStore = create<SkillState>()(
       ...createSkillLibrarySlice(set, get),
       ...createSkillScanSlice(set, get),
       ...createSkillRegistrySlice(set, get),
+      ...createSkillRepoPublishSlice(set, get),
       ...createSkillAnalysisSlice(set, get),
       ...createSkillTranslationSlice(set, get),
     }),

@@ -1,4 +1,12 @@
+import { setCanonicalSkillMaxPackageFileBytes } from "@agentshub/core";
+import {
+  DEFAULT_SKILL_PACKAGE_MAX_FILE_MB,
+  normalizeSkillPackageMaxFileMb,
+} from "@agentshub/shared/types";
+
 import type Database from "../database/sqlite";
+
+const BYTES_PER_MB = 1024 * 1024;
 
 let canonicalGithubTokenReader: (() => string | null) | null = null;
 
@@ -66,4 +74,25 @@ export function readGithubTokenSetting(db: Database.Database): string | null {
     console.error("Failed to read githubToken setting:", error);
     return null;
   }
+}
+
+export function getSkillPackageMaxFileMbSetting(db: Database.Database): number {
+  try {
+    const row = db.prepare("SELECT value FROM settings WHERE key = ?").get(
+      "skillPackageMaxFileMb",
+    ) as { value: string } | undefined;
+    if (!row) {
+      return DEFAULT_SKILL_PACKAGE_MAX_FILE_MB;
+    }
+    return normalizeSkillPackageMaxFileMb(JSON.parse(row.value));
+  } catch (error) {
+    console.error("Failed to read skillPackageMaxFileMb setting:", error);
+    return DEFAULT_SKILL_PACKAGE_MAX_FILE_MB;
+  }
+}
+
+export function applySkillPackageSizeLimitSetting(db: Database.Database): void {
+  setCanonicalSkillMaxPackageFileBytes(
+    getSkillPackageMaxFileMbSetting(db) * BYTES_PER_MB,
+  );
 }

@@ -18,6 +18,7 @@ import {
 import {
   normalizeGitStoreSourceInput,
   validateStoreSourceInput,
+  isSkillBoundToGitStoreSource,
 } from "../../services/skill-store-source";
 import { normalizeSkill } from "../../services/skill-normalize";
 import {
@@ -37,6 +38,7 @@ import {
   type SkillSafetySourceContext,
 } from "../../services/skill-safety-policy";
 import { computeSkillPackageFingerprintV1Sync } from "@agentshub/shared/utils/skill-source-update";
+import { parseSkillMd } from "@agentshub/core/skills/skill-frontmatter";
 import { createTextSkillPackageSnapshot } from "../../services/skill-package-snapshot";
 import {
   getErrorMessage,
@@ -60,10 +62,18 @@ import {
 } from "./skill-source-update-workflow";
 import type {
   RegistrySkillUpdateResult,
+  SkillBatchUpdateItemResult,
   SkillRegistrySlice,
   SkillStoreGet,
   SkillStoreSet,
 } from "./skill-store-types";
+
+/** Generate a client-side correlation id for one batch update item. */
+function generateBatchUpdateRequestId(): string {
+  return `skill-batch-${Date.now().toString(36)}-${Math.random()
+    .toString(36)
+    .slice(2, 10)}`;
+}
 
 function replaceRegistrySkillDirectoryFingerprint(
   skill: RegistrySkill,
@@ -89,6 +99,20 @@ function applyResolvedPackageDirectory(
   };
 }
 
+/**
+ * The version an update will actually write is the remote SKILL.md
+ * frontmatter version, so the check's target version must come from the
+ * fetched content rather than a (possibly stale or placeholder) registry
+ * listing. Returns undefined when the remote carries no version.
+ */
+function extractRemoteFrontmatterVersion(
+  content: string | undefined,
+): string | undefined {
+  if (!content) return undefined;
+  const version = parseSkillMd(content)?.frontmatter.version?.trim();
+  return version ? version : undefined;
+}
+
 async function resolveRegistrySkillRemoteState(
   registrySkill: RegistrySkill,
   installedSkill: Skill | null,
@@ -107,9 +131,15 @@ async function resolveRegistrySkillRemoteState(
       registrySkill,
       packageSnapshot,
     );
+    const frontmatterVersion = extractRemoteFrontmatterVersion(
+      packageSnapshot.content,
+    );
     return {
       registrySkill: replaceRegistrySkillDirectoryFingerprint(
-        resolvedRegistrySkill,
+        {
+          ...resolvedRegistrySkill,
+          ...(frontmatterVersion ? { version: frontmatterVersion } : {}),
+        },
         packageSnapshot.directoryFingerprint,
       ),
       remoteContent: packageSnapshot.content,
@@ -142,12 +172,14 @@ async function resolveRegistrySkillRemoteState(
     directoryFingerprint,
     scope: cloudPackage ? "package" : "skill-md",
   });
+  const frontmatterVersion = extractRemoteFrontmatterVersion(remoteContent);
   return {
     registrySkill: {
       ...replaceRegistrySkillDirectoryFingerprint(
         registrySkill,
         directoryFingerprint,
       ),
+      ...(frontmatterVersion ? { version: frontmatterVersion } : {}),
       ...(cloudPackage?.release.versionLabel
         ? { version: cloudPackage.release.versionLabel }
         : {}),
@@ -258,6 +290,64 @@ async function getRegistrySkillUpdateCheck(
   }
 }
 
+/**
+ * Short-TTL reuse of installed-source update checks. Reaching the "use
+ * source version" confirmation re-ran the full remote resolution (a fresh
+ * repository clone per apply) even though the review dialog was rendered
+ * from a check made seconds earlier. Entries are invalidated by the skill's
+ * `updated_at` (any local write re-stamps it) so a reused check can never
+ * paper over local changes that happened after the reviewed diff.
+ */
+export const INSTALLED_SOURCE_CHECK_REUSE_TTL_MS = 120_000;
+
+interface InstalledSourceCheckCacheEntry {
+  check: RegistrySkillUpdateCheck;
+  localUpdatedAt: number;
+  cachedAt: number;
+}
+
+const installedSourceCheckCache = new Map<
+  string,
+  InstalledSourceCheckCacheEntry
+>();
+
+/** Test hook: drop every cached installed-source check. */
+export function resetInstalledSourceCheckCacheForTests(): void {
+  installedSourceCheckCache.clear();
+}
+
+/** Test hook: number of skills holding a cached check. */
+export function getInstalledSourceCheckCacheSizeForTests(): number {
+  return installedSourceCheckCache.size;
+}
+
+function rememberInstalledSourceCheck(
+  installedSkill: Skill,
+  check: RegistrySkillUpdateCheck,
+): void {
+  installedSourceCheckCache.set(installedSkill.id, {
+    check,
+    localUpdatedAt: installedSkill.updated_at,
+    cachedAt: Date.now(),
+  });
+}
+
+function readCachedInstalledSourceCheck(
+  get: SkillStoreGet,
+  skillId: string,
+): RegistrySkillUpdateCheck | null {
+  const skill = get().skills.find((item) => item.id === skillId);
+  const entry = skill ? installedSourceCheckCache.get(skillId) : undefined;
+  if (!skill || !entry) return null;
+  const expired =
+    Date.now() - entry.cachedAt > INSTALLED_SOURCE_CHECK_REUSE_TTL_MS;
+  if (expired || entry.localUpdatedAt !== skill.updated_at) {
+    installedSourceCheckCache.delete(skillId);
+    return null;
+  }
+  return entry.check;
+}
+
 async function getInstalledSkillSourceUpdateCheck(
   get: SkillStoreGet,
   skillId: string,
@@ -280,13 +370,15 @@ async function getInstalledSkillSourceUpdateCheck(
       installedSkill,
       requestId,
     );
-    return finalizeRegistryUpdateCheck(
+    const check = await finalizeRegistryUpdateCheck(
       get,
       installedSkill,
       remote.registrySkill,
       remote.remoteContent,
       remote.remotePackageSnapshot,
     );
+    rememberInstalledSourceCheck(installedSkill, check);
+    return check;
   } catch (error) {
     return recordUnavailableRegistryCheck(
       get,
@@ -523,13 +615,31 @@ async function materializeRegistryUpdate(
   }
 }
 
+/**
+ * Drop the skill's recorded bulk-check status once its update has been
+ * applied (or a fresh check found it already up to date); the entry is stale
+ * at that point and would keep "updates available" badges and the batch
+ * update dialog listing a skill that no longer has an update.
+ */
+function dropAppliedSkillUpdateStatus(
+  set: SkillStoreSet,
+  get: SkillStoreGet,
+  check: RegistrySkillUpdateCheck,
+): void {
+  const skillId = check.installedSkill?.id ?? check.skillId;
+  if (!skillId || !(skillId in get().skillUpdateStatuses)) return;
+  const statuses = { ...get().skillUpdateStatuses };
+  delete statuses[skillId];
+  set({ skillUpdateStatuses: statuses });
+}
+
 function createRegistryUpdateActions(set: SkillStoreSet, get: SkillStoreGet) {
   return {
     updateRegistrySkill: async (sourceId, options) => {
       const registrySkill = findRegistrySkillCandidateByKey(get(), sourceId);
       if (!registrySkill) return null;
       const check = await get().getRegistrySkillUpdateStatus(registrySkill);
-      return applyCheckedRegistryUpdate(
+      const result = await applyCheckedRegistryUpdate(
         set,
         get,
         check,
@@ -538,11 +648,21 @@ function createRegistryUpdateActions(set: SkillStoreSet, get: SkillStoreGet) {
         "Store update",
         true,
       );
+      if (result?.status === "updated" || result?.status === "up-to-date") {
+        dropAppliedSkillUpdateStatus(set, get, check);
+      }
+      return result;
     },
     updateInstalledSkillFromSource: async (skillId, options) => {
-      const check = await get().getInstalledSkillSourceUpdateStatus(skillId);
+      const cachedCheck = readCachedInstalledSourceCheck(get, skillId);
+      const check =
+        cachedCheck ??
+        (await get().getInstalledSkillSourceUpdateStatus(
+          skillId,
+          options?.requestId ? { requestId: options.requestId } : undefined,
+        ));
       if (!check) return null;
-      return applyCheckedRegistryUpdate(
+      const result = await applyCheckedRegistryUpdate(
         set,
         get,
         check,
@@ -551,6 +671,13 @@ function createRegistryUpdateActions(set: SkillStoreSet, get: SkillStoreGet) {
         "Source update",
         false,
       );
+      if (result?.status === "updated") {
+        installedSourceCheckCache.delete(skillId);
+      }
+      if (result?.status === "updated" || result?.status === "up-to-date") {
+        dropAppliedSkillUpdateStatus(set, get, check);
+      }
+      return result;
     },
   } satisfies Pick<
     SkillRegistrySlice,
@@ -589,7 +716,7 @@ async function runWithBoundedConcurrency<T, R>(
 
 function createRegistryBatchActions(set: SkillStoreSet, get: SkillStoreGet) {
   return {
-    checkAllSkillUpdates: async () => {
+    checkAllSkillUpdates: async (onProgress) => {
       if (get().isCheckingAllUpdates) {
         return { checked: 0, updated: 0, upToDate: 0, failed: 0 };
       }
@@ -602,6 +729,7 @@ function createRegistryBatchActions(set: SkillStoreSet, get: SkillStoreGet) {
       let updated = 0;
       let upToDate = 0;
       let failed = 0;
+      let completed = 0;
       try {
         const checks = await runWithBoundedConcurrency(
           checkable,
@@ -611,6 +739,9 @@ function createRegistryBatchActions(set: SkillStoreSet, get: SkillStoreGet) {
               return await get().getInstalledSkillSourceUpdateStatus(skill.id);
             } catch {
               return null;
+            } finally {
+              completed += 1;
+              onProgress?.(completed, checkable.length);
             }
           },
         );
@@ -641,25 +772,109 @@ function createRegistryBatchActions(set: SkillStoreSet, get: SkillStoreGet) {
         failed,
       };
     },
-    batchUpdateSelectedSkills: async (skillIds) => {
+    checkSourceSkillUpdates: async (sourceId) => {
+      const emptySummary = { checked: 0, updated: 0, upToDate: 0, failed: 0 };
+      if (get().isCheckingAllUpdates) return emptySummary;
+      const source = get().customStoreSources.find(
+        (item) => item.id === sourceId,
+      );
+      if (!source) return emptySummary;
+      const boundSkills = get().skills.filter((skill) =>
+        isSkillBoundToGitStoreSource(skill, source),
+      );
+      if (boundSkills.length === 0) return emptySummary;
+      set({ isCheckingAllUpdates: true });
+      let updated = 0;
+      let upToDate = 0;
+      let failed = 0;
+      try {
+        const checks = await runWithBoundedConcurrency(
+          boundSkills,
+          BULK_UPDATE_CHECK_CONCURRENCY,
+          async (skill) => {
+            try {
+              return await get().getInstalledSkillSourceUpdateStatus(skill.id);
+            } catch {
+              return null;
+            }
+          },
+        );
+        // Merge instead of replace: a scoped check must not wipe statuses
+        // that belong to skills outside this source.
+        const statuses: Record<string, RegistrySkillUpdateCheck> = {
+          ...get().skillUpdateStatuses,
+        };
+        checks.forEach((check, index) => {
+          const skill = boundSkills[index];
+          if (!skill) return;
+          if (check) {
+            statuses[skill.id] = check;
+            if (check.status === "update-available") updated += 1;
+            else if (check.status === "up-to-date") upToDate += 1;
+            else if (check.status === "source-unavailable") failed += 1;
+          } else {
+            failed += 1;
+          }
+        });
+        set({ skillUpdateStatuses: statuses, lastBulkCheckAt: Date.now() });
+      } finally {
+        set({ isCheckingAllUpdates: false });
+      }
+      return { checked: boundSkills.length, updated, upToDate, failed };
+    },
+    batchUpdateSelectedSkills: async (skillIds, options) => {
       const succeeded: string[] = [];
       const failed: string[] = [];
-      for (const skillId of skillIds) {
+      const itemResults: SkillBatchUpdateItemResult[] = [];
+      const total = skillIds.length;
+      const skillNameById = new Map(
+        get().skills.map((skill) => [skill.id, skill.name]),
+      );
+      for (let index = 0; index < total; index += 1) {
+        const skillId = skillIds[index];
+        const skillName = skillNameById.get(skillId);
+        const requestId = generateBatchUpdateRequestId();
+        options?.onProgress?.({ index, total, skillId, skillName, requestId });
+        const item: SkillBatchUpdateItemResult = {
+          skillId,
+          skillName,
+          status: "failed",
+        };
+        itemResults.push(item);
+        // Only include overwriteLocalChanges when explicitly requested so the
+        // per-item options stay minimal for default callers.
+        const itemOptions: { requestId: string; overwriteLocalChanges?: boolean } =
+          { requestId };
+        if (options?.overwriteLocalChanges === true) {
+          itemOptions.overwriteLocalChanges = true;
+        }
         try {
-          const result = await get().updateInstalledSkillFromSource(skillId);
-          if (result?.status === "updated") succeeded.push(skillId);
-          else failed.push(skillId);
-        } catch {
+          const result = await get().updateInstalledSkillFromSource(
+            skillId,
+            itemOptions,
+          );
+          if (result?.status === "updated") {
+            succeeded.push(skillId);
+            item.status = "updated";
+          } else {
+            failed.push(skillId);
+            item.status = result?.status ?? "failed";
+            if (!result) item.reason = "no update source resolved";
+          }
+        } catch (error) {
           failed.push(skillId);
+          item.status = "failed";
+          item.reason = error instanceof Error ? error.message : String(error);
         }
       }
-      return { succeeded, failed };
+      return { succeeded, failed, itemResults };
     },
     clearSkillUpdateStatuses: () =>
       set({ skillUpdateStatuses: {}, lastBulkCheckAt: null }),
   } satisfies Pick<
     SkillRegistrySlice,
     | "checkAllSkillUpdates"
+    | "checkSourceSkillUpdates"
     | "batchUpdateSelectedSkills"
     | "clearSkillUpdateStatuses"
   >;
@@ -922,7 +1137,7 @@ function createCustomSourceAddAction(set: SkillStoreSet) {
             )
           : null;
       const trimmedUrl = validateStoreSourceInput(url.trim(), type);
-      if (!trimmedName || !trimmedUrl) return;
+      if (!trimmedName || !trimmedUrl) return null;
       const id = `custom_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
       set((state) => ({
         customStoreSources: [
@@ -939,8 +1154,12 @@ function createCustomSourceAddAction(set: SkillStoreSet) {
           },
           ...state.customStoreSources,
         ],
-        selectedStoreSourceId: id,
+        selectedStoreSourceId:
+          options?.selectAfterAdd === false
+            ? state.selectedStoreSourceId
+            : id,
       }));
+      return id;
     },
   } satisfies Pick<SkillRegistrySlice, "addCustomStoreSource">;
 }

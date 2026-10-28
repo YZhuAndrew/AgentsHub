@@ -36,6 +36,13 @@ describe("renderer runtime capabilities", () => {
     );
   });
 
+  it("normalizes the legacy in-store my-github selection to the official store", () => {
+    expect(normalizeSkillStoreSourceIdForRuntime("my-github")).toBe("official");
+    expect(normalizeSkillStoreSourceIdForRuntime("claude-code")).toBe(
+      "claude-code",
+    );
+  });
+
   it("never exposes AgentsHub Cloud through the self-hosted web runtime", () => {
     vi.stubEnv("VITE_PROMPTHUB_CLOUD_ENABLED", "true");
     (

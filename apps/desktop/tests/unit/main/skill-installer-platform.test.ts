@@ -33,6 +33,8 @@ const repoMocks = vi.hoisted(() => ({
   saveContentToLocalRepo: vi
     .fn()
     .mockResolvedValue("/prompthub/skills/demo-skill"),
+  readLocalRepoFileBuffersByPath: vi.fn().mockResolvedValue([]),
+  isInternalSkillRepoEntry: vi.fn(() => false),
 }));
 
 const utilsMocks = vi.hoisted(() => ({
@@ -49,6 +51,10 @@ const cherryStudioMocks = vi.hoisted(() => ({
     (platformId: string) => platformId === "cherry-studio",
   ),
   uninstallCherryStudioSkill: vi.fn().mockResolvedValue(undefined),
+  resolveCherryStudioSkillTargetDir: vi.fn(
+    (platform: unknown, skillName: string) =>
+      `/cherry/skills/${skillName}`,
+  ),
 }));
 
 vi.mock("fs/promises", () => fsMocks);
@@ -63,6 +69,8 @@ vi.mock("../../../src/main/services/skill-installer-internal", () => ({
 
 vi.mock("../../../src/main/services/skill-installer-repo", () => ({
   saveContentToLocalRepo: repoMocks.saveContentToLocalRepo,
+  readLocalRepoFileBuffersByPath: repoMocks.readLocalRepoFileBuffersByPath,
+  isInternalSkillRepoEntry: repoMocks.isInternalSkillRepoEntry,
 }));
 
 vi.mock("../../../src/main/services/skill-installer-utils", () => ({
@@ -78,6 +86,8 @@ vi.mock("../../../src/main/services/cherry-studio-skill-platform", () => ({
   installCherryStudioSkill: cherryStudioMocks.installCherryStudioSkill,
   isCherryStudioPlatform: cherryStudioMocks.isCherryStudioPlatform,
   uninstallCherryStudioSkill: cherryStudioMocks.uninstallCherryStudioSkill,
+  resolveCherryStudioSkillTargetDir:
+    cherryStudioMocks.resolveCherryStudioSkillTargetDir,
 }));
 
 import {

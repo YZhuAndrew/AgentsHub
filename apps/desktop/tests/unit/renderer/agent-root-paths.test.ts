@@ -105,6 +105,45 @@ describe("agent root paths", () => {
     });
   });
 
+  it("models Doubao Work as a skills-only target inside the active profile workspace", () => {
+    const platform = getPlatformById("doubao");
+    expect(platform).toBeDefined();
+    expect(platform!.name).toBe("豆包工作");
+    expect(platform!.rootDir.darwin).toBe(
+      "~/Library/Application Support/Doubao/Profile 2",
+    );
+    expect(platform!.rootDir.win32).toBe("%APPDATA%\\Doubao\\Profile 2");
+    expect(platform!.rootDir.linux).toBe("~/.config/Doubao/Profile 2");
+    expect(platform!.rootDirFallbacks?.darwin).toEqual([
+      "~/Library/Application Support/Doubao/Default",
+    ]);
+    expect(platform!.skillsRelativePath).toBe(
+      ".doubao/agent_mode/workspace/.user_skills",
+    );
+    expect(platform!.mcpRelativePath).toBeUndefined();
+    expect(platform!.globalRuleFile).toBeUndefined();
+    expect(platform!.configFiles).toBeUndefined();
+    expect(DEFAULT_SKILL_PLATFORM_ORDER).toContain("doubao");
+
+    const config = getEffectiveBuiltinAgentConfig(
+      platform!,
+      "~/Library/Application Support/Doubao/Profile 2",
+      undefined,
+    );
+
+    expect(config.skillsRelativePath).toBe(
+      ".doubao/agent_mode/workspace/.user_skills",
+    );
+    expect(config.mcpRelativePath).toBeUndefined();
+    expect(config.agentsRelativePath).toBeUndefined();
+    expect(config.commandsRelativePath).toBeUndefined();
+    expect(buildAgentRootAssetPreview(config)).toMatchObject({
+      mcpConfigPaths: [],
+      agentDirectories: [],
+      commandDirectories: [],
+    });
+  });
+
   it("resolves ZCode's documented user assets", () => {
     const platform = getPlatformById("zcode");
     expect(platform).toBeDefined();

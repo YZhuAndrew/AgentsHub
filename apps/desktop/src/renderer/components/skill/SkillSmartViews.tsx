@@ -35,6 +35,11 @@ export const LazySkillBatchDeployDialog = lazy(() =>
     default: m.SkillBatchDeployDialog,
   })),
 );
+export const LazySkillBatchUpdateDialog = lazy(() =>
+  import("./SkillBatchUpdateDialog").then((m) => ({
+    default: m.SkillBatchUpdateDialog,
+  })),
+);
 export const LazySkillBatchTagDialog = lazy(() =>
   import("./SkillBatchTagDialog").then((m) => ({
     default: m.SkillBatchTagDialog,
@@ -43,6 +48,11 @@ export const LazySkillBatchTagDialog = lazy(() =>
 export const LazyEditSkillModal = lazy(() =>
   import("./EditSkillModal").then((module) => ({
     default: module.EditSkillModal,
+  })),
+);
+export const LazySkillMyReposView = lazy(() =>
+  import("./SkillMyReposView").then((m) => ({
+    default: m.SkillMyReposView,
   })),
 );
 
@@ -106,6 +116,16 @@ export function WorkflowViewBranch() {
     <SkillViewTransition viewKey="workflows">
       <Suspense fallback={SPINNER_FALLBACK}>
         <WorkflowManager />
+      </Suspense>
+    </SkillViewTransition>
+  );
+}
+
+export function SkillMyReposViewBranch() {
+  return (
+    <SkillViewTransition viewKey="my-repos">
+      <Suspense fallback={SPINNER_FALLBACK}>
+        <LazySkillMyReposView />
       </Suspense>
     </SkillViewTransition>
   );

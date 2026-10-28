@@ -2,14 +2,14 @@ import {
   memo,
   useCallback,
   useDeferredValue,
+  useEffect,
   useMemo,
   useRef,
   useState,
+  type CSSProperties,
 } from "react";
 import { useTranslation } from "react-i18next";
 import {
-  ChevronDownIcon,
-  ChevronRightIcon,
   LibraryBigIcon,
   Loader2Icon,
   PencilLineIcon,
@@ -17,22 +17,38 @@ import {
   RefreshCwIcon,
   SearchIcon,
   SquareIcon,
-  TagIcon,
 } from "lucide-react";
 import type { Skill } from "@agentshub/shared/types";
 
 import { useSkillStore } from "../../stores/skill.store";
-import { useSettingsStore } from "../../stores/settings.store";
-import { getSkillAnalysisAIConfig } from "../../stores/skill/skill-store-domain";
+import { useUIStore } from "../../stores/ui.store";
 import {
+  SKILL_INDEX_NAV_WIDTH_DEFAULT,
+  SKILL_INDEX_NAV_WIDTH_MAX,
+  SKILL_INDEX_NAV_WIDTH_MIN,
+} from "../../stores/ui.store";
+import {
+  buildSkillCategoryHierarchy,
   buildSkillCategoryIndex,
   getSkillAnalysisCategories,
 } from "../../services/skill-category-index";
+import {
+  matchesCategoryScope,
+} from "@agentshub/shared/utils/skill-category-path";
+import { removeCategoryScopeInCategories } from "../../services/skill-category-batch";
 import { Button } from "../ui/Button";
 import { Input } from "../ui/Input";
 import { Select } from "../ui/Select";
+import { ColumnResizer } from "../ui/ColumnResizer";
 import { Modal } from "../ui";
 import { SkillCategoryEditModal } from "./SkillCategoryEditModal";
+import {
+  INDEX_NAV_ALL,
+  INDEX_NAV_UNANALYZED,
+  SkillIndexCategoryNav,
+} from "./SkillIndexCategoryNav";
+import { SkillIndexBatchBar } from "./SkillIndexBatchBar";
+import { useSkillIndexManagement } from "./useSkillIndexManagement";
 
 interface SkillIndexViewProps {
   /** Open a skill in the my-skills detail view. */
@@ -62,18 +78,38 @@ export function SkillIndexView({ onOpenSkill }: SkillIndexViewProps) {
   const renameAnalysisCategory = useSkillStore(
     (state) => state.renameAnalysisCategory,
   );
-  const aiModels = useSettingsStore((state) => state.aiModels);
-  const modelRouteDefaults = useSettingsStore(
-    (state) => state.modelRouteDefaults,
+  const skillIndexNavWidth = useUIStore(
+    (state) => state.skillIndexNavWidth,
   );
+  const setSkillIndexNavWidth = useUIStore(
+    (state) => state.setSkillIndexNavWidth,
+  );
+
+  const {
+    aiConfig,
+    analysisRunning,
+    batchAddCategory,
+    batchBusy,
+    batchRemoveCategory,
+    batchRemoveCategoryScope,
+    renameCategoryMajor,
+    reanalyzeSkillIds,
+  } = useSkillIndexManagement({ t });
+  const aiConfigured = Boolean(aiConfig);
 
   const [searchDraft, setSearchDraft] = useState("");
   const searchQuery = useDeferredValue(searchDraft);
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
   const [sortBy, setSortBy] = useState<SortKey>("updated");
-  const [expandedCategory, setExpandedCategory] = useState<string | null>(null);
+  const [navSelection, setNavSelection] = useState<string>(INDEX_NAV_ALL);
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [editingSkill, setEditingSkill] = useState<Skill | null>(null);
   const [renamingCategory, setRenamingCategory] = useState<string | null>(null);
+  const [pendingCategoryAction, setPendingCategoryAction] = useState<{
+    kind: "delete" | "reanalyze";
+    category: string;
+    count: number;
+  } | null>(null);
 
   const filteredSkills = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
@@ -112,22 +148,14 @@ export function SkillIndexView({ onOpenSkill }: SkillIndexViewProps) {
     () => buildSkillCategoryIndex(filteredSkills),
     [filteredSkills],
   );
-  const aiConfig = useMemo(
-    () =>
-      getSkillAnalysisAIConfig({
-        aiModels: aiModels ?? [],
-        modelRouteDefaults,
-      }),
-    [aiModels, modelRouteDefaults],
+  const hierarchy = useMemo(
+    () => buildSkillCategoryHierarchy(index),
+    [index],
   );
-  const aiConfigured = Boolean(aiConfig);
-  const hasFilters = Boolean(searchQuery.trim()) || statusFilter !== "all";
-
-  const skillsById = useMemo(() => {
-    const map = new Map<string, Skill>();
-    for (const skill of skills) map.set(skill.id, skill);
-    return map;
-  }, [skills]);
+  const coverage =
+    index.stats.total > 0
+      ? Math.round((index.stats.analyzed / index.stats.total) * 100)
+      : 0;
 
   // Keep card callbacks stable across skills-array identity churn so the
   // memoized cards do not re-render for unrelated store writes.
@@ -145,6 +173,182 @@ export function SkillIndexView({ onOpenSkill }: SkillIndexViewProps) {
       setEditingSkill(skill);
     }
   }, []);
+  const handleReanalyzeSkill = useCallback(
+    (skillId: string) => {
+      void reanalyzeSkillIds([skillId]);
+    },
+    [reanalyzeSkillIds],
+  );
+
+  const skillsById = useMemo(() => {
+    const map = new Map<string, Skill>();
+    for (const skill of skills) map.set(skill.id, skill);
+    return map;
+  }, [skills]);
+
+  const scopedSkills = useMemo(() => {
+    if (navSelection === INDEX_NAV_ALL) return filteredSkills;
+    if (navSelection === INDEX_NAV_UNANALYZED) {
+      return filteredSkills.filter((skill) =>
+        index.unanalyzedSkillIds.includes(skill.id),
+      );
+    }
+    return filteredSkills.filter((skill) =>
+      matchesCategoryScope(getSkillAnalysisCategories(skill), navSelection),
+    );
+  }, [filteredSkills, index.unanalyzedSkillIds, navSelection]);
+
+  // A hierarchy node lookup shared by the confirm flows: the scope is either
+  // a major name or a full minor path.
+  const resolveScopeNode = useCallback(
+    (scope: string) => {
+      const majorNode = hierarchy.find((node) => node.major === scope);
+      if (majorNode) return majorNode;
+      for (const node of hierarchy) {
+        const minorNode = node.minors.find((item) => item.path === scope);
+        if (minorNode) return minorNode;
+      }
+      return null;
+    },
+    [hierarchy],
+  );
+
+  // Drop stale selections so batch actions only ever see in-scope skills.
+  useEffect(() => {
+    setSelectedIds((previous) => {
+      const scoped = new Set(scopedSkills.map((skill) => skill.id));
+      const next = new Set(
+        [...previous].filter((id) => scoped.has(id)),
+      );
+      return next.size === previous.size ? previous : next;
+    });
+  }, [scopedSkills]);
+
+  const handleSelectNav = useCallback((key: string) => {
+    setNavSelection(key);
+    setSelectedIds(new Set());
+  }, []);
+
+  const handleToggleSelect = useCallback((skillId: string) => {
+    setSelectedIds((previous) => {
+      const next = new Set(previous);
+      if (next.has(skillId)) {
+        next.delete(skillId);
+      } else {
+        next.add(skillId);
+      }
+      return next;
+    });
+  }, []);
+
+  const handleSelectAll = useCallback(() => {
+    setSelectedIds(new Set(scopedSkills.map((skill) => skill.id)));
+  }, [scopedSkills]);
+
+  const selectedSkillIds = useMemo(
+    () => scopedSkills.map((skill) => skill.id).filter((id) => selectedIds.has(id)),
+    [scopedSkills, selectedIds],
+  );
+
+  const handleBatchAdd = useCallback(
+    (category: string) => {
+      void batchAddCategory(selectedSkillIds, category);
+    },
+    [batchAddCategory, selectedSkillIds],
+  );
+  const handleBatchRemove = useCallback(
+    (category: string) => {
+      void batchRemoveCategory(selectedSkillIds, category).then((summary) => {
+        if (summary && summary.updated > 0 && navSelection === category) {
+          // The scope disappeared under the current selection.
+          setNavSelection(INDEX_NAV_ALL);
+        }
+      });
+    },
+    [batchRemoveCategory, navSelection, selectedSkillIds],
+  );
+  const handleReanalyzeSelected = useCallback(() => {
+    void reanalyzeSkillIds(selectedSkillIds);
+  }, [reanalyzeSkillIds, selectedSkillIds]);
+
+  const handleDeleteCategory = useCallback(
+    (category: string) => {
+      setPendingCategoryAction({
+        category,
+        count: resolveScopeNode(category)?.count ?? 0,
+        kind: "delete",
+      });
+    },
+    [resolveScopeNode],
+  );
+  const handleReanalyzeCategory = useCallback(
+    (category: string) => {
+      setPendingCategoryAction({
+        category,
+        count: resolveScopeNode(category)?.count ?? 0,
+        kind: "reanalyze",
+      });
+    },
+    [resolveScopeNode],
+  );
+  const confirmPendingCategoryAction = useCallback(() => {
+    if (!pendingCategoryAction) return;
+    const scope = pendingCategoryAction.category;
+    const skillIds = resolveScopeNode(scope)?.skillIds ?? [];
+    if (
+      pendingCategoryAction.kind === "delete" &&
+      matchesCategoryScope([navSelection], scope)
+    ) {
+      // The scope disappeared under the current selection.
+      setNavSelection(INDEX_NAV_ALL);
+    }
+    setPendingCategoryAction(null);
+    if (pendingCategoryAction.kind === "delete") {
+      void batchRemoveCategoryScope(skillIds, scope);
+    } else {
+      void reanalyzeSkillIds(skillIds);
+    }
+  }, [
+    batchRemoveCategoryScope,
+    navSelection,
+    pendingCategoryAction,
+    reanalyzeSkillIds,
+    resolveScopeNode,
+  ]);
+  const handleRenameCategorySubmit = useCallback(
+    async (toCategory: string) => {
+      if (!renamingCategory) return;
+      const majorNode = hierarchy.find(
+        (node) => node.major === renamingCategory,
+      );
+      if (majorNode && majorNode.minors.length > 0) {
+        // A major with minors: rewrite the whole subtree via the batch
+        // service (existing per-skill IPC); merges into the target major.
+        await renameCategoryMajor(
+          majorNode.skillIds,
+          renamingCategory,
+          toCategory,
+        );
+        if (matchesCategoryScope([navSelection], renamingCategory)) {
+          setNavSelection((previous) =>
+            previous === renamingCategory
+              ? toCategory
+              : `${toCategory}${previous.slice(renamingCategory.length)}`,
+          );
+        }
+      } else {
+        await renameAnalysisCategory(renamingCategory, toCategory);
+      }
+      setRenamingCategory(null);
+    },
+    [
+      hierarchy,
+      navSelection,
+      renameAnalysisCategory,
+      renameCategoryMajor,
+      renamingCategory,
+    ],
+  );
 
   const startAnalysis = (incremental: boolean) => {
     if (!aiConfig) return;
@@ -301,6 +505,8 @@ export function SkillIndexView({ onOpenSkill }: SkillIndexViewProps) {
           )}
         </div>
 
+        <CoverageBar coverage={coverage} t={t} />
+
         {!aiConfigured && !isRunning && (
           <p className="text-xs text-amber-600 dark:text-amber-400">
             {t(
@@ -325,108 +531,89 @@ export function SkillIndexView({ onOpenSkill }: SkillIndexViewProps) {
           )}
       </header>
 
-      <div className="flex-1 overflow-y-auto px-6 py-4">
-        {skills.length === 0 ? (
-          <EmptyHint
-            text={t(
-              "skill.analysis.emptyLibrary",
-              "暂无技能，先导入技能后再来生成索引吧。",
-            )}
+      <div className="flex flex-1 overflow-hidden">
+        <div
+          className="relative h-full w-[var(--skill-index-nav-width)] shrink-0"
+          style={
+            {
+              "--skill-index-nav-width": `${skillIndexNavWidth}px`,
+            } as CSSProperties
+          }
+        >
+          <SkillIndexCategoryNav
+            index={index}
+            hierarchy={hierarchy}
+            selected={navSelection}
+            onSelect={handleSelectNav}
+            onReanalyzeCategory={handleReanalyzeCategory}
+            onRenameCategory={setRenamingCategory}
+            onDeleteCategory={handleDeleteCategory}
+            actionDisabled={isRunning || batchBusy}
+            t={t}
           />
-        ) : filteredSkills.length === 0 ? (
-          <EmptyHint
-            text={t(
-              "skill.analysis.noSearchMatches",
-              "没有匹配的技能，试试调整搜索或筛选条件。",
-            )}
-          />
-        ) : (
-          <>
-            {index.groups.map((group) => (
-              <section key={group.category} className="mb-3">
-                <div className="flex w-full items-center gap-2 rounded-lg px-3 py-2">
-                  <button
-                    type="button"
-                    className="flex flex-1 items-center gap-2 text-left"
-                    onClick={() =>
-                      setExpandedCategory((prev) =>
-                        prev === group.category ? null : group.category,
-                      )
-                    }
-                  >
-                    {hasFilters || expandedCategory === group.category ? (
-                      <ChevronDownIcon className="h-4 w-4 text-muted-foreground" />
-                    ) : (
-                      <ChevronRightIcon className="h-4 w-4 text-muted-foreground" />
-                    )}
-                    <TagIcon className="h-4 w-4 text-primary" />
-                    <span className="text-base font-semibold">
-                      {group.category}
-                    </span>
-                    <span className="rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary">
-                      {group.count}
-                    </span>
-                  </button>
-                  <button
-                    type="button"
-                    className="rounded p-1 text-muted-foreground hover:bg-muted hover:text-primary"
-                    onClick={() => setRenamingCategory(group.category)}
-                    aria-label={t(
-                      "skill.analysis.renameCategory",
-                      "重命名类别",
-                    )}
-                  >
-                    <PencilLineIcon className="h-3.5 w-3.5" />
-                  </button>
-                </div>
-                {(hasFilters || expandedCategory === group.category) && (
-                  <div className="mt-1 grid gap-2 pl-4 xl:grid-cols-2">
-                    {group.skillIds.map((skillId) => {
-                      const skill = skillsById.get(skillId);
-                      if (!skill) return null;
-                      return (
-                        <SkillIndexCard
-                          key={skillId}
-                          skill={skill}
-                          onOpen={handleOpenSkill}
-                          onEdit={handleEditSkill}
-                        />
-                      );
-                    })}
-                  </div>
-                )}
-              </section>
-            ))}
+          {/* ColumnResizer must sit in an absolutely-positioned flex wrapper:
+              its own `relative` class would otherwise win over an injected
+              `absolute` and collapse the handle to zero height (same
+              pattern as SidebarOverlays / PromptWorkspaceCardRoute). */}
+          <div className="absolute inset-y-0 -right-1 z-10 flex">
+            <ColumnResizer
+              currentWidth={skillIndexNavWidth}
+              min={SKILL_INDEX_NAV_WIDTH_MIN}
+              max={SKILL_INDEX_NAV_WIDTH_MAX}
+              defaultWidth={SKILL_INDEX_NAV_WIDTH_DEFAULT}
+              onResize={setSkillIndexNavWidth}
+              ariaLabel={t("skill.analysis.navWidthLabel", "调整类别导航宽度")}
+            />
+          </div>
+        </div>
 
-            {index.unanalyzedSkillIds.length > 0 && (
-              <section className="mb-2 mt-5">
-                <div className="flex items-center gap-2 px-3 py-2">
-                  <TagIcon className="h-4 w-4 text-muted-foreground" />
-                  <span className="text-base font-semibold text-muted-foreground">
-                    {t("skill.analysis.unanalyzedGroup", "未分析")}
-                  </span>
-                  <span className="rounded-full bg-muted px-2 py-0.5 text-xs">
-                    {index.unanalyzedSkillIds.length}
-                  </span>
-                </div>
-                <div className="mt-1 grid gap-2 pl-4 xl:grid-cols-2">
-                  {index.unanalyzedSkillIds.map((skillId) => {
-                    const skill = skillsById.get(skillId);
-                    if (!skill) return null;
-                    return (
-                      <SkillIndexCard
-                        key={skillId}
-                        skill={skill}
-                        onOpen={handleOpenSkill}
-                        onEdit={handleEditSkill}
-                      />
-                    );
-                  })}
-                </div>
-              </section>
-            )}
-          </>
-        )}
+        <div className="flex-1 overflow-y-auto px-4 py-4">
+          <SkillIndexBatchBar
+            selectedCount={selectedSkillIds.length}
+            visibleCount={scopedSkills.length}
+            categories={index.groups.map((group) => group.category)}
+            busy={batchBusy}
+            analysisRunning={isRunning}
+            aiConfigured={aiConfigured}
+            onAddToCategory={handleBatchAdd}
+            onRemoveFromCategory={handleBatchRemove}
+            onReanalyzeSelected={handleReanalyzeSelected}
+            onSelectAll={handleSelectAll}
+            onClearSelection={() => setSelectedIds(new Set())}
+            t={t}
+          />
+
+          {skills.length === 0 ? (
+            <EmptyHint
+              text={t(
+                "skill.analysis.emptyLibrary",
+                "暂无技能，先导入技能后再来生成索引吧。",
+              )}
+            />
+          ) : scopedSkills.length === 0 ? (
+            <EmptyHint
+              text={t(
+                "skill.analysis.noSearchMatches",
+                "没有匹配的技能，试试调整搜索或筛选条件。",
+              )}
+            />
+          ) : (
+            <div className="grid gap-2 xl:grid-cols-2 2xl:grid-cols-3">
+              {scopedSkills.map((skill) => (
+                <SkillIndexCard
+                  key={skill.id}
+                  skill={skill}
+                  onOpen={handleOpenSkill}
+                  onEdit={handleEditSkill}
+                  selected={selectedIds.has(skill.id)}
+                  onToggleSelect={handleToggleSelect}
+                  onReanalyze={handleReanalyzeSkill}
+                  reanalyzeDisabled={analysisRunning || batchBusy || !aiConfigured}
+                />
+              ))}
+            </div>
+          )}
+        </div>
       </div>
 
       {editingSkill && (
@@ -447,12 +634,42 @@ export function SkillIndexView({ onOpenSkill }: SkillIndexViewProps) {
           fromCategory={renamingCategory}
           existingCategories={index.groups.map((group) => group.category)}
           onClose={() => setRenamingCategory(null)}
-          onSubmit={async (toCategory) => {
-            await renameAnalysisCategory(renamingCategory, toCategory);
-            setRenamingCategory(null);
-          }}
+          onSubmit={handleRenameCategorySubmit}
         />
       )}
+
+      {pendingCategoryAction && (
+        <CategoryActionConfirmModal
+          action={pendingCategoryAction}
+          onClose={() => setPendingCategoryAction(null)}
+          onConfirm={confirmPendingCategoryAction}
+        />
+      )}
+    </div>
+  );
+}
+
+function CoverageBar({
+  coverage,
+  t,
+}: {
+  coverage: number;
+  t: ReturnType<typeof useTranslation>["t"];
+}) {
+  return (
+    <div className="flex items-center gap-2">
+      <span className="shrink-0 text-xs text-muted-foreground">
+        {t("skill.analysis.coverageRate", "分析覆盖率")}
+      </span>
+      <div className="h-1.5 w-40 overflow-hidden rounded-full bg-muted">
+        <div
+          className="h-full rounded-full bg-primary transition-all"
+          style={{ width: `${coverage}%` }}
+        />
+      </div>
+      <span className="text-xs font-medium tabular-nums text-foreground">
+        {coverage}%
+      </span>
     </div>
   );
 }
@@ -533,17 +750,36 @@ export const SkillIndexCard = memo(function SkillCard({
   skill,
   onOpen,
   onEdit,
+  selected,
+  onToggleSelect,
+  onReanalyze,
+  reanalyzeDisabled,
 }: {
   skill: Skill;
   onOpen: (skillId: string) => void;
   onEdit: (skillId: string) => void;
+  selected: boolean;
+  onToggleSelect: (skillId: string) => void;
+  onReanalyze: (skillId: string) => void;
+  reanalyzeDisabled: boolean;
 }) {
   const { t } = useTranslation();
   const categories = getSkillAnalysisCategories(skill);
   const analyzed = skill.ai_analyzed_at != null;
   return (
-    <div className="group rounded-xl border border-border bg-card p-3 transition-colors hover:border-primary/40">
+    <div
+      className={`group rounded-xl border bg-card p-3 transition-colors hover:border-primary/40 ${
+        selected ? "border-primary/60 bg-primary/5" : "border-border"
+      }`}
+    >
       <div className="flex items-start justify-between gap-2">
+        <input
+          type="checkbox"
+          className="mt-1 h-3.5 w-3.5 shrink-0 cursor-pointer accent-primary"
+          checked={selected}
+          onChange={() => onToggleSelect(skill.id)}
+          aria-label={t("skill.analysis.selectSkill", "选择技能")}
+        />
         <button
           type="button"
           className="min-w-0 flex-1 text-left"
@@ -559,6 +795,16 @@ export const SkillIndexCard = memo(function SkillCard({
         <span className="flex-shrink-0 text-[11px] text-muted-foreground">
           {formatTimestamp(skill.updated_at)}
         </span>
+        <button
+          type="button"
+          className="flex-shrink-0 rounded p-1 text-muted-foreground hover:bg-muted hover:text-primary disabled:cursor-not-allowed disabled:opacity-40"
+          onClick={() => onReanalyze(skill.id)}
+          disabled={reanalyzeDisabled}
+          aria-label={t("skill.analysis.reanalyzeSkill", "重新分析")}
+          title={t("skill.analysis.reanalyzeSkill", "重新分析")}
+        >
+          <RefreshCwIcon className="h-3.5 w-3.5" />
+        </button>
         <button
           type="button"
           className="flex-shrink-0 rounded p-1 text-muted-foreground hover:bg-muted hover:text-primary"
@@ -650,6 +896,49 @@ function CategoryRenameModal({
             }}
           >
             {saving ? t("common.saving", "保存中…") : t("common.save", "保存")}
+          </Button>
+        </div>
+      </div>
+    </Modal>
+  );
+}
+
+function CategoryActionConfirmModal({
+  action,
+  onClose,
+  onConfirm,
+}: {
+  action: { kind: "delete" | "reanalyze"; category: string; count: number };
+  onClose: () => void;
+  onConfirm: () => void;
+}) {
+  const { t } = useTranslation();
+  const title =
+    action.kind === "delete"
+      ? t("skill.analysis.deleteCategoryTitle", "删除类别")
+      : t("skill.analysis.reanalyzeCategoryTitle", "重析此类别");
+  const hint =
+    action.kind === "delete"
+      ? t(
+          "skill.analysis.deleteCategoryHint",
+          "将把 {{count}} 个技能移出「{{category}}」，技能本身不受影响。",
+          { count: action.count, category: action.category },
+        )
+      : t(
+          "skill.analysis.reanalyzeCategoryHint",
+          "将对「{{category}}」的 {{count}} 个技能重新运行 AI 分析，消耗分析模型用量。",
+          { count: action.count, category: action.category },
+        );
+  return (
+    <Modal isOpen onClose={onClose} title={title} size="sm">
+      <div className="flex flex-col gap-4">
+        <p className="text-sm text-muted-foreground">{hint}</p>
+        <div className="flex justify-end gap-2">
+          <Button variant="secondary" size="sm" onClick={onClose}>
+            {t("common.cancel", "取消")}
+          </Button>
+          <Button size="sm" onClick={onConfirm}>
+            {t("common.confirm", "确认")}
           </Button>
         </div>
       </div>

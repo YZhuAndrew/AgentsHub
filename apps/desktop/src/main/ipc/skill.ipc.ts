@@ -1,8 +1,10 @@
 import type { SkillDB } from "../database/skill";
 import { registerSkillCrudHandlers } from "./skill/crud-handlers";
+import { registerSkillExternalEditorHandlers } from "./skill/external-editor-handlers";
 import { registerSkillLocalRepoHandlers } from "./skill/local-repo-handlers";
 import { registerSkillPlatformHandlers } from "./skill/platform-handlers";
 import { registerSkillPackageOperationHandlers } from "./skill/package-operation-handlers";
+import { registerSkillRepoPublishHandlers } from "./skill/repo-publish-handlers";
 import { registerSkillVersionHandlers } from "./skill/version-handlers";
 import { registerSkillAnalysisHandlers } from "./skill/analysis-handlers";
 
@@ -17,6 +19,8 @@ export function registerSkillIPC(db: SkillDB): void {
   registerSkillPlatformHandlers(context);
   registerSkillLocalRepoHandlers(context);
   registerSkillPackageOperationHandlers(context);
+  registerSkillRepoPublishHandlers(context);
+  registerSkillExternalEditorHandlers();
   registerSkillVersionHandlers(context);
   registerSkillAnalysisHandlers(context);
 }

@@ -29,14 +29,13 @@ function agent(id: string): ManagedAgentSummary {
 }
 
 describe("Agent workspace tab availability", () => {
-  it("keeps Skills, MCP, and Plugins adjacent before Rules", () => {
+  it("keeps Skills and MCP adjacent before Rules", () => {
     expect(
       getAgentWorkspaceTabs(agent("claude")).map((tab) => tab.key),
     ).toEqual([
       "overview",
       "skills",
       "mcp",
-      "plugins",
       "rules",
       "provider",
       "appearance",
@@ -47,7 +46,6 @@ describe("Agent workspace tab availability", () => {
       "overview",
       "skills",
       "mcp",
-      "plugins",
       "rules",
       "definitions",
       "provider",
@@ -57,7 +55,7 @@ describe("Agent workspace tab availability", () => {
     ]);
     expect(
       getAgentWorkspaceTabs(agent("deepseek-harness")).map((tab) => tab.key),
-    ).toEqual(["overview", "plugins"]);
+    ).toEqual(["overview"]);
   });
 
   it("shows Definitions only for Qwen without creating a global capability", () => {
@@ -100,11 +98,6 @@ describe("Agent workspace tab availability", () => {
     expect(getAgentTabStatus(cursor, rules)).toBe("partial");
     expect(isAgentTabEnabled(cursor, rules)).toBe(true);
 
-    const harness = agent("deepseek-harness");
-    harness.paths.profiles = "/home/test/.dsh/profiles";
-    const plugins = AGENT_WORKSPACE_TABS.find((tab) => tab.key === "plugins")!;
-    expect(getAgentTabStatus(harness, plugins)).toBe("partial");
-    expect(isAgentTabEnabled(harness, plugins)).toBe(true);
   });
 
   it("identifies asset tabs and returns explicit capability guidance", () => {

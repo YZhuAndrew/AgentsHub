@@ -8,9 +8,19 @@ import { isAgentsHubCloudEnabled } from "../runtime";
 export const PROMPTHUB_CLOUD_STORE_ID = "prompthub-cloud";
 export const PROMPTHUB_CLOUD_STORE_URL = "https://api.prompthub.cloud";
 
+/**
+ * Pseudo source id previously used by the in-store "My GitHub repositories"
+ * panel. The panel is now the standalone `my-repos` view; a persisted legacy
+ * selection falls back to the official store.
+ */
+export const MY_GITHUB_STORE_SOURCE_ID = "my-github";
+
 export function normalizeSkillStoreSourceIdForRuntime(
   sourceId: string,
 ): string {
+  if (sourceId === MY_GITHUB_STORE_SOURCE_ID) {
+    return "official";
+  }
   return sourceId === PROMPTHUB_CLOUD_STORE_ID && !isAgentsHubCloudEnabled()
     ? "official"
     : sourceId;

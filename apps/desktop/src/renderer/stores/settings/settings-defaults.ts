@@ -1,4 +1,7 @@
-import { DEFAULT_NETWORK_PROXY_SETTINGS } from "@agentshub/shared/types";
+import {
+  DEFAULT_NETWORK_PROXY_SETTINGS,
+  DEFAULT_SKILL_PACKAGE_MAX_FILE_MB,
+} from "@agentshub/shared/types";
 import i18n from "../../i18n";
 import {
   DEFAULT_BACKGROUND_IMAGE_BLUR,
@@ -155,6 +158,7 @@ function createDefaultSkillValues() {
     customSkillPlatformPaths: {},
     skillPlatformOrder: [],
     skillInstallMethod: "symlink",
+    skillPackageMaxFileMb: DEFAULT_SKILL_PACKAGE_MAX_FILE_MB,
     autoScanInstalledSkills: false,
     autoScanStoreSkillsBeforeInstall: false,
     skillSafetyChannelPolicies: {},

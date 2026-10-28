@@ -13,7 +13,6 @@ import { AgentConfigFilesPanel } from "../../../src/renderer/components/agent/Ag
 import { AgentsWorkspace } from "../../../src/renderer/components/agent/AgentsWorkspace";
 import { useAgentStore } from "../../../src/renderer/stores/agent.store";
 import { useMcpStore } from "../../../src/renderer/stores/mcp.store";
-import { usePluginStore } from "../../../src/renderer/stores/plugin.store";
 import { useRulesStore } from "../../../src/renderer/stores/rules.store";
 import { useSettingsStore } from "../../../src/renderer/stores/settings.store";
 import { useSkillStore } from "../../../src/renderer/stores/skill.store";
@@ -177,15 +176,6 @@ describe("Agent workspace shell", () => {
       targetStatus: [],
     });
     useRulesStore.setState({ files: [], hasLoadedFiles: true });
-    usePluginStore.setState({
-      library: {
-        kind: "prompthub-plugin-library",
-        version: 1,
-        updatedAt: "2026-01-01T00:00:00.000Z",
-        plugins: [],
-      },
-      targetMatrix: [],
-    });
     useSettingsStore.setState({
       builtinAgentOverrides: {},
       customAgents: [],
@@ -377,12 +367,11 @@ describe("Agent workspace shell", () => {
     await renderWorkspaceAndSettleOverview();
 
     const tabs = screen.getAllByRole("tab");
-    expect(tabs).toHaveLength(9);
+    expect(tabs).toHaveLength(8);
     expect(tabs.map((tab) => tab.textContent)).toEqual([
       "Overview",
       "Skills",
       "MCP",
-      "Plugins",
       "Rules",
       "Provider & Model",
       "Appearance",
@@ -402,39 +391,10 @@ describe("Agent workspace shell", () => {
     expect(screen.getByRole("tab", { name: /^skills$/i })).toBeEnabled();
     expect(screen.getByRole("tab", { name: /^mcp$/i })).toBeEnabled();
     expect(screen.getByRole("tab", { name: /^rules$/i })).toBeEnabled();
-    expect(screen.getByRole("tab", { name: /^plugins$/i })).toBeEnabled();
     expect(
       screen.getByRole("tab", { name: /provider & model/i }),
     ).toBeEnabled();
     expect(screen.getByRole("tab", { name: /appearance/i })).toBeDisabled();
-  });
-
-  it.each(["zh", "zh-TW", "ja"])(
-    "keeps Plugins as the English Agent workspace product term in %s",
-    async (language) => {
-      await renderWithI18n(<AgentsWorkspace />, {
-        language,
-        settleAsyncEffects: true,
-      });
-
-      expect(screen.getByRole("tab", { name: "Plugins" })).toBeEnabled();
-    },
-  );
-
-  it("keeps internal CLI diagnostics out of the Agent overflow menu", async () => {
-    await renderWorkspaceAndSettleOverview();
-
-    fireEvent.click(screen.getByRole("button", { name: /more actions/i }));
-    expect(
-      screen.queryByRole("button", { name: /cli diagnostics/i }),
-    ).not.toBeInTheDocument();
-    expect(
-      screen.getAllByRole("button", { name: /refresh/i }),
-    ).not.toHaveLength(0);
-    expect(screen.getByRole("button", { name: /edit agent/i })).toBeVisible();
-    expect(
-      screen.queryByRole("tab", { name: /maintenance/i }),
-    ).not.toBeInTheDocument();
   });
 
   it("does not offer CLI diagnostics when no verified descriptor exists", async () => {
@@ -1202,7 +1162,6 @@ describe("Agent workspace shell", () => {
     expect(skillsTab).toBeEnabled();
     expect(screen.getByRole("tab", { name: /^mcp$/i })).toBeDisabled();
     expect(screen.getByRole("tab", { name: /^rules$/i })).toBeDisabled();
-    expect(screen.getByRole("tab", { name: /^plugins$/i })).toBeDisabled();
 
     await act(async () => {
       fireEvent.click(skillsTab);

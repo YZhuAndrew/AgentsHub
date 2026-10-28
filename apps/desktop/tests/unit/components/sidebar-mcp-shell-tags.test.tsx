@@ -13,7 +13,6 @@ import { Sidebar } from "../../../src/renderer/components/layout/Sidebar";
 import "../../../src/renderer/components/layout/RulesSidebarPanel";
 import { useFolderStore } from "../../../src/renderer/stores/folder.store";
 import { useMcpStore } from "../../../src/renderer/stores/mcp.store";
-import { usePluginStore } from "../../../src/renderer/stores/plugin.store";
 import { usePromptStore } from "../../../src/renderer/stores/prompt.store";
 import { useRulesStore } from "../../../src/renderer/stores/rules.store";
 import { useSettingsStore } from "../../../src/renderer/stores/settings.store";
@@ -238,24 +237,6 @@ describe("Sidebar", () => {
       filterTags: [],
     } as Partial<ReturnType<typeof useMcpStore.getState>>);
 
-    usePluginStore.setState({
-      library: {
-        kind: "prompthub-plugin-library",
-        version: 1,
-        updatedAt: "2026-01-01T00:00:00.000Z",
-        plugins: [],
-      },
-      marketEntries: [],
-      marketPreviews: {},
-      marketSources: [],
-      targetMatrix: [],
-      selectedTab: "market",
-      selectedMarketSourceId: "openai-curated",
-      filterTags: [],
-      searchQuery: "",
-      isLoading: false,
-      error: null,
-    } as Partial<ReturnType<typeof usePluginStore.getState>>);
 
     useSkillStore.setState({
       skills: [],

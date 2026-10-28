@@ -108,6 +108,23 @@ function sanitizeCherryStudioFolderName(folderName: string): string {
   return sanitized.slice(0, MAX_FOLDER_NAME_LENGTH);
 }
 
+/**
+ * Resolve the on-disk directory a Cherry Studio skill package occupies.
+ * Exported for the deploy dirty-target guard, which must inspect the exact
+ * copy target (sanitized folder name included) before an install overwrites
+ * it.
+ */
+export function resolveCherryStudioSkillTargetDir(
+  platform: SkillPlatform,
+  skillName: string,
+  options?: CherryStudioPlatformOptions,
+): string {
+  return path.join(
+    getCherryStudioSkillsDir(platform, options),
+    sanitizeCherryStudioFolderName(skillName),
+  );
+}
+
 async function pathExists(targetPath: string): Promise<boolean> {
   try {
     await fs.access(targetPath);

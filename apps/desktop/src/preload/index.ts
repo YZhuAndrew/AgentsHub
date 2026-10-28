@@ -5,10 +5,8 @@ import { agentApi } from "./api/agent";
 import { cliApi } from "./api/cli";
 import { cloudApi } from "./api/cloud";
 import { folderApi } from "./api/folder";
-import { generationApi } from "./api/generation";
 import { ioApi } from "./api/io";
 import { mcpApi } from "./api/mcp";
-import { pluginApi } from "./api/plugin";
 import { promptApi } from "./api/prompt";
 import { rulesApi } from "./api/rules";
 import { settingsApi } from "./api/settings";
@@ -116,7 +114,6 @@ const api = {
   version: versionApi,
 
   folder: folderApi,
-  generation: generationApi,
 
   skill: skillApi,
   workflow: workflowApi,
@@ -128,7 +125,6 @@ const api = {
   cli: cliApi,
   cloud: cloudApi,
   mcp: mcpApi,
-  plugin: pluginApi,
 
   // Listen to main process events (with whitelist)
   // 监听主进程事件（使用白名单）

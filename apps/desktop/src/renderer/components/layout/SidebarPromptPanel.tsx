@@ -1,14 +1,12 @@
 import {
   ChevronDownIcon,
   ChevronUpIcon,
-  GitBranchIcon,
   HashIcon,
   ImageIcon,
   LayoutGridIcon,
   MessageSquareTextIcon,
   PlusIcon,
   SettingsIcon,
-  SparklesIcon,
   StarIcon,
   XIcon,
 } from "lucide-react";
@@ -26,9 +24,7 @@ function isPromptFilterActive(
   return (
     controller.selectedFolderId === null &&
     controller.currentPage === "home" &&
-    controller.promptTypeFilter === filter &&
-    controller.promptViewMode !== "graph" &&
-    controller.promptViewMode !== "generation"
+    controller.promptTypeFilter === filter
   );
 }
 
@@ -178,27 +174,6 @@ function SidebarPromptStaticNavigation({
         }
         collapsed={controller.isCollapsed}
         onClick={() => controller.openPromptFolder("favorites")}
-      />
-      <SidebarNavigationItem
-        icon={<GitBranchIcon className="w-5 h-5" />}
-        label={controller.t("nav.relationshipGraph")}
-        count={controller.promptStats.totalCount}
-        active={
-          controller.promptViewMode === "graph" &&
-          controller.currentPage === "home"
-        }
-        collapsed={controller.isCollapsed}
-        onClick={controller.openRelationshipGraph}
-      />
-      <SidebarNavigationItem
-        icon={<SparklesIcon className="w-5 h-5" />}
-        label={controller.t("generation.workbench")}
-        active={
-          controller.promptViewMode === "generation" &&
-          controller.currentPage === "home"
-        }
-        collapsed={controller.isCollapsed}
-        onClick={controller.openGenerationWorkbench}
       />
     </>
   );

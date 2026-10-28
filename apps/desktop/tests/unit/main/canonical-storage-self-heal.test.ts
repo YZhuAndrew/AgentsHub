@@ -11,7 +11,7 @@ import {
   writeCanonicalStorageAuthority,
   writeRuntimeLayoutState,
 } from "@agentshub/core";
-import { acquireDatabaseClientLease, PromptDB } from "@agentshub/db";
+import { acquireDatabaseClientLease, PromptDB, SkillDB } from "@agentshub/db";
 import { afterEach, describe, expect, it } from "vitest";
 
 import DatabaseAdapter from "../../../src/main/database/sqlite";
@@ -290,6 +290,18 @@ File current content.
       "Stale database title",
       "shared-prompt",
     );
+    // Simulate the real sequence: analysis runs after one rebuild and writes
+    // DB-only fields, then the next startup rebuilds the database again.
+    stale.run(
+      `UPDATE skills
+       SET ai_categories = ?, ai_analysis_summary = ?, ai_analyzed_at = ?, ai_analysis_content_hash = ?
+       WHERE id = ?`,
+      JSON.stringify(["写作/博客"]),
+      "写作技能",
+      Date.parse("2026-09-03T15:44:00.000Z"),
+      "hash-skill-1",
+      "skill-1",
+    );
     stale.close();
 
     expect(
@@ -315,6 +327,12 @@ File current content.
           .prepare("SELECT value FROM settings WHERE key = ?")
           .get("theme"),
       ).toEqual({ value: "dark" });
+      expect(new SkillDB(rebuilt).getById("skill-1")).toMatchObject({
+        ai_categories: ["写作/博客"],
+        ai_analysis_summary: "写作技能",
+        ai_analyzed_at: Date.parse("2026-09-03T15:44:00.000Z"),
+        ai_analysis_content_hash: "hash-skill-1",
+      });
     } finally {
       rebuilt.close();
     }

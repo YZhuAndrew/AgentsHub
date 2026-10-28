@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { Skill } from "@agentshub/shared/types";
 
 import {
+  buildSkillCategoryHierarchy,
   buildSkillCategoryIndex,
   getSkillAnalysisCategories,
   isSkillAnalyzed,
@@ -143,5 +144,71 @@ describe("buildSkillCategoryIndex", () => {
       categoryCount: 0,
     });
     expect(index.groups).toEqual([]);
+  });
+});
+
+describe("buildSkillCategoryHierarchy", () => {
+  it("returns an empty list for an index without groups", () => {
+    expect(buildSkillCategoryHierarchy(buildSkillCategoryIndex([]))).toEqual(
+      [],
+    );
+  });
+
+  it("treats flat categories as childless majors", () => {
+    const index = buildSkillCategoryIndex([
+      makeSkill("w", { ai_analyzed_at: 1, ai_categories: ["写作"] }),
+      makeSkill("l", { ai_analyzed_at: 2, ai_categories: ["排版"] }),
+    ]);
+    expect(buildSkillCategoryHierarchy(index)).toEqual([
+      {
+        major: "排版",
+        count: 1,
+        skillIds: ["l"],
+        minors: [],
+      },
+      {
+        major: "写作",
+        count: 1,
+        skillIds: ["w"],
+        minors: [],
+      },
+    ]);
+  });
+
+  it("counts a major once per skill even when several minors match", () => {
+    const index = buildSkillCategoryIndex([
+      makeSkill("a", {
+        ai_analyzed_at: 1,
+        ai_categories: ["写作/博客", "写作/文档"],
+      }),
+      makeSkill("b", { ai_analyzed_at: 2, ai_categories: ["写作"] }),
+    ]);
+    const hierarchy = buildSkillCategoryHierarchy(index);
+    expect(hierarchy).toHaveLength(1);
+    const major = hierarchy[0];
+    expect(major.major).toBe("写作");
+    expect(major.count).toBe(2);
+    expect(major.skillIds.sort()).toEqual(["a", "b"]);
+    expect(major.minors).toEqual([
+      { path: "写作/博客", minor: "博客", count: 1, skillIds: ["a"] },
+      { path: "写作/文档", minor: "文档", count: 1, skillIds: ["a"] },
+    ]);
+  });
+
+  it("sorts majors and minors by count desc then name", () => {
+    const index = buildSkillCategoryIndex([
+      makeSkill("1", { ai_analyzed_at: 1, ai_categories: ["写作/文档"] }),
+      makeSkill("2", { ai_analyzed_at: 2, ai_categories: ["写作/博客"] }),
+      makeSkill("3", { ai_analyzed_at: 3, ai_categories: ["代码开发"] }),
+      makeSkill("4", { ai_analyzed_at: 4, ai_categories: ["代码开发"] }),
+      makeSkill("5", { ai_analyzed_at: 5, ai_categories: ["代码开发"] }),
+    ]);
+    const hierarchy = buildSkillCategoryHierarchy(index);
+    expect(hierarchy.map((node) => node.major)).toEqual(["代码开发", "写作"]);
+    const writing = hierarchy.find((node) => node.major === "写作");
+    expect(writing?.minors.map((minor) => minor.minor)).toEqual([
+      "博客",
+      "文档",
+    ]);
   });
 });

@@ -25,7 +25,6 @@ import {
 } from "@agentshub/db";
 
 import { projectCanonicalStorageShadow } from "../../../src/main/services/canonical-storage-projector";
-import { GenerationLibrary } from "../../../src/main/services/generation-library";
 
 const PNG_BYTES = Buffer.from("89504e470d0a1a0a0a00000000", "hex");
 
@@ -625,37 +624,6 @@ describe("canonical storage production projector", () => {
     },
   );
 
-  it("collects production generation files through the default domain readers", async () => {
-    const root = fs.mkdtempSync(
-      path.join(os.tmpdir(), "prompthub-canonical-generation-"),
-    );
-    roots.push(root);
-    configureRuntimePaths({ userDataPath: root });
-    const database = initDatabase(path.join(root, "prompthub.db"));
-    const library = new GenerationLibrary(database);
-    const batch = await library.createBatch({
-      prompt: "Canonical output",
-      model: { id: "m1", provider: "openai", model: "gpt-image-1" },
-      targetCount: 1,
-    });
-    await library.commitOutput({
-      batchId: batch.id,
-      slotIndex: 0,
-      mimeType: "image/png",
-      base64: PNG_BYTES.toString("base64"),
-    });
-
-    const result = await projectCanonicalStorageShadow({
-      database,
-      targetPath: path.join(root, "canonical-shadow"),
-    });
-
-    expect(result.stagedDatabase.domainCounts.generations).toBe(1);
-    expect(
-      readCanonicalStorageShadow(result.targetPath).generations,
-    ).toHaveLength(1);
-  });
-
   it("reads Rule records from the supplied snapshot database without reopening storage", async () => {
     const root = fs.mkdtempSync(
       path.join(os.tmpdir(), "prompthub-canonical-rule-"),
@@ -768,6 +736,114 @@ describe("canonical storage production projector", () => {
       contentHash: "",
       createdAt: "2026-08-12T00:00:00.000Z",
       updatedAt: "2026-08-12T00:00:00.000Z",
+    });
+
+    const result = await projectCanonicalStorageShadow({
+      database,
+      targetPath: path.join(root, "canonical-shadow"),
+    });
+
+    expect(readCanonicalStorageShadow(result.targetPath).rules).toEqual([]);
+    expect(result.stagedDatabase.domainCounts.rules).toBe(0);
+  });
+
+  // 软链规则源是常见的 Agent 共用形态（一份 AGENTS.md 多端复用/云盘 vault），
+  // 部署侧 writeFile 本就写穿软链，staging 回读不得拒绝。
+  it("follows a symlinked rule target when staging rule content", async () => {
+    const root = fs.mkdtempSync(
+      path.join(os.tmpdir(), "prompthub-canonical-rule-link-"),
+    );
+    roots.push(root);
+    configureRuntimePaths({ userDataPath: root });
+    const database = initDatabase(path.join(root, "prompthub.db"));
+    const sharedFile = path.join(root, "vault", "shared", "AGENTS.md");
+    const targetRulePath = path.join(root, "target", "AGENTS.md");
+    const managedPath = path.join(root, "rules", "AGENTS.md");
+    fs.mkdirSync(path.dirname(sharedFile), { recursive: true });
+    fs.mkdirSync(path.dirname(targetRulePath), { recursive: true });
+    fs.mkdirSync(path.dirname(managedPath), { recursive: true });
+    fs.writeFileSync(sharedFile, "Shared vault rule\n", "utf8");
+    fs.symlinkSync(sharedFile, targetRulePath);
+    fs.writeFileSync(managedPath, "Managed rule\n", "utf8");
+    const versionPath = path.join(root, "rules", "versions", "v1.md");
+    fs.mkdirSync(path.dirname(versionPath), { recursive: true });
+    fs.writeFileSync(versionPath, "Managed rule\n", "utf8");
+    new RuleDB(database).upsert({
+      id: "project:obsidian-vault",
+      scope: "project",
+      platformId: "custom:obsidian-vault",
+      platformName: "Obsidian",
+      platformIcon: "notebook",
+      platformDescription: "Vault rules",
+      canonicalFileName: "AGENTS.md",
+      description: "Shared vault rule",
+      managedPath,
+      targetPath: targetRulePath,
+      projectRootPath: null,
+      syncStatus: "out-of-sync",
+      currentVersion: 1,
+      contentHash: "snapshot-hash",
+      createdAt: "2026-09-09T00:00:00.000Z",
+      updatedAt: "2026-09-09T00:00:00.000Z",
+    });
+    new RuleDB(database).replaceVersions("project:obsidian-vault", [
+      {
+        id: "rule-version-1",
+        ruleId: "project:obsidian-vault",
+        version: 1,
+        filePath: versionPath,
+        source: "create",
+        createdAt: "2026-09-09T00:00:00.000Z",
+      },
+    ]);
+    const maintenance = acquireStorageMaintenanceIntent(root, {
+      operationId: "rule-symlink-follow",
+      operationKind: "canonical-checkpoint",
+    });
+
+    try {
+      const result = await projectCanonicalStorageShadow({
+        database,
+        targetPath: path.join(root, "canonical-shadow"),
+      });
+      const [rule] = readCanonicalStorageShadow(result.targetPath).rules;
+      expect(rule.rule).toMatchObject({
+        id: "project:obsidian-vault",
+        content: "Managed rule\n",
+      });
+      expect(fs.readlinkSync(targetRulePath)).toBe(sharedFile);
+    } finally {
+      maintenance.release();
+    }
+  });
+
+  it("treats a dangling symlinked rule target as missing instead of failing", async () => {
+    const root = fs.mkdtempSync(
+      path.join(os.tmpdir(), "prompthub-canonical-rule-dangling-"),
+    );
+    roots.push(root);
+    configureRuntimePaths({ userDataPath: root });
+    const database = initDatabase(path.join(root, "prompthub.db"));
+    const targetRulePath = path.join(root, "target", "AGENTS.md");
+    fs.mkdirSync(path.dirname(targetRulePath), { recursive: true });
+    fs.symlinkSync(path.join(root, "vault", "gone", "AGENTS.md"), targetRulePath);
+    new RuleDB(database).upsert({
+      id: "project:dangling-target",
+      scope: "project",
+      platformId: "custom:obsidian-vault",
+      platformName: "Obsidian",
+      platformIcon: "notebook",
+      platformDescription: "Vault rules",
+      canonicalFileName: "AGENTS.md",
+      description: "Dangling vault rule",
+      managedPath: path.join(root, "rules", "missing", "AGENTS.md"),
+      targetPath: targetRulePath,
+      projectRootPath: null,
+      syncStatus: "target-missing",
+      currentVersion: 0,
+      contentHash: "",
+      createdAt: "2026-09-09T00:00:00.000Z",
+      updatedAt: "2026-09-09T00:00:00.000Z",
     });
 
     const result = await projectCanonicalStorageShadow({

@@ -112,6 +112,15 @@ export function SkillQuickInstall({ skill, onClose }: SkillQuickInstallProps) {
           "error",
         );
       }
+      if (result.dirty.length > 0) {
+        showToast(
+          t("skill.installDirtySkippedCount", {
+            count: result.dirty.length,
+            defaultValue: `${result.dirty.length} platform(s) skipped: their deployed copies were modified outside AgentsHub`,
+          }),
+          "warning",
+        );
+      }
       // Only auto-close when every selected platform succeeded. Otherwise
       // keep the modal open so the user can retry or inspect the failures.
       if (result.successCount > 0 && result.failures.length === 0) {

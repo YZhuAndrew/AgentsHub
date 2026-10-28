@@ -1,9 +1,12 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Loader2 } from "lucide-react";
 import type {
   NetworkProxyMode,
   NetworkProxyProtocol,
 } from "@agentshub/shared/types";
 import { useSettingsStore } from "../../stores/settings.store";
+import { useToast } from "../ui/Toast";
 import {
   PasswordInput,
   SettingItem,
@@ -33,6 +36,45 @@ const NETWORK_PROXY_PROTOCOL_OPTIONS: Array<{
 export function NetworkSettings() {
   const { t } = useTranslation();
   const settings = useSettingsStore();
+  const { showToast } = useToast();
+  const [isDetectingProxy, setIsDetectingProxy] = useState(false);
+
+  const detectLocalProxy = async (): Promise<void> => {
+    setIsDetectingProxy(true);
+    try {
+      const { proxyUrl } = await window.api.settings.detectLocalProxy();
+      if (!proxyUrl) {
+        showToast(
+          t("settings.networkProxyDetectNotFound", {
+            defaultValue: "No local proxy detected on common ports",
+          }),
+          "info",
+        );
+        return;
+      }
+      const match = /^http:\/\/([^/:]+):(\d+)$/.exec(proxyUrl);
+      if (match) {
+        settings.setNetworkProxy({ host: match[1], port: Number(match[2]) });
+      }
+      showToast(
+        t("settings.networkProxyDetectFound", {
+          proxyUrl,
+          defaultValue: "Local proxy detected at {{proxyUrl}}",
+        }),
+        "success",
+      );
+    } catch (error) {
+      console.error("Local proxy detection failed:", error);
+      showToast(
+        t("settings.networkProxyDetectNotFound", {
+          defaultValue: "No local proxy detected on common ports",
+        }),
+        "info",
+      );
+    } finally {
+      setIsDetectingProxy(false);
+    }
+  };
 
   return (
     <div className="space-y-6">
@@ -108,6 +150,24 @@ export function NetworkSettings() {
                     })
                   }
                 />
+                <button
+                  type="button"
+                  aria-label={t(
+                    "settings.networkProxyDetect",
+                    "检测本地代理",
+                  )}
+                  disabled={isDetectingProxy}
+                  onClick={() => void detectLocalProxy()}
+                  className="flex h-10 shrink-0 items-center gap-1.5 rounded-lg border border-border px-3 text-sm font-medium hover:bg-accent disabled:opacity-60"
+                >
+                  {isDetectingProxy && (
+                    <Loader2
+                      aria-hidden="true"
+                      className="h-3.5 w-3.5 animate-spin"
+                    />
+                  )}
+                  {t("settings.networkProxyDetect", "检测本地代理")}
+                </button>
               </div>
             </SettingItem>
             <SettingItem

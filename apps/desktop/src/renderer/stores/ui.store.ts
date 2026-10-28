@@ -36,6 +36,14 @@ export const PROMPT_LIST_PANE_WIDTH_DEFAULT = 320; // matches the original Tailw
 export const PROMPT_LIST_PANE_WIDTH_MIN = 240;
 export const PROMPT_LIST_PANE_WIDTH_MAX = 720;
 
+/**
+ * Default and safe bounds for the skill index category nav (matches the
+ * original Tailwind `w-56`).
+ */
+export const SKILL_INDEX_NAV_WIDTH_DEFAULT = 224;
+export const SKILL_INDEX_NAV_WIDTH_MIN = 200;
+export const SKILL_INDEX_NAV_WIDTH_MAX = 480;
+
 function clamp(value: number, min: number, max: number): number {
   if (!Number.isFinite(value)) {
     return min;
@@ -98,8 +106,10 @@ interface UIState {
   // Resizable column widths (#119)
   sidebarPanelWidth: number;
   promptListPaneWidth: number;
+  skillIndexNavWidth: number;
   setSidebarPanelWidth: (width: number) => void;
   setPromptListPaneWidth: (width: number) => void;
+  setSkillIndexNavWidth: (width: number) => void;
   resetColumnWidths: () => void;
   pendingSettingsSection: SettingsSectionId | null;
   requestSettingsSection: (section: SettingsSectionId) => void;
@@ -130,6 +140,7 @@ export const useUIStore = create<UIState>()(
         set({ isWorkbenchSidebarExpanded: expanded }),
       sidebarPanelWidth: SIDEBAR_PANEL_WIDTH_DEFAULT,
       promptListPaneWidth: PROMPT_LIST_PANE_WIDTH_DEFAULT,
+      skillIndexNavWidth: SKILL_INDEX_NAV_WIDTH_DEFAULT,
       setSidebarPanelWidth: (width) =>
         set({
           sidebarPanelWidth: clamp(
@@ -146,10 +157,19 @@ export const useUIStore = create<UIState>()(
             PROMPT_LIST_PANE_WIDTH_MAX,
           ),
         }),
+      setSkillIndexNavWidth: (width) =>
+        set({
+          skillIndexNavWidth: clamp(
+            width,
+            SKILL_INDEX_NAV_WIDTH_MIN,
+            SKILL_INDEX_NAV_WIDTH_MAX,
+          ),
+        }),
       resetColumnWidths: () =>
         set({
           sidebarPanelWidth: SIDEBAR_PANEL_WIDTH_DEFAULT,
           promptListPaneWidth: PROMPT_LIST_PANE_WIDTH_DEFAULT,
+          skillIndexNavWidth: SKILL_INDEX_NAV_WIDTH_DEFAULT,
         }),
       pendingSettingsSection: null,
       requestSettingsSection: (section) =>
@@ -171,6 +191,7 @@ export const useUIStore = create<UIState>()(
         isSidebarCollapsed: state.isSidebarCollapsed,
         sidebarPanelWidth: state.sidebarPanelWidth,
         promptListPaneWidth: state.promptListPaneWidth,
+        skillIndexNavWidth: state.skillIndexNavWidth,
       }),
       // Safety net: if a persisted width is outside the current bounds (for
       // example after a version bump that narrowed the range), clamp it to
@@ -192,6 +213,11 @@ export const useUIStore = create<UIState>()(
             merged.promptListPaneWidth ?? PROMPT_LIST_PANE_WIDTH_DEFAULT,
             PROMPT_LIST_PANE_WIDTH_MIN,
             PROMPT_LIST_PANE_WIDTH_MAX,
+          ),
+          skillIndexNavWidth: clamp(
+            merged.skillIndexNavWidth ?? SKILL_INDEX_NAV_WIDTH_DEFAULT,
+            SKILL_INDEX_NAV_WIDTH_MIN,
+            SKILL_INDEX_NAV_WIDTH_MAX,
           ),
         } as UIState;
       },

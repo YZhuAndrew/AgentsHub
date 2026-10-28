@@ -70,16 +70,19 @@ import {
 } from "./skill-manager-utils";
 
 import { useSkillBatchImportRequest } from "../../stores/skill-batch-import-request";
+import { usePluginChildSkillDeployRequest } from "./usePluginChildSkillDeploy";
 import {
   LazySkillAgentsView as SkillAgentsView,
   LazySkillBatchDeployDialog as SkillBatchDeployDialog,
   LazySkillBatchTagDialog as SkillBatchTagDialog,
+  LazySkillBatchUpdateDialog as SkillBatchUpdateDialog,
   LazySkillFullDetailPage as SkillFullDetailPage,
   LazySkillProjectsView as SkillProjectsView,
   LazySkillScanPreview as SkillScanPreview,
   LazySkillStore as SkillStore,
   SkillDropImportOverlay,
   SkillIndexViewBranch,
+  SkillMyReposViewBranch,
   WorkflowViewBranch,
 } from "./SkillSmartViews";
 
@@ -120,12 +123,6 @@ export function SkillManager() {
   );
   const skillUpdateStatuses = useSkillStore(
     (state) => state.skillUpdateStatuses,
-  );
-  const pendingPluginChildDeploySkillIds = useSkillStore(
-    (state) => state.pendingPluginChildDeploySkillIds ?? [],
-  );
-  const consumePluginChildSkillDeployRequest = useSkillStore(
-    (state) => state.consumePluginChildSkillDeployRequest,
   );
   const storedSkillListPageSize = useSettingsStore(
     (state) => state.skillListPageSize,
@@ -558,11 +555,17 @@ export function SkillManager() {
   const {
     authorFilterOptions,
     handleCheckAllUpdates,
-    handleBatchUpdateSelected,
+    checkProgress,
+    batchUpdateListableCount,
+    showBatchUpdateDialog,
+    batchUpdatePreselect,
+    openUpdatesDialog,
+    openUpdatesDialogForSelection,
+    closeUpdatesDialog,
   } = useSkillManagerBulkActions({
     baseFilteredSkills,
     selectedSkills,
-    setSelectedSkillIds,
+    skillUpdateStatuses,
     t,
   });
   const allVisibleSelected = useMemo(
@@ -572,45 +575,17 @@ export function SkillManager() {
     [selectedSkillIds, visibleSkills],
   );
 
-  useEffect(() => {
-    if (pendingPluginChildDeploySkillIds.length === 0) {
-      return;
-    }
-
-    if (!runtimeCapabilities.skillDistribution) {
-      consumePluginChildSkillDeployRequest();
-      return;
-    }
-
-    if (skills.length === 0) {
-      return;
-    }
-
-    const skillIds = new Set(skills.map((skill) => skill.id));
-    const validIds = pendingPluginChildDeploySkillIds.filter((id) =>
-      skillIds.has(id),
-    );
-    consumePluginChildSkillDeployRequest();
-
-    if (validIds.length === 0) {
-      return;
-    }
-
-    setStoreView("my-skills");
-    setFilterType("all");
-    selectSkill(validIds[0] ?? null);
-    setSelectedSkillIds(new Set(validIds));
-    setIsSelectionMode(true);
-    setShowBatchDeployDialog(true);
-  }, [
-    consumePluginChildSkillDeployRequest,
-    pendingPluginChildDeploySkillIds,
-    runtimeCapabilities.skillDistribution,
-    selectSkill,
-    setFilterType,
-    setStoreView,
-    skills,
-  ]);
+  usePluginChildSkillDeployRequest({
+    skillDistribution: runtimeCapabilities.skillDistribution,
+    onConsume: (validIds) => {
+      setStoreView("my-skills");
+      setFilterType("all");
+      selectSkill(validIds[0] ?? null);
+      setSelectedSkillIds(new Set(validIds));
+      setIsSelectionMode(true);
+      setShowBatchDeployDialog(true);
+    },
+  });
 
   useEffect(() => {
     let disposed = false;
@@ -882,6 +857,10 @@ export function SkillManager() {
 
   if (effectiveStoreView === "workflows") {
     return <WorkflowViewBranch />;
+  }
+
+  if (runtimeCapabilities.skillStore && effectiveStoreView === "my-repos") {
+    return <SkillMyReposViewBranch />;
   }
 
   // If a skill is selected, show full detail page (same behavior for both gallery and list views)
@@ -1341,13 +1320,16 @@ export function SkillManager() {
           isRefreshingLibrary={isRefreshingLibrary}
           isSelectionMode={isSelectionMode}
           isCheckingAllUpdates={isCheckingAllUpdates}
+          checkProgress={checkProgress}
           mySkillFilterOptions={mySkillFilterOptions}
           onBatchDelete={() => void handleBatchDelete()}
           onBatchDeploy={handleBatchDeploy}
           onBatchFavorite={() => void handleBatchFavorite()}
           onBatchTags={handleBatchTags}
-          onBatchUpdateSelected={() => void handleBatchUpdateSelected()}
+          onBatchUpdateSelected={openUpdatesDialogForSelection}
           onCheckAllUpdates={() => void handleCheckAllUpdates()}
+          onOpenUpdatesDialog={() => openUpdatesDialog()}
+          updatesAvailableCount={batchUpdateListableCount}
           onFilterChange={handleMySkillFilterChange}
           onGalleryColumnsChange={setGalleryColumns}
           onRefresh={() => void handleRefreshLibrary()}
@@ -1445,6 +1427,15 @@ export function SkillManager() {
                 await loadDeployedStatus({ force: true });
               }
             }}
+          />
+        </Suspense>
+      )}
+
+      {showBatchUpdateDialog && (
+        <Suspense fallback={null}>
+          <SkillBatchUpdateDialog
+            preselectedSkillIds={batchUpdatePreselect}
+            onClose={closeUpdatesDialog}
           />
         </Suspense>
       )}

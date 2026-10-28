@@ -66,4 +66,27 @@ describe("TopBar Agent Skill search", () => {
     expect(screen.getByPlaceholderText("搜索 Agent Skill...")).toHaveValue("ada");
     expect(screen.queryByText("无结果")).not.toBeInTheDocument();
   });
+
+  it("highlights the search box while a query is active and clears the highlight with the query", async () => {
+    await act(async () => {
+      await renderWithI18n(
+        <ToastProvider>
+          <TopBar onOpenSettings={vi.fn()} updateAvailable={null} />
+        </ToastProvider>,
+        { language: "zh" },
+      );
+    });
+
+    expect(
+      screen.getByTestId("topbar-search-active-indicator"),
+    ).toBeInTheDocument();
+
+    await act(async () => {
+      useSkillStore.setState({ searchQuery: "" });
+    });
+
+    expect(
+      screen.queryByTestId("topbar-search-active-indicator"),
+    ).not.toBeInTheDocument();
+  });
 });

@@ -172,23 +172,9 @@ function useSidebarPromptNavigation(
     },
     [currentPage, folders, onNavigate, prompt],
   );
-  const openRelationshipGraph = useCallback(() => {
-    prompt.setPromptTypeFilter("all");
-    folders.selectFolder(null);
-    prompt.setPromptViewMode("graph");
-    if (currentPage !== "home") onNavigate("home");
-  }, [currentPage, folders, onNavigate, prompt]);
-  const openGenerationWorkbench = useCallback(() => {
-    folders.selectFolder(null);
-    prompt.setWorkbenchSidebarExpanded(false);
-    prompt.setPromptViewMode("generation");
-    if (currentPage !== "home") onNavigate("home");
-  }, [currentPage, folders, onNavigate, prompt]);
   return {
     openPromptTypeFilter,
     openPromptFolder,
-    openRelationshipGraph,
-    openGenerationWorkbench,
   };
 }
 

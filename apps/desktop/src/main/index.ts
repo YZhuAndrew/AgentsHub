@@ -34,6 +34,7 @@ import {
 } from "./database";
 import { registerAllIPC } from "./ipc";
 import {
+  applySkillPackageSizeLimitSetting,
   getMinimizeOnLaunchSetting,
   getShowTrayIconSetting,
 } from "./settings/settings-readers";
@@ -339,10 +340,12 @@ const trayController = createTrayController({
 
 function registerDatabaseBoundIpc(database: Database.Database): void {
   appDb = database;
+  applySkillPackageSizeLimitSetting(database);
   registerAllIPC(
     database,
     (nextDb) => {
       appDb = nextDb;
+      applySkillPackageSizeLimitSetting(nextDb);
     },
     (runtime) => {
       agentProviderRuntime = runtime;
@@ -1140,6 +1143,7 @@ registerDataPathChangeIPC({
   getDatabase: () => appDb,
   reopenDatabase: () => {
     appDb = initDatabase();
+    if (appDb) applySkillPackageSizeLimitSetting(appDb);
   },
   scheduleRelaunch: scheduleAppRelaunch,
 });

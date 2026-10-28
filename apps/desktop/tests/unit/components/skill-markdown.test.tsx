@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import { SkillMarkdown } from "../../../src/renderer/components/skill/SkillMarkdown";
@@ -130,5 +130,99 @@ describe("SkillMarkdown", () => {
     expect(screen.getByText("unsafe").closest("img")).toBeNull();
     expect(container.querySelectorAll("img")).toHaveLength(2);
     expect(container.querySelector('img[alt=""]')).not.toBeNull();
+  });
+
+  describe("local image resolver", () => {
+    it("resolves relative images to data URLs through the resolver", async () => {
+      const resolver = vi.fn().mockResolvedValue("data:image/png;base64,QUJD");
+      render(
+        <SkillMarkdown
+          content="![flow](assets/flow.png)"
+          resolveLocalImage={resolver}
+        />,
+      );
+
+      await waitFor(() =>
+        expect(screen.getByRole("img", { name: "flow" })).toHaveAttribute(
+          "src",
+          "data:image/png;base64,QUJD",
+        ),
+      );
+      expect(resolver).toHaveBeenCalledTimes(1);
+      expect(resolver).toHaveBeenCalledWith("assets/flow.png");
+    });
+
+    it("renders an alt-text fallback when the resolver rejects the image", async () => {
+      const resolver = vi.fn().mockResolvedValue(null);
+      render(
+        <SkillMarkdown
+          content="![missing](../outside.png)"
+          resolveLocalImage={resolver}
+        />,
+      );
+
+      expect(screen.getByTestId("skill-markdown-image-loading")).toBeInTheDocument();
+      const fallback = await screen.findByTestId(
+        "skill-markdown-image-fallback",
+      );
+      expect(fallback).toHaveTextContent("missing");
+    });
+
+    it("renders an alt-text fallback when the resolver throws", async () => {
+      const resolver = vi.fn().mockRejectedValue(new Error("IPC failure"));
+      render(
+        <SkillMarkdown
+          content="![broken](nope.png)"
+          resolveLocalImage={resolver}
+        />,
+      );
+
+      const fallback = await screen.findByTestId(
+        "skill-markdown-image-fallback",
+      );
+      expect(fallback).toHaveTextContent("broken");
+    });
+
+    it("passes relative images through unchanged when no resolver is given", () => {
+      render(<SkillMarkdown content="![rel](assets/flow.png)" />);
+
+      expect(screen.getByRole("img", { name: "rel" })).toHaveAttribute(
+        "src",
+        "assets/flow.png",
+      );
+    });
+
+    it("does not consult the resolver for absolute https images", () => {
+      const resolver = vi.fn();
+      render(
+        <SkillMarkdown
+          content="![safe](https://example.com/i.png)"
+          resolveLocalImage={resolver}
+        />,
+      );
+
+      expect(resolver).not.toHaveBeenCalled();
+      expect(screen.getByRole("img", { name: "safe" })).toHaveAttribute(
+        "src",
+        "https://example.com/i.png",
+      );
+    });
+
+    it("does not consult the resolver when a GitHub base resolves the image", () => {
+      const resolver = vi.fn();
+      render(
+        <SkillMarkdown
+          content="![rel](assets/flow.png)"
+          sourceUrl="https://github.com/anthropics/skills/tree/main/skills/pdf"
+          resolveLocalImage={resolver}
+        />,
+      );
+
+      expect(resolver).not.toHaveBeenCalled();
+      expect(screen.getByRole("img", { name: "rel" })).toHaveAttribute(
+        "src",
+        "https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/assets/flow.png",
+      );
+    });
   });
 });

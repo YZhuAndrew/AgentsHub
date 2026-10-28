@@ -40,6 +40,7 @@ describe("syncSkillsToPlatforms", () => {
       totalCount: 4,
       failures: [],
       fallbacks: [],
+      dirty: [],
     });
     expect(progress).toHaveBeenLastCalledWith({
       current: 4,
@@ -119,6 +120,7 @@ describe("syncSkillsToPlatforms", () => {
       totalCount: 2,
       failures: [],
       fallbacks: [],
+      dirty: [],
     });
   });
 });

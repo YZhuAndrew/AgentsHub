@@ -532,4 +532,93 @@ describe("settings ai model actions", () => {
       visionText: "model-gemini",
     });
   });
+
+  it("keeps the skillAnalysis route when loading settings from the main process", async () => {
+    const setSettings = vi.fn().mockResolvedValue(undefined);
+    const mainSettings = {
+      githubToken: "",
+      aiProviders: [
+        {
+          id: "provider-zhipu",
+          provider: "zhipu",
+          apiProtocol: "openai",
+          apiKey: "zhipu-key",
+          apiUrl: "https://open.bigmodel.cn/api/paas/v4",
+        },
+      ],
+      aiModels: [
+        {
+          id: "model-flash",
+          type: "chat",
+          provider: "zhipu",
+          apiProtocol: "openai",
+          apiKey: "zhipu-key",
+          apiUrl: "https://open.bigmodel.cn/api/paas/v4",
+          model: "glm-5.3-flash",
+          isDefault: true,
+          capabilities: { chat: true },
+        },
+      ],
+      modelRouteDefaults: {
+        mainText: "model-flash",
+        skillAnalysis: "model-flash",
+      },
+    };
+    window.api = {
+      ...(window.api ?? {}),
+      settings: {
+        get: vi.fn().mockResolvedValue(mainSettings),
+        set: setSettings,
+      },
+    };
+    const { useSettingsStore, loadSettingsFromMainProcess } =
+      await import("../../../src/renderer/stores/settings.store");
+
+    await loadSettingsFromMainProcess();
+
+    expect(useSettingsStore.getState().modelRouteDefaults).toEqual({
+      mainText: "model-flash",
+      skillAnalysis: "model-flash",
+    });
+  });
+
+  it("keeps the skillAnalysis route when syncing AI settings back to the main process", async () => {
+    const setSettings = vi.fn().mockResolvedValue(undefined);
+    window.api = {
+      ...(window.api ?? {}),
+      settings: {
+        get: vi.fn(),
+        set: setSettings,
+      },
+    };
+    const { useSettingsStore } =
+      await import("../../../src/renderer/stores/settings.store");
+
+    useSettingsStore.setState({
+      aiModels: [
+        {
+          id: "model-flash",
+          type: "chat",
+          provider: "zhipu",
+          apiProtocol: "openai",
+          apiKey: "zhipu-key",
+          apiUrl: "https://open.bigmodel.cn/api/paas/v4",
+          model: "glm-5.3-flash",
+          isDefault: true,
+        },
+      ],
+      modelRouteDefaults: {
+        mainText: "model-flash",
+        skillAnalysis: "model-flash",
+      },
+    });
+
+    useSettingsStore.getState().setModelRouteDefault("visionText", null);
+
+    const lastPayload = setSettings.mock.calls.at(-1)?.[0];
+    expect(lastPayload?.modelRouteDefaults).toEqual({
+      mainText: "model-flash",
+      skillAnalysis: "model-flash",
+    });
+  });
 });

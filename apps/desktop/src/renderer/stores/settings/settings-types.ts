@@ -239,6 +239,7 @@ export interface SettingsState {
   customSkillPlatformPaths: Record<string, string>;
   skillPlatformOrder: string[];
   skillInstallMethod: "symlink" | "copy";
+  skillPackageMaxFileMb: number;
   autoScanInstalledSkills: boolean;
   autoScanStoreSkillsBeforeInstall: boolean;
   skillSafetyChannelPolicies: Partial<
@@ -418,6 +419,7 @@ export interface SettingsState {
   ) => void;
   resetSkillPlatformOrder: () => void;
   setSkillInstallMethod: (method: "symlink" | "copy") => void;
+  setSkillPackageMaxFileMb: (valueMb: number) => void;
   setAutoScanInstalledSkills: (enabled: boolean) => void;
   setAutoScanStoreSkillsBeforeInstall: (enabled: boolean) => void;
   setSkillSafetyChannelPolicy: (

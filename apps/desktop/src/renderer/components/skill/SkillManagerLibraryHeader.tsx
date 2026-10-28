@@ -44,6 +44,8 @@ interface SkillManagerLibraryHeaderProps {
   isSelectionMode: boolean;
   /** True while a batch update check is running. */
   isCheckingAllUpdates: boolean;
+  /** Per-skill completion progress of the running check; null when idle. */
+  checkProgress: { done: number; total: number } | null;
   mySkillFilterOptions: SkillManagerFilterOption[];
   onBatchDelete: () => void;
   onBatchDeploy: () => void;
@@ -51,6 +53,10 @@ interface SkillManagerLibraryHeaderProps {
   onBatchTags: () => void;
   onBatchUpdateSelected: () => void;
   onCheckAllUpdates: () => void;
+  /** Opens the batch update dialog from the persistent header button. */
+  onOpenUpdatesDialog: () => void;
+  /** Number of skills with a known update (badge count; button hidden at 0). */
+  updatesAvailableCount: number;
   onFilterChange: (filter: SkillFilterType) => void;
   onGalleryColumnsChange: (columns: SkillGalleryColumnMode) => void;
   onRefresh: () => void;
@@ -233,9 +239,41 @@ function LibraryHeaderControls(props: HeaderProps) {
       <SelectionModeButton {...props} />
       <GalleryLayoutControls {...props} />
       <div className="h-4 w-px bg-border" />
+      <UpdatesAvailableButton {...props} />
       <CheckAllUpdatesButton {...props} />
       <RefreshLibraryButton {...props} />
     </div>
+  );
+}
+
+function UpdatesAvailableButton(props: HeaderProps) {
+  if (
+    props.effectiveStoreView !== "my-skills" ||
+    props.webSkillLibraryMode ||
+    props.updatesAvailableCount === 0
+  ) {
+    return null;
+  }
+  const label = props.t("skill.updatesAvailableCount", {
+    count: props.updatesAvailableCount,
+    defaultValue: `Updates available ({{count}})`,
+  });
+  return (
+    <button
+      type="button"
+      onClick={props.onOpenUpdatesDialog}
+      className="inline-flex h-9 items-center gap-2 rounded-lg border border-primary/30 bg-primary/10 px-3 text-sm font-medium text-primary transition-colors hover:bg-primary/15"
+      title={label}
+      aria-label={label}
+    >
+      <RefreshCwIcon aria-hidden="true" className="h-4 w-4" />
+      <span className="hidden sm:inline">
+        {props.t("skill.updatesAvailable", "Updates available")}
+      </span>
+      <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-primary/15 px-1.5 text-[10px] font-semibold">
+        {props.updatesAvailableCount}
+      </span>
+    </button>
   );
 }
 
@@ -244,7 +282,13 @@ function CheckAllUpdatesButton(props: HeaderProps) {
     return null;
   }
   const label = props.isCheckingAllUpdates
-    ? props.t("skill.checkingAllUpdates", "Checking…")
+    ? props.checkProgress
+      ? props.t("skill.checkingAllUpdatesProgress", {
+          done: props.checkProgress.done,
+          total: props.checkProgress.total,
+          defaultValue: `Checking ${props.checkProgress.done}/${props.checkProgress.total}…`,
+        })
+      : props.t("skill.checkingAllUpdates", "Checking…")
     : props.t("skill.checkAllUpdates", "Check all updates");
   return (
     <button

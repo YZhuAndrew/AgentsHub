@@ -485,6 +485,62 @@ export function resolveGitHubMarkdownUrl(
   }
 }
 
+/**
+ * True when a markdown image src is a bare relative path (no scheme, no
+ * anchor, not absolute), i.e. something a local skill repo could resolve.
+ */
+export function isRelativeMarkdownImagePath(imageSrc: string): boolean {
+  const trimmed = imageSrc.trim();
+  if (!trimmed || trimmed.startsWith("#") || trimmed.startsWith("/")) {
+    return false;
+  }
+  return !EXPLICIT_URL_PROTOCOL_REGEX.test(trimmed);
+}
+
+/**
+ * Resolve a markdown image src against the directory of the markdown file,
+ * returning a normalized skill-repo-relative POSIX path. Returns null when
+ * the reference is not resolvable inside the repo (scheme URLs, anchors,
+ * absolute paths, empty values, or `..` chains escaping the repo root).
+ */
+export function resolveSkillRelativeImagePath(
+  markdownDir: string,
+  imageSrc: string,
+): string | null {
+  if (!isRelativeMarkdownImagePath(imageSrc)) {
+    return null;
+  }
+
+  let decoded = imageSrc.trim();
+  try {
+    decoded = decodeURIComponent(decoded);
+  } catch {
+    // Keep the literal value when percent-decoding fails.
+  }
+
+  const withoutSuffix = decoded.split("#")[0]!.split("?")[0]!;
+  const baseDir = markdownDir.replace(/\/+$/, "");
+  const segments = baseDir ? baseDir.split("/") : [];
+  for (const segment of withoutSuffix.split("/")) {
+    if (segment === "" || segment === ".") {
+      continue;
+    }
+    if (segment === "..") {
+      if (segments.length === 0) {
+        return null;
+      }
+      segments.pop();
+      continue;
+    }
+    segments.push(segment);
+  }
+  if (segments.length === 0) {
+    return null;
+  }
+
+  return segments.join("/");
+}
+
 export function groupSkillSafetyFindings(
   findings: SkillSafetyFinding[],
 ): GroupedSkillSafetyFinding[] {

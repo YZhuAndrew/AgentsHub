@@ -42,7 +42,9 @@ import {
   downloadSkillZipExport,
   getErrorMessage,
   getSkillSourceMeta,
+  resolveSkillRelativeImagePath,
 } from "./detail-utils";
+import type { LocalMarkdownImageResolver } from "./SkillMarkdownLocalImage";
 import { useSkillPlatform } from "./use-skill-platform";
 import { copyTextToClipboard } from "../../utils/clipboard";
 
@@ -105,6 +107,29 @@ export function SkillDetailView() {
   const [pendingUninstallPlatform, setPendingUninstallPlatform] = useState<
     string | null
   >(null);
+
+  const resolvePreviewMarkdownImage =
+    useCallback<LocalMarkdownImageResolver>(async (src) => {
+      const skill = selectedSkill;
+      if (!skill) {
+        return null;
+      }
+      const relativePath = resolveSkillRelativeImagePath("", src);
+      if (!relativePath) {
+        return null;
+      }
+      try {
+        const entry = await window.api.skill.readLocalFile(
+          skill.id,
+          relativePath,
+        );
+        return entry.encoding === "data-url" && entry.content.startsWith("data:")
+          ? entry.content
+          : null;
+      } catch {
+        return null;
+      }
+    }, [selectedSkill]);
 
   // Refresh status when skill selection changes
   useEffect(() => {
@@ -194,6 +219,15 @@ export function SkillDetailView() {
         showToast(
           `${t("skill.installSuccess", "Operation successful")} ${result.successCount}/${result.totalCount}`,
           "success",
+        );
+      }
+      if (result.dirty.length > 0) {
+        showToast(
+          t("skill.installDirtySkippedCount", {
+            count: result.dirty.length,
+            defaultValue: `${result.dirty.length} platform(s) skipped: their deployed copies were modified outside AgentsHub`,
+          }),
+          "warning",
         );
       }
     } catch (error) {
@@ -645,6 +679,7 @@ export function SkillDetailView() {
                             sourceUrl={selectedSkill.source_url}
                             contentUrl={selectedSkill.content_url}
                             enableHighlight
+                            resolveLocalImage={resolvePreviewMarkdownImage}
                           />
                         </Suspense>
                       </div>

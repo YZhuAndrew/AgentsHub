@@ -26,7 +26,7 @@ import {
 } from "./skill-installer-repo";
 import { saveToLocalRepoBySkillId } from "./skill-installer-replacement";
 import { fetchRemoteBytes } from "./skill-installer-remote";
-import { cloneGitRepoWithCodeloadFallback } from "./skill-git-codeload";
+import { withCachedSkillRepoClone } from "./skill-git-clone-cache";
 import { gitClone } from "./skill-installer-utils";
 import {
   assertStagedRemoteSkillPackageSafe,
@@ -178,69 +178,62 @@ export async function saveRemoteGitSkillPackage(
 ): Promise<string> {
   await initSkillsDir();
   const parsedRepo = parseRequiredGitRepo(options.repoUrl);
-  const tempRoot = await fs.mkdtemp(
-    path.join(getSkillsDirAccessor(), ".remote-import-"),
-  );
-  const repoDir = path.join(tempRoot, `${parsedRepo.owner}-${parsedRepo.repo}`);
 
-  try {
-    const onProgress = options.onProgress;
-    onProgress?.({ phase: "staging", message: "cloning-repository" });
-    await cloneGitRepoWithCodeloadFallback({
+  return withCachedSkillRepoClone(
+    {
       host: parsedRepo.host,
       owner: parsedRepo.owner,
       repo: parsedRepo.repo,
       cloneUrl: parsedRepo.cloneUrl,
       branch: options.branch,
-      repoDir,
-      onProgress: onProgress
+      onProgress: options.onProgress
         ? ({ percent }): void =>
-            onProgress({
+            options.onProgress?.({
               phase: "staging",
               message: "cloning-repository",
               clonePercent: percent,
             })
         : undefined,
       onStageMessage: (message) =>
-        onProgress?.({ phase: "staging", message }),
-    });
-    const requestedDirectory =
-      normalizeDirectory(options.directory) ??
-      normalizeDirectory(skill.source_directory);
-    const skillDir = await resolveGitSkillDirectory(
-      repoDir,
-      skill,
-      requestedDirectory,
-      options.skillName,
-    );
-    await validateMaterializedSkillPackage(skillDir);
-    options.onProgress?.({
-      phase: "scanning",
-      message: "reading-files-fingerprint",
-    });
-    const packageFingerprint = await computePackageFingerprint(skillDir);
-    options.onProgress?.({ phase: "scanning", message: "safety-scanning" });
-    const safetyReport = await assertStagedRemoteSkillPackageSafe({
-      skill,
-      skillDir,
-      sourceUrl: sanitizeSkillPackageSourceUrl(options.repoUrl),
-      safetyScan: options.safetyScan,
-      packageFingerprint,
-      approvedPackageFingerprint: options.approvedPackageFingerprint,
-      sourceKey: buildRemoteGitSourceKey(
+        options.onProgress?.({ phase: "staging", message }),
+    },
+    async (repoDir) => {
+      const requestedDirectory =
+        normalizeDirectory(options.directory) ??
+        normalizeDirectory(skill.source_directory);
+      const skillDir = await resolveGitSkillDirectory(
+        repoDir,
         skill,
-        parsedRepo,
-        options.branch,
         requestedDirectory,
         options.skillName,
-      ),
-    });
-    if (safetyReport) options.onSafetyReport?.(safetyReport);
-    options.onProgress?.({ phase: "applying", message: "writing-install" });
-    return await persistStagedPackage(skill, skillDir, options.targetRootDir);
-  } finally {
-    await fs.rm(tempRoot, { recursive: true, force: true }).catch(() => {});
-  }
+      );
+      await validateMaterializedSkillPackage(skillDir);
+      options.onProgress?.({
+        phase: "scanning",
+        message: "reading-files-fingerprint",
+      });
+      const packageFingerprint = await computePackageFingerprint(skillDir);
+      options.onProgress?.({ phase: "scanning", message: "safety-scanning" });
+      const safetyReport = await assertStagedRemoteSkillPackageSafe({
+        skill,
+        skillDir,
+        sourceUrl: sanitizeSkillPackageSourceUrl(options.repoUrl),
+        safetyScan: options.safetyScan,
+        packageFingerprint,
+        approvedPackageFingerprint: options.approvedPackageFingerprint,
+        sourceKey: buildRemoteGitSourceKey(
+          skill,
+          parsedRepo,
+          options.branch,
+          requestedDirectory,
+          options.skillName,
+        ),
+      });
+      if (safetyReport) options.onSafetyReport?.(safetyReport);
+      options.onProgress?.({ phase: "applying", message: "writing-install" });
+      return await persistStagedPackage(skill, skillDir, options.targetRootDir);
+    },
+  );
 }
 
 /** Clone and fingerprint a complete Git-backed Skill package. */
@@ -277,21 +270,15 @@ async function withRemoteGitSkillPackage<T>(
 ): Promise<T> {
   await initSkillsDir();
   const parsedRepo = parseRequiredGitRepo(options.repoUrl);
-  const tempRoot = await fs.mkdtemp(
-    path.join(getSkillsDirAccessor(), ".remote-fingerprint-"),
-  );
-  const repoDir = path.join(tempRoot, `${parsedRepo.owner}-${parsedRepo.repo}`);
+  const onProgress = options.onProgress;
 
-  try {
-    const onProgress = options.onProgress;
-    onProgress?.({ phase: "staging", message: "cloning-repository" });
-    await cloneGitRepoWithCodeloadFallback({
+  return withCachedSkillRepoClone(
+    {
       host: parsedRepo.host,
       owner: parsedRepo.owner,
       repo: parsedRepo.repo,
       cloneUrl: parsedRepo.cloneUrl,
       branch: options.branch,
-      repoDir,
       onProgress: onProgress
         ? ({ percent }): void =>
             onProgress({
@@ -302,14 +289,14 @@ async function withRemoteGitSkillPackage<T>(
         : undefined,
       onStageMessage: (message) =>
         onProgress?.({ phase: "staging", message }),
-    });
-    const skillDir = await resolveSnapshotSkillDirectory(repoDir, options);
-    await validateMaterializedSkillPackage(skillDir);
-    onProgress?.({ phase: "scanning", message: "reading-files" });
-    return await readSnapshot(skillDir, repoDir);
-  } finally {
-    await fs.rm(tempRoot, { recursive: true, force: true }).catch(() => {});
-  }
+    },
+    async (repoDir) => {
+      const skillDir = await resolveSnapshotSkillDirectory(repoDir, options);
+      await validateMaterializedSkillPackage(skillDir);
+      onProgress?.({ phase: "scanning", message: "reading-files" });
+      return await readSnapshot(skillDir, repoDir);
+    },
+  );
 }
 
 /** Clone once and return the exact entry content plus complete package hash. */

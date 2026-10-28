@@ -1,9 +1,14 @@
 import { vi } from "vitest";
 
 import { useSkillStore } from "../../../src/renderer/stores/skill.store";
+// Module-level check cache in skill-registry-actions.ts outlives individual
+// tests (120s TTL keyed by skill id), so every store reset must drop it to
+// keep tests isolated from each other.
+import { resetInstalledSourceCheckCacheForTests } from "../../../src/renderer/stores/skill/skill-registry-actions";
 import { createSkillFixture } from "../../fixtures/skills";
 
 const resetSkillStore = () => {
+  resetInstalledSourceCheckCacheForTests();
   useSkillStore.setState({
     skills: [],
     selectedSkillId: null,

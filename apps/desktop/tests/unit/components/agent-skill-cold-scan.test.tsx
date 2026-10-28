@@ -110,6 +110,45 @@ describe("Agent Skill cold scan", () => {
     expect(scanAgentPlatformSkills).toHaveBeenCalledTimes(1);
   });
 
+  it("shows a filtered-empty state with a clear action when the panel search hides every skill", async () => {
+    const result = {
+      platform: null as never,
+      skillsDir: codexAgent.paths.skills!,
+      scannedSkills: [scannedSkill()],
+    };
+    useSkillStore.setState({
+      agentScanState: {
+        codex: {
+          result,
+          isScanning: false,
+          scannedAt: Date.now(),
+          error: null,
+        },
+      },
+    });
+
+    await renderWithI18n(
+      <AgentAssetsWorkspace agent={codexAgent} domain="skills" />,
+    );
+
+    expect(await screen.findByText("filesystem-skill")).toBeVisible();
+
+    fireEvent.change(
+      screen.getByLabelText("Search assets"),
+      { target: { value: "no-match-at-all" } },
+    );
+
+    expect(await screen.findByTestId("scan-filtered-empty")).toBeVisible();
+    expect(screen.queryByText("filesystem-skill")).not.toBeInTheDocument();
+    expect(
+      screen.queryByText("No skills were detected for this Agent."),
+    ).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByTestId("scan-filtered-empty-clear"));
+
+    expect(await screen.findByText("filesystem-skill")).toBeVisible();
+  });
+
   it("shows a failed scan separately from a successful empty directory", async () => {
     const scanAgentPlatformSkills = vi.fn().mockResolvedValue({
       platform: null as never,

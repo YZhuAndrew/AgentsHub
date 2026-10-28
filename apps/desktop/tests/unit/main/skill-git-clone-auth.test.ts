@@ -41,6 +41,17 @@ vi.mock("../../../src/main/settings/settings-readers", () => ({
   readGithubTokenSetting: vi.fn(),
 }));
 
+const buildGitSpawnEnvMock = vi.hoisted(() =>
+  vi.fn().mockResolvedValue({}),
+);
+const detectLocalProxyMock = vi.hoisted(() => vi.fn());
+
+vi.mock("../../../src/main/services/network-proxy", () => ({
+  buildGitSpawnEnv: buildGitSpawnEnvMock,
+  detectLocalProxy: detectLocalProxyMock,
+  getActiveNetworkProxySettings: vi.fn(() => ({ mode: "system" })),
+}));
+
 import { initDatabase } from "../../../src/main/database";
 import { readGithubTokenSetting } from "../../../src/main/settings/settings-readers";
 import {
@@ -338,5 +349,113 @@ describe("unauthenticated paths unchanged", () => {
 
     expect(state.env.GIT_ASKPASS).toBeUndefined();
     await assertion;
+  });
+});
+
+describe("git spawn proxy env passthrough", () => {
+  beforeEach(() => {
+    vi.mocked(childProcess.spawn).mockReset();
+    dnsHintMock.mockReset().mockResolvedValue(null);
+    vi.mocked(initDatabase).mockReturnValue({ prepare: () => undefined } as never);
+    vi.mocked(readGithubTokenSetting).mockReturnValue(null);
+    buildGitSpawnEnvMock.mockResolvedValue({
+      HTTPS_PROXY: "http://127.0.0.1:7890",
+      https_proxy: "http://127.0.0.1:7890",
+    });
+  });
+
+  it("spawns git clone with the resolved proxy env merged over process.env", async () => {
+    const capture = captureSpawn();
+    const promise = gitClone("https://github.com/owner/private-skill", "/tmp/dest");
+    await vi.waitFor(() => expect(childProcess.spawn).toHaveBeenCalled());
+
+    expect(capture.env.HTTPS_PROXY).toBe("http://127.0.0.1:7890");
+    expect(capture.env.https_proxy).toBe("http://127.0.0.1:7890");
+    expect(buildGitSpawnEnvMock).toHaveBeenCalledWith(
+      "https://github.com/owner/private-skill",
+    );
+    // Settle the clone; capture only observes spawn options.
+    capture.closeHandlers.forEach((handler) => handler(0));
+    await promise;
+  });
+
+  it("lets authenticated clone auth env win over proxy env conflicts", async () => {
+    vi.mocked(readGithubTokenSetting).mockReturnValue(TOKEN);
+    buildGitSpawnEnvMock.mockResolvedValue({
+      GIT_ASKPASS: "/should-not-win/askpass",
+    });
+    const capture = captureSpawn();
+    const promise = gitClone("https://github.com/owner/private-skill", "/tmp/dest");
+    await vi.waitFor(() => expect(childProcess.spawn).toHaveBeenCalled());
+
+    expect(capture.env.GIT_ASKPASS).not.toBe("/should-not-win/askpass");
+    expect(capture.env.GIT_ASKPASS).toContain("prompthub-git-auth-");
+    capture.closeHandlers.forEach((handler) => handler(0));
+    await promise;
+  });
+});
+
+describe("git clone failure proxy hint", () => {
+  beforeEach(() => {
+    vi.mocked(childProcess.spawn).mockReset();
+    dnsHintMock.mockReset().mockResolvedValue(null);
+    vi.mocked(initDatabase).mockReturnValue({ prepare: () => undefined } as never);
+    vi.mocked(readGithubTokenSetting).mockReturnValue(null);
+    buildGitSpawnEnvMock.mockResolvedValue({});
+    detectLocalProxyMock.mockReset();
+    detectLocalProxyMock.mockResolvedValue(null);
+  });
+
+  function failCloneWithStderr(): Promise<void> {
+    const capture = captureSpawn();
+    const promise = gitClone("https://github.com/owner/private-skill", "/tmp/dest");
+    return promise.then(
+      () => {
+        throw new Error("clone should have failed");
+      },
+      () => {
+        expect(capture.args[1]).toBe("clone");
+      },
+    );
+  }
+
+  it("appends the detected local proxy to clone failure diagnostics", async () => {
+    detectLocalProxyMock.mockResolvedValue("http://127.0.0.1:7890");
+    const capture = captureSpawn();
+    const promise = gitClone("https://github.com/owner/private-skill", "/tmp/dest");
+    await vi.waitFor(() => expect(childProcess.spawn).toHaveBeenCalled());
+    capture.stderrHandlers.get("data")?.("fatal: unable to access");
+    capture.closeHandlers.forEach((handler) => handler(128));
+    await expect(promise).rejects.toThrow(
+      /local proxy detected at http:\/\/127\.0\.0\.1:7890/,
+    );
+  });
+
+  it("keeps plain failure messages when no local proxy is detected", async () => {
+    detectLocalProxyMock.mockResolvedValue(null);
+    const capture = captureSpawn();
+    const promise = gitClone("https://github.com/owner/private-skill", "/tmp/dest");
+    await vi.waitFor(() => expect(childProcess.spawn).toHaveBeenCalled());
+    capture.stderrHandlers.get("data")?.("fatal: unable to access");
+    capture.closeHandlers.forEach((handler) => handler(128));
+    await expect(promise).rejects.not.toThrow(/local proxy detected/);
+  });
+
+  it("skips the proxy hint when a manual proxy is already configured", async () => {
+    // getActiveNetworkProxySettings is mocked to "system" at module level;
+    // rewire it through the module for this assertion.
+    const networkProxy = await import("../../../src/main/services/network-proxy");
+    const original = vi.mocked(networkProxy.getActiveNetworkProxySettings);
+    const spy = vi.spyOn(networkProxy, "getActiveNetworkProxySettings");
+    void original;
+    spy.mockReturnValue({ mode: "manual" } as never);
+    detectLocalProxyMock.mockResolvedValue("http://127.0.0.1:7890");
+    const capture = captureSpawn();
+    const promise = gitClone("https://github.com/owner/private-skill", "/tmp/dest");
+    await vi.waitFor(() => expect(childProcess.spawn).toHaveBeenCalled());
+    capture.stderrHandlers.get("data")?.("fatal: unable to access");
+    capture.closeHandlers.forEach((handler) => handler(128));
+    await expect(promise).rejects.not.toThrow(/local proxy detected/);
+    spy.mockRestore();
   });
 });

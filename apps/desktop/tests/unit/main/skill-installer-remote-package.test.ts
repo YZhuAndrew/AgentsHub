@@ -3,6 +3,9 @@
  */
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { SkillSafetyReport } from "@agentshub/shared/types";
+import * as nodeFs from "node:fs";
+import * as os from "node:os";
+import * as nodePath from "node:path";
 
 const mocks = vi.hoisted(() => ({
   mkdtemp: vi.fn(),
@@ -23,11 +26,17 @@ const mocks = vi.hoisted(() => ({
   assertStagedRemoteSkillPackageSafe: vi.fn(),
 }));
 
-vi.mock("fs/promises", () => ({
-  mkdtemp: mocks.mkdtemp,
-  readFile: mocks.readFile,
-  rm: mocks.rm,
-}));
+// Only the staging primitives are mocked; the clone cache needs real
+// stat/mkdir/readdir against the temporary user-data root configured below.
+vi.mock("fs/promises", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("fs/promises")>();
+  return {
+    ...actual,
+    mkdtemp: mocks.mkdtemp,
+    readFile: mocks.readFile,
+    rm: mocks.rm,
+  };
+});
 
 vi.mock("../../../src/main/services/skill-installer-internal", () => ({
   initSkillsDir: mocks.initSkillsDir,
@@ -71,6 +80,10 @@ vi.mock("../../../src/main/services/skill-update-safety", () => ({
 }));
 
 import {
+  configureRuntimePaths,
+  resetRuntimePaths,
+} from "../../../src/main/runtime-paths";
+import {
   getRemoteGitSkillPackageFingerprint,
   getRemoteGitSkillPackageSnapshot,
   getRemoteZipSkillPackageSnapshot,
@@ -103,9 +116,15 @@ function createRemoteSkill(
 }
 
 describe("remote Skill package adapter", () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-    mocks.mkdtemp.mockImplementation(async (prefix: string) => `${prefix}op`);
+let userDataDir: string;
+
+beforeEach(() => {
+  vi.clearAllMocks();
+  userDataDir = nodeFs.mkdtempSync(
+    nodePath.join(os.tmpdir(), "remote-package-"),
+  );
+  configureRuntimePaths({ userDataPath: userDataDir });
+  mocks.mkdtemp.mockImplementation(async (prefix: string) => `${prefix}op`);
     mocks.readFile.mockResolvedValue("# Writer\n\nFrom private Gitea\n");
     mocks.rm.mockResolvedValue(undefined);
     mocks.initSkillsDir.mockResolvedValue(undefined);
@@ -126,6 +145,11 @@ describe("remote Skill package adapter", () => {
     });
     mocks.extractSkillZipArchive.mockResolvedValue(undefined);
     mocks.assertStagedRemoteSkillPackageSafe.mockResolvedValue(safeReport);
+  });
+
+  afterEach(() => {
+    resetRuntimePaths();
+    nodeFs.rmSync(userDataDir, { recursive: true, force: true });
   });
 
   it("emits install phase transitions in order via onProgress", async () => {
@@ -181,7 +205,8 @@ describe("remote Skill package adapter", () => {
         sourceKey: "git:gitea.example.com/team/skills@default:.",
       }),
     );
-    expect(mocks.rm).toHaveBeenCalled();
+    // Successful flows hand staging to the clone cache instead of deleting.
+    expect(mocks.rm).not.toHaveBeenCalled();
   });
 
   it("redacts credentials from fallback Git review identity", async () => {
@@ -264,7 +289,9 @@ describe("remote Skill package adapter", () => {
         directory: "missing",
       }),
     ).rejects.toThrow(/SKILL\.md not found/);
-    expect(mocks.rm).toHaveBeenCalled();
+    // The clone itself succeeded; only the requested directory was wrong, so
+    // the cache keeps the staging clone for a corrected follow-up request.
+    expect(mocks.rm).not.toHaveBeenCalled();
   });
 
   it("rejects a requested Git directory that escapes the cloned repository", async () => {
@@ -277,7 +304,7 @@ describe("remote Skill package adapter", () => {
       }),
     ).rejects.toThrow(/Path traversal detected/);
     expect(mocks.fileExists).not.toHaveBeenCalled();
-    expect(mocks.rm).toHaveBeenCalled();
+    expect(mocks.rm).not.toHaveBeenCalled();
   });
 
   it.each(["explicit", "auto"] as const)(
@@ -315,7 +342,8 @@ describe("remote Skill package adapter", () => {
     expect(mocks.readFile).not.toHaveBeenCalled();
     expect(mocks.gitClone).toHaveBeenCalledTimes(1);
     expect(mocks.validateMaterializedSkillPackage).toHaveBeenCalledTimes(1);
-    expect(mocks.rm).toHaveBeenCalled();
+    // Staging is retained by the clone cache instead of being deleted.
+    expect(mocks.rm).not.toHaveBeenCalled();
   });
 
   it("keeps Git staging alive until the asynchronous snapshot read completes", async () => {
@@ -342,7 +370,9 @@ describe("remote Skill package adapter", () => {
     await expect(snapshotPromise).resolves.toMatchObject({
       content: "# Writer\n",
     });
-    expect(mocks.rm).toHaveBeenCalled();
+    // The clone cache retains the staging directory for reuse within its
+    // ttl, so nothing is deleted once the asynchronous read completes.
+    expect(mocks.rm).not.toHaveBeenCalled();
   });
 
   it("returns content and fingerprint from one extracted ZIP snapshot", async () => {

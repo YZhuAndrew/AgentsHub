@@ -24,7 +24,6 @@ import { useSettingsStore } from "../../stores/settings.store";
 import { useFolderStore } from "../../stores/folder.store";
 import { useSkillStore } from "../../stores/skill.store";
 import { useMcpStore } from "../../stores/mcp.store";
-import { usePluginStore } from "../../stores/plugin.store";
 import {
   useState,
   useEffect,
@@ -52,7 +51,6 @@ import {
 } from "../../runtime";
 import {
   APP_QUICK_ADD_PROMPT_EVENT,
-  OPEN_ADD_PLUGIN_MODAL_EVENT,
   OPEN_CREATE_MCP_MODAL_EVENT,
   OPEN_CREATE_SKILL_MODAL_EVENT,
   type QuickAddPromptEventDetail,
@@ -122,8 +120,6 @@ export function TopBar({
   const setMcpSearchQuery = useMcpStore((state) => state.setSearchQuery);
   const mcpLibrary = useMcpStore((state) => state.library);
   const mcpSelectedTab = useMcpStore((state) => state.selectedTab);
-  const pluginSearchQuery = usePluginStore((state) => state.searchQuery);
-  const setPluginSearchQuery = usePluginStore((state) => state.setSearchQuery);
 
   const isDarkMode = useSettingsStore((state) => state.isDarkMode);
   const setDarkMode = useSettingsStore((state) => state.setDarkMode);
@@ -137,12 +133,6 @@ export function TopBar({
   const appModule = useUIStore((state) => state.appModule);
   const isSidebarCollapsed = useUIStore((state) => state.isSidebarCollapsed);
   const setSidebarCollapsed = useUIStore((state) => state.setSidebarCollapsed);
-  const isWorkbenchSidebarExpanded = useUIStore(
-    (state) => state.isWorkbenchSidebarExpanded,
-  );
-  const setWorkbenchSidebarExpanded = useUIStore(
-    (state) => state.setWorkbenchSidebarExpanded,
-  );
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
   const [isQuickAddModalOpen, setIsQuickAddModalOpen] = useState(false);
   const [isImageReverseModalOpen, setIsImageReverseModalOpen] = useState(false);
@@ -178,24 +168,16 @@ export function TopBar({
     appModule === "skill" && skillStoreView === "store";
   const isRulesView = appModule === "rules";
   const isMcpView = appModule === "mcp";
-  const isPluginView = appModule === "plugin";
   const isSkillView = appModule === "skill";
   const isPromptView = appModule === "prompt";
   const isAgentsView = appModule === "agents";
-  const isGenerationWorkbench = isPromptView && promptViewMode === "generation";
-  const isSecondarySidebarCollapsed = isGenerationWorkbench
-    ? !isWorkbenchSidebarExpanded
-    : isSidebarCollapsed;
+  const isSecondarySidebarCollapsed = isSidebarCollapsed;
   const toggleSecondarySidebar = () => {
-    if (isGenerationWorkbench) {
-      setWorkbenchSidebarExpanded(!isWorkbenchSidebarExpanded);
-      return;
-    }
     setSidebarCollapsed(!isSidebarCollapsed);
   };
   const showTopBarSearch = !isSkillStoreCatalogView && !isAgentsView;
   const showCreateButton =
-    isPromptView || isSkillView || isMcpView || isPluginView;
+    isPromptView || isSkillView || isMcpView;
   const selectedPromptForCreate = useMemo(() => {
     if (!isPromptView || !selectedPromptId) {
       return null;
@@ -213,22 +195,18 @@ export function TopBar({
     ? skillSearchQuery
     : isMcpView
       ? mcpSearchQuery
-      : isPluginView
-        ? pluginSearchQuery
-        : isPromptView
-          ? promptSearchQuery
-          : "";
+      : isPromptView
+        ? promptSearchQuery
+        : "";
   const deferredSkillSearchQuery = useDeferredValue(skillSearchQuery);
   const deferredMcpSearchQuery = useDeferredValue(mcpSearchQuery);
   const setSearchQuery = isSkillView
     ? setSkillSearchQuery
     : isMcpView
       ? setMcpSearchQuery
-      : isPluginView
-        ? setPluginSearchQuery
-        : isPromptView
-          ? setPromptSearchQuery
-          : () => undefined;
+      : isPromptView
+        ? setPromptSearchQuery
+        : () => undefined;
 
   // Check if AI is configured
   const hasAiConfig =
@@ -389,7 +367,7 @@ export function TopBar({
         : [];
   const searchResultCount = searchResults.length;
   const showSearchNavigation = isPromptView;
-  const showSearchResultCount = !isAgentSkillView && !isPluginView;
+  const showSearchResultCount = !isAgentSkillView;
 
   const updateCreateMenuPosition = useCallback(() => {
     if (!createMenuRef.current) {
@@ -739,9 +717,7 @@ export function TopBar({
                         : t("header.searchSkill", "Search skills...")
                     : appModule === "mcp"
                       ? t("header.searchMcp", "Search MCP...")
-                      : appModule === "plugin"
-                        ? t("plugin.searchPlaceholder", "Search Plugins")
-                        : t("header.search")
+                      : t("header.search")
                 }
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
@@ -864,10 +840,6 @@ export function TopBar({
                     document.dispatchEvent(
                       new CustomEvent(OPEN_CREATE_MCP_MODAL_EVENT),
                     );
-                  } else if (appModule === "plugin") {
-                    document.dispatchEvent(
-                      new CustomEvent(OPEN_ADD_PLUGIN_MODAL_EVENT),
-                    );
                   } else {
                     const mode = useSettingsStore.getState().creationMode;
                     if (mode === "manual") setIsCreateModalOpen(true);
@@ -889,7 +861,7 @@ export function TopBar({
                   ) : (
                     <PlusIcon aria-hidden="true" className="w-4 h-4" />
                   )
-                ) : appModule === "mcp" || appModule === "plugin" ? (
+                ) : appModule === "mcp" ? (
                   <PlusIcon aria-hidden="true" className="w-4 h-4" />
                 ) : creationMode === "manual" ? (
                   <PlusIcon aria-hidden="true" className="w-4 h-4" />
@@ -901,7 +873,7 @@ export function TopBar({
                     ? isProjectSkillView
                       ? t("skill.addProject", "Add Project")
                       : t("header.new")
-                    : appModule === "mcp" || appModule === "plugin"
+                    : appModule === "mcp"
                       ? t("header.new")
                       : creationMode === "manual"
                         ? t("header.new")

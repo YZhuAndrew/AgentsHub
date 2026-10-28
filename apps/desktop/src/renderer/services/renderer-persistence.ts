@@ -6,7 +6,6 @@ import type {
 } from "@agentshub/core";
 
 import { useMcpStore } from "../stores/mcp.store";
-import { usePluginStore } from "../stores/plugin.store";
 import { useSettingsStore } from "../stores/settings.store";
 import { useSkillStore } from "../stores/skill.store";
 
@@ -15,7 +14,6 @@ const LEGACY_KEYS = {
   legacySettings: "settings-storage",
   skillStore: "skill-store",
   mcpStore: "mcp-store",
-  pluginStore: "plugin-store",
   selfHostedDeviceId: "prompthub-self-hosted-device-id",
   recoveryPaths: "prompthub-manual-recovery-paths",
   indexedDbMigrationDone: "prompthub:idb-migration-done",
@@ -38,7 +36,6 @@ export function collectLegacyRendererPersistence(
       readStorageValue(storage, LEGACY_KEYS.legacySettings),
     skillStore: readStorageValue(storage, LEGACY_KEYS.skillStore),
     mcpStore: readStorageValue(storage, LEGACY_KEYS.mcpStore),
-    pluginStore: readStorageValue(storage, LEGACY_KEYS.pluginStore),
     selfHostedDeviceId: readStorageValue(
       storage,
       LEGACY_KEYS.selfHostedDeviceId,
@@ -63,9 +60,6 @@ function applyCanonicalSources(state: RendererHydratedState): void {
     customStoreSources: state.marketplaceSources.skill,
   });
   useMcpStore.setState({ customStoreSources: state.marketplaceSources.mcp });
-  usePluginStore.setState({
-    customStoreSources: state.marketplaceSources.plugin,
-  });
 }
 
 function extractSettingsState(): Record<string, unknown> {
@@ -124,7 +118,7 @@ function subscribeCanonicalSettings(): () => void {
 }
 
 function subscribeCanonicalSources(
-  domain: "skill" | "mcp" | "plugin",
+  domain: "skill" | "mcp",
   read: () => MarketplaceSourceRecord[],
   subscribe: (listener: () => void) => () => void,
 ): () => void {
@@ -191,12 +185,6 @@ function startCanonicalPersistenceSubscriptions(): void {
       "mcp",
       () => normalizeCanonicalSources(useMcpStore.getState().customStoreSources),
       useMcpStore.subscribe,
-    ),
-    subscribeCanonicalSources(
-      "plugin",
-      () =>
-        normalizeCanonicalSources(usePluginStore.getState().customStoreSources),
-      usePluginStore.subscribe,
     ),
   ];
 }

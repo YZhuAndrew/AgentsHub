@@ -1,4 +1,5 @@
 import type { Settings } from "@agentshub/shared/types";
+import { normalizeSkillPackageMaxFileMb } from "@agentshub/shared/types";
 import { normalizeNetworkProxySettings } from "@agentshub/shared/utils/network-proxy";
 import type { StoreApi } from "zustand";
 import {
@@ -148,6 +149,9 @@ function normalizeSharedSettingsState(next: SettingsState): void {
   next.skillProjects = normalizeSkillProjects(next.skillProjects);
   next.shortcutModes = normalizeShortcutModes(next.shortcutModes);
   next.skillListPageSize = normalizeSkillListPageSize(next.skillListPageSize);
+  next.skillPackageMaxFileMb = normalizeSkillPackageMaxFileMb(
+    next.skillPackageMaxFileMb,
+  );
   normalizeSkillTrustSettings(next);
   next.networkProxy = normalizeNetworkProxySettings(next.networkProxy);
   next.agentIdentityPreferences = normalizeAgentIdentityPreferences(
@@ -367,6 +371,9 @@ function normalizeMigratedCoreState(
   next.tagFilterMode = normalizeTagFilterMode(next.tagFilterMode);
   next.shortcutModes = normalizeShortcutModes(next.shortcutModes);
   next.skillListPageSize = normalizeSkillListPageSize(next.skillListPageSize);
+  next.skillPackageMaxFileMb = normalizeSkillPackageMaxFileMb(
+    next.skillPackageMaxFileMb,
+  );
   normalizeLegacyAgentSettings(next, version);
   next.skillProjects = normalizeSkillProjects(next.skillProjects);
   normalizeSkillTrustSettings(next);

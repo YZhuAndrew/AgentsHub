@@ -23,43 +23,32 @@ import { useSkillStore } from "../../stores/skill.store";
 import { useUIStore } from "../../stores/ui.store";
 import { filterDetectedPlatforms } from "../../services/platform-visibility";
 import { getSkillScanStatus } from "../../services/skill-scan-status";
+import { Checkbox } from "../ui/Checkbox";
 import { ConfirmDialog } from "../ui/ConfirmDialog";
 import { PlatformIcon } from "../ui/PlatformIcon";
 import { useToast } from "../ui/Toast";
 import { AgentSkillDetailPage } from "./AgentSkillDetailPage";
 import { SkillLibraryImportModal } from "./SkillLibraryImportModal";
+import {
+  SkillScanFilterBar,
+  type SkillScanListFilter,
+} from "./SkillScanFilterBar";
+import { SkillScanBatchBar } from "./SkillScanBatchBar";
 import { buildProjectDetailSkill } from "./project-detail-adapter";
+import { ScanFilteredEmptyState } from "./ScanFilteredEmptyState";
 import { sortSkillPlatformsByPreference } from "./use-skill-platform";
+import { useDeployDirtyOverwrite } from "./use-deploy-dirty-overwrite";
+import { extractDeployDirtyTarget } from "../../services/skill-deploy-dirty-target";
 
 const AGENT_SECTION_HEADER_CLASS =
   "h-[132px] border-b border-border app-wallpaper-panel-strong";
-
-type AgentSkillFilter = "all" | "managed" | "unmanaged" | "copy" | "symlink";
-
-function getAgentSkillFilterButtonClass(
-  isActive: boolean,
-  tone: "default" | "managed" | "unmanaged",
-): string {
-  if (tone === "managed") {
-    return isActive
-      ? "rounded-full border border-emerald-500/30 bg-emerald-500/15 px-2.5 py-1 font-medium text-emerald-700 shadow-sm dark:text-emerald-300"
-      : "rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1 font-medium text-emerald-700 transition-colors hover:bg-emerald-500/15 dark:text-emerald-300";
-  }
-  if (tone === "unmanaged") {
-    return isActive
-      ? "rounded-full border border-amber-500/35 bg-amber-500/15 px-2.5 py-1 font-medium text-amber-700 shadow-sm dark:text-amber-300"
-      : "rounded-full border border-amber-500/25 bg-amber-500/10 px-2.5 py-1 font-medium text-amber-700 transition-colors hover:bg-amber-500/15 dark:text-amber-300";
-  }
-  return isActive
-    ? "rounded-full border border-primary/30 bg-primary/10 px-2.5 py-1 font-medium text-primary shadow-sm"
-    : "rounded-full border border-border bg-background/60 px-2.5 py-1 text-muted-foreground transition-colors hover:border-primary/30 hover:text-primary";
-}
 
 export function SkillAgentsView() {
   const { t } = useTranslation();
   const { showToast } = useToast();
   const skills = useSkillStore((state) => state.skills);
   const searchQuery = useSkillStore((state) => state.searchQuery);
+  const setSearchQuery = useSkillStore((state) => state.setSearchQuery);
   const selectSkill = useSkillStore((state) => state.selectSkill);
   const setStoreView = useSkillStore((state) => state.setStoreView);
   const loadDeployedStatus = useSkillStore((state) => state.loadDeployedStatus);
@@ -101,7 +90,12 @@ export function SkillAgentsView() {
     useState<AgentScannedSkill | null>(null);
   const [isUninstalling, setIsUninstalling] = useState(false);
   const [agentSkillFilter, setAgentSkillFilter] =
-    useState<AgentSkillFilter>("all");
+    useState<SkillScanListFilter>("all");
+  const [selectedPaths, setSelectedPaths] = useState<Set<string>>(new Set());
+  const [isBatchImporting, setIsBatchImporting] = useState(false);
+  const [isBatchUninstalling, setIsBatchUninstalling] = useState(false);
+  const [isBatchUninstallConfirmOpen, setIsBatchUninstallConfirmOpen] =
+    useState(false);
 
   const visiblePlatforms = useMemo(
     () =>
@@ -363,6 +357,7 @@ export function SkillAgentsView() {
       setSelectedPlatformId(platformId);
       setSelectedSkillPath(null);
       setAgentSkillFilter("all");
+      setSelectedPaths(new Set());
       const platformScanState = agentScanState[platformId];
       if (!platformScanState?.result && !platformScanState?.isScanning) {
         void scanPlatform(platformId);
@@ -387,28 +382,75 @@ export function SkillAgentsView() {
       }
       return null;
     });
+    setSelectedPaths((current) => {
+      if (current.size === 0) {
+        return current;
+      }
+      const existing = new Set(
+        (scanResult?.scannedSkills ?? []).map((skill) => skill.localPath),
+      );
+      const next = new Set(
+        [...current].filter((path) => existing.has(path)),
+      );
+      return next.size === current.size ? current : next;
+    });
   }, [scanResult?.scannedSkills]);
 
-  const installLibrarySkill = async (skill: Skill, mode: SkillInstallMode) => {
+  const toggleSkillSelected = useCallback((localPath: string) => {
+    setSelectedPaths((current) => {
+      const next = new Set(current);
+      if (next.has(localPath)) {
+        next.delete(localPath);
+      } else {
+        next.add(localPath);
+      }
+      return next;
+    });
+  }, []);
+
+  const { requestDirtyOverwrite, renderDirtyOverwriteDialog } =
+    useDeployDirtyOverwrite();
+
+  const handleSelectAllVisibleSkills = useCallback(() => {
+    setSelectedPaths(
+      new Set(visibleAgentSkillRows.map(({ skill }) => skill.localPath)),
+    );
+  }, [visibleAgentSkillRows]);
+
+  const installLibrarySkill = async (
+    skill: Skill,
+    mode: SkillInstallMode,
+  ): Promise<"installed" | "dirty-cancelled"> => {
     if (!selectedPlatformId) {
-      return;
+      return "dirty-cancelled";
     }
     setImportingJob({ skillId: skill.id, mode });
     try {
       const skillMdContent = await window.api.skill.export(skill.id, "skillmd");
-      if (mode === "symlink") {
-        await window.api.skill.installMdSymlink(
-          skill.id,
-          skillMdContent,
-          selectedPlatformId,
+      const install = (overwriteDirtyTarget: boolean) =>
+        mode === "symlink"
+          ? window.api.skill.installMdSymlink(
+              skill.id,
+              skillMdContent,
+              selectedPlatformId,
+              overwriteDirtyTarget ? { overwriteDirtyTarget } : undefined,
+            )
+          : window.api.skill.installMd(
+              skill.id,
+              skillMdContent,
+              selectedPlatformId,
+              overwriteDirtyTarget ? { overwriteDirtyTarget } : undefined,
+            );
+      const dirty = extractDeployDirtyTarget(await install(false));
+      if (dirty) {
+        const overwrite = await requestDirtyOverwrite(dirty, () =>
+          install(true),
         );
-      } else {
-        await window.api.skill.installMd(
-          skill.id,
-          skillMdContent,
-          selectedPlatformId,
-        );
+        if (!overwrite) {
+          return "dirty-cancelled";
+        }
       }
+      return "installed";
     } finally {
       setImportingJob(null);
     }
@@ -423,24 +465,40 @@ export function SkillAgentsView() {
     }
     setIsImportingLibrarySkills(true);
     let installedCount = 0;
+    let dirtySkippedCount = 0;
     try {
       for (const skillId of payload.skillIds) {
         const skill = skills.find((entry) => entry.id === skillId);
         if (!skill) {
           continue;
         }
-        await installLibrarySkill(skill, payload.importMode);
-        installedCount += 1;
+        const outcome = await installLibrarySkill(skill, payload.importMode);
+        if (outcome === "installed") {
+          installedCount += 1;
+        } else {
+          dirtySkippedCount += 1;
+        }
       }
       await scanSelectedPlatform();
       await loadDeployedStatus({ force: true });
-      showToast(
-        t("skill.agentInstallSuccessCount", {
-          count: installedCount,
-          defaultValue: `Installed ${installedCount} skill(s) to agent`,
-        }),
-        "success",
-      );
+      if (installedCount > 0) {
+        showToast(
+          t("skill.agentInstallSuccessCount", {
+            count: installedCount,
+            defaultValue: `Installed ${installedCount} skill(s) to agent`,
+          }),
+          "success",
+        );
+      }
+      if (dirtySkippedCount > 0) {
+        showToast(
+          t("skill.installDirtySkippedCount", {
+            count: dirtySkippedCount,
+            defaultValue: `${dirtySkippedCount} skill(s) skipped: their deployed copies were modified outside AgentsHub`,
+          }),
+          "warning",
+        );
+      }
       setIsImportModalOpen(false);
     } catch (error) {
       console.error("Failed to install skill to agent:", error);
@@ -454,25 +512,32 @@ export function SkillAgentsView() {
     }
   };
 
+  const hydrateScannedSkillInstructions = async (
+    scannedSkill: AgentScannedSkill,
+  ): Promise<AgentScannedSkill> => {
+    if (scannedSkill.instructions.trim()) {
+      return scannedSkill;
+    }
+    try {
+      const repoSkillMd =
+        (await window.api.skill.readLocalFileByPath?.(
+          scannedSkill.localPath,
+          "SKILL.md",
+        )) ?? null;
+      return repoSkillMd?.content && repoSkillMd.content.trim().length > 0
+        ? { ...scannedSkill, instructions: repoSkillMd.content }
+        : scannedSkill;
+    } catch {
+      return scannedSkill;
+    }
+  };
+
   const handleImportAgentSkill = async (scannedSkill: AgentScannedSkill) => {
     setImportingAgentSkillPath(scannedSkill.localPath);
     try {
-      let repoSkillMd: { content?: string } | null = null;
-      if (!scannedSkill.instructions.trim()) {
-        try {
-          repoSkillMd =
-            (await window.api.skill.readLocalFileByPath?.(
-              scannedSkill.localPath,
-              "SKILL.md",
-            )) ?? null;
-        } catch {
-          repoSkillMd = null;
-        }
-      }
-      const hydratedScannedSkill =
-        repoSkillMd?.content && repoSkillMd.content.trim().length > 0
-          ? { ...scannedSkill, instructions: repoSkillMd.content }
-          : scannedSkill;
+      const hydratedScannedSkill = await hydrateScannedSkillInstructions(
+        scannedSkill,
+      );
       const result = await importScannedSkills(
         [hydratedScannedSkill],
         undefined,
@@ -507,6 +572,134 @@ export function SkillAgentsView() {
     }
   };
 
+  const selectedUnmanagedRows = useMemo(
+    () =>
+      visibleAgentSkillRows.filter(
+        ({ skill, managedSkill }) =>
+          selectedPaths.has(skill.localPath) && !managedSkill,
+      ),
+    [selectedPaths, visibleAgentSkillRows],
+  );
+
+  const selectedUninstallableRows = useMemo(
+    () =>
+      visibleAgentSkillRows.filter(
+        ({ skill }) =>
+          selectedPaths.has(skill.localPath) && !skill.isPlatformBuiltin,
+      ),
+    [selectedPaths, visibleAgentSkillRows],
+  );
+
+  const handleBatchImport = async () => {
+    if (!selectedPlatformId || selectedUnmanagedRows.length === 0) {
+      return;
+    }
+    setIsBatchImporting(true);
+    try {
+      const hydratedSkills = await Promise.all(
+        selectedUnmanagedRows.map(({ skill }) =>
+          hydrateScannedSkillInstructions(skill),
+        ),
+      );
+      const result = await importScannedSkills(
+        hydratedSkills,
+        undefined,
+        "copy",
+      );
+      if (result.importedCount === 0) {
+        throw new Error(
+          result.failed[0]?.reason ||
+            result.skipped[0]?.reason ||
+            t("skill.importFailed", "Failed to import skills"),
+        );
+      }
+      setSelectedPaths(new Set());
+      await scanSelectedPlatform();
+      await loadDeployedStatus({ force: true });
+      const notImportedCount = result.failed.length + result.skipped.length;
+      if (notImportedCount > 0) {
+        showToast(
+          t("skill.scanBatchPartialFailure", {
+            succeeded: result.importedCount,
+            failed: notImportedCount,
+            defaultValue: `${result.importedCount} succeeded, ${notImportedCount} failed`,
+          }),
+          "warning",
+        );
+      } else {
+        showToast(
+          t("skill.scanBatchImportSuccess", {
+            count: result.importedCount,
+            defaultValue: `Imported ${result.importedCount} skill(s) to My Skills`,
+          }),
+          "success",
+        );
+      }
+    } catch (error) {
+      showToast(
+        error instanceof Error
+          ? error.message
+          : t("skill.importFailed", "Failed to import skills"),
+        "error",
+      );
+    } finally {
+      setIsBatchImporting(false);
+    }
+  };
+
+  const handleConfirmBatchUninstall = async () => {
+    if (!selectedPlatformId || selectedUninstallableRows.length === 0) {
+      setIsBatchUninstallConfirmOpen(false);
+      return;
+    }
+    setIsBatchUninstalling(true);
+    let succeeded = 0;
+    let failed = 0;
+    try {
+      for (const { skill } of selectedUninstallableRows) {
+        try {
+          await window.api.skill.uninstallPlatformSkill(
+            selectedPlatformId,
+            skill.platformSkillPath,
+          );
+          succeeded += 1;
+        } catch (error) {
+          console.error(
+            `Failed to remove agent skill at ${skill.platformSkillPath}:`,
+            error,
+          );
+          failed += 1;
+        }
+      }
+      if (succeeded > 0) {
+        setSelectedPaths(new Set());
+        await scanSelectedPlatform();
+        await loadDeployedStatus({ force: true });
+      }
+      if (failed > 0) {
+        showToast(
+          t("skill.scanBatchPartialFailure", {
+            succeeded,
+            failed,
+            defaultValue: `${succeeded} succeeded, ${failed} failed`,
+          }),
+          "warning",
+        );
+      } else {
+        showToast(
+          t("skill.scanBatchUninstallSuccess", {
+            count: succeeded,
+            defaultValue: `Uninstalled ${succeeded} skill(s) from agent`,
+          }),
+          "success",
+        );
+      }
+    } finally {
+      setIsBatchUninstalling(false);
+      setIsBatchUninstallConfirmOpen(false);
+    }
+  };
+
   const handleConfirmUninstall = async () => {
     if (!selectedPlatformId || !pendingUninstall) {
       return;
@@ -532,6 +725,14 @@ export function SkillAgentsView() {
       if (selectedSkillPath === pendingUninstall.localPath) {
         setSelectedSkillPath(null);
       }
+      setSelectedPaths((current) => {
+        if (!current.has(pendingUninstall.localPath)) {
+          return current;
+        }
+        const next = new Set(current);
+        next.delete(pendingUninstall.localPath);
+        return next;
+      });
       await scanSelectedPlatform();
       await loadDeployedStatus({ force: true });
       showToast(
@@ -731,83 +932,13 @@ export function SkillAgentsView() {
                     />
                   </button>
                 </div>
-                <div className="flex flex-wrap gap-2 text-xs">
-                  <button
-                    type="button"
-                    data-testid="agent-skill-filter-all"
-                    aria-pressed={agentSkillFilter === "all"}
-                    onClick={() => setAgentSkillFilter("all")}
-                    className={getAgentSkillFilterButtonClass(
-                      agentSkillFilter === "all",
-                      "default",
-                    )}
-                  >
-                    {t("skill.agentStatsTotal", {
-                      count: platformStats.total,
-                      defaultValue: `${platformStats.total} skills`,
-                    })}
-                  </button>
-                  <button
-                    type="button"
-                    data-testid="agent-skill-filter-managed"
-                    aria-pressed={agentSkillFilter === "managed"}
-                    onClick={() => setAgentSkillFilter("managed")}
-                    className={getAgentSkillFilterButtonClass(
-                      agentSkillFilter === "managed",
-                      "managed",
-                    )}
-                  >
-                    {t("skill.agentStatsManaged", {
-                      count: platformStats.managed,
-                      defaultValue: `${platformStats.managed} managed`,
-                    })}
-                  </button>
-                  <button
-                    type="button"
-                    data-testid="agent-skill-filter-unmanaged"
-                    aria-pressed={agentSkillFilter === "unmanaged"}
-                    onClick={() => setAgentSkillFilter("unmanaged")}
-                    className={getAgentSkillFilterButtonClass(
-                      agentSkillFilter === "unmanaged",
-                      "unmanaged",
-                    )}
-                  >
-                    {t("skill.agentStatsUnmanaged", {
-                      count: platformStats.unmanaged,
-                      defaultValue: `${platformStats.unmanaged} unmanaged`,
-                    })}
-                  </button>
-                  <button
-                    type="button"
-                    data-testid="agent-skill-filter-copy"
-                    aria-pressed={agentSkillFilter === "copy"}
-                    onClick={() => setAgentSkillFilter("copy")}
-                    className={getAgentSkillFilterButtonClass(
-                      agentSkillFilter === "copy",
-                      "default",
-                    )}
-                  >
-                    {t("skill.agentStatsCopy", {
-                      count: platformStats.copy,
-                      defaultValue: `${platformStats.copy} copy`,
-                    })}
-                  </button>
-                  <button
-                    type="button"
-                    data-testid="agent-skill-filter-symlink"
-                    aria-pressed={agentSkillFilter === "symlink"}
-                    onClick={() => setAgentSkillFilter("symlink")}
-                    className={getAgentSkillFilterButtonClass(
-                      agentSkillFilter === "symlink",
-                      "default",
-                    )}
-                  >
-                    {t("skill.agentStatsSymlink", {
-                      count: platformStats.symlink,
-                      defaultValue: `${platformStats.symlink} symlink`,
-                    })}
-                  </button>
-                </div>
+                <SkillScanFilterBar
+                  stats={platformStats}
+                  value={agentSkillFilter}
+                  onChange={setAgentSkillFilter}
+                  testIdPrefix="agent-skill-filter"
+                  t={t}
+                />
               </div>
             </div>
 
@@ -815,18 +946,56 @@ export function SkillAgentsView() {
               data-testid="agent-skills-list"
               className="min-h-0 flex-1 space-y-2 overflow-y-auto p-5"
             >
+              <SkillScanBatchBar
+                selectedCount={selectedPaths.size}
+                visibleCount={visibleAgentSkillRows.length}
+                busy={isBatchImporting || isBatchUninstalling}
+                onSelectAll={handleSelectAllVisibleSkills}
+                onClearSelection={() => setSelectedPaths(new Set())}
+                t={t}
+                actions={[
+                  {
+                    id: "import",
+                    label: t(
+                      "skill.scanBatchImportToLibrary",
+                      "Import to My Skills",
+                    ),
+                    onClick: () => void handleBatchImport(),
+                    disabled: selectedUnmanagedRows.length === 0,
+                    variant: "primary",
+                  },
+                  {
+                    id: "uninstall",
+                    label: t(
+                      "skill.scanBatchUninstallFromAgent",
+                      "Uninstall from agent",
+                    ),
+                    onClick: () => setIsBatchUninstallConfirmOpen(true),
+                    disabled: selectedUninstallableRows.length === 0,
+                    variant: "destructive",
+                  },
+                ]}
+              />
               {isScanning ? (
                 <div className="flex h-40 items-center justify-center text-sm text-muted-foreground">
                   <Loader2Icon className="mr-2 h-4 w-4 animate-spin" />
                   {t("skill.scanning", "Scanning...")}
                 </div>
-              ) : visibleAgentSkillRows.length === 0 ? (
+              ) : agentSkillRows.length === 0 ? (
                 <div className="rounded-2xl border border-dashed border-border px-4 py-8 text-center text-sm text-muted-foreground">
                   <FolderOpenIcon className="mx-auto mb-3 h-10 w-10 opacity-30" />
                   <div className="font-medium text-foreground">
                     {t("skill.noAgentSkills", "No skills in this agent")}
                   </div>
                 </div>
+              ) : visibleAgentSkillRows.length === 0 ? (
+                <ScanFilteredEmptyState
+                  className="rounded-2xl"
+                  onClearFilters={() => {
+                    setAgentSkillFilter("all");
+                    setSearchQuery("");
+                  }}
+                />
               ) : (
                 visibleAgentSkillRows.map(
                   ({ skill, managedSkill, isExternalInstall }) => {
@@ -836,7 +1005,14 @@ export function SkillAgentsView() {
                         data-testid="agent-skill-card"
                         className="group rounded-2xl border border-border app-wallpaper-surface transition-colors hover:border-primary/30 hover:bg-accent/30"
                       >
-                        <div className="grid min-h-[124px] grid-cols-[minmax(0,1fr)_12rem] items-stretch gap-4 px-4 py-4 max-[760px]:grid-cols-1 max-[760px]:items-start">
+                        <div className="grid min-h-[124px] grid-cols-[auto_minmax(0,1fr)_12rem] items-stretch gap-4 px-4 py-4 max-[760px]:grid-cols-1 max-[760px]:items-start">
+                          <div className="flex items-start pt-1">
+                            <Checkbox
+                              checked={selectedPaths.has(skill.localPath)}
+                              onChange={() => toggleSkillSelected(skill.localPath)}
+                              ariaLabel={`${t("skill.scanBatchSelect", "Select skill")}: ${skill.name}`}
+                            />
+                          </div>
                           <button
                             type="button"
                             onClick={() => {
@@ -872,6 +1048,21 @@ export function SkillAgentsView() {
                                 <div className="mt-2 truncate font-mono text-[11px] text-muted-foreground">
                                   {skill.localPath}
                                 </div>
+                                {skill.installMode === "symlink" &&
+                                skill.symlinkTargetPath ? (
+                                  <div
+                                    data-testid="agent-skill-symlink-target"
+                                    className="mt-1 truncate font-mono text-[11px] text-muted-foreground"
+                                    title={skill.symlinkTargetPath}
+                                  >
+                                    <span className="text-primary/70">↳</span>{" "}
+                                    {t(
+                                      "skill.symlinkTargetLabel",
+                                      "Links to",
+                                    )}
+                                    : {skill.symlinkTargetPath}
+                                  </div>
+                                ) : null}
                                 <div className="mt-3 flex flex-wrap gap-1.5">
                                   {isExternalInstall ? (
                                     <span className="rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[11px] font-medium text-amber-700 dark:text-amber-300">
@@ -1063,6 +1254,24 @@ export function SkillAgentsView() {
       />
 
       <ConfirmDialog
+        isOpen={isBatchUninstallConfirmOpen}
+        onClose={() => setIsBatchUninstallConfirmOpen(false)}
+        onConfirm={() => void handleConfirmBatchUninstall()}
+        title={t("skill.scanBatchUninstallConfirmTitle", "Uninstall selected skills")}
+        message={t(
+          "skill.scanBatchUninstallConfirmMessage",
+          {
+            count: selectedUninstallableRows.length,
+            defaultValue: `Remove ${selectedUninstallableRows.length} selected skill(s) from this agent? Symlink installs only remove the links.`,
+          },
+        )}
+        confirmText={t("common.uninstall", "Uninstall")}
+        cancelText={t("common.cancel", "Cancel")}
+        variant="destructive"
+        isLoading={isBatchUninstalling}
+      />
+
+      <ConfirmDialog
         isOpen={Boolean(pendingUninstall)}
         onClose={() => setPendingUninstall(null)}
         onConfirm={() => void handleConfirmUninstall()}
@@ -1076,6 +1285,7 @@ export function SkillAgentsView() {
         variant="destructive"
         isLoading={isUninstalling}
       />
+      {renderDirtyOverwriteDialog()}
     </>
   );
 }

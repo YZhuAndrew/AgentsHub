@@ -55,6 +55,7 @@ describe("SkillQuickInstall", () => {
       totalCount: 1,
       failures: [],
       fallbacks: [],
+      dirty: [],
     });
     useSkillPlatformMock.mockReturnValue({
       availablePlatforms: [

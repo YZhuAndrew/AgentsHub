@@ -1,33 +1,67 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import type { TFunction } from "i18next";
 import type { Skill } from "@agentshub/shared/types";
+import type { RegistrySkillUpdateCheck } from "../../services/skill-store-update";
 import type { SelectOption } from "../ui/Select";
 import { useSkillStore } from "../../stores/skill.store";
 import { useToast } from "../ui/Toast";
 
+/** Skill check statuses the batch update dialog can act on. */
+const BATCH_UPDATE_LISTABLE_STATUSES = new Set([
+  "update-available",
+  "conflict",
+  "local-modified",
+]);
+
 /**
- * Derives author-filter options from the visible skills and provides the
- * "check all updates" / "batch update selected" handlers. Extracted from
- * SkillManager to keep that orchestrator under the file-size budget.
+ * Derives author-filter options from the visible skills, provides the
+ * "check all updates" handler, and owns the batch update dialog state
+ * (open/close, preselection, listable count). Extracted from SkillManager
+ * to keep that orchestrator under the file-size budget.
  */
 export function useSkillManagerBulkActions({
   baseFilteredSkills,
   selectedSkills,
-  setSelectedSkillIds,
+  skillUpdateStatuses,
   t,
 }: {
   baseFilteredSkills: Skill[];
   selectedSkills: Skill[];
-  setSelectedSkillIds: (ids: Set<string>) => void;
+  skillUpdateStatuses: Record<string, RegistrySkillUpdateCheck>;
   t: TFunction;
 }) {
   const checkAllSkillUpdates = useSkillStore(
     (state) => state.checkAllSkillUpdates,
   );
-  const batchUpdateSelectedSkills = useSkillStore(
-    (state) => state.batchUpdateSelectedSkills,
-  );
   const { showToast } = useToast();
+
+  const [showBatchUpdateDialog, setShowBatchUpdateDialog] = useState(false);
+  const [batchUpdatePreselect, setBatchUpdatePreselect] = useState<
+    string[] | undefined
+  >(undefined);
+
+  const openUpdatesDialog = (preselect?: string[]) => {
+    setBatchUpdatePreselect(preselect);
+    setShowBatchUpdateDialog(true);
+  };
+
+  const closeUpdatesDialog = () => {
+    setShowBatchUpdateDialog(false);
+    setBatchUpdatePreselect(undefined);
+  };
+
+  /** Opens the dialog preselecting selected skills with a known update. */
+  const openUpdatesDialogForSelection = () => {
+    openUpdatesDialog(
+      selectedSkills
+        .filter((skill) =>
+          BATCH_UPDATE_LISTABLE_STATUSES.has(
+            skillUpdateStatuses[skill.id]?.status ?? "",
+          ),
+        )
+        .map((skill) => skill.id),
+    );
+  };
 
   const authorFilterOptions = useMemo<SelectOption[]>(() => {
     const counts = new Map<string, number>();
@@ -65,45 +99,59 @@ export function useSkillManagerBulkActions({
     ];
   }, [baseFilteredSkills, t]);
 
-  const handleCheckAllUpdates = async () => {
-    const summary = await checkAllSkillUpdates();
-    showToast(
-      t(
-        "skill.checkAllUpdatesSummary",
-        "Checked {{checked}}: {{updated}} with updates, {{upToDate}} up-to-date, {{failed}} failed.",
-        {
-          checked: summary.checked,
-          updated: summary.updated,
-          upToDate: summary.upToDate,
-          failed: summary.failed,
-        },
-      ),
-      summary.failed > 0 ? "error" : "success",
-    );
-  };
+  /** Count of skills the batch update dialog can act on. */
+  const batchUpdateListableCount = useMemo(
+    () =>
+      Object.values(skillUpdateStatuses).filter((check) =>
+        BATCH_UPDATE_LISTABLE_STATUSES.has(check.status),
+      ).length,
+    [skillUpdateStatuses],
+  );
 
-  const handleBatchUpdateSelected = async () => {
-    if (selectedSkills.length === 0) return;
-    const result = await batchUpdateSelectedSkills(
-      selectedSkills.map((s) => s.id),
-    );
-    showToast(
-      t(
-        "skill.batchUpdateSummary",
-        "Updated {{succeeded}}, failed {{failed}}.",
-        {
-          succeeded: result.succeeded.length,
-          failed: result.failed.length,
-        },
-      ),
-      result.failed.length > 0 ? "error" : "success",
-    );
-    setSelectedSkillIds(new Set());
+  /** Per-skill completion progress of the running bulk update check. */
+  const [checkProgress, setCheckProgress] = useState<{
+    done: number;
+    total: number;
+  } | null>(null);
+
+  const handleCheckAllUpdates = async () => {
+    setCheckProgress(null);
+    try {
+      const summary = await checkAllSkillUpdates((done, total) =>
+        setCheckProgress({ done, total }),
+      );
+      showToast(
+        t(
+          "skill.checkAllUpdatesSummary",
+          "Checked {{checked}}: {{updated}} with updates, {{upToDate}} up-to-date, {{failed}} failed.",
+          {
+            checked: summary.checked,
+            updated: summary.updated,
+            upToDate: summary.upToDate,
+            failed: summary.failed,
+          },
+        ),
+        summary.failed > 0 ? "error" : "success",
+      );
+      // Surface the actionable result instead of leaving the user to hunt for
+      // badges; the dialog itself shows an empty state when opened manually.
+      if (summary.updated > 0) {
+        openUpdatesDialog();
+      }
+    } finally {
+      setCheckProgress(null);
+    }
   };
 
   return {
     authorFilterOptions,
     handleCheckAllUpdates,
-    handleBatchUpdateSelected,
+    checkProgress,
+    batchUpdateListableCount,
+    showBatchUpdateDialog,
+    batchUpdatePreselect,
+    openUpdatesDialog,
+    openUpdatesDialogForSelection,
+    closeUpdatesDialog,
   };
 }

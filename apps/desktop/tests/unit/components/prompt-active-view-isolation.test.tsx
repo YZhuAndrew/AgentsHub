@@ -7,7 +7,7 @@ import { renderWithI18n } from "../../helpers/i18n";
 
 const workspaceState = vi.hoisted(() => ({
   uiViewMode: "prompt",
-  promptViewMode: "graph" as ViewMode,
+  promptViewMode: "list" as ViewMode,
 }));
 
 vi.mock(
@@ -53,17 +53,11 @@ vi.mock("../../../src/renderer/components/prompt/PromptKanbanView", () => ({
 vi.mock("../../../src/renderer/components/prompt/PromptGraphView", () => ({
   PromptGraphView: () => <div data-testid="graph-view" />,
 }));
-vi.mock(
-  "../../../src/renderer/components/prompt/ImageGenerationWorkbench",
-  () => ({ ImageGenerationWorkbench: () => <div data-testid="generation-view" /> }),
-);
 
 const VIEW_TEST_IDS = [
   "list-view",
   "gallery-view",
   "kanban-view",
-  "graph-view",
-  "generation-view",
 ] as const;
 
 function renderView(viewMode: ViewMode) {
@@ -105,15 +99,13 @@ function renderView(viewMode: ViewMode) {
 describe("Prompt active view isolation", () => {
   beforeEach(() => {
     workspaceState.uiViewMode = "prompt";
-    workspaceState.promptViewMode = "graph";
+    workspaceState.promptViewMode = "list";
   });
 
   it.each([
     ["list", "list-view"],
     ["gallery", "gallery-view"],
     ["kanban", "kanban-view"],
-    ["graph", "graph-view"],
-    ["generation", "generation-view"],
   ] as const)("mounts only the active %s renderer", async (viewMode, activeId) => {
     const rendered = await renderView(viewMode);
 

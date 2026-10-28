@@ -3,7 +3,6 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { ManagedAgentSummary } from "@agentshub/shared/types";
 import { AgentOverviewPanel } from "../../../src/renderer/components/agent/AgentOverviewPanel";
 import { useMcpStore } from "../../../src/renderer/stores/mcp.store";
-import { usePluginStore } from "../../../src/renderer/stores/plugin.store";
 import { useRulesStore } from "../../../src/renderer/stores/rules.store";
 import { useSkillStore } from "../../../src/renderer/stores/skill.store";
 import { renderWithI18n } from "../../helpers/i18n";
@@ -62,7 +61,6 @@ describe("Agent overview Web capability boundary", () => {
     const scanSkills = vi.fn();
     const loadMcpTargetInventory = vi.fn();
     const loadRules = vi.fn();
-    const loadPluginTargetInventory = vi.fn();
     useSkillStore.setState({
       skills: [],
       isLoading: false,
@@ -79,10 +77,6 @@ describe("Agent overview Web capability boundary", () => {
       hasLoadedFiles: false,
       loadFiles: loadRules,
     });
-    usePluginStore.setState({
-      hasLoadedTargetInventory: false,
-      loadTargetInventory: loadPluginTargetInventory,
-    });
 
     renderWithI18n(
       <AgentOverviewPanel agent={webAgent} onNavigate={vi.fn()} />,
@@ -93,6 +87,5 @@ describe("Agent overview Web capability boundary", () => {
     expect(scanSkills).not.toHaveBeenCalled();
     expect(loadMcpTargetInventory).not.toHaveBeenCalled();
     expect(loadRules).not.toHaveBeenCalled();
-    expect(loadPluginTargetInventory).not.toHaveBeenCalled();
   });
 });

@@ -13,11 +13,6 @@ const McpManager = lazy(() =>
     default: module.McpManager,
   })),
 );
-const PluginManager = lazy(() =>
-  import("../plugin/PluginManager").then((module) => ({
-    default: module.PluginManager,
-  })),
-);
 const AgentsWorkspace = lazy(() =>
   import("../agent/AgentsWorkspace").then((module) => ({
     default: module.AgentsWorkspace,
@@ -55,14 +50,6 @@ export function MainContent() {
     return (
       <Suspense fallback={loadingFallback}>
         <McpManager />
-      </Suspense>
-    );
-  }
-
-  if (appModule === "plugin") {
-    return (
-      <Suspense fallback={loadingFallback}>
-        <PluginManager />
       </Suspense>
     );
   }

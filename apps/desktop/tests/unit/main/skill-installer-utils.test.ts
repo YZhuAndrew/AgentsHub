@@ -1088,7 +1088,7 @@ describe("skill-installer-utils", () => {
           "http://192.168.31.12:3000/team/skills",
           "/tmp/dest",
         ],
-        { stdio: ["ignore", "pipe", "pipe"] },
+        expect.objectContaining({ stdio: ["ignore", "pipe", "pipe"] }),
       );
     });
 
@@ -1350,7 +1350,7 @@ describe("skill-installer-utils", () => {
       expect(childProcess.spawn).toHaveBeenCalledWith(
         "git",
         ["ls-remote", "--heads", "--", "https://github.com/anthropics/skills"],
-        { stdio: ["ignore", "pipe", "pipe"] },
+        expect.objectContaining({ stdio: ["ignore", "pipe", "pipe"] }),
       );
 
       stdoutHandlers[0]?.(Buffer.from("abc123\trefs/heads/main\n"));

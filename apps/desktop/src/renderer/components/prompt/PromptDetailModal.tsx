@@ -21,7 +21,6 @@ import { ImagePreviewModal } from "../ui/ImagePreviewModal";
 import { LocalImage } from "../ui/LocalImage";
 import { PromptQuickRewriteDialog } from "./PromptQuickRewriteDialog";
 import { PromptQuickRewriteTrigger } from "./PromptQuickRewriteTrigger";
-import { PromptRelationshipPanel } from "./PromptRelationshipPanel";
 import type {
   CreatePromptRelationDTO,
   Prompt,
@@ -79,7 +78,6 @@ export function PromptDetailModal({
   const [showEnglish, setShowEnglish] = useState(false);
   const [shared, setShared] = useState(false);
   const [isQuickRewriteOpen, setIsQuickRewriteOpen] = useState(false);
-  const [isRelationshipModalOpen, setIsRelationshipModalOpen] = useState(false);
   const feedbackTimersRef = useRef<
     Record<string, ReturnType<typeof setTimeout> | null>
   >({});
@@ -137,10 +135,6 @@ export function PromptDetailModal({
     }
     setShowEnglish(preferEnglish);
   }, [prompt?.id, prompt?.systemPromptEn, prompt?.userPromptEn, preferEnglish]);
-
-  useEffect(() => {
-    setIsRelationshipModalOpen(false);
-  }, [isOpen, prompt?.id]);
 
   const sanitizeSchema: any = useMemo(() => {
     const schema = {
@@ -248,13 +242,6 @@ export function PromptDetailModal({
     (relation) =>
       relation.sourcePromptId === prompt.id ||
       relation.targetPromptId === prompt.id,
-  );
-  const modalRelationshipCount =
-    modalRelations.length +
-    (prompt.parentId ? 1 : 0) +
-    prompts.filter((candidate) => candidate.parentId === prompt.id).length;
-  const canEditRelations = Boolean(
-    onCreateRelation && onDeleteRelation && onSelectPrompt,
   );
 
   const formatDate = (dateStr: string) => {
@@ -383,22 +370,6 @@ export function PromptDetailModal({
         className="p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
       />
 
-      {canEditRelations && (
-        <button
-          type="button"
-          onClick={() => setIsRelationshipModalOpen((open) => !open)}
-          aria-expanded={isRelationshipModalOpen}
-          className="flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent/45 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
-          title={t("prompt.relationships.openPanel")}
-          aria-label={t("prompt.relationships.openPanel")}
-        >
-          <GitBranchIcon aria-hidden="true" className="h-3.5 w-3.5" />
-          <span>{t("prompt.relationships.openButton")}</span>
-          <span className="text-[11px] text-muted-foreground/75">
-            {modalRelationshipCount}
-          </span>
-        </button>
-      )}
 
       <button
         type="button"
@@ -584,24 +555,6 @@ export function PromptDetailModal({
               ))}
             </div>
           </div>
-        )}
-
-        {/* 关系（内联展开） */}
-        {canEditRelations && isRelationshipModalOpen && (
-          <PromptRelationshipPanel
-            currentPrompt={prompt}
-            prompts={prompts}
-            relations={modalRelations}
-            relationshipCount={modalRelationshipCount}
-            onCreateRelation={onCreateRelation!}
-            onDeleteRelation={onDeleteRelation!}
-            onSelectPrompt={(promptId) => {
-              onSelectPrompt!(promptId);
-              setIsRelationshipModalOpen(false);
-              onClose();
-            }}
-            className="mb-0"
-          />
         )}
 
         {/* 变量 */}

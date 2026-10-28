@@ -437,24 +437,6 @@ function OverviewNavGrid({
     agent,
     OVERVIEW_ASSET_INVENTORY_OPTIONS,
   );
-  if (agent.workspaceKind === "plugin-harness") {
-    return (
-      <section
-        aria-label={t("agents.overview", "Overview")}
-        className="rounded-md border border-border/80 bg-card p-4 shadow-sm"
-      >
-        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-          <NavCellShell
-            icon={PlugIcon}
-            label={t("agents.plugins")}
-            primary={t("agents.deepseekHarness.pluginList")}
-            secondary={t("agents.deepseekHarness.selectPlugin")}
-            onSelect={() => onNavigate("plugins")}
-          />
-        </div>
-      </section>
-    );
-  }
   const assetMeta: Array<{
     domain: AgentAssetDomain;
     icon: LucideIcon;
@@ -463,7 +445,6 @@ function OverviewNavGrid({
     { domain: "skills", icon: CuboidIcon, label: t("agents.skills") },
     { domain: "mcp", icon: ServerIcon, label: t("agents.mcp") },
     { domain: "rules", icon: BookOpenIcon, label: t("agents.rules") },
-    { domain: "plugins", icon: PlugIcon, label: t("agents.plugins") },
   ];
 
   const providerStatus = agent.capabilities.provider.status;

@@ -12,11 +12,10 @@ import {
   readAgentAssetAggregate,
 } from "../../services/agent-asset-domain-adapters";
 import { useMcpStore } from "../../stores/mcp.store";
-import { usePluginStore } from "../../stores/plugin.store";
 import { useRulesStore } from "../../stores/rules.store";
 import { useSkillStore } from "../../stores/skill.store";
 
-export type AgentAssetDomain = "skills" | "mcp" | "rules" | "plugins";
+export type AgentAssetDomain = "skills" | "mcp" | "rules";
 export type AgentAssetLoadState =
   | "idle"
   | "loading"
@@ -50,14 +49,12 @@ const ALL_ASSET_DOMAINS: readonly AgentAssetDomain[] = [
   "skills",
   "mcp",
   "rules",
-  "plugins",
 ];
 
 const DOMAIN_KIND = {
   skills: "skill",
   mcp: "mcp",
   rules: "rule",
-  plugins: "plugin",
 } as const;
 
 interface AgentAssetLoadFacts {
@@ -165,7 +162,6 @@ export function useAgentAssetInventoryMap(
   const eagerSkills = eagerDomains.includes("skills");
   const eagerMcp = eagerDomains.includes("mcp");
   const eagerRules = eagerDomains.includes("rules");
-  const eagerPlugins = eagerDomains.includes("plugins");
   const assetsEnabled =
     agent.capabilities.assets.status === "supported" ||
     agent.capabilities.assets.status === "partial";
@@ -182,15 +178,6 @@ export function useAgentAssetInventoryMap(
   const rulesLoading = useRulesStore((state) => state.isLoading);
   const rulesError = useRulesStore((state) => state.error);
   const loadRules = useRulesStore((state) => state.loadFiles);
-  const pluginTargets = usePluginStore((state) => state.targetMatrix);
-  const pluginsLoaded = usePluginStore(
-    (state) => state.hasLoadedTargetInventory,
-  );
-  const pluginsLoading = usePluginStore(
-    (state) => state.isLoadingTargetInventory,
-  );
-  const pluginsError = usePluginStore((state) => state.targetInventoryError);
-  const loadPlugins = usePluginStore((state) => state.loadTargetInventory);
   const [validation, setValidation] = useState<AgentAssetAggregate | null>(
     null,
   );
@@ -226,9 +213,6 @@ export function useAgentAssetInventoryMap(
         return loadRules({ selectInitial: false });
       });
     }
-    if (eagerPlugins && agent.paths.plugins) {
-      tasks.push(() => loadPlugins());
-    }
 
     void runBoundedSummaryTasks(tasks, () => cancelled);
     return () => {
@@ -238,16 +222,13 @@ export function useAgentAssetInventoryMap(
     agent.id,
     agent.isDetected,
     agent.paths.mcp,
-    agent.paths.plugins,
     agent.paths.rules,
     agent.paths.skills,
     assetsEnabled,
     eagerMcp,
-    eagerPlugins,
     eagerRules,
     eagerSkills,
     loadMcp,
-    loadPlugins,
     loadRules,
   ]);
 
@@ -257,7 +238,6 @@ export function useAgentAssetInventoryMap(
       agent.id,
       mcpPresets,
       mcpStatus,
-      pluginTargets,
       ruleFiles,
       skillLibrary,
       skillScan?.result,
@@ -293,7 +273,6 @@ export function useAgentAssetInventoryMap(
     validate,
     mcpPresets,
     mcpStatus,
-    pluginTargets,
     ruleFiles,
     skillLibrary,
     skillScan?.result,
@@ -310,9 +289,6 @@ export function useAgentAssetInventoryMap(
   const refreshRules = useCallback(() => {
     if (assetsEnabled) void loadRules({ force: true });
   }, [assetsEnabled, loadRules]);
-  const refreshPlugins = useCallback(() => {
-    if (assetsEnabled) void loadPlugins({ force: true });
-  }, [assetsEnabled, loadPlugins]);
 
   return useMemo(() => {
     const current = aggregate;
@@ -367,15 +343,6 @@ export function useAgentAssetInventoryMap(
         },
         refreshRules,
       ),
-      plugins: build(
-        "plugins",
-        {
-          error: pluginsError,
-          hasLoaded: pluginsLoaded,
-          isLoading: pluginsLoading,
-        },
-        refreshPlugins,
-      ),
     };
   }, [
     agent.id,
@@ -383,11 +350,7 @@ export function useAgentAssetInventoryMap(
     mcpError,
     mcpLoaded,
     mcpLoading,
-    pluginsError,
-    pluginsLoaded,
-    pluginsLoading,
     refreshMcp,
-    refreshPlugins,
     refreshRules,
     refreshSkills,
     rulesError,

@@ -94,42 +94,6 @@ describe("PromptDetailModal", () => {
     );
   });
 
-  it("opens prompt relationships from a quiet detail action", async () => {
-    const onClose = vi.fn();
-    const onSelectPrompt = vi.fn();
-    const onDeleteRelation = vi.fn().mockResolvedValue(undefined);
-
-    await renderWithI18n(
-      <ToastProvider>
-        <PromptDetailModal
-          isOpen
-          onClose={onClose}
-          prompt={prompt}
-          prompts={[prompt, relatedPrompt]}
-          relations={[relation]}
-          onSelectPrompt={onSelectPrompt}
-          onDeleteRelation={onDeleteRelation}
-          onCreateRelation={vi.fn()}
-        />
-      </ToastProvider>,
-      { language: "en" },
-    );
-
-    expect(screen.queryByText("Prompt relationships")).not.toBeInTheDocument();
-
-    fireEvent.click(
-      screen.getByRole("button", { name: "Open prompt relationships" }),
-    );
-
-    expect(await screen.findByText("Prompt relationships")).toBeInTheDocument();
-    fireEvent.click(
-      screen.getByRole("button", { name: "Open related prompt Review rubric" }),
-    );
-
-    expect(onSelectPrompt).toHaveBeenCalledWith(relatedPrompt.id);
-    expect(onClose).toHaveBeenCalledTimes(1);
-  });
-
   it("does not render unsafe source URLs as links", async () => {
     await renderWithI18n(
       <ToastProvider>

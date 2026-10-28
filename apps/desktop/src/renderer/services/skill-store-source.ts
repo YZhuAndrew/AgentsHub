@@ -1,9 +1,11 @@
 import type {
   MarketplaceRegistryDocument,
+  Skill,
   SkillStoreSource,
 } from "@agentshub/shared/types";
 
 import {
+  isGitHubHost,
   parseGitHubTreeLocation,
   parseGitRepo,
 } from "@agentshub/shared/utils/git-repo";
@@ -198,4 +200,109 @@ export function validateStoreSourceInput(
   }
 
   return parsedUrl.toString();
+}
+
+/** Owner/repo identity parsed from a GitHub repository (or tree) URL. */
+export interface GitHubRepoMeta {
+  owner: string;
+  repo: string;
+  /** "<owner>/<repo>", used as the default display name. */
+  displayName: string;
+  /** Canonical https repository URL without tree paths. */
+  repositoryUrl: string;
+  branch?: string;
+  directory?: string;
+}
+
+/**
+ * Parse a GitHub repository URL or a `/tree/<branch>[/<dir>]` deep link into
+ * owner/repo metadata. Rejects non-GitHub hosts and non-repository inputs so
+ * the GitHub repo panel only ever creates GitHub-backed sources.
+ */
+export function deriveGitHubRepoMeta(input: string): GitHubRepoMeta {
+  const parsed = parseGitRepo(input.trim());
+  if (!parsed || !isGitHubHost(parsed.host)) {
+    throw new Error("INVALID_GITHUB_REPO_URL");
+  }
+  const treeLocation = parseGitHubTreeLocation(input.trim());
+  return {
+    owner: parsed.owner,
+    repo: parsed.repo,
+    displayName: `${parsed.owner}/${parsed.repo}`,
+    repositoryUrl: parsed.repositoryUrl,
+    branch: treeLocation?.branch,
+    directory: treeLocation?.directory,
+  };
+}
+
+/** True for custom git-repo sources whose URL points at github.com. */
+export function isGitHubStoreSource(source: SkillStoreSource): boolean {
+  if (source.type !== "git-repo") {
+    return false;
+  }
+  const parsed = parseGitRepo(source.url);
+  return parsed !== null && isGitHubHost(parsed.host);
+}
+
+/** GitHub-backed custom sources, ordered by insertion order. */
+export function listGitHubStoreSources(
+  customStoreSources: SkillStoreSource[],
+): SkillStoreSource[] {
+  return customStoreSources
+    .filter(isGitHubStoreSource)
+    .sort(
+      (left, right) =>
+        (left.order ?? 0) - (right.order ?? 0) ||
+        left.createdAt - right.createdAt,
+    );
+}
+
+/** Canonical text form used to compare two repository URLs for identity. */
+export function normalizeSourceUrlForMatch(url: string): string {
+  return url
+    .trim()
+    .replace(/\/+$/u, "")
+    .toLowerCase();
+}
+
+/**
+ * Whether an installed skill was installed from the given git-repo store
+ * source. Both sides carry tree-shaped GitHub URLs, so identity is compared
+ * on host/owner/repo; a configured branch or directory narrows the match to
+ * what that source actually lists.
+ */
+export function isSkillBoundToGitStoreSource(
+  skill: Pick<Skill, "source_url" | "source_branch" | "source_directory">,
+  source: SkillStoreSource,
+): boolean {
+  if (source.type !== "git-repo") {
+    return false;
+  }
+  const sourceRepo = parseGitRepo(source.url);
+  const skillRepo = parseGitRepo(skill.source_url ?? "");
+  if (!sourceRepo || !skillRepo) {
+    return false;
+  }
+  if (
+    normalizeSourceUrlForMatch(sourceRepo.host) !==
+      normalizeSourceUrlForMatch(skillRepo.host) ||
+    sourceRepo.owner.toLowerCase() !== skillRepo.owner.toLowerCase() ||
+    sourceRepo.repo.toLowerCase() !== skillRepo.repo.toLowerCase()
+  ) {
+    return false;
+  }
+  if (
+    source.branch !== undefined &&
+    (skill.source_branch ?? "") !== source.branch
+  ) {
+    return false;
+  }
+  const directory = source.directory;
+  if (directory !== undefined) {
+    const skillDirectory = skill.source_directory ?? "";
+    if (skillDirectory !== directory && !skillDirectory.startsWith(`${directory}/`)) {
+      return false;
+    }
+  }
+  return true;
 }

@@ -5,6 +5,7 @@ import {
   ChevronUpIcon,
   CuboidIcon,
   FolderPlusIcon,
+  GithubIcon,
   LibraryBigIcon,
   LinkIcon,
   PlusIcon,
@@ -13,6 +14,7 @@ import {
 } from "lucide-react";
 import type { Skill } from "@agentshub/shared/types";
 import { getRemoteStoreSkillCount } from "../../services/remote-store-entry";
+import { listGitHubStoreSources } from "../../services/skill-store-source";
 import { getPrimarySkillSourceBadge } from "../../services/skill-source-badges";
 import { SidebarNavigationItem } from "./SidebarNavigationItem";
 import { SidebarResourceTagPanel } from "./SidebarResourceTagPanel";
@@ -223,6 +225,7 @@ function SidebarSkillNavigation({
       <div className="space-y-1 shrink-0">
         <SidebarSkillPrimaryNavigation controller={controller} />
         <SidebarSkillPlatformNavigation controller={controller} />
+        <SidebarSkillMyReposNavigation controller={controller} />
         <SidebarSkillStoreNavigation controller={controller} />
       </div>
     </div>
@@ -234,7 +237,13 @@ function useSkillViewNavigation(
   options?: { resetFilterType?: boolean },
 ) {
   const openView = (
-    view: "my-skills" | "projects" | "agents" | "index" | "workflows",
+    view:
+      | "my-skills"
+      | "projects"
+      | "agents"
+      | "index"
+      | "workflows"
+      | "my-repos",
   ) => () => {
     if (!controller.confirmLeaveDirtySkillEditor()) return;
     if (options?.resetFilterType && view === "my-skills")
@@ -323,6 +332,28 @@ function SidebarSkillPlatformNavigation({
   );
 }
 
+function SidebarSkillMyReposNavigation({
+  controller,
+}: {
+  controller: SidebarController;
+}) {
+  const openView = useSkillViewNavigation(controller);
+  if (!controller.runtimeCapabilities.skillStore) return null;
+  return (
+    <SidebarNavigationItem
+      icon={<GithubIcon className="w-5 h-5" />}
+      label={controller.t("nav.myGithubRepos", "我的 GitHub 仓库")}
+      count={getMyGithubSourceCount(controller)}
+      active={
+        controller.storeView === "my-repos" &&
+        controller.currentPage === "home"
+      }
+      collapsed={controller.isCollapsed}
+      onClick={openView("my-repos")}
+    />
+  );
+}
+
 function SidebarSkillStoreNavigation({
   controller,
 }: {
@@ -351,6 +382,7 @@ interface SkillStoreSource {
   count?: number | string;
   enabled?: boolean;
   custom?: boolean;
+  github?: boolean;
 }
 
 function getBuiltInSkillSources(
@@ -428,6 +460,8 @@ function SidebarSkillStoreSourceButton({
     >
       {isNew ? (
         <PlusIcon className="w-4 h-4" aria-hidden="true" />
+      ) : source.github ? (
+        <GithubIcon className="w-4 h-4" aria-hidden="true" />
       ) : source.custom ? (
         <LinkIcon className="w-4 h-4" aria-hidden="true" />
       ) : (
@@ -448,6 +482,19 @@ function SidebarSkillStoreSourceButton({
   );
 }
 
+function getMyGithubSourceCount(controller: SidebarController): number | undefined {
+  let total = 0;
+  let hasLoadedEntry = false;
+  for (const source of listGitHubStoreSources(controller.customStoreSources)) {
+    if (!source.enabled) continue;
+    const entry = controller.remoteStoreEntries[source.id];
+    const count = getRemoteStoreSkillCount(entry);
+    if (count > 0) hasLoadedEntry = true;
+    total += count;
+  }
+  return hasLoadedEntry ? total : undefined;
+}
+
 function SidebarSkillStoreSources({
   controller,
 }: {
@@ -459,7 +506,7 @@ function SidebarSkillStoreSources({
     controller.isCollapsed
   )
     return <div className="flex-1" />;
-  const sources = [
+  const sources: SkillStoreSource[] = [
     ...getBuiltInSkillSources(controller),
     ...getCustomSkillSources(controller),
   ];

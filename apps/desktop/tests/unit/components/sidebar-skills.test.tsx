@@ -13,7 +13,6 @@ import { Sidebar } from "../../../src/renderer/components/layout/Sidebar";
 import "../../../src/renderer/components/layout/RulesSidebarPanel";
 import { useFolderStore } from "../../../src/renderer/stores/folder.store";
 import { useMcpStore } from "../../../src/renderer/stores/mcp.store";
-import { usePluginStore } from "../../../src/renderer/stores/plugin.store";
 import { usePromptStore } from "../../../src/renderer/stores/prompt.store";
 import { useRulesStore } from "../../../src/renderer/stores/rules.store";
 import { useSettingsStore } from "../../../src/renderer/stores/settings.store";
@@ -239,24 +238,6 @@ describe("Sidebar", () => {
       filterTags: [],
     } as Partial<ReturnType<typeof useMcpStore.getState>>);
 
-    usePluginStore.setState({
-      library: {
-        kind: "prompthub-plugin-library",
-        version: 1,
-        updatedAt: "2026-01-01T00:00:00.000Z",
-        plugins: [],
-      },
-      marketEntries: [],
-      marketPreviews: {},
-      marketSources: [],
-      targetMatrix: [],
-      selectedTab: "market",
-      selectedMarketSourceId: "openai-curated",
-      filterTags: [],
-      searchQuery: "",
-      isLoading: false,
-      error: null,
-    } as Partial<ReturnType<typeof usePluginStore.getState>>);
 
     useSkillStore.setState({
       skills: [],
@@ -530,111 +511,6 @@ describe("Sidebar", () => {
     );
   });
 
-  it("opens the all-prompts relationship graph from the prompt sidebar", async () => {
-    useUIStore.setState({
-      appModule: "prompt",
-      viewMode: "prompt",
-      isSidebarCollapsed: false,
-    });
-    usePromptStore.setState({
-      promptTypeFilter: "image",
-      viewMode: "card",
-    } as Partial<ReturnType<typeof usePromptStore.getState>>);
-    useFolderStore.setState({
-      selectedFolderId: "favorites",
-    } as Partial<ReturnType<typeof useFolderStore.getState>>);
-    const onNavigate = vi.fn();
-
-    await act(async () => {
-      await renderWithI18n(
-        <Sidebar currentPage="settings" onNavigate={onNavigate} />,
-        { language: "en" },
-      );
-    });
-
-    fireEvent.click(screen.getByRole("button", { name: "Relationship Graph" }));
-
-    expect(usePromptStore.getState().viewMode).toBe("graph");
-    expect(usePromptStore.getState().promptTypeFilter).toBe("all");
-    expect(useFolderStore.getState().selectedFolderId).toBeNull();
-    expect(onNavigate).toHaveBeenCalledWith("home");
-  });
-
-  it("opens the image workbench as a Prompts secondary destination", async () => {
-    useUIStore.setState({
-      appModule: "prompt",
-      viewMode: "prompt",
-      isSidebarCollapsed: false,
-      isWorkbenchSidebarExpanded: true,
-    });
-    usePromptStore.setState({ viewMode: "card" });
-    useFolderStore.setState({ selectedFolderId: "favorites" });
-    const onNavigate = vi.fn();
-
-    let container!: HTMLElement;
-    await act(async () => {
-      ({ container } = await renderWithI18n(
-        <Sidebar currentPage="settings" onNavigate={onNavigate} />,
-        { language: "en" },
-      ));
-    });
-
-    expect(screen.getByRole("button", { name: "Favorites" })).toBeVisible();
-    fireEvent.click(screen.getByRole("button", { name: "Image Workbench" }));
-
-    expect(usePromptStore.getState().viewMode).toBe("generation");
-    expect(useUIStore.getState().isWorkbenchSidebarExpanded).toBe(false);
-    expect(useFolderStore.getState().selectedFolderId).toBeNull();
-    expect(onNavigate).toHaveBeenCalledWith("home");
-    expect(screen.queryByRole("button", { name: "Favorites" })).toBeNull();
-    expect(container.querySelector("aside")).toHaveClass("w-20");
-    expect(screen.getByRole("button", { name: "Prompts" })).toBeVisible();
-  });
-
-  it("hides the standalone Prompt panel while the image workbench is active", async () => {
-    useUIStore.setState({
-      appModule: "prompt",
-      viewMode: "prompt",
-      isSidebarCollapsed: false,
-    });
-    usePromptStore.setState({ viewMode: "generation" });
-
-    let container!: HTMLElement;
-    await act(async () => {
-      ({ container } = await renderWithI18n(
-        <Sidebar currentPage="home" onNavigate={vi.fn()} layout="panel" />,
-        { language: "en" },
-      ));
-    });
-
-    expect(container.querySelector("aside")).toHaveClass("w-0");
-    expect(screen.queryByRole("button", { name: "Favorites" })).toBeNull();
-  });
-
-  it("shows the standalone Prompt panel when temporarily expanded in the image workbench", async () => {
-    useUIStore.setState({
-      appModule: "prompt",
-      viewMode: "prompt",
-      isSidebarCollapsed: true,
-      isWorkbenchSidebarExpanded: true,
-    });
-    usePromptStore.setState({ viewMode: "generation" });
-
-    let container!: HTMLElement;
-    await act(async () => {
-      ({ container } = await renderWithI18n(
-        <Sidebar currentPage="home" onNavigate={vi.fn()} layout="panel" />,
-        { language: "en" },
-      ));
-    });
-
-    expect(container.querySelector("aside")).toHaveClass(
-      "w-[var(--sidebar-panel-width)]",
-    );
-    expect(screen.getByRole("button", { name: "Favorites" })).toBeVisible();
-    expect(useUIStore.getState().isSidebarCollapsed).toBe(true);
-  });
-
   it("returns to card mode when opening ordinary prompt collections", async () => {
     useUIStore.setState({
       appModule: "prompt",
@@ -810,6 +686,47 @@ describe("Sidebar", () => {
     expect(
       screen.queryByRole("button", { name: /AgentsHub Cloud/ }),
     ).not.toBeInTheDocument();
+  });
+
+  it("moves My GitHub Repositories out of the store source list into a first-level entry", async () => {
+    useSkillStore.setState({
+      storeView: "store",
+      selectedStoreSourceId: "official",
+      customStoreSources: [
+        {
+          id: "gh-1",
+          name: "me/skills",
+          type: "git-repo",
+          url: "https://github.com/me/skills",
+          enabled: true,
+          order: 0,
+          createdAt: 1,
+        },
+      ],
+      remoteStoreEntries: {
+        "gh-1": {
+          loadedAt: Date.now(),
+          error: null,
+          skills: [{ slug: "one" } as never, { slug: "two" } as never],
+        },
+      },
+    } as never);
+
+    await act(async () => {
+      await renderWithI18n(
+        <Sidebar currentPage="home" onNavigate={vi.fn()} />,
+        { language: "en" },
+      );
+    });
+
+    const navItem = screen.getByRole("button", {
+      name: /My GitHub Repositories/i,
+    });
+    expect(within(navItem).getByText("2")).toBeInTheDocument();
+
+    fireEvent.click(navItem);
+    expect(useSkillStore.getState().storeView).toBe("my-repos");
+    expect(useSkillStore.getState().selectedStoreSourceId).toBe("official");
   });
 
   it("shows preconfigured community store sources in the skill store group", async () => {

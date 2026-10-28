@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import {
   BookOpenIcon,
@@ -22,7 +23,10 @@ import {
 import { useSkillStore } from "../../stores/skill.store";
 import { useUIStore } from "../../stores/ui.store";
 import { SkillIcon } from "../skill/SkillIcon";
+import { ScanFilteredEmptyState } from "../skill/ScanFilteredEmptyState";
+import { useDeployDirtyOverwrite } from "../skill/use-deploy-dirty-overwrite";
 import { useEnsureSkillLibraryLoaded } from "../skill/use-ensure-skill-library-loaded";
+import { extractDeployDirtyTarget } from "../../services/skill-deploy-dirty-target";
 import { useToast } from "../ui/Toast";
 import {
   AgentAssetActionButton,
@@ -80,6 +84,7 @@ export interface AgentSkillAssetsController {
     skillIds: string[];
     importMode: "copy" | "symlink";
   }) => Promise<void>;
+  renderDirtyOverwriteDialog: () => ReactNode;
   refresh: () => Promise<void>;
 }
 
@@ -344,20 +349,41 @@ export function useAgentSkillAssets(
     }
   }, [agent.id, loadDeployedStatus, pendingUninstall, rescan, showToast, t]);
 
+  const { requestDirtyOverwrite, renderDirtyOverwriteDialog } =
+    useDeployDirtyOverwrite();
+
   const installLibrarySkill = useCallback(
-    async (skill: Skill, mode: SkillInstallMode): Promise<void> => {
+    async (
+      skill: Skill,
+      mode: SkillInstallMode,
+    ): Promise<"installed" | "dirty-cancelled"> => {
       const skillMdContent = await window.api.skill.export(skill.id, "skillmd");
-      if (mode === "symlink") {
-        await window.api.skill.installMdSymlink(
-          skill.id,
-          skillMdContent,
-          agent.id,
+      const install = (overwriteDirtyTarget: boolean) =>
+        mode === "symlink"
+          ? window.api.skill.installMdSymlink(
+              skill.id,
+              skillMdContent,
+              agent.id,
+              overwriteDirtyTarget ? { overwriteDirtyTarget } : undefined,
+            )
+          : window.api.skill.installMd(
+              skill.id,
+              skillMdContent,
+              agent.id,
+              overwriteDirtyTarget ? { overwriteDirtyTarget } : undefined,
+            );
+      const dirty = extractDeployDirtyTarget(await install(false));
+      if (dirty) {
+        const overwrite = await requestDirtyOverwrite(dirty, () =>
+          install(true),
         );
-      } else {
-        await window.api.skill.installMd(skill.id, skillMdContent, agent.id);
+        if (!overwrite) {
+          return "dirty-cancelled";
+        }
       }
+      return "installed";
     },
-    [agent.id],
+    [agent.id, requestDirtyOverwrite],
   );
 
   const installLibrarySkills = useCallback(
@@ -367,24 +393,40 @@ export function useAgentSkillAssets(
     }): Promise<void> => {
       setIsInstallingLibrary(true);
       let installedCount = 0;
+      let dirtySkippedCount = 0;
       try {
         for (const skillId of payload.skillIds) {
           const skill = librarySkills.find((entry) => entry.id === skillId);
           if (!skill) {
             continue;
           }
-          await installLibrarySkill(skill, payload.importMode);
-          installedCount += 1;
+          const outcome = await installLibrarySkill(skill, payload.importMode);
+          if (outcome === "installed") {
+            installedCount += 1;
+          } else {
+            dirtySkippedCount += 1;
+          }
         }
         await rescan();
         await loadDeployedStatus({ force: true });
-        showToast(
-          t("skill.agentInstallSuccessCount", {
-            count: installedCount,
-            defaultValue: `Installed ${installedCount} skill(s) to agent`,
-          }),
-          "success",
-        );
+        if (installedCount > 0) {
+          showToast(
+            t("skill.agentInstallSuccessCount", {
+              count: installedCount,
+              defaultValue: `Installed ${installedCount} skill(s) to agent`,
+            }),
+            "success",
+          );
+        }
+        if (dirtySkippedCount > 0) {
+          showToast(
+            t("skill.installDirtySkippedCount", {
+              count: dirtySkippedCount,
+              defaultValue: `${dirtySkippedCount} skill(s) skipped: their deployed copies were modified outside AgentsHub`,
+            }),
+            "warning",
+          );
+        }
         setInstallModalOpen(false);
       } catch (error) {
         console.error("Failed to install skill to agent:", error);
@@ -430,6 +472,7 @@ export function useAgentSkillAssets(
     setInstallModalOpen,
     isInstallingLibrary,
     installLibrarySkills,
+    renderDirtyOverwriteDialog,
     refresh,
   };
 }
@@ -657,14 +700,24 @@ export function AgentSkillAssetPanel({
       }
       isEmpty={assets.visibleRows.length === 0}
       emptyState={
-        <div className="flex min-h-48 flex-col items-center justify-center px-6 py-12 text-center">
-          <p className="max-w-md text-sm leading-6 text-muted-foreground">
-            {t(
-              "agents.noSkillsDetected",
-              "No skills were detected for this Agent.",
-            )}
-          </p>
-        </div>
+        assets.rows.length > 0 ? (
+          <ScanFilteredEmptyState
+            className="flex min-h-48 flex-col items-center justify-center rounded-2xl"
+            onClearFilters={() => {
+              assets.setQuery("");
+              assets.setFilter("all");
+            }}
+          />
+        ) : (
+          <div className="flex min-h-48 flex-col items-center justify-center px-6 py-12 text-center">
+            <p className="max-w-md text-sm leading-6 text-muted-foreground">
+              {t(
+                "agents.noSkillsDetected",
+                "No skills were detected for this Agent.",
+              )}
+            </p>
+          </div>
+        )
       }
       page={skillPage}
     >
@@ -679,6 +732,7 @@ export function AgentSkillAssetPanel({
           onRequestUninstall={assets.setPendingUninstall}
         />
       ))}
+      {assets.renderDirtyOverwriteDialog()}
     </AgentAssetManagementSurface>
   );
 }

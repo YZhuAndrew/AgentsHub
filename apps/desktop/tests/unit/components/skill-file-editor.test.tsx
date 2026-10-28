@@ -1494,4 +1494,171 @@ describe("SkillFileEditor", () => {
       screen.queryByRole("heading", { name: "Changed title" }),
     ).not.toBeInTheDocument();
   });
+
+  it("renders relative images in nested markdown previews via the local file IPC", async () => {
+    const readLocalFile = vi.fn().mockImplementation(
+      async (_skillId: string, relativePath: string) => {
+        if (relativePath === "docs/guide.md") {
+          return {
+            path: relativePath,
+            isDirectory: false,
+            content: "# Guide\n\n![flow](assets/flow.png)",
+          };
+        }
+        if (relativePath === "docs/assets/flow.png") {
+          return {
+            path: relativePath,
+            isDirectory: false,
+            content: "data:image/png;base64,QUJD",
+            encoding: "data-url",
+            mimeType: "image/png",
+            previewKind: "image",
+          };
+        }
+        return { path: relativePath, isDirectory: false, content: "" };
+      },
+    );
+    installWindowMocks({
+      api: {
+        skill: {
+          listLocalFiles: vi.fn().mockResolvedValue([
+            { path: "SKILL.md", isDirectory: false, size: 32 },
+            { path: "docs/guide.md", isDirectory: false, size: 48 },
+            { path: "docs/assets/flow.png", isDirectory: false, size: 2048 },
+          ]),
+          readLocalFile,
+        },
+      },
+    });
+
+    await renderWithI18n(
+      <SkillFileEditor
+        skillId="skill-1"
+        skillName="writer"
+        isOpen={true}
+        mode="inline"
+        initialFilePath="docs/guide.md"
+      />,
+      { language: "en" },
+    );
+
+    await screen.findByRole("heading", { name: "Guide" });
+    const image = await screen.findByRole("img", { name: "flow" });
+    await waitFor(() =>
+      expect(image).toHaveAttribute("src", "data:image/png;base64,QUJD"),
+    );
+    expect(readLocalFile).toHaveBeenCalledWith(
+      "skill-1",
+      "docs/assets/flow.png",
+    );
+  });
+
+  it("shows the alt-text fallback when a local markdown image is oversized", async () => {
+    installWindowMocks({
+      api: {
+        skill: {
+          listLocalFiles: vi.fn().mockResolvedValue([
+            { path: "SKILL.md", isDirectory: false, size: 32 },
+            { path: "docs/huge.png", isDirectory: false, size: 8_000_000 },
+          ]),
+          readLocalFile: vi.fn().mockImplementation(
+            async (_skillId: string, relativePath: string) => {
+              if (relativePath === "SKILL.md") {
+                return {
+                  path: relativePath,
+                  isDirectory: false,
+                  content: "![huge](docs/huge.png)",
+                };
+              }
+              if (relativePath === "docs/huge.png") {
+                return {
+                  path: relativePath,
+                  isDirectory: false,
+                  content: "[file too large]",
+                  encoding: "placeholder",
+                };
+              }
+              return { path: relativePath, isDirectory: false, content: "" };
+            },
+          ),
+        },
+      },
+    });
+
+    const { container } = await renderWithI18n(
+      <SkillFileEditor
+        skillId="skill-1"
+        skillName="writer"
+        isOpen={true}
+        mode="inline"
+      />,
+      { language: "en" },
+    );
+
+    await waitFor(() =>
+      expect(
+        container.querySelector('[data-testid="skill-markdown-image-fallback"]'),
+      ).toHaveTextContent("huge"),
+    );
+    expect(
+      container.querySelectorAll<HTMLImageElement>("img[src^='data:']"),
+    ).toHaveLength(0);
+  });
+
+  it("resolves relative markdown images in localPath mode", async () => {
+    const readLocalFileByPath = vi.fn().mockImplementation(
+      async (_localPath: string, relativePath: string) => {
+        if (relativePath === "guide.md") {
+          return {
+            path: relativePath,
+            isDirectory: false,
+            content: "![diagram](./img/diagram.png)",
+          };
+        }
+        if (relativePath === "img/diagram.png") {
+          return {
+            path: relativePath,
+            isDirectory: false,
+            content: "data:image/png;base64,REVG",
+            encoding: "data-url",
+            mimeType: "image/png",
+            previewKind: "image",
+          };
+        }
+        return { path: relativePath, isDirectory: false, content: "" };
+      },
+    );
+    installWindowMocks({
+      api: {
+        skill: {
+          listLocalFilesByPath: vi.fn().mockResolvedValue([
+            { path: "guide.md", isDirectory: false, size: 48 },
+            { path: "img/diagram.png", isDirectory: false, size: 2048 },
+          ]),
+          readLocalFileByPath,
+        },
+      },
+    });
+
+    await renderWithI18n(
+      <SkillFileEditor
+        skillId="skill-1"
+        skillName="external"
+        localPath="/tmp/external-repo"
+        isOpen={true}
+        mode="inline"
+        initialFilePath="guide.md"
+      />,
+      { language: "en" },
+    );
+
+    const image = await screen.findByRole("img", { name: "diagram" });
+    await waitFor(() =>
+      expect(image).toHaveAttribute("src", "data:image/png;base64,REVG"),
+    );
+    expect(readLocalFileByPath).toHaveBeenCalledWith(
+      "/tmp/external-repo",
+      "img/diagram.png",
+    );
+  });
 });

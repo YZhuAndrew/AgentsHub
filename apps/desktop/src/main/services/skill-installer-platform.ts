@@ -15,6 +15,8 @@ import {
 } from "@agentshub/shared/constants/platforms";
 import type {
   Skill,
+  SkillDeployDirtyTargetInfo,
+  SkillPlatformInstallOverwriteOptions,
   SkillPlatformInstallStatus,
   SkillPlatformInstallStatusMap,
   SkillPlatformInstallResult,
@@ -31,9 +33,14 @@ import {
   saveContentToLocalRepo,
 } from "./skill-installer-repo";
 import {
+  computeDeployDirectoryFingerprint,
+  inspectDeployTarget,
+} from "./skill-deploy-target-guard";
+import {
   getCherryStudioSkillStatus,
   installCherryStudioSkill,
   isCherryStudioPlatform,
+  resolveCherryStudioSkillTargetDir,
   uninstallCherryStudioSkill,
 } from "./cherry-studio-skill-platform";
 import {
@@ -47,6 +54,11 @@ import { createNativeCommandRunner } from "./native-command";
 
 interface SkillMdInstallOptions {
   legacySkillNames?: string[];
+  /**
+   * Set by the renderer after the user explicitly confirmed overwriting a
+   * deployment target that was modified outside of AgentsHub deploys.
+   */
+  overwriteDirtyTarget?: boolean;
 }
 
 type SkillPlatformIdentity = Pick<
@@ -57,6 +69,12 @@ type SkillPlatformIdentity = Pick<
 export interface PlatformActivationRecord {
   skillId: string;
   skillName: string;
+  /**
+   * Canonical directory fingerprint recorded when AgentsHub last deployed
+   * this skill to the platform. A target still matching it was not edited
+   * externally, so redeploying over it needs no confirmation.
+   */
+  deployedFingerprint?: string;
 }
 
 export type PlatformActivationMap = Record<string, PlatformActivationRecord>;
@@ -141,9 +159,17 @@ async function writePlatformActivationState(
 async function setPlatformActivation(
   platform: SkillPlatform,
   skill: Pick<Skill, "id" | "name">,
+  deployedFingerprint?: string,
 ): Promise<void> {
   const state = await readPlatformActivationState(platform);
-  state[skill.name] = { skillId: skill.id, skillName: skill.name };
+  const record: PlatformActivationRecord = {
+    skillId: skill.id,
+    skillName: skill.name,
+  };
+  if (deployedFingerprint !== undefined) {
+    record.deployedFingerprint = deployedFingerprint;
+  }
+  state[skill.name] = record;
   await writePlatformActivationState(platform, state);
 }
 
@@ -161,6 +187,37 @@ async function clearPlatformActivation(
   }
   delete state[skill.name];
   await writePlatformActivationState(platform, state);
+}
+
+/**
+ * Inspect the platform deployment target for a skill before an install
+ * overwrites it. Returns dirty-target info when the target was modified
+ * outside of AgentsHub deploys and must not be replaced silently; callers
+ * pass the result back to the renderer for an explicit overwrite decision.
+ * Callers skip this check entirely when `overwriteDirtyTarget` is set.
+ */
+async function inspectExistingDeployTarget(
+  platform: SkillPlatform,
+  skillName: string,
+  canonicalDir: string,
+): Promise<SkillDeployDirtyTargetInfo | undefined> {
+  const targetDir = isCherryStudioPlatform(platform.id)
+    ? resolveCherryStudioSkillTargetDir(platform, skillName)
+    : path.join(getPlatformSkillsDir(platform), skillName);
+  const activationState = await readPlatformActivationState(platform);
+  const inspection = await inspectDeployTarget({
+    targetDir,
+    canonicalDir,
+    record: activationState[skillName],
+  });
+  if (inspection.state !== "modified-copy") {
+    return undefined;
+  }
+  return {
+    targetPath: inspection.targetPath,
+    targetFingerprint: inspection.targetFingerprint,
+    canonicalFingerprint: inspection.canonicalFingerprint,
+  };
 }
 
 async function isPlatformActivationCurrent(
@@ -803,6 +860,26 @@ export async function installSkillMdSymlink(
   // 2. Create a platform skill dir as a directory symlink to the managed repo
   const platformSkillsDir = getPlatformSkillsDir(platform);
   const platformSkillDir = path.join(platformSkillsDir, skillName);
+
+  // Refuse to clobber a deployment target that was modified outside of
+  // AgentsHub deploys. Copy fallbacks run after this check, so one guard
+  // covers the symlink path, the copy fallback, and Cherry Studio's
+  // forced-copy branch below.
+  if (!options?.overwriteDirtyTarget) {
+    const dirtyTarget = await inspectExistingDeployTarget(
+      platform,
+      skillName,
+      canonicalDir,
+    );
+    if (dirtyTarget) {
+      return {
+        requestedMode: "symlink",
+        effectiveMode: "symlink",
+        dirtyTarget,
+      };
+    }
+  }
+
   const fallbackInstall = async (
     reason: string,
   ): Promise<SkillPlatformInstallResult> => {
@@ -912,7 +989,8 @@ export async function installSkillMdForSkill(
   platformId: string,
   canonicalRepoPath?: string,
   legacySkillNames?: string[],
-): Promise<void> {
+  options?: SkillPlatformInstallOverwriteOptions,
+): Promise<SkillPlatformInstallResult> {
   if (platformId === SHARED_AGENT_SKILLS_TARGET_ID) {
     const sourcePath =
       canonicalRepoPath ??
@@ -923,7 +1001,7 @@ export async function installSkillMdForSkill(
       sourcePath,
       mode: "copy",
     });
-    return;
+    return { requestedMode: "copy", effectiveMode: "copy" };
   }
   const platform = getSupportedPlatforms().find(
     (entry) => entry.id === platformId,
@@ -932,16 +1010,29 @@ export async function installSkillMdForSkill(
     throw new Error(`Unknown platform: ${platformId}`);
   }
 
-  await installSkillMd(
-    skill.name,
-    skillMdContent,
-    platformId,
-    canonicalRepoPath,
-    {
-      legacySkillNames,
-    },
+  const canonicalDir =
+    canonicalRepoPath ?? (await saveContentToLocalRepo(skill.name, skillMdContent));
+
+  if (!options?.overwriteDirtyTarget) {
+    const dirtyTarget = await inspectExistingDeployTarget(
+      platform,
+      skill.name,
+      canonicalDir,
+    );
+    if (dirtyTarget) {
+      return { requestedMode: "copy", effectiveMode: "copy", dirtyTarget };
+    }
+  }
+
+  await installSkillMd(skill.name, skillMdContent, platformId, canonicalDir, {
+    legacySkillNames,
+  });
+  await setPlatformActivation(
+    platform,
+    skill,
+    await computeDeployDirectoryFingerprint(canonicalDir),
   );
-  await setPlatformActivation(platform, skill);
+  return { requestedMode: "copy", effectiveMode: "copy" };
 }
 
 export async function installSkillMdSymlinkForSkill(
@@ -950,6 +1041,7 @@ export async function installSkillMdSymlinkForSkill(
   platformId: string,
   canonicalRepoPath?: string,
   legacySkillNames?: string[],
+  options?: SkillPlatformInstallOverwriteOptions,
 ): Promise<SkillPlatformInstallResult> {
   if (platformId === SHARED_AGENT_SKILLS_TARGET_ID) {
     const sourcePath =
@@ -973,14 +1065,23 @@ export async function installSkillMdSymlinkForSkill(
     throw new Error(`Unknown platform: ${platformId}`);
   }
 
+  const canonicalDir =
+    canonicalRepoPath ?? (await saveContentToLocalRepo(skill.name, skillMdContent));
   const result = await installSkillMdSymlink(
     skill.name,
     skillMdContent,
     platformId,
-    canonicalRepoPath,
-    { legacySkillNames },
+    canonicalDir,
+    { legacySkillNames, overwriteDirtyTarget: options?.overwriteDirtyTarget },
   );
-  await setPlatformActivation(platform, skill);
+  if (result.dirtyTarget) {
+    return result;
+  }
+  await setPlatformActivation(
+    platform,
+    skill,
+    await computeDeployDirectoryFingerprint(canonicalDir),
+  );
   return result;
 }
 

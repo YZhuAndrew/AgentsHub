@@ -11,7 +11,6 @@ import {
   useAgentSkillAssets,
 } from "./AgentSkillAssetPanel";
 import { AgentMcpAssetPanel } from "./AgentMcpAssetPanel";
-import { AgentPluginAssetPanel } from "./AgentPluginAssetPanel";
 import { AgentRulesWorkspace } from "./AgentRulesWorkspace";
 import { ConfirmDialog } from "../ui/ConfirmDialog";
 import { AgentSkillDetailPage } from "../skill/AgentSkillDetailPage";
@@ -53,16 +52,6 @@ export function AgentAssetsWorkspace({
     );
   }
 
-  if (domain === "plugins") {
-    return (
-      <section className="flex h-full min-w-0 flex-1 flex-col">
-        <AgentPluginAssetPanel
-          agent={agent}
-          onDetailOpenChange={onDetailOpenChange}
-        />
-      </section>
-    );
-  }
 
   return (
     <AgentSkillWorkspace

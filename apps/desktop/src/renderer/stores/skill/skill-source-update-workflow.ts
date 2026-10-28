@@ -10,6 +10,13 @@ import {
   SKILL_PACKAGE_FINGERPRINT_ALGORITHM,
 } from "@agentshub/shared/utils/skill-source-update";
 import { computeSkillPackageFingerprintV1Sync } from "@agentshub/shared/utils/skill-source-update";
+
+/**
+ * The registry-candidate sentinel version meaning "no advertised version;
+ * the package is tracked by fingerprint". The update writer
+ * (`getCatalogInstalledVersion` in packages/core) special-cases it too.
+ */
+export const SOURCE_VERSION_SENTINEL = "source";
 import {
   getClawHubSkillContentUrl,
   getClawHubSkillPackageUrl,
@@ -581,8 +588,12 @@ export async function refreshRegistrySkillBaselineIfNeeded(
   const checkedAt = Date.now();
   return updateSkill(installedSkill.id, {
     installed_content_hash: check.remoteHash,
-    installed_version: check.registrySkill.version,
-    ...sourceMetadata,
+    // The "source" sentinel means "no advertised version"; persisting it
+    // would corrupt installed_version (driving version display divergence).
+    installed_version:
+      check.registrySkill.version === SOURCE_VERSION_SENTINEL
+        ? installedSkill.installed_version
+        : check.registrySkill.version,    ...sourceMetadata,
     ...buildSourceBaselineFields({
       contentHash: check.remoteHash,
       directoryFingerprint,
