@@ -50,12 +50,6 @@ const REQUIRED_LAYERS = new Map<string, string[]>([
       "package",
     ],
   ],
-  [
-    "web-self-hosted",
-    ["static", "unit", "contract", "security", "integration", "build"],
-  ],
-  ["web-cloudflare", ["static", "unit", "contract", "security", "build"]],
-  ["mobile", ["static", "unit", "contract"]],
 ]);
 
 export type SelectionOptions = {

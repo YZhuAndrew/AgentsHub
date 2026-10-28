@@ -48,9 +48,6 @@ test("the maintained registry is valid and includes previously omitted gates", (
     "desktop-integration-2",
     "desktop-integration-3",
     "desktop-integration-4",
-    "mobile-test",
-    "web-smoke",
-    "web-cloudflare-build",
     "cli-package",
     "desktop-package",
   ]) {
@@ -119,36 +116,6 @@ test("desktop integration coverage uses single-worker release shards", () => {
     assert.equal(shard.command.args.includes(`${index + 1}/4`), true);
     assert.equal(shard.command.args.at(-1), "1");
   }
-});
-
-test("Cloudflare dry-run disables nonessential Wrangler telemetry", () => {
-  const build = VERIFICATION_CHECKS.find(
-    (item) => item.id === "web-cloudflare-build",
-  );
-
-  assert.deepEqual(build?.command.environment, {
-    CI: "true",
-    WRANGLER_SEND_METRICS: "false",
-  });
-});
-
-test("self-hosted Web tests receive a deterministic release-only JWT secret", () => {
-  const webTest = VERIFICATION_CHECKS.find((item) => item.id === "web-test");
-
-  assert.deepEqual(webTest?.command.environment, {
-    JWT_SECRET: "test-secret-for-web-release-verification-1234567890",
-  });
-});
-
-test("complete registry validation rejects a missing required risk layer", () => {
-  assert.throws(
-    () =>
-      validateRegistry(
-        VERIFICATION_CHECKS.filter((item) => item.id !== "mobile-test"),
-        { requireCompleteInventory: true },
-      ),
-    /mobile.*unit/i,
-  );
 });
 
 test("registry validation rejects duplicate commands, unknown dependencies, and cycles", () => {

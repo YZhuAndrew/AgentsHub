@@ -21,13 +21,9 @@ test("keeps every shipped distribution on the release candidate version", () => 
     "package.json",
     "apps/desktop/package.json",
     "apps/cli/package.json",
-    "apps/web/package.json",
-    "apps/web-cloudflare/package.json",
-    "apps/mobile/package.json",
   ]) {
     assert.equal(readJson(relativePath).version, expectedVersion, relativePath);
   }
-  assert.equal(readJson("apps/mobile/app.json").expo.version, expectedVersion);
 });
 
 test("keeps the standalone CLI runtime version aligned", () => {

@@ -38,7 +38,7 @@ Small local fixes can skip a new change folder only when they do not alter behav
 
 When modifying existing behavior, first identify:
 
-- the owning app/package (`apps/desktop`, `apps/web`, `apps/cli`, `apps/web-cloudflare`, `packages/core`, `packages/db`, or `packages/shared`)
+- the owning app/package (`apps/desktop`, `apps/cli`, `packages/core`, `packages/db`, or `packages/shared`)
 - the current source of truth for data (SQLite, filesystem workspace, SKILL.md, settings, remote sync, or UI state)
 - the existing tests or missing regression gap
 - the stable doc or active change that defines the boundary
@@ -155,7 +155,7 @@ Before any commit, split commit, history rewrite, or push operation:
 
 ## 1. Project Overview
 
-**AgentsHub** is a local-first prompt and AI-skill management monorepo. It includes a cross-platform Electron desktop app, a standalone CLI, a self-hosted web app, and a Cloudflare Worker backend. It allows users to organize, version-control, sync, recover, and test prompts and reusable AI skill definitions.
+**AgentsHub** is a local-first prompt and AI-skill management monorepo. It includes a cross-platform Electron desktop app and a standalone CLI. It allows users to organize, version-control, sync, recover, and test prompts and reusable AI skill definitions.
 
 - **Type:** Local-first monorepo with desktop, CLI, web, and worker distributions
 - **License:** AGPL-3.0
@@ -172,7 +172,7 @@ Before any commit, split commit, history rewrite, or push operation:
 | **State**           | Zustand 5                                                          |
 | **Database**        | SQLite via `node-sqlite3-wasm` adapter in `packages/db`            |
 | **Testing**         | Vitest 2 (unit), Playwright 1.57+ (E2E)                            |
-| **I18n**            | i18next 24 / react-i18next 15 (7 locales)                          |
+| **I18n**            | i18next 24 / react-i18next 15 (zh + en)                        |
 | **Package Manager** | pnpm                                                               |
 
 ## 2. Architecture
@@ -194,11 +194,9 @@ The application follows the standard Electron process model:
 
 Shared logic must not import Electron renderer/main modules. App-specific UI and platform glue can import shared packages, not the reverse.
 
-### Web and CLI Apps
+### CLI App
 
 - `apps/cli`: standalone command-line product backed by `packages/core`, `packages/db`, and `packages/shared`.
-- `apps/web`: self-hosted Hono/React web app with server routes under `apps/web/src/routes` and client UI under `apps/web/src/client`.
-- `apps/web-cloudflare`: Cloudflare Worker sync/backend implementation.
 
 ### Data Layer
 
@@ -240,19 +238,10 @@ AgentsHub/
 │   │   ├── tests/integration/      # Desktop integration tests
 │   │   ├── tests/e2e/              # Playwright desktop E2E tests
 │   │   └── scripts/                # Desktop packaging, screenshot, budget scripts
-│   ├── cli/                        # Standalone `prompthub` CLI
-│   │   ├── src/
-│   │   ├── tests/
-│   │   └── bin/
-│   ├── web/                        # Self-hosted Hono + React web app
-│   │   ├── src/client/             # Web client UI
-│   │   ├── src/routes/             # Server routes
-│   │   ├── src/services/           # Web server/client services
-│   │   └── tests/
-│   └── web-cloudflare/             # Cloudflare Worker backend
+│   └── cli/                        # Standalone `prompthub` CLI
 │       ├── src/
-│       ├── migrations/
-│       └── tests/
+│       ├── tests/
+│       └── bin/
 ├── packages/
 │   ├── core/                       # Shared workflows, runtime paths, CLI orchestration
 │   ├── db/                         # SQLite schema, adapter, migrations, DB classes
@@ -299,7 +288,7 @@ Historical single-app paths such as `src/main`, `src/renderer`, and `src/shared`
 - **Library:** `react-i18next` with `i18next` backend.
 - **Usage:** `const { t } = useTranslation();`
 - **Keys:** Structured keys with dot notation (e.g., `folder.create`, `common.cancel`, `settings.addNModels`).
-- **Locales:** 7 supported: `en`, `zh`, `zh-TW`, `ja`, `fr`, `de`, `es`.
+- **Locales:** 2 supported: `zh`, `en`.
 - **All user-facing strings must use i18n.** See Section 8.3.
 
 ## 6. Development Workflow
@@ -429,7 +418,7 @@ Rules for storage ownership:
 - Runtime path decisions live in `packages/core/src/runtime-paths.ts`.
 - Shared data contracts live in `packages/shared/types` or `packages/shared/constants`.
 - Desktop-only native storage glue lives in `apps/desktop/src/main`.
-- Web-specific route/service storage glue lives in `apps/web/src`.
+
 - Never bypass runtime path helpers by hardcoding user data, legacy, or platform paths.
 
 ## 7. Testing Standards
@@ -617,7 +606,7 @@ A bad test:
 | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **No hardcoded user-facing strings** | All text visible to users must go through `t()` from `react-i18next`. This includes button labels, error messages, placeholders, tooltips, and status text.  |
 | **No hardcoded Chinese**             | Hardcoded Chinese characters in source code (outside of locale JSON files) are prohibited. This is enforced by regression tests.                             |
-| **All 7 locales must be updated**    | When adding a new i18n key, it must be added to ALL locale files: `en.json`, `zh.json`, `zh-TW.json`, `ja.json`, `fr.json`, `de.json`, `es.json`.            |
+| **All locales must be updated**   | When adding a new i18n key, it must be added to ALL locale files: `zh.json`, `en.json`.             |
 | **Key naming**                       | Use dot-notation structured keys: `domain.action` (e.g., `skill.formatDirectoryRepo`, `settings.addNModels`).                                                |
 | **Interpolation**                    | Use i18next interpolation for dynamic values: `t('settings.addNModels', { count: n })`. Never concatenate translated strings.                                |
 | **Backend error messages**           | Error messages in the main process (thrown from IPC handlers, services) should be in English, as they are typically logged, not displayed directly to users. |

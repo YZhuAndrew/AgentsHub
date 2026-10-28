@@ -18,7 +18,6 @@
 ## `docs/` 中应放什么
 
 - 用户使用说明
-- 部署与自部署文档
 - 贡献指南与仓库协作说明（根 `CONTRIBUTING.md` 只做入口）
 - 多语言 README
 - 截图、图片和其他公开资源
@@ -38,7 +37,6 @@
 docs/
 ├── README.md
 ├── contributing.md
-├── web-self-hosted.md
 ├── README.en.md
 ├── README.zh-TW.md
 ├── README.ja.md

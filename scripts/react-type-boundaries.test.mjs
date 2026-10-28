@@ -16,8 +16,6 @@ function readPackage(relativePath) {
 test("pins the public-hoisted React type boundary for mixed React workspaces", () => {
   const rootPackage = readPackage("package.json");
   const desktopPackage = readPackage("apps/desktop/package.json");
-  const webPackage = readPackage("apps/web/package.json");
-  const mobilePackage = readPackage("apps/mobile/package.json");
   const workspace = fs.readFileSync(
     path.join(rootDir, "pnpm-workspace.yaml"),
     "utf8",
@@ -26,6 +24,4 @@ test("pins the public-hoisted React type boundary for mixed React workspaces", (
   assert.match(workspace, /^shamefullyHoist:\s*true$/m);
   assert.equal(rootPackage.devDependencies["@types/react"], "18.3.27");
   assert.match(desktopPackage.devDependencies["@types/react"], /^\^18\./);
-  assert.match(webPackage.devDependencies["@types/react"], /^\^18\./);
-  assert.match(mobilePackage.devDependencies["@types/react"], /^~19\./);
 });

@@ -6,9 +6,6 @@ export const ALL_PRODUCT_SURFACES = Object.freeze([
   "core",
   "cli",
   "desktop",
-  "web-self-hosted",
-  "web-cloudflare",
-  "mobile",
 ]);
 
 const ALL_SURFACES = new Set(ALL_PRODUCT_SURFACES);
@@ -22,13 +19,10 @@ const ROOT_WIDE_FILES = new Set([
 
 const RULES = [
   ["packages/shared/", ALL_PRODUCT_SURFACES],
-  ["packages/db/", ["database", "core", "cli", "desktop", "web-self-hosted"]],
-  ["packages/core/", ["core", "cli", "desktop", "web-self-hosted"]],
+  ["packages/db/", ["database", "core", "cli", "desktop"]],
+  ["packages/core/", ["core", "cli", "desktop"]],
   ["apps/cli/", ["cli"]],
   ["apps/desktop/", ["desktop"]],
-  ["apps/web/", ["web-self-hosted"]],
-  ["apps/web-cloudflare/", ["web-cloudflare"]],
-  ["apps/mobile/", ["mobile"]],
 ];
 
 function normalizedRepositoryPath(value) {

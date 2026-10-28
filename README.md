@@ -10,7 +10,7 @@
 
 本地优先的 Prompt、Skill 与 AI 编程资产工作台。
 
-把你的 Prompt、SKILL.md 和项目级 AI 编程资产放进一个本地工作区：同一份 Skill 一键安装到 Claude Code、Cursor、Codex、Windsurf、Cline 等 15+ 工具；Prompt 支持版本管理与多模型对比测试；数据通过 WebDAV 同步到其他设备，或把完整快照备份到自部署 Web。
+把你的 Prompt、SKILL.md 和项目级 AI 编程资产放进一个本地工作区：同一份 Skill 一键安装到 Claude Code、Cursor、Codex、Windsurf、Cline 等 15+ 工具；Prompt 支持版本管理与多模型对比测试；数据通过 WebDAV 同步到其他设备。
 
 数据默认只存在你自己的电脑上。
 
@@ -45,7 +45,6 @@
 - [截图](#截图)
 - [核心能力](#核心能力)
 - [快速上手](#快速上手)
-- [自部署网页版](#自部署网页版)
 - [命令行 CLI](#命令行-cli)
 - [从源码运行](#从源码运行)
 - [仓库结构](#仓库结构)
@@ -196,8 +195,6 @@ sudo xattr -rd com.apple.quarantine /Applications/AgentsHub.app
 - 本地优先：所有数据默认存在你自己的电脑上
 - 全量备份 / 恢复使用 `.phub.gz` 压缩格式（沿用自上游的备份格式）
 - WebDAV 同步（坚果云、Nextcloud 等），只允许一个活动同步源，避免多源冲突写入
-- 自部署 AgentsHub Web 独立保存不可变快照；启动和定时任务只上传，绝不会自动拉取或覆盖本地数据
-- 桌面版与 Web 版必须完全同版本才会备份；恢复由用户显式触发，并先创建本地安全快照
 
 ### 🔐 隐私与安全
 
@@ -215,46 +212,7 @@ sudo xattr -rd com.apple.quarantine /Applications/AgentsHub.app
 
 3. **一键安装到 AI 工具**：在 Skill 详情页选目标平台。AgentsHub 会按平台规范把 SKILL.md 安装到对应目录。可以选 symlink（同步编辑）或独立复制。
 
-4. **配置同步或备份（可选）**：「设置 → 数据」里配 WebDAV / S3 在线同步，或自部署一份 AgentsHub Web 保存独立恢复快照。
-
----
-
-## 自部署网页版
-
-AgentsHub Web 是一个轻量的浏览器版工作区，你可以用 Docker 把它跑在 NAS、VPS 或局域网里。它**不是**官方云服务，主要用途是：
-
-- 在浏览器里访问自己的 AgentsHub 数据
-- 给桌面版保存不改变在线工作区的不可变备份快照
-- 不想让数据出本地局域网
-
-```bash
-cd apps/web
-cp .env.example .env
-docker compose up -d --build
-```
-
-`.env` 里有几个必须改的：
-
-- `JWT_SECRET`：≥ 32 位随机字符串
-- `ALLOW_REGISTRATION=false`：建议保持关闭，第一个用户初始化完之后就不要再开公开注册
-- `DATA_ROOT`：数据根目录，会在下面创建 `data/`、`config/`、`logs/`、`backups/`
-
-默认在 `http://localhost:3871`。第一次打开会跳到 `/setup`，你创建的第一个用户就是管理员。
-
-桌面版接入这一份 Web：「设置 → 数据 → Self-Hosted AgentsHub」，填 URL、用户名、密码。可以测试版本与备份能力、创建远端快照、显式恢复最近快照，以及启用只上传的启动/定时自动备份。自动任务不会拉取、合并或覆盖本地数据。
-
-### Cloudflare Workers 版（分支实验）
-
-如果你希望把在线自部署版跑在 Cloudflare 边缘网络上，可以使用本仓库的 `apps/web-cloudflare`。它把 API 运行在 Workers，账号和旧同步快照元数据存到 D1，图片 / 视频媒体存到 R2。当前该分支仍实现旧 live-sync API；新版桌面端的备份专用 `/api/backups/desktop` 路由补齐前，不会把它当作安全自部署备份端点。
-
-<div align="center">
-  <img src="./docs/imgs/cloudflare-login.png" width="70%" alt="AgentsHub Cloudflare Workers 登录页"/>
-  <p><strong>Cloudflare Workers 在线自部署登录页</strong></p>
-</div>
-
-当前 Cloudflare 版优先覆盖数据同步、Prompt / Folder / Rules / Skills 数据展示与媒体同步。安装到 Claude / Codex 本地目录、扫描本机技能仓库这类本地文件系统能力仍由桌面端负责。
-
-更详细的 Docker / NAS / VPS 自部署说明在 [`docs/web-self-hosted.md`](./docs/web-self-hosted.md)，Cloudflare Workers + D1 + R2 部署说明在 [`docs/cloudflare-workers.md`](./docs/cloudflare-workers.md)。
+4. **配置同步或备份（可选）**：「设置 → 数据」里配 WebDAV / S3 在线同步。
 
 ---
 
@@ -364,11 +322,7 @@ pnpm electron:dev
 # 桌面端构建
 pnpm build
 
-# 自部署 Web 构建
-pnpm build:web
 ```
-
-`pnpm build` 默认只构建桌面版。Web 需要显式 `pnpm build:web`。
 
 常用开发命令：
 
@@ -392,8 +346,7 @@ pnpm build:web
 AgentsHub/
 ├── apps/
 │   ├── desktop/   # Electron 桌面端
-│   ├── cli/       # 独立 CLI（基于 packages/core）
-│   └── web/       # 自部署 Web
+│   └── cli/       # 独立 CLI（基于 packages/core）
 ├── packages/
 │   ├── core/      # CLI 与桌面共享的核心逻辑
 │   ├── db/        # 共享数据层（SQLite schema、查询）

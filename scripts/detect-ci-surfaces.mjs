@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 
 import { selectAffectedSurfaces } from "./verification/surface-graph.mjs";
 
-const ALL_SURFACES = ["shared", "desktop", "cli", "mobile"];
+const ALL_SURFACES = ["shared", "desktop", "cli"];
 
 export function detectCiSurfaces(files) {
   const result = Object.fromEntries(
@@ -22,7 +22,6 @@ export function detectCiSurfaces(files) {
     selected.has("shared") || selected.has("database") || selected.has("core");
   result.desktop = selected.has("desktop");
   result.cli = selected.has("cli");
-  result.mobile = selected.has("mobile");
   return result;
 }
 

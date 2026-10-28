@@ -16,7 +16,6 @@ test("maps direct app changes to their owning surface", () => {
     shared: false,
     desktop: false,
     cli: true,
-    mobile: false,
   });
 });
 
@@ -25,13 +24,11 @@ test("fans shared and core changes out to their consumers", () => {
     shared: true,
     desktop: true,
     cli: true,
-    mobile: true,
   });
   assert.deepEqual(detectCiSurfaces(["packages/core/src/database.ts"]), {
     shared: true,
     desktop: true,
     cli: true,
-    mobile: false,
   });
 });
 
@@ -40,28 +37,19 @@ test("fans root build changes out but leaves documentation to governance", () =>
     shared: true,
     desktop: true,
     cli: true,
-    mobile: true,
   });
   assert.deepEqual(detectCiSurfaces(["docs/README.md"]), {
     shared: false,
     desktop: false,
     cli: false,
-    mobile: false,
   });
 });
 
-test("fails safe for unknown paths and uses the shared graph for web consumers", () => {
+test("fails safe for unknown paths", () => {
   assert.deepEqual(detectCiSurfaces(["future/product/file.ts"]), {
     shared: true,
     desktop: true,
     cli: true,
-    mobile: true,
-  });
-  assert.deepEqual(detectCiSurfaces(["apps/web/src/index.ts"]), {
-    shared: false,
-    desktop: false,
-    cli: false,
-    mobile: false,
   });
 });
 
@@ -78,22 +66,7 @@ test("quality workflow preserves unconditional governance and surface gates", ()
   assert.match(workflow, /--surface shared --surface database --surface core/);
   assert.match(workflow, /cli-verify:/);
   assert.match(workflow, /--profile release --surface cli/);
-  assert.match(workflow, /mobile-verify:/);
-  assert.match(workflow, /--profile quick --surface mobile/);
   assert.match(workflow, /desktop-verify:/);
   assert.match(workflow, /--profile release --surface desktop/);
 });
 
-test("Cloudflare Worker workflow has an independent bounded gate", () => {
-  const workflow = fs.readFileSync(
-    path.join(rootDir, ".github/workflows/web-cloudflare.yml"),
-    "utf8",
-  );
-
-  assert.match(workflow, /apps\/web-cloudflare\/\*\*/);
-  assert.doesNotMatch(workflow, /docker/);
-  assert.match(
-    workflow,
-    /--profile quick --surface web-cloudflare --exclude-layer governance/,
-  );
-});
