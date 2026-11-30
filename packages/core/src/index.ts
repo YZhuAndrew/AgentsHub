@@ -60,3 +60,5 @@ export * from "./skill-library/skill-library-root";
 export * from "./skill-library/skill-library-discovery";
 export * from "./skill-library/skill-library-reconcile";
 export * from "./skill-library/skill-library-projection";
+export * from "./skill-library/skill-git-executor";
+export * from "./skill-library/skill-library-install";

@@ -242,6 +242,35 @@ export class SkillLibraryDB {
     );
   }
 
+  listLibraryPicks(
+    rootId?: string,
+  ): Array<{ root_id: string; repo_path: string; skill_path: string }> {
+    if (rootId) {
+      return this.db
+        .prepare(
+          "SELECT root_id, repo_path, skill_path FROM skill_library_picks WHERE root_id = ?",
+        )
+        .all(rootId) as Array<{
+        root_id: string;
+        repo_path: string;
+        skill_path: string;
+      }>;
+    }
+    return this.db
+      .prepare("SELECT root_id, repo_path, skill_path FROM skill_library_picks")
+      .all() as Array<{ root_id: string; repo_path: string; skill_path: string }>;
+  }
+
+  insertLibraryPick(rootId: string, repoPath: string, skillPath: string): void {
+    this.db.run(
+      "INSERT OR IGNORE INTO skill_library_picks (root_id, repo_path, skill_path, created_at) VALUES (?, ?, ?, ?)",
+      rootId,
+      repoPath,
+      skillPath,
+      Date.now(),
+    );
+  }
+
   /** Wipe every library-bound index row; legacy unbound rows are untouched. */
   wipeLibraryIndexRows(): void {
     this.db.run(
