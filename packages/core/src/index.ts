@@ -56,3 +56,6 @@ export * from "./portable-snapshot";
 export * from "./portable-logical-snapshot";
 export * from "./portable-canonical-consistency";
 export * from "./skill-source-identity-repair";
+export * from "./skill-library/skill-library-root";
+export * from "./skill-library/skill-library-discovery";
+export * from "./skill-library/skill-library-reconcile";
