@@ -10,6 +10,11 @@ const SkillManager = lazy(() =>
     default: module.SkillManager,
   })),
 );
+const SkillLibraryGate = lazy(() =>
+  import("../skill/SkillLibraryGate").then((module) => ({
+    default: module.SkillLibraryGate,
+  })),
+);
 
 function PromptWorkspaceLoading() {
   return (
@@ -39,7 +44,9 @@ export function PromptWorkspaceContent() {
     <main className="flex-1 relative overflow-hidden app-wallpaper-section">
       {stores.preferences.uiViewMode === "skill" ? (
         <Suspense fallback={<PromptWorkspaceLoading />}>
-          <SkillManager />
+          <SkillLibraryGate>
+            <SkillManager />
+          </SkillLibraryGate>
         </Suspense>
       ) : (
         <PromptWorkspaceRoutes />

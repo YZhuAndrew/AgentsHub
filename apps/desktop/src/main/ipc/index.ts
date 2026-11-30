@@ -447,7 +447,7 @@ function registerAllIpcGroups(
     ),
   );
   registerIpcGroup("cli", () => registerCliIPC());
-  registerIpcGroup("skill", () => registerSkillIPC(skillDB));
+  registerIpcGroup("skill", () => registerSkillIPC(skillDB, db));
   registerIpcGroup("workflow", () =>
     registerWorkflowIPC({
       workflowDb: new SkillWorkflowDB(db),

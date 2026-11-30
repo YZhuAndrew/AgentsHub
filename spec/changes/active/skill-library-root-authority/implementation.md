@@ -8,7 +8,43 @@
 
 ## Baseline
 
-待 `T-SKL-003` 填写各包测试、类型检查与 lint 的实际结果。
+2026-11-30 在分支 `feat/skill-library-root-authority` 上记录（提交基点 `29c83390`）。
+
+M0 收尾提交（main 分支）：
+
+- `99b85dcd` feat(skill): make canonical package file-size limit configurable
+  （`canonical-skill-library.ts` 按块拆分暂存，擦除防御留在后续提交）
+- `11f18867` feat(skill): add two-level category path hierarchy
+- `ab4e8c06` feat(skill): add repo publish, external editor, and proxy IPC contracts
+- `d0ef94ff` feat(platform): register Doubao Work as a built-in agent platform
+- `14df6c28` fix(canonical): defend skill package wipe and tolerate OS metadata
+- `3b760472` feat(renderer): highlight active topbar search state
+- `29c83390` docs(spec): land pending change folders and skill library plan
+
+Stash 记录：`stash@{0}` 保存 `PromptViewContainers.tsx` 的 graph 视图草稿（引用已删除的
+`PromptGraphView`，无法编译；用户选择暂存）。恢复命令：
+`git stash pop`（恢复前需先恢复或重建该组件并补调用方接线）。
+
+基线检查（`T-SKL-003`，逐步记录）：
+
+- `packages/shared` pnpm test：通过；pnpm typecheck：通过
+- `packages/core` pnpm test：通过；pnpm typecheck：通过
+- `packages/db` pnpm typecheck：通过
+- `apps/cli` pnpm typecheck：通过；pnpm test：首跑 `workspace-sync.test.ts` 1 个用例 15 秒
+  超时，空闲复跑 16 文件/123 用例全过，定性为桌面套件并行占载导致的超时假失败，非回归
+- `apps/desktop` pnpm typecheck：通过；pnpm lint（eslint）：通过
+- `apps/desktop` 全量 vitest：670 文件 / 5913 用例全部通过（370 秒）
+- 根目录 `pnpm lint`：文件行数门禁失败——3 个存量超线文件
+  （`SkillFullDetailPage.tsx` 1504、`SkillProjectsView` 1852、`skill-file-editor.test.tsx`
+  1664），均早于本变更、不属于技能库改造范围；eslint 部分单独验证通过。处置待用户在门禁
+  拍板（加入遗留基线或另行重构瘦身）
+- `pnpm spec:test`、`pnpm spec:traceability`、`pnpm spec:index:check`：通过
+
+迁移前数据备份（`T-SKL-004`）：
+
+- 用户于 2026-11-30 确认已完成数据根之外的手工备份；具体备份路径由用户自行保管，未登记到
+  本记录。真实迁移（M7）执行前，`T-DST-005` 副本演练会再次从当前数据根复制，不依赖该备份；
+  但若需要"迁移前时点"的回滚源，请在 M7 开始前补做一次新鲜备份。
 
 ## Shipped
 
@@ -19,6 +55,84 @@
 ## Verification
 
 尚未执行。各里程碑的命令与结果按任务逐条追加于此，格式为“任务、改动文件、命令、结果、跳过项”。
+
+### M1（2026-11-30，分支 feat/skill-library-root-authority，未提交）
+
+- `T-SKL-010` shared：`types/skill.ts` 追加 SkillLibraryRoot/Entry/ScanResult/
+  OperationResult/RescanSummary 等类型；`types/settings.ts` 新增 `skillLibraryRoots`
+  与 `SKILL_LIBRARY_MIGRATION_STATE_KEY`；`constants/ipc-channels.ts` 新增 5 个
+  skillLibrary 通道；新增 `utils/skill-library-roots.ts`（normalize）与
+  `tests/skill-library-roots.test.ts`（先红后绿）。命令：`packages/shared pnpm test`
+  （72/72）、`pnpm typecheck`。备注：shared 测试须以包名导入（`@agentshub/shared/utils/...`）。
+- `T-SKL-011` db：`schema.ts` skills 表追加十列、新增 `skill_library_picks` 表与
+  `idx_skills_library_path` 部分唯一索引；`init.ts` 迁移列清单同步追加并留
+  `skill_library_index_v1` 标记；`database-migration-state.ts` 版本 3→4、清单新增
+  `skill-library-index-v4`、不变量扩列/表/索引。测试
+  `tests/skill-library-schema.test.ts`（全新安装 3 用例）与
+  `tests/skill-library-schema-upgrade.test.ts`（旧库升级 2 用例）先红后绿。
+  命令：`packages/core pnpm test skill-library-schema`（5/5）、全量 core（707/707）、
+  db/core typecheck。坑：迁移列清单中 `current_version`/`version_tracking_enabled`
+  已存在，重复追加导致旧库升级 ALTER 报 duplicate column，已去重。
+- `T-SKL-012` core：新增 `skill-library/skill-library-root.ts`
+  （validateSkillLibraryRoot/resolveSkillLibraryPath/skillLibraryRelativePath/
+  expandSkillLibraryUserPath）。测试 28 用例先红后绿。设计细化：resolve 只接受
+  规范相对路径（拒绝 `.`/`..`/空段/绝对路径/空字节），末级 lstat 拒绝符号链接，
+  ENOENT 归为 `missing` 错误码。
+- `T-SKL-013` core：新增 `skill-library/skill-library-discovery.ts`。测试 10 用例
+  先红后绿，含 1000 仓库单元 2 秒内性能断言（实测远低于上限）与发现前后目录树
+  字节级不变断言。坑：测试夹具的 frontmatter 字符串自带 `---` 会与包裹模板叠加
+  提前闭合；实现侧曾把每根的 unparsable 数组误引用外层数组导致条目自复制，均已修。
+- `T-SKL-014/015` core+db：新增 `packages/db/src/skill-library-db.ts`
+  （SkillLibraryDB：按位置取行/列表/按名查缺失/插行/用户列更新/派生列更新/
+  标记缺失/标记不可用/清空索引/同名冲突组）并在 `packages/db/src/index.ts` 导出；
+  core 新增 `skill-library/skill-library-reconcile.ts`。测试
+  `tests/skill-library-reconcile.test.ts` 11 用例先红后绿。设计细化：
+  移动识别的候选池为 active 或 missing 行（迁移待比对行与不可用根下的行不参与），
+  按（名称、SKILL.md 内容哈希）匹配且恰有一个候选时继承；命中刷新仅在内容或
+  便宜列变化时写库，`updated_at` 仅在 SKILL.md 内容变化时刷新；重扫不改目录列表。
+- `T-SKL-016` main：新增 `services/skill-library-settings.ts`
+  （读取/持久化 roots、默认校验上下文=内置平台+共享目录+自定义 Agent、
+  add/remove/setDefault/rescan）与 `ipc/skill/library-handlers.ts`（5 通道，
+  领域失败返回判别结果不抛错）；`skill.ipc.ts` 增加可选 rawDb 参数，
+  `ipc/index.ts` 传入原始适配器。测试
+  `tests/unit/main/skill-library-ipc.test.ts` 8 用例先红后绿。
+  坑：①electron handler 首参是 event，直调测试须包一层 stub event；
+  ②initDatabase 进程级单例使各用例共享首个连接，beforeEach 须先 closeDatabase。
+- `T-SKL-016b` preload：`preload/api/skill.ts` 暴露 `skill.library` 五方法。
+- `T-SKL-017` renderer：新增 `components/settings/SkillLibrarySettingsSection.tsx`
+  （目录列表、默认徽标、数量与不可用状态、添加/移除确认/设默认/重扫、错误映射）
+  并以栈式组合挂到 `SettingsPage` 的 skill 分节（SkillSettings.tsx 已顶基线不改）；
+  `zh.json`/`en.json` 新增 `settings.skillLibrary.*` 26 键。测试
+  `tests/unit/components/skill-library-settings.test.tsx` 7 用例先红后绿。
+  坑：①无 ToastProvider，须 vi.mock Toast；②vi.clearAllMocks 不清
+  mockResolvedValueOnce 队列，跨用例泄漏须用 resetAllMocks；
+  ③i18n 插值用 `count` 会触发复数机制，改用 `skillCount`。
+- `T-SKL-018` renderer：新增 `components/skill/SkillLibraryGate.tsx`
+  （未设目录时以引导态替代技能列表，按钮经 ui.store 的
+  `requestSettingsSection("skill")` 跳设置页；检查进行中保持列表可见不闪烁；
+  读取失败不锁页面），挂接 `layout/PromptWorkspaceContent.tsx`。测试
+  `tests/unit/components/skill-library-gate.test.tsx` 3 用例先红后绿。
+- 门禁（`T-SKL-019`）结果见下方 M1 门禁小节。跳过项：无。
+
+### M1 门禁发现与修复（首跑 2 失败 → 复跑全绿）
+
+- 首跑全量桌面套件 5931 用例中 2 失败（settings-page.test.tsx）：新区块在
+  SkillSettings 之外引入第二个 lazy 组件，其真实实现依赖 ToastProvider，而该
+  测试无 provider，渲染抛错连带整个 skill 分节失败。修复：①区块移除 useToast
+  依赖，校验失败只保留内联告警（设置语境下 toast 冗余）；②settings-page.test
+  的主题是导航，按 SkillSettings 先例补充 mock `SkillLibrarySettingsSection`。
+  修复后相关 3 文件 21/21 绿。
+
+### M1 门禁
+
+- packages/shared：72/72，typecheck ✓
+- packages/core：707/707（含技能库 54 新用例），typecheck ✓
+- packages/db：typecheck ✓
+- apps/cli：123/123（首跑 1 例超时为桌面套件并行占载，复跑全过），typecheck/lint ✓
+- apps/desktop：typecheck ✓，eslint ✓，test:i18n 47/47，
+  全量 vitest 673 文件 / 5931 用例全部通过（首跑 2 失败已修复，见上节）
+- 根目录：pnpm lint（file-size 门禁）✓
+- pnpm spec:traceability：6 changes 通过；pnpm spec:index:check ✓
 
 ## Planning Facts
 

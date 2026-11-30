@@ -69,6 +69,12 @@ vi.mock("../../../src/renderer/components/settings/NetworkSettings", () => {
 vi.mock("../../../src/renderer/components/settings/SkillSettings", () => ({
   SkillSettings: () => <div>skill-content</div>,
 }));
+vi.mock(
+  "../../../src/renderer/components/settings/SkillLibrarySettingsSection",
+  () => ({
+    SkillLibrarySettingsSection: () => <div>skill-library-content</div>,
+  }),
+);
 vi.mock("../../../src/renderer/components/settings/AISettingsPrototype", () => {
   aiSettingsModuleLoadMock();
   return {

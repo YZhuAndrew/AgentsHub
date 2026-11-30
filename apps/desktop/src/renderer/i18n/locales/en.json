@@ -2578,7 +2578,38 @@
     "agentHistoryAccelerationDesc": "Cache redacted session metadata on this device for faster history search and paging. Conversation text remains in each Agent's original files.",
     "aiWorkbenchRouteSkillAnalysis": "Skill analysis model",
     "aiWorkbenchRouteSkillAnalysisDesc": "Model used by the Skill index category analysis. Falls back to the main text model when unset.",
-    "aiWorkbenchBadgeSkillAnalysis": "Skill analysis route"
+    "aiWorkbenchBadgeSkillAnalysis": "Skill analysis route",
+    "skillLibrary": {
+      "title": "Skill library folders",
+      "description": "Skill content lives in these folders; installing clones into them, and distributing to tools creates symlinks.",
+      "add": "Add folder",
+      "refresh": "Rescan",
+      "setDefault": "Set as default",
+      "remove": "Remove",
+      "defaultBadge": "Default",
+      "empty": "No skill library folder configured",
+      "emptyDesc": "Add a folder to bring its skills under unified management.",
+      "removeTitle": "Remove skill library folder",
+      "removeDesc": "Only removes it from the managed list; no files are deleted.",
+      "confirmRemove": "Remove",
+      "count": "{{skillCount}} skills",
+      "unavailable": "Folder unavailable",
+      "rescanSummary": "Scan finished: {{entries}} skills, {{created}} added, {{moved}} moved, {{markedMissing}} missing",
+      "errors": {
+        "invalid-input": "Invalid input",
+        "relative-path": "An absolute path is required",
+        "null-byte": "Path contains illegal characters",
+        "missing": "Folder does not exist",
+        "not-directory": "The selected path is not a folder",
+        "not-writable": "Folder is not writable",
+        "inside-data-root": "Cannot use the app data folder",
+        "platform-conflict": "Overlaps a tool's skills folder",
+        "library-conflict": "Overlaps another skill library folder",
+        "unknown-root": "Folder entry does not exist",
+        "internal-error": "Operation failed"
+      },
+      "goSettings": "Open settings"
+    }
   },
   "import": {
     "clipboardTitle": "Import Prompt from Clipboard",

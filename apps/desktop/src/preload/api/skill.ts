@@ -32,6 +32,8 @@ import type {
   SkillAnalysisRunResult,
   UpdateSkillAnalysisParams,
   Skill,
+  SkillLibraryOperationResult,
+  SkillLibraryRescanSummary,
   SkillMCPConfig,
   SkillVersion,
   UpdateSkillParams,
@@ -46,6 +48,19 @@ function generateSkillRequestId(): string {
 let lastSkillScanRequestId: string | null = null;
 
 export const skillApi = {
+  library: {
+    getRoots: (): Promise<SkillLibraryOperationResult> =>
+      ipcRenderer.invoke(IPC_CHANNELS.SKILL_LIBRARY_GET_ROOTS),
+    addRoot: (path: string): Promise<SkillLibraryOperationResult> =>
+      ipcRenderer.invoke(IPC_CHANNELS.SKILL_LIBRARY_ADD_ROOT, path),
+    removeRoot: (rootId: string): Promise<SkillLibraryOperationResult> =>
+      ipcRenderer.invoke(IPC_CHANNELS.SKILL_LIBRARY_REMOVE_ROOT, rootId),
+    setDefaultRoot: (rootId: string): Promise<SkillLibraryOperationResult> =>
+      ipcRenderer.invoke(IPC_CHANNELS.SKILL_LIBRARY_SET_DEFAULT_ROOT, rootId),
+    rescan: (): Promise<
+      SkillLibraryOperationResult & { summary?: SkillLibraryRescanSummary }
+    > => ipcRenderer.invoke(IPC_CHANNELS.SKILL_LIBRARY_RESCAN),
+  },
   create: (
     data: CreateSkillParams,
     options?: { skipInitialVersion?: boolean },

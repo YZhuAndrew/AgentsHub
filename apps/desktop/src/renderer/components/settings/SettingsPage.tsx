@@ -117,6 +117,11 @@ const SkillSettings = lazy(() =>
     default: module.SkillSettings,
   })),
 );
+const SkillLibrarySettingsSection = lazy(() =>
+  import("./SkillLibrarySettingsSection").then((module) => ({
+    default: module.SkillLibrarySettingsSection,
+  })),
+);
 const WebDeviceSettings = lazy(() =>
   import("./WebDeviceSettings").then((module) => ({
     default: module.WebDeviceSettings,
@@ -286,7 +291,12 @@ export function SettingsPage({
       case "network":
         return <NetworkSettings />;
       case "skill":
-        return <SkillSettings />;
+        return (
+          <div className="flex flex-col gap-6">
+            <SkillLibrarySettingsSection />
+            <SkillSettings />
+          </div>
+        );
       case "ai":
         return <AISettingsPrototype />;
       case "language":

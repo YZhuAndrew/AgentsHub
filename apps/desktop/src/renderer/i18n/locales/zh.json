@@ -2578,7 +2578,38 @@
     "agentHistoryAccelerationDesc": "在本机缓存脱敏后的会话元数据，加快历史搜索和分页；对话正文仍保留在各 Agent 的原始文件中。",
     "aiWorkbenchRouteSkillAnalysis": "技能分析模型",
     "aiWorkbenchRouteSkillAnalysisDesc": "技能索引的分类分析所使用的模型；未指定时回退到主文本模型。",
-    "aiWorkbenchBadgeSkillAnalysis": "技能分析路由"
+    "aiWorkbenchBadgeSkillAnalysis": "技能分析路由",
+    "skillLibrary": {
+      "title": "技能库目录",
+      "description": "技能内容保存在这些目录中；安装即克隆到目录，分发到工具时创建软链。",
+      "add": "添加目录",
+      "refresh": "刷新扫描",
+      "setDefault": "设为默认",
+      "remove": "移除",
+      "defaultBadge": "默认",
+      "empty": "尚未设置技能库目录",
+      "emptyDesc": "添加一个文件夹，把其中的技能纳入统一管理。",
+      "removeTitle": "移除技能库目录",
+      "removeDesc": "只从管理列表移除，不会删除目录内的任何文件。",
+      "confirmRemove": "确认移除",
+      "count": "{{skillCount}} 个技能",
+      "unavailable": "目录不可用",
+      "rescanSummary": "扫描完成：共 {{entries}} 个技能，新增 {{created}}，移动 {{moved}}，缺失 {{markedMissing}}",
+      "errors": {
+        "invalid-input": "输入无效",
+        "relative-path": "必须使用绝对路径",
+        "null-byte": "路径包含非法字符",
+        "missing": "目录不存在",
+        "not-directory": "所选路径不是文件夹",
+        "not-writable": "目录不可写",
+        "inside-data-root": "不能使用应用数据目录",
+        "platform-conflict": "与某个工具的技能目录重叠",
+        "library-conflict": "与其他技能库目录重叠",
+        "unknown-root": "目录条目不存在",
+        "internal-error": "操作失败"
+      },
+      "goSettings": "前往设置"
+    }
   },
   "import": {
     "clipboardTitle": "从剪切板导入 Prompt",

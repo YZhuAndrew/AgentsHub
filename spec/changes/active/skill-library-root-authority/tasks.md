@@ -27,48 +27,48 @@
 
 ## M1 技能库目录与发现
 
-- [ ] `T-SKL-010` shared：在 `types/settings.ts` 新增 `skillLibraryRoots?: SkillLibraryRoot[]`
+- [x] `T-SKL-010` shared：在 `types/settings.ts` 新增 `skillLibraryRoots?: SkillLibraryRoot[]`
   （每项含 `id`、`path`、`label?`、`addedAt`）、`SKILL_LIBRARY_MIGRATION_STATE_KEY`、
   `normalizeSkillLibraryRoots`，在 `constants/ipc-channels.ts` 新增本里程碑用到的通道（目录列表
   读取、添加、移除、调整顺序、重扫），在 `types/skill.ts` 新增 `SkillLibraryRoot`、
   `SkillLibraryEntry`、`SkillLibraryScanResult`。验证：`cd packages/shared && pnpm typecheck`
-- [ ] `T-SKL-011` db：在 `packages/db/src/init.ts` 增加幂等迁移（`library_root_id`、`library_path`、
+- [x] `T-SKL-011` db：在 `packages/db/src/init.ts` 增加幂等迁移（`library_root_id`、`library_path`、
   `library_state`、`name_source`、`repo_kind`、`repo_path`、`library_disabled`、`remote_head_commit`、
   `git_status`、`git_status_checked_at` 十列，`library_root_id` 与 `library_path` 的复合部分唯一
   索引，新表 `skill_library_picks`）。`schema.ts` 同步。先在
   `packages/core/tests/skill-library-schema.test.ts` 写红：旧库升级后列存在、迁移重复执行幂等、
   新库与旧库升级后表结构一致。验证：`cd packages/core && pnpm test skill-library-schema`
-- [ ] `T-SKL-012` core：新增 `skill-library/skill-library-root.ts`（`DES-SKL-002`）。先写
+- [x] `T-SKL-012` core：新增 `skill-library/skill-library-root.ts`（`DES-SKL-002`）。先写
   `packages/core/tests/skill-library-root.test.ts`：合法目录通过；不存在、非目录、不可写、位于
   数据根内、与平台目录重叠、与已有技能库目录相同或互为祖先、相对路径、`..`、空字节逐个被拒；
   拒绝后目录列表不变；路径穿越被拒；技能目录被替换为符号链接后被拒。验证：`pnpm test skill-library-root`
-- [ ] `T-SKL-013` core：新增 `skill-library/skill-library-discovery.ts`（`DES-SKL-003`）。先写
+- [x] `T-SKL-013` core：新增 `skill-library/skill-library-discovery.ts`（`DES-SKL-003`）。先写
   `packages/core/tests/skill-library-discovery.test.ts`：fixtures 覆盖深度 1、2、3，名称回退，
   隐藏与忽略目录，符号链接，损坏 frontmatter，单个目录不可用不影响其他目录，多个目录的发现
   结果带目录标识，发现前后目录树不变，1000 个仓库单元在 2 秒内完成。验证：`pnpm test skill-library-discovery`
-- [ ] `T-SKL-014` core：新增 `skill-library/skill-library-reconcile.ts`（`DES-SKL-004`）。先写
+- [x] `T-SKL-014` core：新增 `skill-library/skill-library-reconcile.ts`（`DES-SKL-004`）。先写
   `packages/core/tests/skill-library-reconcile.test.ts`，使用真实 `DatabaseAdapter(":memory:")`：
   命中保留用户列、新目录建行、同一目录内移动继承标识、跨目录移动继承标识与来源绑定、
   清空后重建一致、`updated_at` 仅内容变化时刷新、同名冲突组查询。验证：`pnpm test skill-library-reconcile`
-- [ ] `T-SKL-015` db：在 `packages/db/src/skill.ts` 增加对账所需的查询与更新方法（按
+- [x] `T-SKL-015` db：在 `packages/db/src/skill.ts` 增加对账所需的查询与更新方法（按
   `library_path` 建映射、批量刷新派生列、按名称分组、列出缺失行）。方法必须有显式返回类型，
   文件不得超过 2000 行；接近上限时把新方法放入新文件 `skill-library-db.ts`
-- [ ] `T-SKL-016` desktop main：新增 `svc/skill-library-settings.ts`（读写 `settings` 表的
+- [x] `T-SKL-016` desktop main：新增 `svc/skill-library-settings.ts`（读写 `settings` 表的
   `skillLibraryRoots` 数组）与 `ipc/skill/library-handlers.ts`（列出、添加、移除、调整顺序、重扫；
   输入校验、调用 `validateSkillLibraryRoot`、调用对账；移除目录的 handler MUST NOT 触碰该目录下
   的文件），在 `ipc/skill.ts` 注册，在 `preload/api/skill.ts` 暴露。先写
   `apps/desktop/tests/unit/main/skill-library-ipc.test.ts`：非法入参、校验失败不落库、添加成功
   触发一次扫描、移除后目录内文件字节级不变、与已有目录重叠被拒。验证：
   `cd apps/desktop && pnpm vitest run tests/unit/main/skill-library-ipc.test.ts`
-- [ ] `T-SKL-017` desktop renderer：新增 `components/settings/SkillLibrarySettingsSection.tsx`
+- [x] `T-SKL-017` desktop renderer：新增 `components/settings/SkillLibrarySettingsSection.tsx`
   并挂到 `SkillSettings.tsx`：目录列表（添加、移除、上移设为默认、显示每个目录的技能数与可用
   状态）、刷新按钮、校验错误提示；选择目录复用 `dialog:selectFolder` 通道；`rd/stores/skill/`
   新增目录列表与扫描状态。先写组件测试，使用 `await renderWithI18n(<X />, { language: "zh" })`。
   `zh.json` 与 `en.json` 同步新增全部键。验证：
   `cd apps/desktop && pnpm vitest run tests/unit/components/skill-library-settings`、`pnpm test:i18n`
-- [ ] `T-SKL-018` renderer：技能页在库根未设置时显示引导空态（复用同一设置区块）。组件测试
+- [x] `T-SKL-018` renderer：技能页在库根未设置时显示引导空态（复用同一设置区块）。组件测试
   覆盖未设置与已设置两种状态
-- [ ] `T-SKL-019` **M1 门禁**：执行 `executor-runbook.md` 的全量验证并记录。停下汇报
+- [x] `T-SKL-019` **M1 门禁**：执行 `executor-runbook.md` 的全量验证并记录。停下汇报
 
 ## M2 读写直通技能目录
 
