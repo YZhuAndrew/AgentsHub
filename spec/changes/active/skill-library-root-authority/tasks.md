@@ -102,21 +102,21 @@
 
 ## M3 安全扫描时点与分发门禁（先于安装即克隆落地）
 
-- [ ] `T-SKL-050` desktop main：抽取 `assertDistributable(db, skillId)`（`DES-SKL-014`），
+- [x] `T-SKL-050` desktop main：抽取 `assertDistributable(db, skillId)`（`DES-SKL-014`），
   放入 `svc/skill-distribute-guard.ts`。先写
   `apps/desktop/tests/unit/main/skill-distribute-guard.test.ts`：无扫描结果时预检通过放行、
   blocked 拒绝、高风险未批准返回结构化复核请求、信任来源放行、指纹变化后旧批准失效
-- [ ] `T-SKL-051` 在 `installSkillMd`、`installSkillMdSymlink`（`svc/skill-installer-platform.ts`）
+- [x] `T-SKL-051` 在 `installSkillMd`、`installSkillMdSymlink`（`svc/skill-installer-platform.ts`）
   与共享目标 `install`（`core/skill-distribution-targets.ts`）入口调用 `assertDistributable`。
   运行既有平台测试；因门禁失败的既有测试按其意图补齐扫描结果 fixture，不得放宽门禁
-- [ ] `T-SKL-052` 新增 `scheduleSafetyScan(skillId)`（单飞行、异步），扫描输入为技能目录；
+- [x] `T-SKL-052` 新增 `scheduleSafetyScan(skillId)`（单飞行、异步），扫描输入为技能目录；
   安装、更新与首次发现后调用
-- [ ] `T-SKL-053` 启用技能库后 `finalizePackageInstall`、`createVersion` 与回滚 handler
+- [x] `T-SKL-053` 启用技能库后 `finalizePackageInstall`、`createVersion` 与回滚 handler
   （`ipc/version-handlers.ts:58-104`）不再写入 `skill_versions`（`DES-SKL-015`）；详情页对
   技能库技能隐藏版本历史与回滚入口。先写
   `apps/desktop/tests/unit/main/skill-version-retirement.test.ts`：更新后快照数量不变、
   既有快照可读
-- [ ] `T-SKL-054` **M3 门禁**：全量验证并记录。停下汇报
+- [x] `T-SKL-054` **M3 门禁**：全量验证并记录。停下汇报
 
 ## M4 安装即克隆
 

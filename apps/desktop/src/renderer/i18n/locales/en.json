@@ -3847,6 +3847,14 @@
       "stateLabel": "Library",
       "stateMissing": "Missing",
       "stateUnavailable": "Folder unavailable"
+    },
+    "distributionReview": {
+      "title": "Safety review before distribution",
+      "summary": "The skill content was flagged for manual review by the safety preflight; it is only written after you confirm.",
+      "skillLabel": "Skill: {{name}} → Platform: {{platform}}",
+      "confirmHint": "Confirming means you have reviewed the findings above and accept distributing this content.",
+      "confirm": "Confirm distribution",
+      "reviewRequired": "Safety review required"
     }
   },
   "error": {

@@ -193,6 +193,46 @@ M1 提交（用户 2026-11-30 授权）：
   （较 M1 基线新增 18 个 M2 用例全过）
 - 根目录：pnpm lint ✓；pnpm spec:traceability ✓；pnpm spec:index:check ✓
 
+### M3（2026-11-30，未提交）
+
+- `T-SKL-050` main：新增 `services/skill-distribute-guard.ts`：
+  `assertDistributable`（持久化 blocked 无条件拒绝→预检→allow 持久化报告→
+  review 按三分支批准：指纹列表/临时批准/受信来源，批准失效原因区分
+  unapproved 与 approval-stale）、`scheduleSafetyScan`（按技能单飞行，
+  失败仅记日志）、`approveSkillDistributionFingerprint`（有界 FIFO）、
+  结构化错误类与选项解析。指纹与部署脏目标守卫同一原语（同内容同值）。
+  测试 `skill-distribute-guard.test.ts` 9 用例先红后绿。shared 新增
+  SkillDistributionGuardResult/ReviewRequest 类型与安装结果
+  reviewRequired 变体。
+- `T-SKL-051` main：installMd 与 installMdSymlink 两个 IPC 入口接入门禁；
+  review 以结构化返回值传达（IPC 抛错丢自定义字段），block 抛
+  SkillDistributionBlocked（文案含 summary）。共享目标安装经由同两个
+  入口天然覆盖。测试 `skill-distribute-guard-ipc.test.ts` 3 用例。
+  **事故与修复（重要）**：①初版处理器只处理 review 分支，block 判定
+  落空直接安装——阻断内容差点被放行，单用例探针抓出后补 block 抛错；
+  ②批准路径用例曾把测试技能真实软链进用户 `~/.codex/skills` 并写激活
+  记录，已完整清理（软链删除、激活记录移除、残留核对为零），测试改为
+  `builtinAgentOverrides` 把平台根钉到临时目录。
+- `T-SKL-051b` renderer：新增 `distribution-review.store`（全局请求槽）与
+  `SkillDistributionReviewDialog`（发现清单+确认后带指纹批准重试），
+  挂载 SkillManager 根——三个安装面（详情页/快速安装/批量）共用；
+  batchInstall 把 review 计为失败（i18n reason）并写入请求槽；
+  zh/en 新增 `skill.distributionReview.*` 6 键。
+- `T-SKL-052` main：重扫对新纳入技能调度 `scheduleSafetyScan`（后台
+  预检持久化报告），分发门禁在首次安装前即有结论。
+- `T-SKL-053` core：库激活时 `createVersion` 返回 null、
+  `rollbackVersion` 返回当前状态、快照链不再增长；既有快照可读不变。
+  测试追加 1 用例（16/16）。详情页版本历史入口的 UI 隐藏顺延 M6 与
+  来源面板一并做（SkillFullDetailPage 顶基线）。
+
+### M3 门禁
+
+- packages/core：全量结果见门禁汇报；canonical-skill-db 16/16
+- apps/desktop：typecheck ✓，eslint ✓，相关新测试
+  （guard 9 + guard-ipc 3 + gate 3 + platform-ipc 16 + settings 7）全绿；
+  全量 vitest 677 文件 / 5961 用例全部通过（较 M2 新增 12 个 M3 用例全过）
+- 根目录：pnpm lint ✓；pnpm spec:traceability ✓
+
 ## Planning Facts
 
 规划期只读核实的现状数据，供执行者参考。除标注外均为 2026-11-29 的代码走读或只读测量。

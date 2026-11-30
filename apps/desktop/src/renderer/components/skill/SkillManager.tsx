@@ -44,6 +44,7 @@ import { getSkillsWithStoreUpdates } from "../../services/skill-library-update-s
 import { getRuntimeCapabilities } from "../../runtime";
 import { filterEnabledPlatforms } from "../../services/platform-visibility";
 import { SkillManagerLibraryHeader } from "./SkillManagerLibraryHeader";
+import { SkillDistributionReviewDialog } from "./SkillDistributionReviewDialog";
 import { SkillManagerLibraryContent } from "./SkillManagerLibraryContent";
 import { SkillViewTransition } from "./SkillViewTransition";
 import { useSkillManagerBulkActions } from "./useSkillManagerBulkActions";
@@ -1302,6 +1303,7 @@ export function SkillManager() {
       }}
     >
       <div className="flex-1 flex flex-col min-w-0">
+        <SkillDistributionReviewDialog />
         <SkillManagerLibraryHeader
           activeSourceFilterKey={activeSourceFilterKey}
           allVisibleSelected={allVisibleSelected}

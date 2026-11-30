@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import type {
+
+import { useTranslation } from "react-i18next";
+import { useSkillDistributionReviewStore } from "../../stores/skill/distribution-review.store";import type {
   Skill,
   SkillInstallMode,
   SkillPlatformInstallStatusMap,
@@ -185,6 +187,7 @@ export function useSkillPlatform(
   skill: Skill | null | undefined,
   installMode: SkillInstallMode,
 ) {
+  const { t } = useTranslation();
   const loadDeployedStatus = useSkillStore((state) => state.loadDeployedStatus);
   const bumpSkillPlatformStatusVersion = useSkillStore(
     (state) => state.bumpSkillPlatformStatusVersion,
@@ -367,6 +370,22 @@ export function useSkillPlatform(
           const dirtyTarget = extractDeployDirtyTarget(result);
           if (dirtyTarget) {
             dirty.push({ platformId, targetPath: dirtyTarget.targetPath });
+            continue;
+          }
+          // Distribution gate: route review requests to the global dialog
+          // and count the platform as pending-user-decision, not success.
+          // 分发门禁：复核请求转全局对话框，该平台计为待用户决定而非成功。
+          if (result?.reviewRequired) {
+            useSkillDistributionReviewStore
+              .getState()
+              .setRequest({
+                ...result.reviewRequired,
+                mode: installMode,
+              });
+            failures.push({
+              platformId,
+              reason: t("skill.distributionReview.reviewRequired"),
+            });
             continue;
           }
           if (

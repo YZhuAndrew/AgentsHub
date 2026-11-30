@@ -3847,6 +3847,14 @@
       "stateLabel": "技能库",
       "stateMissing": "缺失",
       "stateUnavailable": "目录不可用"
+    },
+    "distributionReview": {
+      "title": "分发前安全复核",
+      "summary": "该技能内容被安全预检判为需要人工复核，确认后才会写入目标平台。",
+      "skillLabel": "技能：{{name}} → 平台：{{platform}}",
+      "confirmHint": "确认即表示你已知晓上述发现并接受分发该内容。",
+      "confirm": "确认分发",
+      "reviewRequired": "需要安全复核"
     }
   },
   "error": {
