@@ -160,8 +160,27 @@ CREATE TABLE IF NOT EXISTS skills (
   ai_analysis_content_hash TEXT,
   current_version INTEGER DEFAULT 0,
   version_tracking_enabled INTEGER DEFAULT 0,
+  library_root_id TEXT,
+  library_path TEXT,
+  library_state TEXT,
+  name_source TEXT,
+  repo_kind TEXT,
+  repo_path TEXT,
+  library_disabled INTEGER DEFAULT 0,
+  remote_head_commit TEXT,
+  git_status TEXT,
+  git_status_checked_at INTEGER,
   created_at INTEGER NOT NULL,
   updated_at INTEGER NOT NULL
+);
+
+-- Skill 库目录挑选表：登记用户从集合仓库中挑选纳入的深层技能
+CREATE TABLE IF NOT EXISTS skill_library_picks (
+  root_id TEXT NOT NULL,
+  repo_path TEXT NOT NULL,
+  skill_path TEXT NOT NULL,
+  created_at INTEGER NOT NULL,
+  PRIMARY KEY (root_id, repo_path, skill_path)
 );
 
 -- Skill 版本表
@@ -439,6 +458,7 @@ CREATE INDEX IF NOT EXISTS idx_skills_owner ON skills(owner_user_id);
 CREATE INDEX IF NOT EXISTS idx_skills_visibility ON skills(visibility);
 CREATE INDEX IF NOT EXISTS idx_skills_favorite ON skills(is_favorite);
 CREATE UNIQUE INDEX IF NOT EXISTS idx_skills_source_id ON skills(source_id) WHERE source_id IS NOT NULL AND source_id != '';
+CREATE UNIQUE INDEX IF NOT EXISTS idx_skills_library_path ON skills(library_root_id, library_path) WHERE library_root_id IS NOT NULL AND library_path IS NOT NULL;
 CREATE INDEX IF NOT EXISTS idx_skill_versions_skill ON skill_versions(skill_id);
 CREATE INDEX IF NOT EXISTS idx_workflow_steps_workflow ON skill_workflow_steps(workflow_id, position);
 CREATE INDEX IF NOT EXISTS idx_rules_scope ON rules(scope);

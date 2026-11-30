@@ -2,7 +2,7 @@ import fs from "fs";
 
 import Database from "./adapter";
 
-export const CURRENT_DATABASE_SCHEMA_VERSION = 3;
+export const CURRENT_DATABASE_SCHEMA_VERSION = 4;
 const DATABASE_BUSY_TIMEOUT_MS = 5_000;
 
 export interface DatabaseMigrationManifestEntry {
@@ -47,11 +47,13 @@ const CURRENT_DATABASE_SCHEMA_INVARIANTS: DatabaseSchemaInvariants =
       "agent_conversation_metadata",
       "agent_conversation_handoffs",
       "canonical_resources",
+      "skill_library_picks",
     ]),
     indexes: Object.freeze([
       "idx_prompts_folder",
       "idx_versions_prompt",
       "idx_skills_source_id",
+      "idx_skills_library_path",
       "idx_agent_provider_profiles_platform",
       "idx_canonical_resources_type_updated",
     ]),
@@ -115,6 +117,16 @@ const CURRENT_DATABASE_SCHEMA_INVARIANTS: DatabaseSchemaInvariants =
         "safety_scanned_at",
         "owner_user_id",
         "visibility",
+        "library_root_id",
+        "library_path",
+        "library_state",
+        "name_source",
+        "repo_kind",
+        "repo_path",
+        "library_disabled",
+        "remote_head_commit",
+        "git_status",
+        "git_status_checked_at",
       ]),
       users: Object.freeze(["role"]),
       prompt_versions: Object.freeze([
@@ -244,6 +256,15 @@ export const DATABASE_MIGRATION_MANIFEST: readonly DatabaseMigrationManifestEntr
       checksum:
         "e3b1b811d812c75e69b4709e2b9f9ef43b8c9bb5bcf1a3cc49a26ee4d2ce0e77",
       appVersion: "0.6.0",
+      destructive: false,
+      invariants: CURRENT_DATABASE_SCHEMA_INVARIANTS,
+    }),
+    Object.freeze({
+      migrationId: 4,
+      name: "skill-library-index-v4",
+      checksum:
+        "5f1c2d0a9b7e4c6f8a3d2e1b0c9d8e7f6a5b4c3d2e1f0a9b8c7d6e5f4a3b2c1d",
+      appVersion: "0.8.6",
       destructive: false,
       invariants: CURRENT_DATABASE_SCHEMA_INVARIANTS,
     }),

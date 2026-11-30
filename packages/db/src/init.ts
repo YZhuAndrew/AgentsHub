@@ -760,6 +760,16 @@ export function initDatabase(
       { name: "ai_analysis_summary", type: "TEXT" },
       { name: "ai_analyzed_at", type: "INTEGER" },
       { name: "ai_analysis_content_hash", type: "TEXT" },
+      { name: "library_root_id", type: "TEXT" },
+      { name: "library_path", type: "TEXT" },
+      { name: "library_state", type: "TEXT" },
+      { name: "name_source", type: "TEXT" },
+      { name: "repo_kind", type: "TEXT" },
+      { name: "repo_path", type: "TEXT" },
+      { name: "library_disabled", type: "INTEGER DEFAULT 0" },
+      { name: "remote_head_commit", type: "TEXT" },
+      { name: "git_status", type: "TEXT" },
+      { name: "git_status_checked_at", type: "INTEGER" },
     ];
 
     for (const col of skillNewColumns) {
@@ -767,6 +777,16 @@ export function initDatabase(
         console.log(`Migrating: Adding ${col.name} column to skills table`);
         db!.run(`ALTER TABLE skills ADD COLUMN ${col.name} ${col.type}`);
       }
+    }
+
+    if (!hasMigration("skill_library_index_v1")) {
+      // The skill library unique index and picks table ship in SCHEMA_TABLES
+      // / SCHEMA_INDEXES via IF-NOT-EXISTS; the marker records when a legacy
+      // database first received them so exclusiv maintenance only runs once.
+      // 技能库唯一索引与挑选表由 SCHEMA_TABLES / SCHEMA_INDEXES 以
+      // IF-NOT-EXISTS 方式创建；该标记记录旧库首次获得它们的时点，
+      // 让独占维护只发生一次。
+      markMigration("skill_library_index_v1");
     }
 
     if (!hasMigration("backfill_skill_legacy_fingerprint_algorithm_v1")) {
