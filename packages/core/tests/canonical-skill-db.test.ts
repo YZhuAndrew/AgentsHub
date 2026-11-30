@@ -446,6 +446,29 @@ describe("canonical Skill database adapter (skill library active)", () => {
     ).toBe("missing");
   });
 
+  it("version history retires: snapshots are neither created nor rolled back", () => {
+    const libraryDb = new SkillLibraryDB(database);
+    libraryDb.insertLibraryRow({
+      id: "44444444-4444-4444-8444-444444444444",
+      name: "historyless",
+      content: "# x",
+      library_root_id: "lib_t",
+      library_path: "proj",
+      library_state: "active",
+      local_repo_path: path.join(libraryDir, "proj"),
+    });
+
+    expect(
+      skillDb.createVersion("44444444-4444-4444-8444-444444444444", "note"),
+    ).toBeNull();
+    expect(
+      skillDb.getVersions("44444444-4444-4444-8444-444444444444"),
+    ).toHaveLength(0);
+    expect(
+      skillDb.rollbackVersion("44444444-4444-4444-8444-444444444444", 1)?.name,
+    ).toBe("historyless");
+  });
+
   it("workspace reconciliation is a no-op when the library is active", () => {
     skillDb.reconcileCanonicalWorkspaces();
     expect(fs.existsSync(path.join(root, "cache", "skill-workspaces"))).toBe(

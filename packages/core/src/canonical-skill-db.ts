@@ -141,6 +141,9 @@ export class CanonicalSkillDB extends BaseSkillDB {
     filesSnapshot?: SkillFileSnapshot[],
     existingSkill?: Skill,
   ): SkillVersion | null {
+    // Library mode: history is git's job — version snapshots retire.
+    // 库模式：历史交给 git——版本快照退役。
+    if (isSkillLibraryActive(this.db)) return null;
     return this.mutate(skillId, () =>
       super.createVersion(skillId, note, filesSnapshot, existingSkill),
     );
@@ -200,6 +203,9 @@ export class CanonicalSkillDB extends BaseSkillDB {
   }
 
   override rollbackVersion(skillId: string, version: number): Skill | null {
+    // Library mode: no snapshot chain to roll back; return current state.
+    // 库模式：没有可回滚的快照链；返回当前状态。
+    if (isSkillLibraryActive(this.db)) return super.getById(skillId);
     const restored = this.mutate(skillId, () =>
       super.rollbackVersion(skillId, version),
     );
