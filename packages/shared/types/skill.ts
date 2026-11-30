@@ -357,6 +357,8 @@ export interface SkillPlatformInstallResult {
   effectiveMode: SkillInstallMode;
   fallbackReason?: string;
   dirtyTarget?: SkillDeployDirtyTargetInfo;
+  /** Set when the distribution gate requires a high-risk review first. */
+  reviewRequired?: SkillDistributionReviewRequest;
 }
 
 export interface SkillPlatformInstallStatus {
@@ -1050,3 +1052,38 @@ export interface SkillLibraryRescanSummary {
 export type SkillLibraryOperationResult =
   | { ok: true; roots: SkillLibraryRoot[]; summary?: SkillLibraryRescanSummary }
   | { ok: false; errorCode: string; detail: string };
+
+/** Guard result deciding whether a skill may be installed to a platform. */
+export type SkillDistributionGuardResult =
+  | { action: "allow"; fingerprint: string; scannedNow: boolean }
+  | {
+      action: "review";
+      fingerprint: string;
+      level: SkillSafetyLevel;
+      summary: string;
+      findings: SkillSafetyFinding[];
+      scannedAt: number;
+      reason: "unapproved" | "approval-stale";
+    }
+  | {
+      action: "block";
+      fingerprint: string;
+      level: "blocked";
+      summary: string;
+      findings: SkillSafetyFinding[];
+      scannedAt: number;
+    };
+
+/** Review request raised by the distribution gate for high-risk content. */
+export interface SkillDistributionReviewRequest {
+  skillId: string;
+  skillName: string;
+  platformId: string;
+  /** Install mode of the attempt that raised the review. */
+  mode?: SkillInstallMode;
+  fingerprint: string;
+  level: SkillSafetyLevel;
+  summary: string;
+  findings: SkillSafetyFinding[];
+  scannedAt: number;
+}
