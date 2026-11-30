@@ -32,6 +32,13 @@ interface SkillRow {
   logical_name: string | null;
   variant_key: string | null;
   local_repo_path: string | null;
+  library_state: string | null;
+  library_root_id: string | null;
+  library_path: string | null;
+  name_source: string | null;
+  repo_kind: string | null;
+  repo_path: string | null;
+  library_disabled: number | null;
   directory_fingerprint: string | null;
   installed_content_hash: string | null;
   installed_directory_fingerprint: string | null;
@@ -1107,6 +1114,13 @@ export class SkillDB {
       logical_name: row.logical_name || undefined,
       variant_key: row.variant_key || undefined,
       local_repo_path: row.local_repo_path || undefined,
+      library_state: row.library_state || undefined,
+      library_root_id: row.library_root_id || undefined,
+      library_path: row.library_path || undefined,
+      name_source: row.name_source || undefined,
+      repo_kind: row.repo_kind || undefined,
+      repo_path: row.repo_path || undefined,
+      library_disabled: row.library_disabled === 1,
       directory_fingerprint: row.directory_fingerprint || undefined,
       icon_url: row.icon_url || undefined,
       icon_emoji: row.icon_emoji || undefined,
