@@ -3842,7 +3842,12 @@
     "externalEditorLoadExternal": "加载外部版本",
     "externalEditorDismiss": "忽略",
     "externalEditorStop": "停止",
-    "externalEditorReloaded": "已从磁盘刷新 {{file}}"
+    "externalEditorReloaded": "已从磁盘刷新 {{file}}",
+    "library": {
+      "stateLabel": "技能库",
+      "stateMissing": "缺失",
+      "stateUnavailable": "目录不可用"
+    }
   },
   "error": {
     "sha512Desc": "SHA512 校验失败。\n这通常是由于 CDN 缓存不一致或网络劫持导致的。\n文件可能已下载完成，您可以尝试手动安装。"

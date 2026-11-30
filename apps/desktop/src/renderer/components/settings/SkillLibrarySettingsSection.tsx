@@ -236,26 +236,26 @@ export function SkillLibrarySettingsSection() {
                       })}
                 </div>
               </div>
-              <div className="flex items-center gap-1">
+              <div className="flex items-center gap-2">
                 {!isDefault ? (
                   <button
                     type="button"
-                    aria-label={t("settings.skillLibrary.setDefault")}
-                    className="rounded p-1.5 text-muted-foreground hover:bg-muted/40 hover:text-foreground disabled:opacity-50"
+                    className="inline-flex items-center gap-1 rounded-md border border-border px-2 py-1 text-xs text-muted-foreground hover:bg-muted/40 hover:text-foreground disabled:opacity-50"
                     disabled={busy}
                     onClick={() => void handleSetDefault(root.id)}
                   >
-                    <StarIcon className="h-4 w-4" />
+                    <StarIcon className="h-3.5 w-3.5" />
+                    {t("settings.skillLibrary.setDefault")}
                   </button>
                 ) : null}
                 <button
                   type="button"
-                  aria-label={t("settings.skillLibrary.remove")}
-                  className="rounded p-1.5 text-muted-foreground hover:bg-muted/40 hover:text-destructive disabled:opacity-50"
+                  className="inline-flex items-center gap-1 rounded-md border border-border px-2 py-1 text-xs text-muted-foreground hover:bg-muted/40 hover:text-destructive disabled:opacity-50"
                   disabled={busy}
                   onClick={() => setPendingRemove(root)}
                 >
-                  <TrashIcon className="h-4 w-4" />
+                  <TrashIcon className="h-3.5 w-3.5" />
+                  {t("settings.skillLibrary.remove")}
                 </button>
               </div>
             </div>

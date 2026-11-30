@@ -7,6 +7,7 @@
 import * as fs from "fs/promises";
 import * as path from "path";
 import { getSkillsDir } from "../runtime-paths";
+import { isSkillLibraryManagedPath } from "./skill-library-resolve";
 
 // ==================== Error helpers ====================
 
@@ -139,7 +140,13 @@ export async function resolveRepoBasePath(
     !isPathWithin(resolvedSkillsDir, resolvedBasePath) &&
     !isPathWithin(realSkillsDir, resolvedBasePath) &&
     !isPathWithin(resolvedSkillsDir, realResolvedBasePath) &&
-    !isPathWithin(realSkillsDir, realResolvedBasePath)
+    !isPathWithin(realSkillsDir, realResolvedBasePath) &&
+    // Library mode: by-path reads and writes may target any configured
+    // skill library root. Deletion containment (deleteRepoByPath) is not
+    // widened — library directories are never deletable by path.
+    // 库模式：按路径读写可以落在任一技能库目录内。删除包含性不放宽——
+    // 库目录永远不能按路径删除。
+    !isSkillLibraryManagedPath(resolvedBasePath)
   ) {
     throw new Error(
       "Path traversal detected: base path is outside skills directory",
@@ -153,7 +160,11 @@ export async function resolveRepoBasePath(
   const realBasePath = await fs
     .realpath(resolvedBasePath)
     .catch(() => resolvedBasePath);
-  if (!options?.allowOutsideSkillsDir && !isPathWithin(realSkillsDir, realBasePath)) {
+  if (
+    !options?.allowOutsideSkillsDir &&
+    !isPathWithin(realSkillsDir, realBasePath) &&
+    !isSkillLibraryManagedPath(realBasePath)
+  ) {
     throw new Error("Managed repo path resolves outside skills directory");
   }
 

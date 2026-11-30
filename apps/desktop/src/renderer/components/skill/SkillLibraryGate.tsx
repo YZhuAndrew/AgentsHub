@@ -25,6 +25,32 @@ export function SkillLibraryGate({ children }: { children: ReactNode }) {
   const [gated, setGated] = useState<boolean | null>(null);
 
   useEffect(() => {
+    // Window refocus triggers a coalesced rescan so external edits surface
+    // without a manual refresh; consumers listen for the follow-up event.
+    // 窗口重新聚焦触发合并重扫，外部改动无需手动刷新；消费方监听后续事件。
+    const onFocus = (): void => {
+      const api = (
+        window as unknown as {
+          api?: {
+            skill?: {
+              library?: {
+                focusRefresh?: () => Promise<unknown>;
+              };
+            };
+          };
+        }
+      ).api;
+      void api?.skill?.library?.focusRefresh?.().then(() => {
+        window.dispatchEvent(new CustomEvent("skill-library:rescanned"));
+      });
+    };
+    window.addEventListener("focus", onFocus);
+    return () => {
+      window.removeEventListener("focus", onFocus);
+    };
+  }, []);
+
+  useEffect(() => {
     let cancelled = false;
     const check = async (): Promise<void> => {
       const api = (

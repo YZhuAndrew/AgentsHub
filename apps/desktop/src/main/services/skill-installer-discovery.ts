@@ -10,6 +10,7 @@ import { shouldIgnoreSkillDirectoryEntry } from "@agentshub/shared/utils/skill-i
 import { sanitizeImportedSkillDraft } from "./skill-import-sanitize";
 import { fileExists, getErrorCode } from "./skill-installer-internal";
 import { isManagedRepoPath } from "./skill-installer-repo";
+import { isSkillLibraryManagedPath } from "./skill-library-resolve";
 import { getPlatformSkillsDir } from "./skill-installer-utils";
 import { parseSkillMd } from "./skill-validator";
 
@@ -211,7 +212,8 @@ export async function getScannedSkillInstallMetadata(
       : path.resolve(path.dirname(skillFolderPath), rawTarget)
     : undefined;
   const isAgentsHubManagedLink = symlinkTargetPath
-    ? await isManagedRepoPath(symlinkTargetPath).catch(() => false)
+    ? (await isManagedRepoPath(symlinkTargetPath).catch(() => false)) ||
+      isSkillLibraryManagedPath(symlinkTargetPath)
     : false;
   return {
     installMode: "symlink",

@@ -83,6 +83,43 @@ export function registerSkillLibraryHandlers(context: SkillLibraryIPCContext): v
     },
   );
 
+  // Focus-driven rescans coalesce: concurrent invocations await one run,
+  // and a completed run within 5s is reused instead of rescanning again.
+  // 聚焦驱动的重扫合并：并发调用等待同一次执行；5 秒内已完成的直接复用。
+  let inFlight: Promise<unknown> | null = null;
+  let lastCompletedAt = 0;
+  let lastOutcome: unknown = null;
+  ipcMain.handle(IPC_CHANNELS.SKILL_LIBRARY_FOCUS_REFRESH, async () => {
+    try {
+      if (inFlight) {
+        await inFlight;
+        return lastOutcome;
+      }
+      if (Date.now() - lastCompletedAt < 5_000 && lastOutcome !== null) {
+        return lastOutcome;
+      }
+      const run = (async () => {
+        const outcome = {
+          ok: true,
+          roots: readSkillLibraryRoots(db),
+          summary: rescanSkillLibrary(db),
+        };
+        lastCompletedAt = Date.now();
+        lastOutcome = outcome;
+        return outcome;
+      })();
+      inFlight = run;
+      try {
+        return await run;
+      } finally {
+        inFlight = null;
+      }
+    } catch (error) {
+      console.error("skillLibrary:focusRefresh failed:", error);
+      return failurePayload(error);
+    }
+  });
+
   ipcMain.handle(IPC_CHANNELS.SKILL_LIBRARY_RESCAN, () => {
     try {
       return {

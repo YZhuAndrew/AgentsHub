@@ -2,6 +2,7 @@ import fs from "fs/promises";
 import type { IpcMainInvokeEvent } from "electron";
 import type { SkillDB } from "../../database/skill";
 import { SkillInstaller } from "../../services/skill-installer";
+import { resolveLibrarySkillDirectory } from "../../services/skill-library-resolve";
 import { isInternalSkillRepoEntry } from "../../services/skill-installer-repo";
 import type {
   SkillFileSnapshot,
@@ -58,6 +59,12 @@ export async function ensureLocalRepoPath(
 ): Promise<string | null> {
   const skill = db.getById(skillId);
   if (!skill) return null;
+
+  // Library mode: the row binding is authoritative even when the persisted
+  // local_repo_path is stale.
+  // 库模式：行绑定即权威，即使持久化的 local_repo_path 已失效。
+  const libraryDir = resolveLibrarySkillDirectory(skillId);
+  if (libraryDir) return libraryDir;
 
   if (
     skill.local_repo_path &&
@@ -180,6 +187,12 @@ export async function resolveRepoPath(
 
   const skill = db.getById(skillId);
   if (!skill) return null;
+
+  // Library mode: the row binding is authoritative even when the persisted
+  // local_repo_path is stale.
+  // 库模式：行绑定即权威，即使持久化的 local_repo_path 已失效。
+  const libraryDir = resolveLibrarySkillDirectory(skillId);
+  if (libraryDir) return libraryDir;
 
   if (
     skill.local_repo_path &&

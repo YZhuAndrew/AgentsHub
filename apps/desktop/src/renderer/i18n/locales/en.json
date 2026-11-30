@@ -3842,7 +3842,12 @@
     "externalEditorLoadExternal": "Load external version",
     "externalEditorDismiss": "Dismiss",
     "externalEditorStop": "Stop",
-    "externalEditorReloaded": "Reloaded {{file}} from disk"
+    "externalEditorReloaded": "Reloaded {{file}} from disk",
+    "library": {
+      "stateLabel": "Library",
+      "stateMissing": "Missing",
+      "stateUnavailable": "Folder unavailable"
+    }
   },
   "error": {
     "sha512Desc": "SHA512 checksum mismatch.\nThis is usually caused by CDN cache inconsistencies or network issues.\nThe file may have been downloaded successfully. You can try to install it manually."

@@ -60,6 +60,9 @@ export const skillApi = {
     rescan: (): Promise<
       SkillLibraryOperationResult & { summary?: SkillLibraryRescanSummary }
     > => ipcRenderer.invoke(IPC_CHANNELS.SKILL_LIBRARY_RESCAN),
+    focusRefresh: (): Promise<
+      SkillLibraryOperationResult & { summary?: SkillLibraryRescanSummary }
+    > => ipcRenderer.invoke(IPC_CHANNELS.SKILL_LIBRARY_FOCUS_REFRESH),
   },
   create: (
     data: CreateSkillParams,

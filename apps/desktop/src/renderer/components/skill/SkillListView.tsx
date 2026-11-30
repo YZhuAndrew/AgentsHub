@@ -178,7 +178,7 @@ function SkillMetaPill({
 }: {
   label: string;
   value: string;
-  tone: "source" | "author" | "version" | "date";
+  tone: "source" | "author" | "version" | "date" | "warning";
   title?: string;
 }) {
   if (!value || value === "—") return null;
@@ -195,6 +195,7 @@ function SkillMetaPill({
 }
 
 const META_PILL_TONES: Record<string, string> = {
+  warning: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
   source: "bg-primary/10 text-primary",
   author: "bg-violet-500/10 text-violet-600 dark:text-violet-400",
   version: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
@@ -214,8 +215,26 @@ function SkillListMetadataRow({
   const version = skill.version?.trim() ? skill.version : "—";
   const created = formatSkillDate(skill.created_at);
   const updated = formatSkillDate(skill.updated_at);
+  // Library projection state: only abnormal states get a badge; the active
+  // majority stays uncluttered.
+  // 技能库投影状态：只给异常状态加徽标，常态保持干净。
+  const libraryState =
+    skill.library_state === "missing" || skill.library_state === "unavailable"
+      ? skill.library_state
+      : null;
   return (
     <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+      {libraryState ? (
+        <SkillMetaPill
+          label={t("skill.library.stateLabel", "Library")}
+          value={
+            libraryState === "missing"
+              ? t("skill.library.stateMissing", "Missing")
+              : t("skill.library.stateUnavailable", "Folder unavailable")
+          }
+          tone="warning"
+        />
+      ) : null}
       <SkillMetaPill
         label={t("skill.listCol.source", "Source")}
         value={sourceLabel}

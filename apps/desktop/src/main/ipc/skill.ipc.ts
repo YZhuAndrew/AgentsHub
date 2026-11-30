@@ -1,4 +1,5 @@
 import type { Database } from "@agentshub/db";
+import { setSkillLibraryDbAccessor } from "../services/skill-library-resolve";
 
 import type { SkillDB } from "../database/skill";
 import { registerSkillCrudHandlers } from "./skill/crud-handlers";
@@ -32,5 +33,8 @@ export function registerSkillIPC(db: SkillDB, rawDb?: Database.Database): void {
   // 原始句柄时注册。
   if (rawDb) {
     registerSkillLibraryHandlers({ db: rawDb });
+    setSkillLibraryDbAccessor(() => rawDb);
+  } else {
+    setSkillLibraryDbAccessor(null);
   }
 }
