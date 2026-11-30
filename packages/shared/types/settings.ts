@@ -63,6 +63,10 @@ export interface Settings {
   tagFilterMode?: "single" | "multi";
   promptTagCatalog?: string[];
   defaultFolderId?: string;
+  // Maximum size of a single file inside an imported Skill package, in MB.
+  // Enforced by the canonical Skill library when publishing a package bundle;
+  // oversized files reject the whole import with a file-specific error.
+  skillPackageMaxFileMb?: number;
   backgroundImageFileName?: string;
   backgroundImageOpacity?: number;
   backgroundImageBlur?: number;
@@ -156,6 +160,21 @@ export const DEFAULT_NETWORK_PROXY_SETTINGS: NetworkProxySettings = {
   bypass: "<local>,localhost,127.0.0.1,::1",
 };
 
+export const DEFAULT_SKILL_PACKAGE_MAX_FILE_MB = 64;
+export const MIN_SKILL_PACKAGE_MAX_FILE_MB = 1;
+export const MAX_SKILL_PACKAGE_MAX_FILE_MB = 1024;
+
+export function normalizeSkillPackageMaxFileMb(value: unknown): number {
+  const numeric = typeof value === "number" ? value : Number(value);
+  if (!Number.isFinite(numeric)) {
+    return DEFAULT_SKILL_PACKAGE_MAX_FILE_MB;
+  }
+  return Math.min(
+    MAX_SKILL_PACKAGE_MAX_FILE_MB,
+    Math.max(MIN_SKILL_PACKAGE_MAX_FILE_MB, Math.round(numeric)),
+  );
+}
+
 export const DEFAULT_SETTINGS: Settings = {
   theme: "system",
   language: "zh",
@@ -184,4 +203,5 @@ export const DEFAULT_SETTINGS: Settings = {
   },
   updateChannel: "stable",
   networkProxy: DEFAULT_NETWORK_PROXY_SETTINGS,
+  skillPackageMaxFileMb: DEFAULT_SKILL_PACKAGE_MAX_FILE_MB,
 };

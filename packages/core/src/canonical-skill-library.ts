@@ -4,6 +4,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 
 import type { Skill, SkillVersion } from "@agentshub/shared/types";
+import { DEFAULT_SKILL_PACKAGE_MAX_FILE_MB } from "@agentshub/shared/types";
 
 import {
   publishCanonicalEntries,
@@ -21,9 +22,38 @@ import { getCacheDir, getDataDir, getUserDataPath } from "./runtime-paths";
 import { OS_METADATA_FILE_NAMES } from "./storage-inventory";
 
 const OPERATION_KEY = "skill-library";
+const BYTES_PER_MB = 1024 * 1024;
 const MAX_PACKAGE_FILES = 4_000;
-const MAX_PACKAGE_FILE_BYTES = 16 * 1024 * 1024;
+const MIN_PACKAGE_FILE_BYTES = BYTES_PER_MB;
 const IGNORED_ROOTS = new Set([".git", ".package-lifecycle"]);
+
+export const DEFAULT_MAX_SKILL_PACKAGE_FILE_BYTES =
+  DEFAULT_SKILL_PACKAGE_MAX_FILE_MB * BYTES_PER_MB;
+
+// Module-level so desktop main can apply the user-configured setting globally;
+// every canonical publication path funnels through collectPackageFiles.
+let maxPackageFileBytes = DEFAULT_MAX_SKILL_PACKAGE_FILE_BYTES;
+
+export function setCanonicalSkillMaxPackageFileBytes(bytes: number): void {
+  if (!Number.isFinite(bytes) || bytes < MIN_PACKAGE_FILE_BYTES) {
+    throw new Error(
+      `Canonical Skill max package file bytes must be a finite number >= ${MIN_PACKAGE_FILE_BYTES}, received ${String(bytes)}`,
+    );
+  }
+  maxPackageFileBytes = Math.floor(bytes);
+}
+
+export function getCanonicalSkillMaxPackageFileBytes(): number {
+  return maxPackageFileBytes;
+}
+
+export function resetCanonicalSkillMaxPackageFileBytes(): void {
+  maxPackageFileBytes = DEFAULT_MAX_SKILL_PACKAGE_FILE_BYTES;
+}
+
+function describePackageFileBytes(bytes: number): string {
+  return `${(bytes / BYTES_PER_MB).toFixed(1)} MB`;
+}
 
 function bundlePath(skillId: string): string {
   return path.join(
@@ -76,8 +106,11 @@ function collectPackageFiles(
       }
       if (!entry.isFile())
         throw new Error("Canonical Skill package contains an unsafe entry");
-      if (fs.lstatSync(absolutePath).size > MAX_PACKAGE_FILE_BYTES)
-        throw new Error("Canonical Skill package file limit exceeded");
+      const fileSize = fs.lstatSync(absolutePath).size;
+      if (fileSize > maxPackageFileBytes)
+        throw new Error(
+          `Canonical Skill package file "${relativePath}" (${describePackageFileBytes(fileSize)}) exceeds the single-file size limit (${describePackageFileBytes(maxPackageFileBytes)})`,
+        );
       files.push({ path: relativePath, sourcePath: absolutePath });
       if (files.length > MAX_PACKAGE_FILES)
         throw new Error("Canonical Skill package file count limit exceeded");
