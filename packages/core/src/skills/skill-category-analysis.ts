@@ -4,6 +4,7 @@ import type {
   SafetyScanAIConfig,
   SkillAnalysisProgressDetail,
 } from "@agentshub/shared/types";
+import { CATEGORY_PATH_SEPARATOR } from "@agentshub/shared/utils/skill-category-path";
 
 import type { AIChatMessage } from "../ai-client";
 
@@ -17,6 +18,8 @@ import type { AIChatMessage } from "../ai-client";
 
 export const SKILL_ANALYSIS_MAX_CATEGORIES = 6;
 export const SKILL_ANALYSIS_MAX_CATEGORY_LENGTH = 24;
+/** Two-level taxonomy: "大类/小类". Deeper inputs truncate to two segments. */
+export const SKILL_ANALYSIS_MAX_CATEGORY_DEPTH = 2;
 export const SKILL_ANALYSIS_MAX_SUMMARY_LENGTH = 200;
 export const SKILL_ANALYSIS_CONTENT_TRUNCATE = 2000;
 export const SKILL_ANALYSIS_BATCH_SIZE = 10;
@@ -75,8 +78,9 @@ export function computeSkillAnalysisContentHash(
 
 /**
  * Normalize model-provided category labels: trim, drop empties and
- * non-strings, truncate overlong labels, dedupe case-insensitively, and
- * cap the per-skill count.
+ * non-strings, normalize two-level "major/minor" paths (at most one
+ * separator; deeper inputs truncate to the first two segments), truncate
+ * overlong labels, dedupe case-insensitively, and cap the per-skill count.
  */
 export function normalizeAnalysisCategories(value: unknown): string[] {
   if (!Array.isArray(value)) return [];
@@ -86,14 +90,19 @@ export function normalizeAnalysisCategories(value: unknown): string[] {
     if (typeof item !== "string") continue;
     const trimmed = item.trim();
     if (!trimmed) continue;
-    const bounded =
-      trimmed.length > SKILL_ANALYSIS_MAX_CATEGORY_LENGTH
-        ? trimmed.slice(0, SKILL_ANALYSIS_MAX_CATEGORY_LENGTH)
-        : trimmed;
-    const key = bounded.toLowerCase();
+    const segments = trimmed
+      .split(CATEGORY_PATH_SEPARATOR)
+      .map((segment) => segment.trim())
+      .filter((segment) => segment.length > 0)
+      .slice(0, SKILL_ANALYSIS_MAX_CATEGORY_DEPTH);
+    if (segments.length === 0) continue;
+    const boundedPath = segments
+      .join(CATEGORY_PATH_SEPARATOR)
+      .slice(0, SKILL_ANALYSIS_MAX_CATEGORY_LENGTH);
+    const key = boundedPath.toLowerCase();
     if (seen.has(key)) continue;
     seen.add(key);
-    result.push(bounded);
+    result.push(boundedPath);
     if (result.length >= SKILL_ANALYSIS_MAX_CATEGORIES) break;
   }
   return result;
@@ -158,7 +167,7 @@ export function buildSkillAnalysisPrompt(
     "You are a skill taxonomy analyst.",
     "You classify AI-agent skill documents into short Chinese category labels and write a one-line Chinese purpose summary.",
     'Respond with STRICT JSON only, no prose: {"skills":[{"name":"<exact input skill name>","categories":["<中文类别>"],"summary":"<不超过50字的一句话中文用途摘要>"}]}',
-    "Rules: 1 to 6 categories per skill; each category is a short Chinese label (e.g. 写作, 排版, 生图配图, 代码开发, 数据分析); reuse the same label for the same kind of skill across the batch; never invent fields beyond name, categories, summary.",
+    "Rules: 1 to 6 categories per skill; use a two-level path \"大类/小类\" when a useful subcategory exists, otherwise a flat \"大类\"; the 大类 is a short Chinese label freely derived from the skill's domain (e.g. 写作, 代码开发, 生图配图); the 小类 is an optional short refinement (e.g. 写作/博客, 写作/文档, 生图配图/插画); reuse the same label for the same kind of skill across the batch; at most one \"/\" per category; never invent fields beyond name, categories, summary.",
   ].join("\n");
 
   const sections = batch.map((skill, index) => {

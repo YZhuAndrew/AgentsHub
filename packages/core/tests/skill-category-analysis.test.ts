@@ -9,6 +9,7 @@ import {
   buildSkillAnalysisPrompt,
   runSkillCategoryAnalysis,
   SKILL_ANALYSIS_MAX_CATEGORIES,
+  SKILL_ANALYSIS_MAX_CATEGORY_LENGTH,
   type SkillAnalysisChatClient,
   type SkillAnalysisInputSkill,
 } from "../src/skills/skill-category-analysis";
@@ -138,6 +139,34 @@ describe("normalizeAnalysisCategories", () => {
       "🎨 配色",
     ]);
   });
+
+  it("normalizes two-level paths and collapses extra separators", () => {
+    expect(normalizeAnalysisCategories(["写作/ 博客 ", "排版//插画"])).toEqual([
+      "写作/博客",
+      "排版/插画",
+    ]);
+  });
+
+  it("truncates paths deeper than two levels to the first two segments", () => {
+    expect(normalizeAnalysisCategories(["a/b/c/d"])).toEqual(["a/b"]);
+  });
+
+  it("drops entries that become empty after path normalization", () => {
+    expect(normalizeAnalysisCategories(["///", " / ", "//"])).toEqual([]);
+  });
+
+  it("applies the length cap to the joined path", () => {
+    const major = "这".repeat(20);
+    const result = normalizeAnalysisCategories([`${major}/小类`]);
+    expect(result).toEqual([`${major}/小类`.slice(0, SKILL_ANALYSIS_MAX_CATEGORY_LENGTH)]);
+  });
+
+  it("keeps a flat label and its child path as distinct entries", () => {
+    expect(normalizeAnalysisCategories(["写作", "写作/博客"])).toEqual([
+      "写作",
+      "写作/博客",
+    ]);
+  });
 });
 
 describe("normalizeAnalysisSummary", () => {
@@ -216,6 +245,12 @@ describe("buildSkillAnalysisPrompt", () => {
     expect(user).toContain("[1] name: writer");
     expect(user).toContain("[2] name: artist");
     expect(user).toContain("writer 的描述");
+  });
+
+  it("describes the two-level major/minor category format", () => {
+    const { system } = buildSkillAnalysisPrompt([makeSkill("1", "writer")]);
+    expect(system).toContain("大类/小类");
+    expect(system).toContain("写作/博客");
   });
 
   it("truncates oversized content", () => {
