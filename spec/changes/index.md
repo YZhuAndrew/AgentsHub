@@ -7,7 +7,7 @@ file manually. Run the generator after adding, moving, or archiving a change.
 
 | State | Count |
 | --- | ---: |
-| Active | 31 |
+| Active | 32 |
 | Archived | 296 |
 | Legacy | 1 |
 
@@ -29,7 +29,7 @@ file manually. Run the generator after adding, moving, or archiving a change.
 | `mcp-version-history-and-projection-safety` | active | `spec/changes/active/mcp-version-history-and-projection-safety/` |
 | `project-skill-agent-dimension` | active | `spec/changes/active/project-skill-agent-dimension/` |
 | `r2-direct-downloads` | active | `spec/changes/active/r2-direct-downloads/` |
-| `repository-slimming-2026-10` | missing implementation | `spec/changes/active/repository-slimming-2026-10/` |
+| `repository-slimming-2026-10` | active | `spec/changes/active/repository-slimming-2026-10/` |
 | `risk-aware-verification-harness` | active | `spec/changes/active/risk-aware-verification-harness/` |
 | `rule-source-symlink-follow` | active | `spec/changes/active/rule-source-symlink-follow/` |
 | `skill-batch-update-dialog` | implemented | `spec/changes/active/skill-batch-update-dialog/` |
@@ -39,6 +39,7 @@ file manually. Run the generator after adding, moving, or archiving a change.
 | `skill-get-all-meta-projection` | missing implementation | `spec/changes/active/skill-get-all-meta-projection/` |
 | `skill-github-repo-sources` | active | `spec/changes/active/skill-github-repo-sources/` |
 | `skill-index-management-page` | active | `spec/changes/active/skill-index-management-page/` |
+| `skill-library-root-authority` | active | `spec/changes/active/skill-library-root-authority/` |
 | `skill-md-preview-local-images` | active | `spec/changes/active/skill-md-preview-local-images/` |
 | `skill-my-repos-sync-back` | active | `spec/changes/active/skill-my-repos-sync-back/` |
 | `skill-package-file-limit-config` | implemented | `spec/changes/active/skill-package-file-limit-config/` |
