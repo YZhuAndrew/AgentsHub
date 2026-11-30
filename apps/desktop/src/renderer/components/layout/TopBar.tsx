@@ -698,6 +698,13 @@ export function TopBar({
           ) : showTopBarSearch ? (
             <div className="w-full max-w-lg relative flex items-center">
               <div className="app-wallpaper-search absolute inset-0 rounded-lg border pointer-events-none" />
+              {searchQuery.trim() ? (
+                <div
+                  data-testid="topbar-search-active-indicator"
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 rounded-lg border border-primary/50 bg-primary/5"
+                />
+              ) : null}
               <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none z-10" />
               <input
                 ref={searchInputRef}
