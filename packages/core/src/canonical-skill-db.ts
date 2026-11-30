@@ -13,6 +13,8 @@ import {
   publishCanonicalSkill,
 } from "./canonical-skill-library";
 import { getRuntimeStorageContext } from "./runtime-paths";
+import { isSkillLibraryActive } from "./skill-library/skill-library-root";
+import { refreshSkillProjection } from "./skill-library/skill-library-projection";
 
 const reconciledSkillDatabases = new WeakSet<DatabaseAdapter.Database>();
 
@@ -33,7 +35,18 @@ export class CanonicalSkillDB extends BaseSkillDB {
   }
 
   private canonical(): boolean {
+    // When the user-owned skill library is active it is the authority:
+    // every canonical publication path must step aside and let the base
+    // (SQLite-only) behavior run.
+    // 用户技能库启用后即权威：所有 canonical 发布路径让位，仅写 SQLite。
+    if (isSkillLibraryActive(this.db)) return false;
     return getRuntimeStorageContext().localAuthority === "canonical-files";
+  }
+
+  private libraryProjection<T>(id: string, mutation: () => T): T {
+    const result = mutation();
+    refreshSkillProjection(this.db, id);
+    return result;
   }
 
   private snapshot(id: string): SkillSnapshot {
@@ -72,6 +85,9 @@ export class CanonicalSkillDB extends BaseSkillDB {
   }
 
   private mutate<T>(id: string, mutation: () => T): T {
+    if (isSkillLibraryActive(this.db)) {
+      return this.libraryProjection(id, mutation);
+    }
     if (!this.canonical() || this.mutationDepth > 0) return mutation();
     const before = this.snapshot(id);
     this.mutationDepth += 1;
@@ -92,6 +108,11 @@ export class CanonicalSkillDB extends BaseSkillDB {
     data: CreateSkillParams,
     options?: { skipInitialVersion?: boolean; overwriteExisting?: boolean },
   ): Skill {
+    if (isSkillLibraryActive(this.db)) {
+      const created = super.create(data, options);
+      refreshSkillProjection(this.db, created.id);
+      return super.getById(created.id) ?? created;
+    }
     if (!this.canonical() || this.mutationDepth > 0)
       return super.create(data, options);
     const existing = data.source_id
@@ -190,6 +211,10 @@ export class CanonicalSkillDB extends BaseSkillDB {
   }
 
   override deleteAll(): void {
+    // Library mode: wipe index rows only; skill directories are user assets
+    // and must never be removed by a bulk delete.
+    // 库模式：只清索引行；技能目录是用户资产，批量删除绝不动目录。
+    if (isSkillLibraryActive(this.db)) return super.deleteAll();
     if (!this.canonical() || this.mutationDepth > 0) return super.deleteAll();
     const snapshots = super.getAll().map((skill) => this.snapshot(skill.id));
     try {
@@ -204,6 +229,7 @@ export class CanonicalSkillDB extends BaseSkillDB {
   }
 
   reconcileCanonicalWorkspaces(): void {
+    if (isSkillLibraryActive(this.db)) return;
     if (!this.canonical() || reconciledSkillDatabases.has(this.db)) return;
     try {
       for (const skill of super.getAll()) {

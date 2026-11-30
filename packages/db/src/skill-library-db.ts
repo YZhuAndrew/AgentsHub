@@ -98,6 +98,16 @@ export class SkillLibraryDB {
     return row ?? null;
   }
 
+  getLibraryRowById(id: string): SkillLibraryIndexRow | null {
+    const row = this.db
+      .prepare(
+        `SELECT ${INDEX_ROW_COLUMNS} FROM skills
+         WHERE id = ? AND library_root_id IS NOT NULL AND library_path IS NOT NULL`,
+      )
+      .get(id) as SkillLibraryIndexRow | undefined;
+    return row ?? null;
+  }
+
   listLibraryRows(): SkillLibraryIndexRow[] {
     return this.db
       .prepare(

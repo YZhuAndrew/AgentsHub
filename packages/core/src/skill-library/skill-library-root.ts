@@ -2,7 +2,11 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
-import type { SkillLibraryRoot } from "@agentshub/shared/types";
+import type { Database } from "@agentshub/db";
+import { SkillLibraryDB } from "@agentshub/db";
+import type { SkillLibraryMigrationState, SkillLibraryRoot } from "@agentshub/shared/types";
+import { SKILL_LIBRARY_MIGRATION_STATE_KEY } from "@agentshub/shared/types/settings";
+import { normalizeSkillLibraryRoots } from "@agentshub/shared/utils/skill-library-roots";
 
 /** Stable rejection codes surfaced to the renderer for i18n. */
 export type SkillLibraryRootErrorCode =
@@ -308,4 +312,36 @@ export function skillLibraryRelativePath(
     );
   }
   return relative.split(path.sep).join("/");
+}
+
+function readSettingsValue(db: Database.Database, key: string): unknown {
+  const row = db
+    .prepare("SELECT value FROM settings WHERE key = ?")
+    .get(key) as { value: string } | undefined;
+  if (!row) return undefined;
+  try {
+    return JSON.parse(row.value);
+  } catch {
+    return undefined;
+  }
+}
+
+/** Read and normalize the persisted skill library root list. */
+export function readSkillLibraryRootsFromDb(
+  db: Database.Database,
+): SkillLibraryRoot[] {
+  return normalizeSkillLibraryRoots(readSettingsValue(db, "skillLibraryRoots"));
+}
+
+/**
+ * Whether the externally-owned skill library is the active authority:
+ * at least one root configured AND the one-time migration completed.
+ * Until then the canonical bundle paths remain in charge so pre-migration
+ * behavior and rollback stay intact.
+ * 技能库是否为当前权威：至少一个目录已配置且一次性迁移已完成。在此之前
+ * 仍由 canonical bundle 路径负责，保证迁移前行为与回滚不受影响。
+ */
+export function isSkillLibraryActive(db: Database.Database): boolean {
+  if (readSkillLibraryRootsFromDb(db).length === 0) return false;
+  return readSettingsValue(db, SKILL_LIBRARY_MIGRATION_STATE_KEY) === "completed";
 }
