@@ -323,10 +323,26 @@ export interface SkillLocalFileTreeEntry {
 
 export type SkillInstallMode = "copy" | "symlink";
 
+/**
+ * A deployment target that was modified outside of AgentsHub deploys.
+ * Presence of this payload means the install was NOT performed; the renderer
+ * must confirm with the user before retrying with `overwriteDirtyTarget`.
+ */
+export interface SkillDeployDirtyTargetInfo {
+  targetPath: string;
+  targetFingerprint?: string;
+  canonicalFingerprint?: string;
+}
+
+export interface SkillPlatformInstallOverwriteOptions {
+  overwriteDirtyTarget?: boolean;
+}
+
 export interface SkillPlatformInstallResult {
   requestedMode: SkillInstallMode;
   effectiveMode: SkillInstallMode;
   fallbackReason?: string;
+  dirtyTarget?: SkillDeployDirtyTargetInfo;
 }
 
 export interface SkillPlatformInstallStatus {
@@ -823,4 +839,96 @@ export interface SkillPlatformScanResult {
   platform: SkillPlatform;
   skillsDir: string;
   scannedSkills: AgentScannedSkill[];
+}
+
+/** File-level change of a repo publish preview, relative to the remote HEAD. */
+export type SkillRepoPublishFileChangeStatus = "added" | "modified" | "deleted";
+
+export interface SkillRepoPublishFileChange {
+  /** Repo-subtree-relative path using forward slashes. */
+  path: string;
+  status: SkillRepoPublishFileChangeStatus;
+}
+
+/** Request a diff preview of publishing a local skill back to its Git source. */
+export interface SkillRepoPublishPreviewRequest {
+  skillId: string;
+}
+
+/** Result of a repo publish preview. Never mutates local or remote state. */
+export interface SkillRepoPublishPreview {
+  skillId: string;
+  /** Canonical https repository URL the skill would be pushed to. */
+  repositoryUrl: string;
+  /** Branch the publish commit would land on. */
+  branch: string;
+  /** Repo-relative directory mirrored from the local skill directory. */
+  directory: string;
+  /** Remote HEAD sha the diff was computed against. */
+  baseCommitSha: string;
+  /** True when the local directory matches the remote subtree exactly. */
+  upToDate: boolean;
+  changes: SkillRepoPublishFileChange[];
+}
+
+/** Request to commit and push the local skill directory to its Git source. */
+export interface SkillRepoPublishRequest {
+  skillId: string;
+  /** Commit message; a skill-name-based default is used when omitted. */
+  message?: string;
+  /**
+   * Optional client-generated correlation id. When present, the main process
+   * emits `skill:repoPublish:progress` events keyed by this id.
+   */
+  requestId?: string;
+}
+
+/** Result of a repo publish push attempt. */
+export interface SkillRepoPublishResult {
+  skillId: string;
+  /** New commit sha; when `pushed` is false this is the unchanged base sha. */
+  commitSha: string;
+  branch: string;
+  /** False when the local directory already matched the remote subtree. */
+  pushed: boolean;
+}
+
+/** Progress detail emitted on `skill:repoPublish:progress`, keyed by requestId. */
+export interface SkillRepoPublishProgressDetail {
+  phase: "cloning" | "comparing" | "committing" | "pushing";
+  message: string;
+  /** Live git clone object-transfer percentage in the range 0–100. */
+  clonePercent?: number;
+  requestId: string;
+}
+
+/** An external editor detected on the user's machine. */
+export interface ExternalEditorInfo {
+  /** Stable catalog id (e.g. "vscode", "zed", "typora"). */
+  id: string;
+  /** Display name shown in the picker (localized catalog name, not i18n). */
+  name: string;
+}
+
+/** Request to open one file with an external editor and start watching it. */
+export interface SkillOpenWithExternalEditorRequest {
+  /** Catalog id from `listExternalEditors`; mutually exclusive with appPath. */
+  editorId?: string;
+  /** Absolute path to an application bundle chosen via the system dialog. */
+  appPath?: string;
+  /** Absolute path of the file to open; must exist and be a file. */
+  filePath: string;
+}
+
+/** Result of opening a file with an external editor. */
+export interface SkillOpenWithExternalEditorResult {
+  opened: boolean;
+  /** Absolute path whose watch session was established. */
+  watchPath: string;
+}
+
+/** Event payload emitted when an externally opened file changes on disk. */
+export interface SkillExternalEditorFileChangedEvent {
+  /** Absolute path of the changed file. */
+  path: string;
 }

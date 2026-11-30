@@ -60,6 +60,7 @@ export const IPC_CHANNELS = {
   // Settings
   SETTINGS_GET: "settings:get",
   SETTINGS_SET: "settings:set",
+  SETTINGS_DETECT_LOCAL_PROXY: "settings:detectLocalProxy",
   SETTINGS_RENDERER_PERSISTENCE_MIGRATE: "settings:rendererPersistence:migrate",
   SETTINGS_RENDERER_PERSISTENCE_GET: "settings:rendererPersistence:get",
   SETTINGS_RENDERER_PERSISTENCE_REPLACE_SETTINGS:
@@ -321,6 +322,14 @@ export const IPC_CHANNELS = {
   SKILL_GET_LOCAL_PACKAGE_SNAPSHOT: "skill:getLocalPackageSnapshot",
   SKILL_GET_REPO_PATH: "skill:getRepoPath",
   SKILL_SYNC_FROM_REPO: "skill:syncFromRepo",
+  SKILL_PREVIEW_REPO_PUBLISH: "skill:previewRepoPublish",
+  SKILL_PUBLISH_TO_REPO: "skill:publishToRepo",
+  SKILL_REPO_PUBLISH_PROGRESS: "skill:repoPublish:progress",
+  SKILL_LIST_EXTERNAL_EDITORS: "skill:listExternalEditors",
+  SKILL_OPEN_WITH_EXTERNAL_EDITOR: "skill:openWithExternalEditor",
+  SKILL_STOP_EXTERNAL_EDITOR_WATCH: "skill:stopExternalEditorWatch",
+  SKILL_SELECT_EXTERNAL_EDITOR_APP: "skill:selectExternalEditorApp",
+  SKILL_EXTERNAL_EDITOR_FILE_CHANGED: "skill:externalEditor:fileChanged",
 
   // Skill Version
   SKILL_VERSION_GET_ALL: "skill:version:getAll",
