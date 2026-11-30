@@ -71,6 +71,7 @@ import {
   type SkillPackagePayloadSource,
 } from "./skill-resource-schema";
 import { encodeCanonicalResourceDirectory } from "./canonical-resource-path";
+import { OS_METADATA_FILE_NAMES } from "./storage-inventory";
 
 export interface CanonicalSkillShadowInput {
   skill: Skill;
@@ -137,6 +138,11 @@ export interface StageCanonicalStorageDatabaseResult {
   resourceCount: number;
   domainCounts: Record<string, number>;
   preservedDatabaseCounts: Record<string, number>;
+  /**
+   * Skill rows that received AI category-analysis fields carried forward from
+   * the operational source database.
+   */
+  preservedSkillAnalysisFields: number;
 }
 
 export const LOCAL_DATABASE_AUTHORITY_TABLES = Object.freeze({
@@ -362,6 +368,9 @@ function childBundlePaths(rootPath: string, domain: string): string[] {
   return fs
     .readdirSync(domainPath, { withFileTypes: true })
     .flatMap((entry) => {
+      if (entry.isFile() && OS_METADATA_FILE_NAMES.has(entry.name)) {
+        return [];
+      }
       if (metadataFiles?.has(entry.name)) {
         if (!entry.isFile() || entry.isSymbolicLink()) {
           throw new Error(
@@ -544,6 +553,66 @@ function copyPreservedDatabaseState(
   }
 }
 
+interface PreservedSkillAnalysisRow {
+  id: string;
+  ai_categories: string | null;
+  ai_analysis_summary: string | null;
+  ai_analyzed_at: number | null;
+  ai_analysis_content_hash: string | null;
+}
+
+/**
+ * Skill AI category-analysis fields are DB-only derived metadata — analysis
+ * writes deliberately never republish canonical skill files — so a staged
+ * database projected from files would silently drop them on every catalog
+ * rebuild. Carry the fields forward from the operational source database,
+ * joined by skill id; ids that no longer exist in the staged projection are
+ * dropped with their rows.
+ */
+function preserveSkillAnalysisFields(
+  database: InstanceType<typeof DatabaseAdapter>,
+  operationalSourceDatabasePath: string | undefined,
+): number {
+  if (!operationalSourceDatabasePath) return 0;
+  const source = new DatabaseAdapter(operationalSourceDatabasePath, {
+    readOnly: true,
+  });
+  try {
+    const rows = source
+      .prepare(
+        `SELECT id, ai_categories, ai_analysis_summary, ai_analyzed_at, ai_analysis_content_hash
+         FROM skills
+         WHERE ai_categories IS NOT NULL
+            OR ai_analysis_summary IS NOT NULL
+            OR ai_analyzed_at IS NOT NULL
+            OR ai_analysis_content_hash IS NOT NULL`,
+      )
+      .all() as PreservedSkillAnalysisRow[];
+    let restored = 0;
+    const update = database.prepare(
+      `UPDATE skills
+       SET ai_categories = ?, ai_analysis_summary = ?, ai_analyzed_at = ?, ai_analysis_content_hash = ?
+       WHERE id = ?`,
+    );
+    database.transaction(() => {
+      for (const row of rows) {
+        restored += Number(
+          update.run(
+            row.ai_categories,
+            row.ai_analysis_summary,
+            row.ai_analyzed_at,
+            row.ai_analysis_content_hash,
+            row.id,
+          ).changes,
+        );
+      }
+    })();
+    return restored;
+  } finally {
+    source.close();
+  }
+}
+
 function skillForLocalProjection(
   database: InstanceType<typeof DatabaseAdapter>,
   skill: Skill,
@@ -680,6 +749,7 @@ export function stageCanonicalStorageDatabase(
   try {
     const database = new DatabaseAdapter(databasePath);
     let preservedDatabaseCounts: Record<string, number> = {};
+    let preservedSkillAnalysisFields = 0;
     try {
       preservedDatabaseCounts = copyPreservedDatabaseState(
         database,
@@ -722,6 +792,11 @@ export function stageCanonicalStorageDatabase(
           LOCAL_DATABASE_AUTHORITY_TABLES.operational,
         ),
       };
+      const restoredSkillAnalysisFields = preserveSkillAnalysisFields(
+        database,
+        options.operationalSourceDatabasePath,
+      );
+      preservedSkillAnalysisFields = restoredSkillAnalysisFields;
       quickCheck(database);
     } finally {
       database.close();
@@ -744,6 +819,7 @@ export function stageCanonicalStorageDatabase(
         resourceCount: records.length,
         domainCounts: storage.domainCounts,
         preservedDatabaseCounts,
+        preservedSkillAnalysisFields,
       };
     } finally {
       reopened.close();

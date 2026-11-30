@@ -201,12 +201,21 @@ export function publishCanonicalSkill(input: {
     ? readSkillResourceBundle(targetPath)
     : null;
   const sourcePath = input.packageSourcePath ?? input.skill.local_repo_path;
-  const packageFiles = sourcePath
+  const collectedPackageFiles = sourcePath
     ? collectPackageFiles(sourcePath)
-    : (current?.packageFiles.map((file) => ({
-        path: file.path,
-        sourcePath: file.absolutePath,
-      })) ?? []);
+    : [];
+  // 缺失或已清空的源目录不得抹掉当前 bundle 仍持有的包载荷：发布是整目录
+  // 替换，空清单会把 files/ 永久擦掉（2026-09-06 事故抹掉了 201 个 bundle）。
+  // 与 sourcePath === null 分支同一策略：沿用现有载荷。
+  const packageFiles =
+    collectedPackageFiles.length === 0 &&
+    current &&
+    current.packageFiles.length > 0
+      ? current.packageFiles.map((file) => ({
+          path: file.path,
+          sourcePath: file.absolutePath,
+        }))
+      : collectedPackageFiles;
   // Unchanged publications must be skipped: republishing bumps the revision,
   // rewrites the workspace marker, and any consumer that treats those as
   // change signals would loop forever (see the canonical sync republish fix).

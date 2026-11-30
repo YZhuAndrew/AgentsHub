@@ -467,6 +467,40 @@ describe("complete canonical storage shadow", () => {
       "verified",
       1,
     );
+    operational.run(
+      `INSERT INTO skills (
+         id, name, protocol_type, tags, is_builtin, category, created_at, updated_at,
+         ai_categories, ai_analysis_summary, ai_analyzed_at, ai_analysis_content_hash
+       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      "skill-1",
+      "writer",
+      "mcp",
+      "[]",
+      0,
+      "general",
+      1,
+      2,
+      JSON.stringify(["写作/博客"]),
+      "写作技能",
+      Date.parse("2026-09-03T15:44:00.000Z"),
+      "hash-skill-1",
+    );
+    operational.run(
+      `INSERT INTO skills (
+         id, name, protocol_type, tags, is_builtin, category, created_at, updated_at,
+         ai_categories, ai_analyzed_at
+       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      "skill-404",
+      "phantom",
+      "mcp",
+      "[]",
+      0,
+      "general",
+      1,
+      2,
+      JSON.stringify(["已删除技能"]),
+      Date.parse("2026-09-03T15:44:00.000Z"),
+    );
     operational.close();
 
     const databasePath = path.join(base, "rebuilt.db");
@@ -481,6 +515,7 @@ describe("complete canonical storage shadow", () => {
       users: 1,
       agent_session_sources: 1,
     });
+    expect(rebuilt.preservedSkillAnalysisFields).toBe(1);
     const database = new DatabaseAdapter(databasePath, { readOnly: true });
     try {
       expect(new SkillDB(database).getById("skill-1")).toMatchObject({
@@ -491,7 +526,12 @@ describe("complete canonical storage shadow", () => {
           "skill-1",
           "files",
         ),
+        ai_categories: ["写作/博客"],
+        ai_analysis_summary: "写作技能",
+        ai_analyzed_at: Date.parse("2026-09-03T15:44:00.000Z"),
+        ai_analysis_content_hash: "hash-skill-1",
       });
+      expect(new SkillDB(database).getById("skill-404")).toBeNull();
       const rebuiltProfiles = new AgentProviderProfileDB(database).listProfiles(
         {
           platformId: "codex",
@@ -826,6 +866,22 @@ describe("complete canonical storage shadow", () => {
         /canonical skills entry is invalid/,
       );
     }
+  });
+
+  it("tolerates OS metadata files inside canonical domain directories", () => {
+    const targetPath = path.join(root(), "os-metadata-tolerance");
+    materializeCanonicalStorageShadow({
+      targetPath,
+      prompts: emptyPrompts(),
+    });
+    fs.mkdirSync(path.join(targetPath, "skills"), { recursive: true });
+    fs.mkdirSync(path.join(targetPath, "rules"), { recursive: true });
+    fs.writeFileSync(path.join(targetPath, "skills", ".DS_Store"), "junk");
+    fs.writeFileSync(path.join(targetPath, "rules", "Thumbs.db"), "junk");
+
+    const shadow = readCanonicalStorageShadow(targetPath);
+    expect(shadow.skills).toHaveLength(0);
+    expect(shadow.rules).toHaveLength(0);
   });
 
   it("coexists with exact independently owned MCP and Plugin metadata files", () => {

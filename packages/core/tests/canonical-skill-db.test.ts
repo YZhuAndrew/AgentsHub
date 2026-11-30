@@ -211,4 +211,94 @@ describe("canonical Skill database adapter", () => {
 
     expect(fs.existsSync(workspacePath)).toBe(false);
   });
+
+  // 2026-09-06 事故回归:201/272 个 bundle 的 files/ 被「源目录缺失→静默空
+  // 清单→整目录替换发布」抹掉。以下用例锁死:只要当前 bundle 还持有包载荷,
+  // 任何发布都不得把它擦掉。
+  describe("package wipe defense", () => {
+    function createPackagedSkill(name: string): string {
+      const created = skillDb.create({
+        name,
+        protocol_type: "skill",
+        content: "Initial",
+        is_favorite: false,
+        local_repo_path: sourcePath,
+      });
+      expect(
+        fs.readFileSync(
+          path.join(root, "data", "skills", created.id, "files", "SKILL.md"),
+          "utf8",
+        ),
+      ).toBe("# Initial\n");
+      return created.id;
+    }
+
+    function breakLocalRepoPath(skillId: string, brokenPath: string): void {
+      database
+        .prepare("UPDATE skills SET local_repo_path = ? WHERE id = ?")
+        .run(brokenPath, skillId);
+    }
+
+    it("keeps the bundle package when the source directory has vanished", () => {
+      const skillId = createPackagedSkill("vanished-source");
+      const bundlePath = path.join(root, "data", "skills", skillId);
+      const missingPath = path.join(root, "gone", "workspace");
+      breakLocalRepoPath(skillId, missingPath);
+
+      skillDb.update(skillId, { description: "changed after catalog rebuild" });
+
+      expect(
+        fs.readFileSync(path.join(bundlePath, "files", "SKILL.md"), "utf8"),
+      ).toBe("# Initial\n");
+      const bundle = readSkillResourceBundle(bundlePath);
+      expect(bundle.packageFiles.map((file) => file.path)).toContain(
+        "SKILL.md",
+      );
+    });
+
+    it("keeps the bundle package when the source directory exists but is empty", () => {
+      const skillId = createPackagedSkill("emptied-source");
+      const bundlePath = path.join(root, "data", "skills", skillId);
+      const emptiedPath = path.join(root, "emptied-workspace");
+      fs.mkdirSync(emptiedPath);
+      breakLocalRepoPath(skillId, emptiedPath);
+
+      skillDb.update(skillId, { description: "changed" });
+
+      expect(
+        fs.readFileSync(path.join(bundlePath, "files", "SKILL.md"), "utf8"),
+      ).toBe("# Initial\n");
+    });
+
+    it("self-heals the stale workspace path after publishing through it", () => {
+      const skillId = createPackagedSkill("stale-path-heal");
+      const workspacePath = getCanonicalSkillWorkspacePath(skillId);
+      fs.rmSync(workspacePath, { recursive: true, force: true });
+      const missingPath = path.join(root, "gone", "workspace");
+      breakLocalRepoPath(skillId, missingPath);
+
+      skillDb.update(skillId, { description: "changed" });
+
+      expect(skillDb.getById(skillId)?.local_repo_path).toBe(workspacePath);
+      expect(
+        fs.readFileSync(path.join(workspacePath, "SKILL.md"), "utf8"),
+      ).toBe("# Initial\n");
+    });
+
+    it("still publishes package-less skills without files payloads", () => {
+      const created = skillDb.create({
+        name: "db-only-skill",
+        protocol_type: "skill",
+        content: "Initial",
+        is_favorite: false,
+      });
+      const bundlePath = path.join(root, "data", "skills", created.id);
+      expect(readSkillResourceBundle(bundlePath).packageFiles).toHaveLength(0);
+
+      skillDb.update(created.id, { description: "changed" });
+
+      expect(readSkillResourceBundle(bundlePath).packageFiles).toHaveLength(0);
+      expect(fs.existsSync(path.join(bundlePath, "files"))).toBe(false);
+    });
+  });
 });
