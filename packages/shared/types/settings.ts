@@ -2,7 +2,12 @@
  * Settings type definitions
  */
 
-import type { SkillProject } from "./skill";
+import type { SkillLibraryRoot, SkillProject } from "./skill";
+
+export type {
+  SkillLibraryMigrationState,
+  SkillLibraryRoot,
+} from "./skill";
 
 export interface AgentAssetConfig {
   rootPath?: string;
@@ -67,6 +72,10 @@ export interface Settings {
   // Enforced by the canonical Skill library when publishing a package bundle;
   // oversized files reject the whole import with a file-specific error.
   skillPackageMaxFileMb?: number;
+  // User-configured skill library directories (externally-owned authority).
+  // The first entry is the default install target; an empty list means the
+  // library has not been set up yet.
+  skillLibraryRoots?: SkillLibraryRoot[];
   backgroundImageFileName?: string;
   backgroundImageOpacity?: number;
   backgroundImageBlur?: number;
@@ -164,6 +173,9 @@ export const DEFAULT_SKILL_PACKAGE_MAX_FILE_MB = 64;
 export const MIN_SKILL_PACKAGE_MAX_FILE_MB = 1;
 export const MAX_SKILL_PACKAGE_MAX_FILE_MB = 1024;
 
+/** Settings-table key persisting the one-time skill library migration state. */
+export const SKILL_LIBRARY_MIGRATION_STATE_KEY = "skillLibraryMigrationState";
+
 export function normalizeSkillPackageMaxFileMb(value: unknown): number {
   const numeric = typeof value === "number" ? value : Number(value);
   if (!Number.isFinite(numeric)) {
@@ -204,4 +216,5 @@ export const DEFAULT_SETTINGS: Settings = {
   updateChannel: "stable",
   networkProxy: DEFAULT_NETWORK_PROXY_SETTINGS,
   skillPackageMaxFileMb: DEFAULT_SKILL_PACKAGE_MAX_FILE_MB,
+  skillLibraryRoots: [],
 };

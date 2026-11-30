@@ -932,3 +932,107 @@ export interface SkillExternalEditorFileChangedEvent {
   /** Absolute path of the changed file. */
   path: string;
 }
+
+/** A user-configured skill library directory root. */
+export interface SkillLibraryRoot {
+  /** Stable `lib_`-prefixed identifier, independent of the path. */
+  id: string;
+  /** Absolute or `~`-expanded directory path chosen by the user. */
+  path: string;
+  /** Optional display label overriding the directory name. */
+  label?: string;
+  /** ISO timestamp of when the root was added. */
+  addedAt: string;
+}
+
+/** Where a discovered skill's display name came from. */
+export type SkillNameSource = "frontmatter" | "directory";
+
+/** Whether the skill's repository unit is a git checkout or a plain directory. */
+export type SkillLibraryRepoKind = "git" | "plain";
+
+/** One skill directory discovered under a skill library root. */
+export interface SkillLibraryEntry {
+  /** Skill library root that contains this entry. */
+  rootId: string;
+  /** Path relative to the root, `/`-separated, ending at the skill directory. */
+  libraryPath: string;
+  /** Repository unit path relative to the root (`repo` or `repo/sub`). */
+  repoPath: string;
+  /** Directory name of the repository unit. */
+  repoName: string;
+  name: string;
+  nameSource: SkillNameSource;
+  description: string;
+  version: string;
+  author: string;
+  repoKind: SkillLibraryRepoKind;
+  /** Remote URL from `.git/config` when the repo unit is a git checkout. */
+  sourceUrl?: string;
+  /** Current branch from `.git/HEAD` when the repo unit is a git checkout. */
+  sourceBranch?: string;
+  /** Byte size of the entry's `SKILL.md`. */
+  skillMdBytes: number;
+  /** mtime in ms of the entry's `SKILL.md`. */
+  skillMdMtimeMs: number;
+}
+
+/** A root-level entry under a skill library root that cannot be a skill unit. */
+export interface SkillLibraryUnrecognizedEntry {
+  rootId: string;
+  libraryPath: string;
+  reason: "not-a-directory" | "symbolic-link";
+}
+
+/** A directory containing a `SKILL.md` whose frontmatter failed to parse. */
+export interface SkillLibraryUnparsedEntry {
+  rootId: string;
+  libraryPath: string;
+  reason: string;
+}
+
+/** Per-root outcome of one discovery pass. */
+export interface SkillLibraryRootScanStatus {
+  rootId: string;
+  path: string;
+  status: "ok" | "unavailable";
+  entryCount: number;
+}
+
+/** Result of one full skill library discovery pass. */
+export interface SkillLibraryScanResult {
+  scannedAt: number;
+  durationMs: number;
+  roots: SkillLibraryRootScanStatus[];
+  entries: SkillLibraryEntry[];
+  unrecognized: SkillLibraryUnrecognizedEntry[];
+  unparsable: SkillLibraryUnparsedEntry[];
+}
+
+/** Lifecycle of the one-time managed-skill migration into the library. */
+export type SkillLibraryMigrationState =
+  | "not-started"
+  | "running"
+  | "completed";
+
+/** Compact renderer-facing outcome of one skill library rescan. */
+export interface SkillLibraryRescanSummary {
+  scannedAt: number;
+  durationMs: number;
+  counts: {
+    entries: number;
+    created: number;
+    moved: number;
+    markedMissing: number;
+    markedUnavailable: number;
+    ambiguous: number;
+    unrecognized: number;
+    unparsable: number;
+  };
+  byRoot: SkillLibraryRootScanStatus[];
+}
+
+/** Discriminated outcome for skill library IPC operations. */
+export type SkillLibraryOperationResult =
+  | { ok: true; roots: SkillLibraryRoot[]; summary?: SkillLibraryRescanSummary }
+  | { ok: false; errorCode: string; detail: string };

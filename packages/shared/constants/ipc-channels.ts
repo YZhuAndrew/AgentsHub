@@ -200,6 +200,13 @@ export const IPC_CHANNELS = {
   SKILL_SCAN_REMOTE_GITHUB: "skill:scanRemoteGithub",
   SKILL_LIST_REMOTE_BRANCHES: "skill:listRemoteBranches",
 
+  // Skill library (user-configured directories, externally-owned authority)
+  SKILL_LIBRARY_GET_ROOTS: "skillLibrary:getRoots",
+  SKILL_LIBRARY_ADD_ROOT: "skillLibrary:addRoot",
+  SKILL_LIBRARY_REMOVE_ROOT: "skillLibrary:removeRoot",
+  SKILL_LIBRARY_SET_DEFAULT_ROOT: "skillLibrary:setDefaultRoot",
+  SKILL_LIBRARY_RESCAN: "skillLibrary:rescan",
+
   // Skill workflows
   WORKFLOW_CREATE: "workflow:create",
   WORKFLOW_UPDATE: "workflow:update",
