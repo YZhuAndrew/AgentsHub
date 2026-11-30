@@ -29,7 +29,21 @@ export interface Skill {
   canonical_skill_path?: string; // Canonical skill path inside the source
   logical_name?: string; // Stable logical skill grouping name
   variant_key?: string; // Stable per-variant key within a logical skill
-  local_repo_path?: string; // Absolute path to the cloned/saved local repo directory
+  local_repo_path?: string;
+  /** Skill library projection: lifecycle state of the bound directory. */
+  library_state?: string;
+  /** Skill library root that owns this skill (library mode only). */
+  library_root_id?: string;
+  /** Skill directory path relative to its library root. */
+  library_path?: string;
+  /** Where the display name came from: frontmatter or directory. */
+  name_source?: string;
+  /** Repository unit kind: git checkout or plain directory. */
+  repo_kind?: string;
+  /** Repository unit path relative to the library root. */
+  repo_path?: string;
+  /** User toggle disabling the skill within the library. */
+  library_disabled?: boolean; // Absolute path to the cloned/saved local repo directory
   directory_fingerprint?: string; // Stable fingerprint of the full skill directory
   tags?: string[]; // stored as JSON string in DB, parsed array in runtime
   original_tags?: string[]; // tags at import time; user-added tags = tags - original_tags
