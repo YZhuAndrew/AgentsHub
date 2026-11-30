@@ -72,33 +72,33 @@
 
 ## M2 读写直通技能目录
 
-- [ ] `T-SKL-020` core：在 `core/skill-library/skill-library-root.ts` 增加
+- [x] `T-SKL-020` core：在 `core/skill-library/skill-library-root.ts` 增加
   `isSkillLibraryActive()`（库根已设置且迁移状态为已完成）。`core/canonical-skill-db.ts` 的
   `canonical()` 改名 `legacyCanonical()` 并在启用时返回 `false`；`mutate` 在启用时执行后调用
   `refreshProjection`；`reconcileCanonicalWorkspaces` 在启用时直接返回。先写
   `packages/core/tests/canonical-skill-db.test.ts` 的新用例：启用后写操作不产生 bundle 与工作区
-- [ ] `T-SKL-021` core：新增 `skill-library/skill-library-projection.ts`（`DES-SKL-005`）。
+- [x] `T-SKL-021` core：新增 `skill-library/skill-library-projection.ts`（`DES-SKL-005`）。
   先写 `packages/core/tests/skill-library-projection.test.ts`：刷新后 `content` 等于文件内容；
   外部改动文件后刷新一致；`updated_at` 仅内容变化时刷新
-- [ ] `T-SKL-022` desktop main：`ipc/shared.ts` 的 `ensureLocalRepoPath` 与 `resolveRepoPath` 在
+- [x] `T-SKL-022` desktop main：`ipc/shared.ts` 的 `ensureLocalRepoPath` 与 `resolveRepoPath` 在
   启用时返回技能目录，目录由行上的 `library_root_id` 与 `library_path` 解析；
   `svc/skill-installer-repo.ts` 新增 `isSkillLibraryPath` 并在
   `svc/skill-installer-discovery.ts:198-221` 的管理标识判定中替换 `isManagedRepoPath`；
   判定依据是绝对路径位于任一技能库目录之内
-- [ ] `T-SKL-023` desktop main：by-path 写接口的包含性校验改为以技能库根目录为边界
+- [x] `T-SKL-023` desktop main：by-path 写接口的包含性校验改为以技能库根目录为边界
   （`svc/skill-installer-internal.ts:121-161`、`svc/skill-installer-repo.ts:1299-1318`）；新增
   窗口重新聚焦校验与手动刷新的 IPC，内部调用对账（2 秒防抖，5 秒内不重复）
-- [ ] `T-SKL-024` renderer：技能列表与详情在 `library_state = 'missing'` 或某个技能库目录不可用时显示
+- [x] `T-SKL-024` renderer：技能列表与详情在 `library_state = 'missing'` 或某个技能库目录不可用时显示
   状态；store 增加对应字段。组件测试覆盖缺失与恢复
-- [ ] `T-SKL-025` 集成测试 `apps/desktop/tests/unit/main/skill-library-roundtrip.test.ts`
+- [x] `T-SKL-025` 集成测试 `apps/desktop/tests/unit/main/skill-library-roundtrip.test.ts`
   （`TEST-SKL-003`）：真实临时目录作为技能库目录，应用内编辑写文件且投影一致；安装与更新后
   `data/` 与 `cache/` 下无技能内容副本
-- [ ] `T-SKL-027` 在文件系统中移动技能（`DES-SKL-004`）。先写
+- [x] `T-SKL-027` 在文件系统中移动技能（`DES-SKL-004`）。先写
   `apps/desktop/tests/unit/main/skill-library-move.test.ts`（`TEST-SKL-021`），用两个临时目录作为
   两个技能库目录：同目录内移动后标识与用户列不变；跨目录移动后目录、路径与来源绑定更新；
   移出所有目录后标记缺失，移回后恢复；对账检测到目录路径变化时把该技能加入待重绑清单。
   软链实际重绑在 `T-DST-003` 实现
-- [ ] `T-SKL-026` **M2 门禁**：全量验证并记录。停下汇报
+- [x] `T-SKL-026` **M2 门禁**：全量验证并记录。停下汇报
 
 ## M3 安全扫描时点与分发门禁（先于安装即克隆落地）
 

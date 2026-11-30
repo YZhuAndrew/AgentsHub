@@ -134,6 +134,65 @@ Stash 记录：`stash@{0}` 保存 `PromptViewContainers.tsx` 的 graph 视图草
 - 根目录：pnpm lint（file-size 门禁）✓
 - pnpm spec:traceability：6 changes 通过；pnpm spec:index:check ✓
 
+M1 提交（用户 2026-11-30 授权）：
+
+- `9677bb05` feat(shared): add skill library contracts
+- `cc928752` feat(db): add skill library schema and index projections
+- `cea366ff` feat(core): add skill library validation, discovery, and reconcile
+- `5292cf06` feat(desktop): add skill library settings, IPC, and page gate
+
+### M2（2026-11-30，未提交）
+
+- `T-SKL-020/021` core：`isSkillLibraryActive`（有目录且迁移完成）与
+  `readSkillLibraryRootsFromDb` 落在 `skill-library-root.ts`；新增
+  `skill-library/skill-library-projection.ts`（绑定行以目录为真相刷新
+  content/state/local_repo_path，`updated_at` 仅内容变化时刷新）；
+  `CanonicalSkillDB` 在库激活时全部 canonical 发布让位（canonical() 短路、
+  mutate 走 libraryProjection、create 直通、deleteAll 只清索引行、
+  reconcileCanonicalWorkspaces 空转）。测试追加到
+  `canonical-skill-db.test.ts`（5 新用例，15/15）。
+- `T-SKL-022` main：新增 `services/skill-library-resolve.ts`
+  （resolveLibrarySkillDirectory 行绑定优先；isSkillLibraryManagedPath 含
+  realpath 兼容——macOS `/var→/private/var` 词法失配坑）；shared.ts 的
+  `ensureLocalRepoPath`/`resolveRepoPath` 库优先换源（失效的
+  local_repo_path 不再误导）；discovery 托管标识并集旧判定。测试
+  `skill-library-resolve.test.ts` 8 用例。流程坑：批处理脚本中断后必须
+  逐步核对是否落盘，本次导入行曾因断言中断漏写。
+- `T-SKL-023` main：by-path 读写包含性放宽到任一库根；`deleteRepoByPath`
+  的删除包含性刻意不放宽——库目录永远不可按路径删除；新增
+  `skillLibrary:focusRefresh` 通道（并发合并 + 5 秒内复用）、preload
+  `focusRefresh`、门组件 window focus 监听并在完成后派发
+  `skill-library:rescanned` 事件。测试 `skill-library-boundary.test.ts`
+  3 用例。
+- `T-SKL-024` shared/db/renderer：Skill 实体增加 library_state 等七个可选
+  字段（`rowToSkill` 白名单同步）；列表元信息行加异常状态徽标（缺失/
+  目录不可用）；zh/en 新增 `skill.library.state*` 3 键。测试
+  `skill-list-library-state.test.tsx` 3 用例。详情页头部状态徽标顺延到
+  M6 来源面板一并做（SkillFullDetailPage 顶基线不可加行）。
+- `T-SKL-025/027` desktop：新增 `skill-library-roundtrip.test.ts` 集成
+  4 用例：应用内编辑落文件且投影跟随且无 bundle/工作区产生；聚焦刷新
+  浮现外部改动不重行；跨库目录移动继承标识与路径；移除目录保文件并
+  标缺失。
+  **事故记录（重要）**：本测试初版未配 `configureRuntimePaths`，canonical
+  层以开发者真实数据根解析权威；因迁移状态未置完成，库分支未生效，
+  update 走 legacy 发布路径并指向真实数据目录。探针复现确认
+  `localAuthority=canonical-files` 指向真实根；roundtrip 首跑恰逢运行中的
+  应用持锁使权威校验降级未实际写入（mtime 全库核查当天零写入、测试
+  名字零匹配），属侥幸而非保障。修复：测试显式
+  `configureRuntimePaths({userDataPath: root})` + `dataPath.startsWith(root)`
+  硬断言 + 补迁移状态键。规则沉淀：任何触碰 CanonicalSkillDB 的测试
+  必须钉住运行期路径，禁止依赖宿主机默认根。
+
+### M2 门禁
+
+- packages/shared：72/72，typecheck ✓
+- packages/core：713/713，typecheck ✓
+- packages/db：typecheck ✓
+- apps/cli：首跑 1 例超时（桌面套件并行占载），空闲复跑 123/123 全过
+- apps/desktop：typecheck ✓，全量 vitest 674 文件 / 5949 用例全部通过
+  （较 M1 基线新增 18 个 M2 用例全过）
+- 根目录：pnpm lint ✓；pnpm spec:traceability ✓；pnpm spec:index:check ✓
+
 ## Planning Facts
 
 规划期只读核实的现状数据，供执行者参考。除标注外均为 2026-11-29 的代码走读或只读测量。
