@@ -1,4 +1,7 @@
 {
   "apps/desktop/src/main/index.ts": 1560,
-  "apps/desktop/src/main/services/prompt-workspace.ts": 1555
+  "apps/desktop/src/main/services/prompt-workspace.ts": 1555,
+  "apps/desktop/src/renderer/components/skill/SkillFullDetailPage.tsx": 1504,
+  "apps/desktop/src/renderer/components/skill/SkillProjectsView.tsx": 1852,
+  "apps/desktop/tests/unit/components/skill-file-editor.test.tsx": 1664
 }
