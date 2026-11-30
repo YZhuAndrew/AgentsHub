@@ -233,6 +233,51 @@ M1 提交（用户 2026-11-30 授权）：
   全量 vitest 677 文件 / 5961 用例全部通过（较 M2 新增 12 个 M3 用例全过）
 - 根目录：pnpm lint ✓；pnpm spec:traceability ✓
 
+### M4（2026-11-30，未提交）
+
+- `T-SKL-030` core：新增 `skill-library/skill-git-executor.ts`——技能库唯一的
+  git 子进程入口（runGit/cloneRepo/gitAvailable/GitExecutionError）：总超时
+  10 分钟 + 静默 60 秒双期限、SIGTERM→SIGKILL 升级、URL 凭据脱敏、env 注入
+  （代理/askpass 由调用方传入，core 不碰 Electron）。测试
+  `skill-git-executor.test.ts` 6 用例（本地 bare 仓库，含脱敏断言与分支克隆）。
+  坑：gitAvailable 初版返回子进程对象恒真，已改为 pid 判定。
+- `T-SKL-031` core：新增 `skill-library/skill-library-install.ts` 的
+  `installToSkillLibrary`——克隆到隐藏临时目录后原子 rename；同源已有克隆
+  复用（读 .git/config 的 origin 归一比较）；同名异源返回 target-conflict 且
+  原目录字节级不动；深度 1 克隆失败自动退全量历史；失败清理临时目录；
+  非 git 载荷与无 git 环境走普通目录（copySource 注入，测试注入 fs.cpSync）；
+  新建技能写 SKILL.md 后 git init、git 不可用降级普通目录。落盘后
+  discover+reconcile 刷新索引。测试 `skill-library-install.test.ts` 8 用例。
+  语义修正：deepPick 是**仓库内相对路径**（安装器选择器所知），库内路径
+  由安装模块拼上仓库名——测试夹具仓库内同名 collection 目录恰好暴露了
+  最初的混淆。
+- `T-SKL-032/033/034` main：新增 `skill-library-install-service.ts`——
+  `runLibraryInstall` 分派五种来源：remote-git（克隆+github 失败回退
+  codeload tarball 普通目录）、remote/local-zip（extractSkillZipArchive 解压
+  后普通目录）、local-directory（复制）、content/files（写临时目录后落盘）；
+  env 用 buildGitSpawnEnv+createGithubCloneAuth（含清理）；完成后对每个
+  安装路径 scheduleSafetyScan；completed 结果返回主技能实体。
+  `skill-package-lifecycle.run` 在库激活时分流：install→runLibraryInstall；
+  update 对库绑定行返回 OPERATION_IN_PROGRESS 明确等待 M6 的 ff-merge
+  （暂存替换绝不能碰用户 git 仓库）。`SKILL_CREATE` 在库激活时走
+  newSkill 分支（SKILL.md+git init，冲突报错），行从磁盘刷新后返回。
+  测试 `skill-library-install-service.test.ts` 4 用例（含无残留断言）。
+- `T-SKL-035` db+core：SkillLibraryDB 增 listLibraryPicks/insertLibraryPick；
+  安装登记 deep pick、rescan 读取 picks（M1 已接）。测试在安装用例内
+  断言 picks 表内容。
+- `T-SKL-037` renderer：新路径进度复用既有 message token
+  （cloning-repository/writing-install/reading-files-fingerprint），
+  渲染层 token→i18n 表零改动；阶段 phase 映射到合法枚举值。
+- `T-SKL-036` 已由 M1 discovery 性能用例覆盖（1000 仓库 2 秒断言）。
+
+### M4 门禁
+
+- packages/core：728/728（安装 8 + 执行器 6 新用例全过），typecheck ✓
+- apps/desktop：typecheck ✓，库相关回归 16/16 绿；全量 vitest 678 文件 /
+  5965 用例全部通过（较 M3 新增 4 个 M4 用例全过）
+- apps/cli：123/123，typecheck ✓
+- 根目录：pnpm lint ✓；pnpm spec:traceability ✓；pnpm spec:index:check ✓
+
 ## Planning Facts
 
 规划期只读核实的现状数据，供执行者参考。除标注外均为 2026-11-29 的代码走读或只读测量。

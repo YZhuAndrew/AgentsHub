@@ -120,28 +120,28 @@
 
 ## M4 安装即克隆
 
-- [ ] `T-SKL-030` core：新增 `skill-library/skill-git-executor.ts`（`DES-SKL-010` 的执行器部分），
+- [x] `T-SKL-030` core：新增 `skill-library/skill-git-executor.ts`（`DES-SKL-010` 的执行器部分），
   从 `svc/skill-repo-publish.ts:301` 的 `runGitCommand` 提炼，代理与 askpass 以注入方式传入，
   不得导入 Electron。先写 `packages/core/tests/skill-git-executor.test.ts`，用本地裸仓库充当
   远端：参数透传、超时中止、错误信息不含凭据
-- [ ] `T-SKL-031` core：新增 `skill-library/skill-library-install.ts`（`DES-SKL-007`）。先写
+- [x] `T-SKL-031` core：新增 `skill-library/skill-library-install.ts`（`DES-SKL-007`）。先写
   `packages/core/tests/skill-library-install.test.ts`：克隆后 `.git` 存在；失败不留目标与临时目录；
   同仓库复用；同名异源被拒且原目录字节级不变；非 git 来源落盘为普通目录；git 不可用时新建
   技能降级。验证：`cd packages/core && pnpm test skill-library-install`
-- [ ] `T-SKL-032` desktop main：`ipc/package-operation-handlers.ts` 与
+- [x] `T-SKL-032` desktop main：`ipc/package-operation-handlers.ts` 与
   `svc/skill-package-lifecycle.ts` 的 git 来源分支改接 `installToSkillLibrary`；安装请求可带
   `rootId` 指定目标技能库目录，缺省为默认目录；codeload 回退产物落盘为普通目录；复用
   `createSkillProgressSender` 回传进度
-- [ ] `T-SKL-033` desktop main：zip、商店包与本地目录来源在结构校验通过后直接落盘到
+- [x] `T-SKL-033` desktop main：zip、商店包与本地目录来源在结构校验通过后直接落盘到
   `<根>/<名称>/`，保留路径穿越与禁止模式预检
-- [ ] `T-SKL-034` desktop main：新建技能改为写 `<根>/<名称>/SKILL.md` 后 `git init`
-- [ ] `T-SKL-035` 集合仓库深层挑选：`skill_library_picks` 的读写、发现算法应用挑选、安装后
+- [x] `T-SKL-034` desktop main：新建技能改为写 `<根>/<名称>/SKILL.md` 后 `git init`
+- [x] `T-SKL-035` 集合仓库深层挑选：`skill_library_picks` 的读写、发现算法应用挑选、安装后
   登记。测试覆盖挑选后深层技能被纳入、取消挑选后被移除
 - [ ] `T-SKL-036` 性能：在 `skill-library-discovery.test.ts` 中断言 1000 个仓库单元 2 秒内完成
   （`NFR-SKL-001`）；超出时优化为并行读 frontmatter，不得放宽断言
-- [ ] `T-SKL-037` renderer：安装对话框与进度展示适配新的阶段词表（克隆、落盘、扫描），
+- [x] `T-SKL-037` renderer：安装对话框与进度展示适配新的阶段词表（克隆、落盘、扫描），
   `zh.json` 与 `en.json` 同步
-- [ ] `T-SKL-038` **M4 门禁**：全量验证并记录。停下汇报
+- [x] `T-SKL-038` **M4 门禁**：全量验证并记录。停下汇报
 
 ## M5 分发即软链与删除安全
 
