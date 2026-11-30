@@ -38,6 +38,7 @@
 | AutoClaw         | `apps/desktop/src/renderer/assets/platforms/autoclaw.png`                      | Official AutoClaw mark: `https://autoclaw.zhipuai.cn/` (`https://resource.zhipuai.cn/landing-page/og-image.png`)  |
 | NanoClaw         | `apps/desktop/src/renderer/assets/platforms/nanoclaw.png`                      | Official NanoClaw repository asset: `https://github.com/nanocoai/nanoclaw/blob/main/assets/nanoclaw-icon.png`     |
 | DeepSeek Harness | `apps/desktop/src/renderer/assets/platforms/deepseek-harness-{light,dark}.svg` | Official Harness favicon: `https://github.com/deepseek-ai/deepseek-harness/blob/main/apps/web/public/favicon.svg` |
+| Doubao Work      | `apps/desktop/src/renderer/assets/platforms/doubao.png`                        | Official Doubao brand mark, already tracked in-repo as `apps/desktop/src/renderer/assets/providers/doubao.png`    |
 
 Kimi 与 Auggie 不共享 Sparkles/Sparkle 通用图标；即使品牌资源加载失败，二者也使用不同的命名 fallback。内置平台注册表对 id 做唯一性回归校验，避免把已有平台再次注册。
 
@@ -307,6 +308,7 @@ Stable product rule:
 | QwenWork     | `qwenwork`     | `~/.qwenwork`                                                   | root dir + `skills/` convention only; minimal skeleton placeholder                                     | User-specified root; local Skill path AgentsHub inferred                                                  |
 | QwenWork CN  | `qwenworkcn`   | `~/.qwenworkcn`                                                 | China-region QwenWork variant; root dir + `skills/` convention only; minimal skeleton placeholder      | User-specified root; local Skill path AgentsHub inferred                                                  |
 | Hermes Agent | `hermes`       | macOS/Linux `~/.hermes`; Windows Native `%LOCALAPPDATA%\hermes` | root dir + `skills/` convention only                                                                   | Windows Native root officially documented; skills path AgentsHub inferred  |
+| 豆包工作      | `doubao`       | `~/Library/Application Support/Doubao/Profile 2`（用户技能 `Profile <N>/.doubao/agent_mode/workspace/.user_skills/`）；Windows `%APPDATA%\Doubao\Profile 2`（推断） | 豆包客户端工作任务（Doubao Work）平台；`.user_skills/` 存用户自定义技能（SKILL.md + scripts 标准包），`.skills/` 存豆包内置技能（AgentsHub 不写）；skills-only 分发面，无 MCP/rules/插件合同 | 用户实测确认（2026-09-04，含 profile 结构与 Local State 活跃 profile）；win32/linux AgentsHub inferred |
 
 Qoder and Qwen Code are separate products and remain separate AgentsHub targets.
 `qoder` keeps its existing inferred `~/.qoder` compatibility contract. The
@@ -376,6 +378,7 @@ Current support boundary:
 | Kilo Code    | Kilo 使用分离的 Skill 与配置根；MCP 位于所选 JSONC 配置的顶层 `mcp` 字段                                                                   | `.kilo/skills/`, `~/.kilo/skills/`, global `~/.config/kilo/kilo.jsonc`, global `~/.config/kilo/AGENTS.md`, project `kilo.jsonc` or `.kilo/kilo.jsonc`, project `AGENTS.md`, global/project `agents/*.md`                                | Built-in platform; MCP supported, split-root Provider/Rules design pending |
 | TRAE Work    | 国际站下载页和文档入口展示 TRAE Work，与 TRAE IDE 分开展示；本轮已作为独立内置 Agent 平台落入 `trae-work`                                  | Product entry available via `trae.ai`; local skills path remains AgentsHub inferred                                                                                                                                                     | Promoted to built-in platform with isolated default root                   |
 | TRAE Work CN | 中国站和文档显示 TRAE Work 是独立客户端，不依赖 TRAE IDE；本轮已作为独立内置 Agent 平台落入 `trae-work-cn`                                 | Product docs entry available via `docs.trae.cn`; shares the TRAE IDE CN root `~/.trae-cn` (user-confirmed shared data directory)                                                                                                        | Built-in platform sharing the `trae-cn` root                               |
+| 豆包工作       | 字节跳动豆包客户端的 AI 办公 Agent（Doubao Work），官方入口 `doubao.com/work`；本轮已作为独立内置 Agent 平台落入 `doubao`                        | 用户实测 `~/Library/Application Support/Doubao/Profile <N>/.doubao/agent_mode/workspace/`：`.user_skills/` 存用户自定义技能（标准 SKILL.md 包），`.skills/` 存豆包内置/官方技能；活跃 profile 由豆包 `Local State` 的 `profile.last_used` 记录；官方未文档化本地路径                                                                                              | Built-in platform; skills-only distribution surface（只写 `.user_skills/`）                        |
 
 建模建议：
 
@@ -383,6 +386,7 @@ Current support boundary:
 - `TRAE IDE CN` 继续使用已有 `trae-cn` 平台 id 和 `~/.trae-cn` 根目录，避免破坏历史设置和迁移逻辑。
 - `TRAE Work` 是国际版新客户端，使用独立 `trae-work` 平台 id 和 `~/.trae-work` 默认根目录；公开资料确认产品存在，本地 skills 目录是 AgentsHub 的保守分发约定。
 - `TRAE Work CN` 是新客户端，使用独立 `trae-work-cn` 平台 id，但与 TRAE IDE CN 共用 `~/.trae-cn` 默认根目录（用户确认二者共享同一数据目录）；公开资料确认产品存在，本地 skills 目录沿用 `~/.trae-cn/skills/`。
+- `豆包工作` 使用独立 `doubao` 平台 id。技能根目录是豆包 Chromium 多 profile 数据目录下的活跃 profile：`~/Library/Application Support/Doubao/<Profile N>/.doubao/agent_mode/workspace/.user_skills/`（用户自定义技能，标准 SKILL.md 包结构）；同目录 `.skills/` 是豆包内置/官方技能，由豆包自管理，AgentsHub 不得写入。默认根指向 `Profile 2`（用户实测活跃 profile），主根缺失时回退 `Default`；用户可在 Agent 设置里把根目录改到自己的活跃 profile。家目录下的 `~/Doubao/`（含空的 `skills/`）是豆包的另一处本地目录，与工作任务技能存储无关，不作为分发目标。在官方公开 MCP / rules / 插件本地合同之前，不声明这些资产路径。
 - `Kilo Code` 已作为独立 built-in platform 建模，不能与 `Kiro` 混用；MCP 使用 Kilo 自己的 `mcp` JSON/JSONC 配置结构。
 - `Tencent WorkBuddy` 使用 `workbuddy` 平台 id 和 `~/.workbuddy` 默认根目录；MCP 使用官方用户级 `mcp.json` 与项目级 `.workbuddy/mcp.json`。
 - `CodeBuddy` 保留既有 `codebuddy` 平台 id，但不再只建模 `skills/`；默认资产包括 `CODEBUDDY.md`、`.mcp.json`、`settings.json`、`skills/`、`agents/`、`commands/`。

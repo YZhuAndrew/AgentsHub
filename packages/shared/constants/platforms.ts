@@ -199,6 +199,7 @@ export const DEFAULT_SKILL_PLATFORM_ORDER = [
   "qwenwork",
   "qwenworkcn",
   "workbuddy",
+  "doubao",
   "codebuddy",
   "hermes",
 ] as const;
@@ -917,6 +918,25 @@ export const SKILL_PLATFORMS: SkillPlatform[] = [
     skillsRelativePath: "skills",
     mcpRelativePath: "mcp.json",
     configFiles: ["mcp.json"],
+  },
+  {
+    id: "doubao",
+    name: "豆包工作",
+    icon: "Bot",
+    rootDir: {
+      darwin: "~/Library/Application Support/Doubao/Profile 2",
+      win32: "%APPDATA%\\Doubao\\Profile 2",
+      linux: "~/.config/Doubao/Profile 2",
+    },
+    rootDirFallbacks: {
+      darwin: ["~/Library/Application Support/Doubao/Default"],
+      win32: ["%APPDATA%\\Doubao\\Default"],
+      linux: ["~/.config/Doubao/Default"],
+    },
+    skillsRelativePath: ".doubao/agent_mode/workspace/.user_skills",
+    launchPaths: {
+      darwin: ["/Applications/Doubao.app", "~/Applications/Doubao.app"],
+    },
   },
 ];
 

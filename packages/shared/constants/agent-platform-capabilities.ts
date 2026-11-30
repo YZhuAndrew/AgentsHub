@@ -187,6 +187,7 @@ export const AGENT_PLATFORM_DEPTH_CAPABILITIES = {
   }),
   codebuddy: depthCapabilities(),
   workbuddy: depthCapabilities(),
+  doubao: depthCapabilities(),
 } satisfies Record<string, DepthCapabilityInventory>;
 
 const FALLBACK_DEPTH_CAPABILITIES = depthCapabilities();
