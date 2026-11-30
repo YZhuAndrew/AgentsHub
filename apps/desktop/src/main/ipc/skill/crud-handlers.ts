@@ -1,6 +1,10 @@
 import { ipcMain } from "electron";
 import { zipSync } from "fflate";
 import { IPC_CHANNELS } from "@agentshub/shared/constants";
+import { installToSkillLibrary } from "@agentshub/core";
+import { isLibraryInstallSupported } from "../../services/skill-library-install-service";
+import { getSkillLibraryDb } from "../../services/skill-library-resolve";
+import { SkillLibraryDB } from "@agentshub/db";
 import { SkillInstaller } from "../../services/skill-installer";
 import { isInternalSkillRepoEntry } from "../../services/skill-installer-repo";
 import { ensureLocalRepoPath } from "./shared";
@@ -53,6 +57,34 @@ export function registerSkillCrudHandlers({ db }: SkillIPCContext): void {
       const safeOptions = options
         ? { skipInitialVersion: options.skipInitialVersion }
         : undefined;
+
+      // Library mode: create means "materialize <root>/<name>/SKILL.md and
+      // git init"; the index row is refreshed from disk afterwards.
+      // 库模式：创建即物化 <根>/<名>/SKILL.md 并 git init；索引行随后从
+      // 磁盘刷新。
+      const libraryDbHandle = getSkillLibraryDb();
+      if (libraryDbHandle && isLibraryInstallSupported(libraryDbHandle)) {
+        const content =
+          data.content || data.instructions || `---\nname: ${data.name}\n---\n`;
+        const result = await installToSkillLibrary(
+          { db: libraryDbHandle, libraryDb: new SkillLibraryDB(libraryDbHandle) },
+          {
+            newSkill: { name: data.name, content },
+          },
+        );
+        if (result.status === "target-conflict") {
+          throw new Error(
+            `A directory named "${result.repoName}" already exists in the skill library`,
+          );
+        }
+        const row = libraryDbHandle
+          .prepare(
+            "SELECT id FROM skills WHERE library_root_id = ? AND library_path = ?",
+          )
+          .get(result.rootId, result.repoName) as { id: string } | undefined;
+        const created = row ? db.getById(row.id) : null;
+        if (created) return created;
+      }
 
       return db.create(data, safeOptions);
     },

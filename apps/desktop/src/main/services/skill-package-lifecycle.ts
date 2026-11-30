@@ -22,6 +22,12 @@ import {
   SkillSafetyBlockedError,
   SkillSafetyReviewRequiredError,
 } from "./skill-update-safety";
+import {
+  isLibraryInstallSupported,
+  libraryUpdateUnsupported,
+  runLibraryInstall,
+} from "./skill-library-install-service";
+import { getSkillLibraryDb } from "./skill-library-resolve";
 
 const PENDING_INSTALL_MARKER = "PACKAGE_OPERATION_PENDING";
 
@@ -293,6 +299,30 @@ export class SkillPackageLifecycleService {
         operation: getRequestedOperation(input),
         failure: createFailure(input, "INVALID_PACKAGE", "validation", error),
       };
+    }
+    // Skill library active: installs clone straight into the user's
+    // directory; library-bound updates wait for the M6 git flow.
+    // 技能库激活：安装直接克隆进用户目录；库绑定更新等待 M6 的 git 流程。
+    const libraryDbHandle = getSkillLibraryDb();
+    if (libraryDbHandle && isLibraryInstallSupported(libraryDbHandle)) {
+      if (
+        request.operation === "update" &&
+        libraryUpdateUnsupported(libraryDbHandle, request.skillId)
+      ) {
+        return {
+          status: "failed",
+          operation: request.operation,
+          failure: {
+            code: "OPERATION_IN_PROGRESS",
+            phase: "validation",
+            summary:
+              "Library-bound skills update via git (ff-merge), landing in a later milestone",
+          },
+        };
+      }
+      if (request.operation === "install") {
+        return runLibraryInstall(libraryDbHandle, request, options?.emit);
+      }
     }
     const key = buildSkillPackageOperationKey(request);
     const active = this.inFlight.get(key);
