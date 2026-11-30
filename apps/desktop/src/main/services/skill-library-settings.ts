@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
@@ -20,7 +21,9 @@ import type {
   SkillLibraryRoot,
 } from "@agentshub/shared/types";
 
+
 import { getPlatformSkillsDir } from "./skill-installer-utils";
+import { scheduleSafetyScan } from "./skill-distribute-guard";
 
 const SETTINGS_KEY = "skillLibraryRoots";
 const SHARED_AGENT_SKILLS_DIR = path.join(os.homedir(), ".agents", "skills");
@@ -128,7 +131,19 @@ export function rescanSkillLibrary(
 ): SkillLibraryRescanSummary {
   const effectiveRoots = roots ?? readSkillLibraryRoots(db);
   const scan = discoverSkillLibrary(effectiveRoots, readPicks(db));
-  const reconcile = reconcileSkillLibraryIndex(new SkillLibraryDB(db), scan);
+  const libraryDb = new SkillLibraryDB(db);
+  const reconcile = reconcileSkillLibraryIndex(libraryDb, scan);
+
+  // Newly indexed skills get a background preflight so the distribution
+  // gate has a verdict ready before the first install attempt.
+  // 新纳入的技能调度后台预检，让分发门禁在首次安装前就有结论。
+  for (const skillId of reconcile.created) {
+    const row = libraryDb.getLibraryRowById(skillId);
+    const root = effectiveRoots.find((candidate) => candidate.id === row?.library_root_id);
+    if (!row || !root) continue;
+    const repoPath = resolveSkillRepoPath(root.path, row.library_path);
+    scheduleSafetyScan(db, skillId, repoPath, row.content ?? "");
+  }
 
   return {
     scannedAt: scan.scannedAt,
@@ -222,4 +237,13 @@ export function setDefaultSkillLibraryRoot(
   const nextRoots = [target, ...roots.filter((root) => root.id !== rootId)];
   persistSkillLibraryRoots(db, nextRoots);
   return { ok: true, roots: nextRoots };
+}
+
+function resolveSkillRepoPath(
+  rootPath: string,
+  libraryPath: string,
+): string | null {
+  if (!libraryPath) return null;
+  const candidate = path.join(rootPath, ...libraryPath.split("/"));
+  return fs.existsSync(candidate) ? candidate : null;
 }

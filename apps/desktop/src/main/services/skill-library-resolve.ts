@@ -28,6 +28,11 @@ function getLibraryDb(): Database.Database | null {
   return libraryDbAccessor?.() ?? null;
 }
 
+/** Raw database handle for same-process consumers (settings reads). */
+export function getSkillLibraryDb(): Database.Database | null {
+  return getLibraryDb();
+}
+
 /**
  * Resolve a skill's directory when the skill library is its authority.
  * Returns null for legacy rows, inactive libraries, or unreadable paths so

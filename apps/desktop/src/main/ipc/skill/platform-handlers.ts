@@ -7,6 +7,12 @@ import type {
 } from "@agentshub/shared/types";
 import { SkillInstaller } from "../../services/skill-installer";
 import { parseInstallOverwriteOptions } from "../../services/skill-deploy-target-guard";
+import {
+  assertDistributable,
+  parseDistributionApproval,
+  SkillDistributionBlocked,
+  SkillDistributionReviewRequired,
+} from "../../services/skill-distribute-guard";
 import { getPlatformRootDir } from "../../services/skill-installer-utils";
 import { scanSkillSafety } from "../../services/skill-safety-scan";
 import type { SkillIPCContext } from "./shared";
@@ -176,6 +182,49 @@ export function registerSkillPlatformHandlers(context: SkillIPCContext): void {
         throw new Error(`Skill not found: ${skillId}`);
       }
       const repoPath = await ensureLocalRepoPathBySkillId(db, skillId);
+      // Distribution gate: content is judged before anything touches a
+      // platform directory; review returns a structured payload instead of
+      // throwing so the renderer can drive the confirm flow.
+      // 分发门禁：先判定内容再触碰平台目录；复核以结构化载荷返回而非抛错，
+      // 让渲染层驱动确认流程。
+      try {
+        const guard = await assertDistributable(
+          db,
+          skill,
+          repoPath,
+          parseDistributionApproval(options),
+        );
+        if (guard.action === "review") {
+          return {
+            requestedMode: "copy",
+            effectiveMode: "copy",
+            reviewRequired: {
+              skillId: skill.id,
+              skillName: skill.name,
+              platformId,
+              fingerprint: guard.fingerprint,
+              level: guard.level,
+              summary: guard.summary,
+              findings: guard.findings,
+              scannedAt: guard.scannedAt,
+            },
+          };
+        }
+        if (guard.action === "block") {
+          throw new SkillDistributionBlocked(
+            guard.summary,
+            guard.findings,
+          );
+        }
+      } catch (error) {
+        if (error instanceof SkillDistributionReviewRequired) throw error;
+        if (error instanceof SkillDistributionBlocked) {
+          throw new Error(
+            `Distribution blocked by safety scan: ${error.summary}`,
+          );
+        }
+        throw error;
+      }
       return SkillInstaller.installSkillMdForSkill(
         skill,
         skillMdContent,
@@ -308,6 +357,46 @@ export function registerSkillPlatformHandlers(context: SkillIPCContext): void {
         throw new Error(`Skill not found: ${skillId}`);
       }
       const repoPath = await ensureLocalRepoPathBySkillId(db, skillId);
+      // Same gate as the copy path; see the installMd handler comment.
+      // 与复制路径相同的门禁，见 installMd 处理器注释。
+      try {
+        const guard = await assertDistributable(
+          db,
+          skill,
+          repoPath,
+          parseDistributionApproval(options),
+        );
+        if (guard.action === "review") {
+          return {
+            requestedMode: "symlink",
+            effectiveMode: "symlink",
+            reviewRequired: {
+              skillId: skill.id,
+              skillName: skill.name,
+              platformId,
+              fingerprint: guard.fingerprint,
+              level: guard.level,
+              summary: guard.summary,
+              findings: guard.findings,
+              scannedAt: guard.scannedAt,
+            },
+          };
+        }
+        if (guard.action === "block") {
+          throw new SkillDistributionBlocked(
+            guard.summary,
+            guard.findings,
+          );
+        }
+      } catch (error) {
+        if (error instanceof SkillDistributionReviewRequired) throw error;
+        if (error instanceof SkillDistributionBlocked) {
+          throw new Error(
+            `Distribution blocked by safety scan: ${error.summary}`,
+          );
+        }
+        throw error;
+      }
       return SkillInstaller.installSkillMdSymlinkForSkill(
         skill,
         skillMdContent,
