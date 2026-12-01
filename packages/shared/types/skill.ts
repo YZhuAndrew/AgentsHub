@@ -359,6 +359,8 @@ export interface SkillPlatformInstallResult {
   dirtyTarget?: SkillDeployDirtyTargetInfo;
   /** Set when the distribution gate requires a high-risk review first. */
   reviewRequired?: SkillDistributionReviewRequest;
+  /** Copy-install warnings: escaping/dangling symlinks were skipped. */
+  symlinkWarnings?: string[];
 }
 
 export interface SkillPlatformInstallStatus {
