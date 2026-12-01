@@ -278,6 +278,63 @@ M1 提交（用户 2026-11-30 授权）：
 - apps/cli：123/123，typecheck ✓
 - 根目录：pnpm lint ✓；pnpm spec:traceability ✓；pnpm spec:index:check ✓
 
+### M5（2026-12-01，进行中——功能完成，测试适配剩 7 例）
+
+- `T-SKL-040` core：新增 `skill-library/skill-library-links.ts`——
+  `linkRepoToTargetAtomic`（暂存名软链→改名入位，目标永无缺失瞬间；真实
+  目录默认拒绝覆盖，需守卫同意）与 `isLegacyManagedLinkTarget`（三类旧
+  托管目标：data/skills、cache/skill-workspaces、skills/<variant>/repo，
+  前缀陷阱已测）。测试 11/11。
+- `T-SKL-041` desktop：installMdSymlink 弃"先 rm 再 symlink"，换
+  linkRepoToTargetAtomic（replaceRealDirectory 由 overwriteDirtyTarget
+  传守卫结论）。测试 mock 策略改为部分覆盖 core（只换
+  linkRepoToTargetAtomic 为 spy），硬断言从实现细节改行为契约。
+  23/23。坑：①fs/promises 与 node:fs/promises 两个说明符 mock 不互通，
+  core 真实 fs 与 desktop mock 混用时用部分覆盖隔开；②readFile 整体
+  替换会跨用例泄漏，改 mockImplementation；③pathEntryExists 误用
+  promises 版 lstatSync（不存在）被 catch 吞成 false 导致守卫失效——
+  同步检查必须用回调版。
+- `T-SKL-042` desktop/core：共享目标软链链路验证——stageSharedSkill
+  按 mode 走 linkRepoToTarget，desktop symlink 分支已传 symlink，零
+  改动即符合。
+- `T-SKL-043` core：新增 `skill-library/skill-package-ignore.ts`——统一
+  忽略谓词 re-export（matcher 来自 shared 的 skill-package-policy）+
+  `classifySkillSymlink`（internal/escaping/dangling，与存储清单同语义）
+  + `copySkillDirectoryWithIgnore`（内部链接物化目标内容，逃逸/悬空
+  跳过并逐项告警）。测试 4/4。
+- `T-SKL-044/045/046` main：removePlatformSkillDir 保守化（软链只
+  unlink；真实目录经 inspectDeployTarget 指纹一致才删，被改副本抛错
+  保留用户文件；lstat ENOENT 容错）；uninstallSkillMdForSkill 增加
+  canonicalRepoPath 传递；deleteAll 在库激活时只清索引行（M2 已接，
+  此轮验证）。测试 `skill-uninstall-safety.test.ts` 3/3 + 平台用例
+  23/23。坑：inspectDeployTarget 返回的是对象（state 字段）而非枚举
+  字符串；桌面 fsMocks.lstat 的默认行为必须按用例显式设置。
+- `T-SKL-047` main：两安装入口接 `assertNoSameNameConflict`（core，
+  库激活 + 多个未停用同名行时抛 NAME_CONFLICT；停用其余即释放；
+  库未激活空操作）。测试 `skill-name-mutex.test.ts` 2/2。坑：vi.mock
+  factory 引用顶层变量必须 vi.hoisted；`vi.resetModules()` 后动态
+  import 与静态 import 是不同模块实例，注册/读取必须同一实例；
+  `});` 后跟 `[a,b] = ...` 会触发 ASI 陷阱被解析为索引访问。
+- `T-SKL-048` 进行中：copy 分发已接 copySkillDirectoryWithIgnore
+  （统一规则 + 链接处置）；`SkillPlatformInstallResult` 增
+  symlinkWarnings 字段。
+
+### M5 门禁（未达成——如实记录）
+
+- 新契约测试族全绿：links 11 + guard 9 + guard-ipc 3 + mutex 2 +
+  uninstall-safety 3 + ignore 4 + install-service 4 + resolve 8 +
+  boundary 3 + roundtrip 4；core 全量 728/728。
+- 遗留已收敛（2026-12-01）：7 个旧用例完成迁移/契约改写——
+  shared-variants 与 activation 用例迁真实临时目录（激活文件与
+  writer/SKILL.md 真实落盘）；两个卸载用例按保守契约改写（软链→
+  unlink、unmodified-copy 需传 canonicalRepoPath 供守卫判定）；
+  EPERM/UNKNOWN/rethrow 改驱动 linkAtomicSpy。**守卫放行语义修正**：
+  installSkillMdSymlink 里 linkRepoToTargetAtomic 的
+  replaceRealDirectory 恒为 true——能走到交换的路径都已过脏目标
+  守卫（identical-copy 直接放行、modified 需显式 overwrite 同意），
+  因此交换时解除真实目录保护是安全的；M3 引入的"守卫放行但原子
+  拒绝"自相矛盾已消除（管线用例复现）。
+
 ## Planning Facts
 
 规划期只读核实的现状数据，供执行者参考。除标注外均为 2026-11-29 的代码走读或只读测量。
