@@ -1,3 +1,5 @@
+import { assertNoSameNameConflict } from "@agentshub/core";
+import { getSkillLibraryDb } from "../../services/skill-library-resolve";
 import { ipcMain } from "electron";
 import { IPC_CHANNELS } from "@agentshub/shared/constants";
 import type {
@@ -5,8 +7,11 @@ import type {
   SkillSafetyScanInput,
   SkillSafetyReport,
 } from "@agentshub/shared/types";
+import type { Database } from "@agentshub/db";
+import { CanonicalSkillDB } from "@agentshub/core";
 import { SkillInstaller } from "../../services/skill-installer";
 import { parseInstallOverwriteOptions } from "../../services/skill-deploy-target-guard";
+
 import {
   assertDistributable,
   parseDistributionApproval,
@@ -180,6 +185,12 @@ export function registerSkillPlatformHandlers(context: SkillIPCContext): void {
       const skill = db.getById(skillId);
       if (!skill) {
         throw new Error(`Skill not found: ${skillId}`);
+      }
+      // Library-mode same-name mutex (no-op when the library is inactive).
+      // 库模式同名互斥（库未激活时空操作）。
+      const libraryDbHandle = getSkillLibraryDb();
+      if (libraryDbHandle) {
+        await assertNoSameNameConflict(libraryDbHandle, skillId, skill.name);
       }
       const repoPath = await ensureLocalRepoPathBySkillId(db, skillId);
       // Distribution gate: content is judged before anything touches a
@@ -356,6 +367,12 @@ export function registerSkillPlatformHandlers(context: SkillIPCContext): void {
       if (!skill) {
         throw new Error(`Skill not found: ${skillId}`);
       }
+      // Library-mode same-name mutex (no-op when the library is inactive).
+      // 库模式同名互斥（库未激活时空操作）。
+      const libraryDbHandle = getSkillLibraryDb();
+      if (libraryDbHandle) {
+        await assertNoSameNameConflict(libraryDbHandle, skillId, skill.name);
+      }
       const repoPath = await ensureLocalRepoPathBySkillId(db, skillId);
       // Same gate as the copy path; see the installMd handler comment.
       // 与复制路径相同的门禁，见 installMd 处理器注释。
@@ -506,3 +523,11 @@ export function registerSkillPlatformHandlers(context: SkillIPCContext): void {
     },
   );
 }
+
+/**
+ * Library-mode same-name mutex: when several enabled library skills share
+ * one name, distributing any of them would make tools load an ambiguous
+ * set. Disabled siblings opt out, freeing the name.
+ * 库模式同名互斥：多个未停用库技能同名时分发会让工具加载歧义集合；停用
+ * 其余即释放名字。
+ */

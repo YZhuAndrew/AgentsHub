@@ -3,6 +3,7 @@
  */
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+const linkAtomicSpy = vi.hoisted(() => vi.fn(async () => undefined));
 const fsMocks = vi.hoisted(() => ({
   mkdir: vi.fn(),
   cp: vi.fn(),
@@ -10,6 +11,7 @@ const fsMocks = vi.hoisted(() => ({
   writeFile: vi.fn(),
   lstat: vi.fn(),
   rm: vi.fn(),
+  unlink: vi.fn(async () => undefined),
   symlink: vi.fn(),
   realpath: vi.fn(),
 }));
@@ -58,6 +60,10 @@ const cherryStudioMocks = vi.hoisted(() => ({
 }));
 
 vi.mock("fs/promises", () => fsMocks);
+vi.mock("@agentshub/core", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@agentshub/core")>()),
+  linkRepoToTargetAtomic: linkAtomicSpy,
+}));
 
 vi.mock("../../../src/main/services/skill-installer-internal", () => ({
   getSkillsDirAccessor: internalMocks.getSkillsDirAccessor,
@@ -260,7 +266,7 @@ describe("skill-installer-platform symlink install", () => {
   });
 
   it("falls back to copy install when symlink creation returns EPERM", async () => {
-    fsMocks.symlink.mockRejectedValueOnce(
+    linkAtomicSpy.mockRejectedValueOnce(
       Object.assign(new Error("operation not permitted"), { code: "EPERM" }),
     );
 
@@ -270,11 +276,8 @@ describe("skill-installer-platform symlink install", () => {
       "claude",
     );
 
-    expect(fsMocks.symlink).toHaveBeenCalledWith(
-      "/prompthub/skills/demo-skill",
-      "/platform/skills/demo-skill",
-      "dir",
-    );
+    expect(linkAtomicSpy).toHaveBeenCalledTimes(1);
+    expect(fsMocks.symlink).not.toHaveBeenCalled();
     expect(fsMocks.cp).toHaveBeenCalledWith(
       "/prompthub/skills/demo-skill",
       "/platform/skills/demo-skill",
@@ -303,10 +306,10 @@ describe("skill-installer-platform symlink install", () => {
     expect(fsMocks.mkdir).toHaveBeenCalledWith("/platform/skills", {
       recursive: true,
     });
-    expect(fsMocks.symlink).toHaveBeenCalledWith(
+    expect(linkAtomicSpy).toHaveBeenCalledWith(
       "/prompthub/skills/demo-skill",
       "/platform/skills/demo-skill",
-      "dir",
+      { replaceRealDirectory: true },
     );
     expect(result).toEqual({
       requestedMode: "symlink",
@@ -319,7 +322,7 @@ describe("skill-installer-platform symlink install", () => {
     // (not just "EPERM"). Before #93 this escaped the fallback and threw all
     // the way up to the renderer, where the error was silently console.errored
     // and the user saw no install and no explanation.
-    fsMocks.symlink.mockRejectedValueOnce(
+    linkAtomicSpy.mockRejectedValueOnce(
       Object.assign(new Error("unknown symlink failure"), { code: "UNKNOWN" }),
     );
 
@@ -348,7 +351,7 @@ describe("skill-installer-platform symlink install", () => {
     const rootCause = Object.assign(new Error("disk is full"), {
       code: "ENOSPC",
     });
-    fsMocks.symlink.mockRejectedValueOnce(rootCause);
+    linkAtomicSpy.mockRejectedValueOnce(rootCause);
 
     await expect(
       installSkillMdSymlink("demo-skill", "# skill", "claude"),
@@ -390,10 +393,10 @@ describe("skill-installer-platform symlink install", () => {
       ["writer"],
     );
 
-    expect(fsMocks.symlink).toHaveBeenCalledWith(
+    expect(linkAtomicSpy).toHaveBeenCalledWith(
       "/prompthub/skills/skill-a",
       "/platform/skills/writer",
-      "dir",
+      { replaceRealDirectory: true },
     );
     expect(fsMocks.writeFile).toHaveBeenCalledWith(
       "/platform/skills/.prompthub-platform-activations.json",
@@ -598,16 +601,24 @@ describe("skill-installer-platform symlink install", () => {
     });
   });
 
-  it("uninstalls the shared logical platform directory and clears activation", async () => {
+  it("uninstalls a symlinked platform entry and clears activation", async () => {
     internalMocks.fileExists.mockResolvedValue(true);
-    fsMocks.readFile = vi.fn(async () =>
+    fsMocks.readFile.mockImplementation(async () =>
       JSON.stringify({
         writer: {
           skillId: "skill-a",
           skillName: "writer",
         },
       }),
-    ) as any;
+    );
+    // Target is a symlink: conservative removal unlinks it and keeps the
+    // library directory behind it.
+    // 目标是软链：保守移除只 unlink，链接背后的库目录保留。
+    fsMocks.lstat.mockResolvedValue({
+      isSymbolicLink: () => true,
+      isDirectory: () => false,
+      isFile: () => false,
+    } as any);
 
     await uninstallSkillMdForSkill(
       { id: "skill-a", name: "writer", source_id: "source-a" },
@@ -615,7 +626,8 @@ describe("skill-installer-platform symlink install", () => {
       ["writer"],
     );
 
-    expect(fsMocks.rm).toHaveBeenCalledWith("/platform/skills/writer", {
+    expect(fsMocks.unlink).toHaveBeenCalledWith("/platform/skills/writer");
+    expect(fsMocks.rm).not.toHaveBeenCalledWith("/platform/skills/writer", {
       recursive: true,
       force: true,
     });
@@ -654,21 +666,31 @@ describe("skill-installer-platform symlink install", () => {
     expect(fsMocks.writeFile).not.toHaveBeenCalled();
   });
 
-  it("removes the platform target for copy or symlink installs without deleting the AgentsHub source", async () => {
+  it("removes an unmodified copy target while keeping the AgentsHub source", async () => {
     internalMocks.fileExists.mockResolvedValue(true);
-    fsMocks.readFile = vi.fn(async () =>
+    fsMocks.readFile.mockImplementation(async () =>
       JSON.stringify({
         writer: {
           skillId: "skill-a",
           skillName: "writer",
         },
       }),
-    ) as any;
+    );
+    // Both sides fingerprint identically (mock returns [] for each) →
+    // unmodified-copy is removable; the source directory is never touched.
+    // 两侧指纹一致（mock 对两侧都返回 []）→ unmodified-copy 可删；源目录
+    // 绝不触碰。
+    fsMocks.lstat.mockResolvedValue({
+      isSymbolicLink: () => false,
+      isDirectory: () => true,
+      isFile: () => false,
+    } as any);
 
     await uninstallSkillMdForSkill(
       { id: "skill-a", name: "writer", source_id: "source-a" },
       "claude",
       ["writer"],
+      "/prompthub/skills/writer",
     );
 
     expect(fsMocks.rm).toHaveBeenCalledTimes(1);

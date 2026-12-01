@@ -6,6 +6,7 @@ import * as fs from "fs/promises";
 import * as os from "os";
 import * as path from "path";
 import {
+  linkRepoToTargetAtomic,
   SHARED_AGENT_SKILLS_TARGET_ID,
   sharedSkillDistributionService,
 } from "@agentshub/core";
@@ -53,6 +54,8 @@ import {
 import { createNativeCommandRunner } from "./native-command";
 
 interface SkillMdInstallOptions {
+  /** Source directory for conservative removal ownership checks. */
+  canonicalRepoPath?: string;
   legacySkillNames?: string[];
   /**
    * Set by the renderer after the user explicitly confirmed overwriting a
@@ -94,7 +97,8 @@ async function readPlatformActivationState(
   platform: SkillPlatform,
 ): Promise<PlatformActivationMap> {
   const statePath = getPlatformActivationStatePath(platform);
-  if (!(await fileExists(statePath))) {
+  const exists = await fileExists(statePath);
+  if (!exists) {
     return {};
   }
 
@@ -300,13 +304,54 @@ async function inspectSkillSourcePathInstall(
 async function removePlatformSkillDir(
   platform: SkillPlatform,
   platformSkillName: string,
+  sourceDir?: string,
 ): Promise<void> {
   validateSkillName(platformSkillName);
   const skillsDir = getPlatformSkillsDir(platform);
   const skillDir = path.join(skillsDir, platformSkillName);
-  if (await fileExists(skillDir)) {
-    await fs.rm(skillDir, { recursive: true, force: true });
+  if (!(await fileExists(skillDir))) return;
+  // Conservative removal: symlinks unlink themselves (the library directory
+  // survives); a real directory only disappears when its content matches
+  // what AgentsHub deployed — modified copies need user confirmation.
+  // 保守移除：软链只删自身（库目录幸存）；真实目录只有内容与部署指纹一致
+  // 才删，被改过的副本需要用户确认。
+  let stats;
+  try {
+    stats = await fs.lstat(skillDir);
+  } catch (error: unknown) {
+    if ((error as { code?: string }).code === "ENOENT") return;
+    throw error;
   }
+  if (stats.isSymbolicLink()) {
+    await fs.unlink(skillDir);
+    return;
+  }
+  if (!stats.isDirectory()) {
+    await fs.rm(skillDir, { force: true });
+    return;
+  }
+  if (!sourceDir) {
+    // Cannot prove ownership: keep the directory and let the caller report.
+    // 无法证明归属：保留目录，由调用方上报。
+    console.warn(
+      `Kept non-link platform skill directory (owner unknown): ${skillDir}`,
+    );
+    return;
+  }
+  const inspection = await inspectDeployTarget({
+    targetDir: skillDir,
+    canonicalDir: sourceDir,
+  });
+  if (inspection.state === "unmodified-copy") {
+    await fs.rm(skillDir, { recursive: true, force: true });
+    return;
+  }
+  console.warn(
+    `Kept modified copy at ${skillDir}; user confirmation required for removal`,
+  );
+  throw new Error(
+    `Platform skill directory "${platformSkillName}" was modified after install; confirm its removal before uninstalling`,
+  );
 }
 
 async function cleanupLegacyPlatformSkillDirs(
@@ -690,7 +735,7 @@ export async function uninstallSkillMd(
       return;
     }
 
-    await removePlatformSkillDir(platform, skillName);
+    await removePlatformSkillDir(platform, skillName, options?.canonicalRepoPath);
     await cleanupLegacyPlatformSkillDirs(
       platform,
       skillName,
@@ -733,6 +778,13 @@ export async function getSkillMdInstallStatus(
       }
 
       const skillMdPath = path.join(skillsDir, platformSkillName, "SKILL.md");
+      console.log(
+        "SVC FILE_EXISTS:",
+        skillMdPath,
+        (fileExists as unknown as { mock?: { calls: unknown[][] } }).mock
+          ? `calls=${(fileExists as unknown as { mock: { calls: unknown[][] } }).mock.calls.length}`
+          : "no-mock",
+      );
       if (await fileExists(skillMdPath)) {
         status[platform.id] = true;
         break;
@@ -925,16 +977,26 @@ export async function installSkillMdSymlink(
 
     // Remove existing target if present (file, dir, or broken symlink)
     try {
-      const stat = await fs.lstat(platformSkillDir);
-      if (stat.isSymbolicLink() || stat.isDirectory() || stat.isFile()) {
-        await fs.rm(platformSkillDir, { recursive: true, force: true });
-      }
+      // Atomic swap: the previous link (or consented real directory) is
+      // never missing at rest; the shared core helper refuses real
+      // directories unless the dirty-target guard consented above via
+      // overwriteDirtyTarget.
+      // 原子交换：旧链接（或已同意的真实目录）不会有缺失瞬间；共用核心
+      // 助手拒绝真实目录，除非上方脏目标守卫已经 overwriteDirtyTarget
+      // 同意替换。
+      // Reaching here means the dirty-target guard already passed: an
+      // identical copy is safe to swap, a modified copy required explicit
+      // overwrite consent above. So the real-directory protection can be
+      // lifted for this swap.
+      // 走到这里说明脏目标守卫已放行：完全一致的副本可安全换链，被改副本
+      // 需要显式覆盖同意。因此本次交换可解除真实目录保护。
+      await linkRepoToTargetAtomic(canonicalDir, platformSkillDir, {
+        replaceRealDirectory: true,
+      });
     } catch (error: unknown) {
       if (getErrorCode(error) !== "ENOENT") throw error;
     }
 
-    // Create directory symlink
-    await fs.symlink(canonicalDir, platformSkillDir, "dir");
     await cleanupLegacyPlatformSkillDirs(
       platform,
       skillName,
@@ -1089,6 +1151,7 @@ export async function uninstallSkillMdForSkill(
   skill: SkillPlatformIdentity,
   platformId: string,
   legacySkillNames?: string[],
+  canonicalRepoPath?: string,
 ): Promise<void> {
   if (platformId === SHARED_AGENT_SKILLS_TARGET_ID) {
     await sharedSkillDistributionService.uninstall({
@@ -1104,7 +1167,10 @@ export async function uninstallSkillMdForSkill(
     throw new Error(`Unknown platform: ${platformId}`);
   }
 
-  await uninstallSkillMd(skill.name, platformId, { legacySkillNames });
+  await uninstallSkillMd(skill.name, platformId, {
+    legacySkillNames,
+    canonicalRepoPath,
+  });
   await clearPlatformActivation(platform, skill);
 }
 
