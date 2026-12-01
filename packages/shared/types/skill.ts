@@ -42,6 +42,10 @@ export interface Skill {
   repo_kind?: string;
   /** Repository unit path relative to the library root. */
   repo_path?: string;
+  /** Last git read/fetch/ff state JSON (branch/ahead/behind/dirtyCount). */
+  git_status?: string;
+  /** When `git_status` was captured. */
+  git_status_checked_at?: number;
   /** User toggle disabling the skill within the library. */
   library_disabled?: boolean; // Absolute path to the cloned/saved local repo directory
   directory_fingerprint?: string; // Stable fingerprint of the full skill directory

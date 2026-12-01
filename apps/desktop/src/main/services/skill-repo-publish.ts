@@ -1,39 +1,35 @@
-import * as childProcess from "node:child_process";
-import * as crypto from "node:crypto";
-import fsPromises from "node:fs/promises";
-import * as os from "node:os";
+import * as fs from "node:fs";
 import * as path from "node:path";
 
 import {
-  sanitizeSkillPackageDiagnostic,
-  sanitizeSkillPackageSourceUrl,
-} from "@agentshub/core/skills/package-operation";
+  publishWorkingTree,
+  runGit,
+  SkillGitPublishError,
+  type GitRepoContext,
+} from "@agentshub/core";
+import { sanitizeSkillPackageDiagnostic } from "@agentshub/core/skills/package-operation";
 import type { Skill } from "@agentshub/shared/types";
-import { isGitHubHost, parseGitRepo } from "@agentshub/shared/utils/git-repo";
 
 import { buildGitSpawnEnv } from "./network-proxy";
 import {
   createGithubCloneAuth,
-  gitClone,
   type GithubCloneAuth,
 } from "./skill-installer-utils";
 
 /**
- * Publish (sync-back) of a locally modified Skill to its GitHub source.
+ * Publish (sync-back) of a locally modified Skill to its git source.
  *
- * The flow is clone → diff → mirror → commit → push against a disposable
- * shallow clone under the OS temp dir; the canonical skill directory is only
- * ever read. Authentication reuses the askpass bridge from `gitClone` so the
- * configured GitHub PAT never reaches argv or `.git/config`.
+ * The library is the authority: both preview and publish operate directly on
+ * the skill's own git working tree — preview reads `git status` (no network),
+ * publish stages only the skill's subtree, commits and pushes. Authentication
+ * reuses the askpass bridge so the configured GitHub PAT never reaches argv
+ * or `.git/config`.
  */
 
 export type SkillRepoPublishErrorCode =
-  | "SOURCE_NOT_GITHUB"
   | "INVALID_DIRECTORY"
   | "INVALID_BRANCH"
   | "LOCAL_DIR_MISSING"
-  | "LINKED_LOCAL_UNSUPPORTED"
-  | "CLONE_FAILED"
   | "PUSH_FAILED"
   | "AUTH_FAILED"
   | "NON_FAST_FORWARD";
@@ -49,37 +45,27 @@ export class SkillRepoPublishError extends Error {
 }
 
 export interface SkillRepoPublishSkillInput
-  extends Pick<
-    Skill,
-    "id" | "name" | "source_url" | "source_branch" | "source_directory"
-  > {
+  extends Pick<Skill, "id" | "name"> {
   name: string;
 }
 
-export interface ResolvedSkillPublishTarget {
-  repositoryUrl: string;
-  branch: string;
-  directory: string;
+/** Where the publish runs: the repo unit plus the skill's path inside it. */
+export interface SkillRepoPublishGitTarget {
+  /** The skill's own directory (absolute). */
   localDir: string;
-}
-
-export interface RepoPublishDependencies {
-  clone?: (
-    url: string,
-    destDir: string,
-    branch?: string,
-    onProgress?: (progress: { percent?: number }) => void,
-  ) => Promise<void>;
-  runGit?: (
-    args: string[],
-    cwd: string,
-    options?: { remoteUrl?: string },
-  ) => Promise<string>;
+  /** The git repository working tree containing the skill. */
+  repoDir: string;
+  /** Skill directory relative to the repo root, POSIX separators, "" = root. */
+  subDirectory: string;
+  /** Branch to push; detected from HEAD when omitted. */
+  branch?: string;
+  /** Remote URL for proxy/auth injection; omitted values run unauthenticated. */
+  remoteUrl?: string;
 }
 
 export interface SkillRepoPublishPreviewOptions {
   skill: SkillRepoPublishSkillInput;
-  localDir: string;
+  target: SkillRepoPublishGitTarget;
 }
 
 export interface SkillRepoPublishPreviewResult {
@@ -94,7 +80,7 @@ export interface SkillRepoPublishPreviewResult {
 
 export interface SkillRepoPublishOptions {
   skill: SkillRepoPublishSkillInput;
-  localDir: string;
+  target: SkillRepoPublishGitTarget;
   message?: string;
 }
 
@@ -116,363 +102,39 @@ export type SkillRepoPublishProgressListener = (
   clonePercent?: number,
 ) => void;
 
-const TMP_PREFIX = "prompthub-skill-publish-";
-const IGNORED_ENTRY_NAMES = new Set([".DS_Store"]);
-const DEFAULT_COMMIT_AUTHOR = "AgentsHub";
-const DEFAULT_COMMIT_EMAIL = "agentshub@local";
 const GIT_COMMAND_TIMEOUT_MS = 120_000;
+const SAFE_REF_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._/-]*$/;
 
-/**
- * Entries ignored on both sides of the diff/mirror. Mirrors the managed-repo
- * internal dirs plus OS noise; the clone's own `.git` is excluded by name.
- */
-export function isIgnoredPublishEntry(relativePath: string): boolean {
-  if (!relativePath) return true;
-  const segments = relativePath.split(/[\\/]+/);
-  return segments.some(
-    (segment) => segment === ".git" || segment === ".prompthub" || IGNORED_ENTRY_NAMES.has(segment),
-  );
-}
-
-const SAFE_NAME_SEGMENT = /^[A-Za-z0-9._-]+$/;
-
-function validateSafePathValue(
-  value: string,
-  code: SkillRepoPublishErrorCode,
-): string {
-  if (!value) return "";
-  const normalized = value
-    .trim()
-    .replace(/\\/g, "/")
-    .replace(/^\/+|\/+$/g, "");
-  if (!normalized) return "";
-  const segments = normalized.split("/");
-  for (const segment of segments) {
-    if (
-      segment === "" ||
-      segment === "." ||
-      segment === ".." ||
-      !SAFE_NAME_SEGMENT.test(segment)
-    ) {
-      throw new SkillRepoPublishError(
-        code,
-        `Skill publish rejected unsafe value "${sanitizeSkillPackageSourceUrl(value)}"`,
-      );
-    }
+/** Validate a branch ref so it can never smuggle options or traversal. */
+export function validatePublishBranch(branch: string): string {
+  const normalized = branch.trim();
+  if (!normalized || !SAFE_REF_PATTERN.test(normalized) || normalized.includes("..")) {
+    throw new SkillRepoPublishError(
+      "INVALID_BRANCH",
+      `Skill publish rejected unsafe branch ref: ${sanitizeSkillPackageDiagnostic(normalized)}`,
+    );
   }
   return normalized;
 }
 
-/**
- * Resolve and validate everything needed to publish one skill: the source
- * must be a github.com repository, and branch/directory must be safe path
- * values so the mirror can never escape the clone directory.
- */
-export function resolveSkillPublishTarget(
-  skill: SkillRepoPublishSkillInput,
-  localDir: string,
-): ResolvedSkillPublishTarget {
-  const sourceUrl = skill.source_url?.trim() ?? "";
-  const parsedRepo = parseGitRepo(sourceUrl);
-  if (!parsedRepo || !isGitHubHost(parsedRepo.host)) {
+function normalizeSubDirectory(value: string): string {
+  const segments = value
+    .trim()
+    .replace(/\\/g, "/")
+    .split("/")
+    .filter((segment) => segment.length > 0 && segment !== ".");
+  if (segments.some((segment) => segment === "..")) {
     throw new SkillRepoPublishError(
-      "SOURCE_NOT_GITHUB",
-      `Skill publish requires a github.com source_url, got: ${sanitizeSkillPackageSourceUrl(sourceUrl) || "(none)"}`,
+      "INVALID_DIRECTORY",
+      "Skill publish subDirectory must stay inside the repository",
     );
   }
-  const branch = validateSafePathValue(
-    skill.source_branch?.trim() ?? "",
-    "INVALID_BRANCH",
-  );
-  const directory = validateSafePathValue(
-    skill.source_directory?.trim() ?? "",
-    "INVALID_DIRECTORY",
-  );
-  if (!localDir || !path.isAbsolute(localDir)) {
-    throw new SkillRepoPublishError(
-      "LOCAL_DIR_MISSING",
-      `Skill publish requires an absolute local directory for skill ${skill.id}`,
-    );
-  }
-  return {
-    repositoryUrl: parsedRepo.repositoryUrl,
-    branch,
-    directory,
-    localDir,
-  };
+  return segments.join("/");
 }
 
-interface WalkedFile {
-  relativePath: string;
-  absolutePath: string;
-}
-
-async function walkPublishFiles(rootDir: string): Promise<WalkedFile[]> {
-  const files: WalkedFile[] = [];
-  async function walk(dir: string): Promise<void> {
-    let entries;
-    try {
-      entries = await fsPromises.readdir(dir, { withFileTypes: true });
-    } catch {
-      return;
-    }
-    for (const entry of entries) {
-      const relativePath = path
-        .relative(rootDir, path.join(dir, entry.name))
-        .split(path.sep)
-        .join("/");
-      if (isIgnoredPublishEntry(relativePath)) continue;
-      if (entry.isSymbolicLink()) continue;
-      if (entry.isDirectory()) {
-        await walk(path.join(dir, entry.name));
-      } else if (entry.isFile()) {
-        files.push({
-          relativePath,
-          absolutePath: path.join(dir, entry.name),
-        });
-      }
-    }
-  }
-  await walk(rootDir);
-  files.sort((left, right) =>
-    left.relativePath < right.relativePath ? -1 : 1,
-  );
-  return files;
-}
-
-function hashFileContent(content: Buffer): string {
-  return crypto.createHash("sha256").update(content).digest("hex");
-}
-
-/**
- * File-level diff between the local skill directory and the cloned remote
- * subtree, from the perspective of "what a publish would change remotely".
- */
-export async function computeRepoPublishFileChanges(
-  localRoot: string,
-  remoteRoot: string,
-): Promise<SkillRepoPublishPreviewResult["changes"]> {
-  const [localFiles, remoteFiles] = await Promise.all([
-    walkPublishFiles(localRoot),
-    walkPublishFiles(remoteRoot),
-  ]);
-  const remoteByPath = new Map(
-    remoteFiles.map((file) => [file.relativePath, file]),
-  );
-  const localByPath = new Map(
-    localFiles.map((file) => [file.relativePath, file]),
-  );
-  const changes: SkillRepoPublishPreviewResult["changes"] = [];
-
-  for (const localFile of localFiles) {
-    const remoteFile = remoteByPath.get(localFile.relativePath);
-    if (!remoteFile) {
-      changes.push({ path: localFile.relativePath, status: "added" });
-      continue;
-    }
-    const [localHash, remoteHash] = await Promise.all([
-      fsPromises
-        .readFile(localFile.absolutePath)
-        .then((content) => hashFileContent(content)),
-      fsPromises
-        .readFile(remoteFile.absolutePath)
-        .then((content) => hashFileContent(content)),
-    ]);
-    if (localHash !== remoteHash) {
-      changes.push({ path: localFile.relativePath, status: "modified" });
-    }
-  }
-  for (const remoteFile of remoteFiles) {
-    if (!localByPath.has(remoteFile.relativePath)) {
-      changes.push({ path: remoteFile.relativePath, status: "deleted" });
-    }
-  }
-  return changes;
-}
-
-function createDefaultDependencies(): Required<RepoPublishDependencies> {
-  return {
-    clone: (url, destDir, branch, onProgress) =>
-      gitClone(url, destDir, branch, onProgress),
-    runGit: async (args, cwd, options) => runGitCommand(args, cwd, options),
-  };
-}
-
-async function runGitCommand(
-  args: string[],
-  cwd: string,
-  options?: { remoteUrl?: string },
-): Promise<string> {
-  const remoteUrl = options?.remoteUrl;
-  let auth: GithubCloneAuth | null = null;
+async function assertLocalDirExists(localDir: string, skillId: string): Promise<void> {
   try {
-    auth = remoteUrl ? await createGithubCloneAuth(remoteUrl) : null;
-    const gitEnv = {
-      ...process.env,
-      ...(remoteUrl ? await buildGitSpawnEnv(remoteUrl) : {}),
-      ...(auth?.env ?? {}),
-    };
-    const argv = [...(auth?.argvPrefix ?? []), ...args];
-    return await new Promise<string>((resolve, reject) => {
-      const proc = childProcess.spawn("git", argv, {
-        cwd,
-        stdio: ["ignore", "pipe", "pipe"],
-        env: gitEnv,
-      });
-      let stdout = "";
-      let stderr = "";
-      const timer = setTimeout(() => {
-        proc.kill("SIGKILL");
-        reject(
-          new Error(
-            `git ${args[0]} timed out after ${GIT_COMMAND_TIMEOUT_MS}ms`,
-          ),
-        );
-      }, GIT_COMMAND_TIMEOUT_MS);
-      proc.stdout?.on("data", (chunk) => {
-        stdout += chunk.toString();
-      });
-      proc.stderr?.on("data", (chunk) => {
-        stderr += chunk.toString();
-      });
-      proc.on("close", (code) => {
-        clearTimeout(timer);
-        if (code === 0) {
-          resolve(stdout);
-        } else {
-          reject(
-            new Error(
-              `git ${args[0]} failed with code ${code}: ${sanitizeSkillPackageDiagnostic(stderr || stdout)}`,
-            ),
-          );
-        }
-      });
-      proc.on("error", (error) => {
-        clearTimeout(timer);
-        reject(
-          new Error(`git ${args[0]} error: ${sanitizeSkillPackageDiagnostic(error)}`),
-        );
-      });
-    });
-  } finally {
-    await auth?.cleanup();
-  }
-}
-
-/** Map a raw `git push` failure to a stable publish error code. */
-export function classifyRepoPublishPushError(
-  rawMessage: string,
-): SkillRepoPublishErrorCode {
-  if (/non-fast-forward/i.test(rawMessage)) return "NON_FAST_FORWARD";
-  if (/authentication failed|invalid username or password|403/i.test(rawMessage)) {
-    return "AUTH_FAILED";
-  }
-  return "PUSH_FAILED";
-}
-
-async function runOptionalGit(
-  runGit: RepoPublishDependencies["runGit"],
-  args: string[],
-  cwd: string,
-): Promise<string | null> {
-  try {
-    return (await runGit(args, cwd)).trim();
-  } catch {
-    return null;
-  }
-}
-
-async function clonePublishRepo(
-  target: ResolvedSkillPublishTarget,
-  repoDir: string,
-  dependencies: Required<RepoPublishDependencies>,
-  notifyProgress?: SkillRepoPublishProgressListener,
-): Promise<void> {
-  notifyProgress?.("cloning");
-  try {
-    await dependencies.clone(
-      target.repositoryUrl,
-      repoDir,
-      target.branch || undefined,
-      (progress) => notifyProgress?.("cloning", progress?.percent),
-    );
-  } catch (error) {
-    throw new SkillRepoPublishError(
-      "CLONE_FAILED",
-      `Skill publish clone failed for ${sanitizeSkillPackageSourceUrl(target.repositoryUrl)}: ${sanitizeSkillPackageDiagnostic(error)}`,
-    );
-  }
-}
-
-async function resolvePublishBranch(
-  target: ResolvedSkillPublishTarget,
-  repoDir: string,
-  runGit: RepoPublishDependencies["runGit"],
-): Promise<string> {
-  if (target.branch) return target.branch;
-  const headBranch = await runOptionalGit(
-    runGit,
-    ["rev-parse", "--abbrev-ref", "HEAD"],
-    repoDir,
-  );
-  if (headBranch && headBranch !== "HEAD") {
-    return validateSafePathValue(headBranch, "INVALID_BRANCH");
-  }
-  throw new SkillRepoPublishError(
-    "INVALID_BRANCH",
-    "Skill publish could not resolve the remote branch: detached HEAD and no source_branch",
-  );
-}
-
-async function buildCommitIdentityArgs(
-  repoDir: string,
-  runGit: RepoPublishDependencies["runGit"],
-): Promise<string[]> {
-  const name = await runOptionalGit(runGit, ["config", "user.name"], repoDir);
-  const email = await runOptionalGit(runGit, ["config", "user.email"], repoDir);
-  const identityArgs: string[] = [];
-  identityArgs.push(
-    "-c",
-    `user.name=${name || DEFAULT_COMMIT_AUTHOR}`,
-    "-c",
-    `user.email=${email || DEFAULT_COMMIT_EMAIL}`,
-  );
-  return identityArgs;
-}
-
-function sanitizeRelativeRepoPath(value: string): string {
-  return value.split("/").filter((segment) => segment.length > 0).join("/");
-}
-
-async function mirrorLocalIntoSubtree(
-  localDir: string,
-  subtreeDir: string,
-): Promise<void> {
-  const localFiles = await walkPublishFiles(localDir);
-  const localRelative = new Set(localFiles.map((file) => file.relativePath));
-  await fsPromises.mkdir(subtreeDir, { recursive: true });
-  const remoteFiles = await walkPublishFiles(subtreeDir);
-  for (const remoteFile of remoteFiles) {
-    if (!localRelative.has(remoteFile.relativePath)) {
-      await fsPromises.rm(remoteFile.absolutePath, { force: true });
-    }
-  }
-  for (const localFile of localFiles) {
-    const destination = path.join(subtreeDir, localFile.relativePath);
-    await fsPromises.mkdir(path.dirname(destination), { recursive: true });
-    await fsPromises.copyFile(localFile.absolutePath, destination);
-  }
-}
-
-function cleanupRepoDir(repoDir: string): Promise<void> {
-  return fsPromises.rm(repoDir, { recursive: true, force: true }).catch(
-    () => {},
-  );
-}
-
-async function assertLocalDirExists(localDir: string, skillId: string) {
-  try {
-    const stat = await fsPromises.stat(localDir);
+    const stat = await fs.promises.stat(localDir);
     if (!stat.isDirectory()) throw new Error("not a directory");
   } catch {
     throw new SkillRepoPublishError(
@@ -482,44 +144,107 @@ async function assertLocalDirExists(localDir: string, skillId: string) {
   }
 }
 
+interface GitContextWithCleanup {
+  ctx: GitRepoContext;
+  dispose: () => Promise<void>;
+}
+
 /**
- * Clone the skill's GitHub source at its branch and diff the remote subtree
- * against the local skill directory. Read-only: never commits or pushes.
+ * Build the git context with proxy environment and (for github.com) askpass
+ * auth injected; `dispose` must run after the operation so the temp askpass
+ * script is always removed.
+ * 构建注入代理与（github.com）askpass 鉴权的 git 上下文；操作结束后必须
+ * 调用 dispose，保证临时 askpass 脚本被清理。
+ */
+async function createGitContext(
+  target: SkillRepoPublishGitTarget,
+): Promise<GitContextWithCleanup> {
+  const remoteUrl = target.remoteUrl?.trim();
+  if (!remoteUrl || !/^https?:\/\//i.test(remoteUrl)) {
+    return {
+      ctx: { cwd: target.repoDir, timeoutMs: GIT_COMMAND_TIMEOUT_MS },
+      dispose: async () => undefined,
+    };
+  }
+  let auth: GithubCloneAuth | null = null;
+  try {
+    auth = await createGithubCloneAuth(remoteUrl);
+  } catch {
+    auth = null;
+  }
+  const proxyEnv = await buildGitSpawnEnv(remoteUrl).catch(() => ({}));
+  return {
+    ctx: {
+      cwd: target.repoDir,
+      timeoutMs: GIT_COMMAND_TIMEOUT_MS,
+      env: { ...proxyEnv, ...(auth?.env ?? {}) },
+      argvPrefix: auth?.argvPrefix,
+    },
+    dispose: () => auth?.cleanup() ?? Promise.resolve(),
+  };
+}
+
+function parsePorcelainChanges(
+  porcelain: string,
+): SkillRepoPublishPreviewResult["changes"] {
+  const changes: SkillRepoPublishPreviewResult["changes"] = [];
+  for (const line of porcelain.split("\n")) {
+    if (line.trim() === "") continue;
+    const status = line.slice(0, 2);
+    const filePath = line.slice(3).trim();
+    if (!filePath) continue;
+    changes.push({
+      path: filePath,
+      status:
+        status.includes("D")
+          ? "deleted"
+          : status.includes("A") || status === "??"
+            ? "added"
+            : "modified",
+    });
+  }
+  return changes;
+}
+
+/**
+ * Read the skill's working-tree status in place. No clone, no fetch, no
+ * network write: the preview is a pure `git status` projection.
+ * 原地读取技能工作树状态。无克隆、无 fetch、无网络写：预览只是 git status
+ * 的投影。
  */
 export async function previewSkillRepoPublish(
   options: SkillRepoPublishPreviewOptions,
-  dependencies: RepoPublishDependencies = {},
-  onProgress?: SkillRepoPublishProgressListener,
 ): Promise<SkillRepoPublishPreviewResult> {
-  const deps = { ...createDefaultDependencies(), ...dependencies };
-  const target = resolveSkillPublishTarget(options.skill, options.localDir);
-  await assertLocalDirExists(target.localDir, options.skill.id);
-  const repoDir = await fsPromises.mkdtemp(path.join(os.tmpdir(), TMP_PREFIX));
+  const { skill, target } = options;
+  await assertLocalDirExists(target.localDir, skill.id);
+  const subDirectory = normalizeSubDirectory(target.subDirectory);
+  const { ctx, dispose } = await createGitContext(target);
   try {
-    await clonePublishRepo(target, repoDir, deps, onProgress);
-    onProgress?.("comparing");
     const baseCommitSha = (
-      (await runOptionalGit(deps.runGit, ["rev-parse", "HEAD"], repoDir)) ?? ""
-    ).trim();
-    const branch = await resolvePublishBranch(target, repoDir, deps.runGit);
-    const subtreeDir = target.directory
-      ? path.join(repoDir, ...target.directory.split("/"))
-      : repoDir;
-    const changes = await computeRepoPublishFileChanges(
-      target.localDir,
-      subtreeDir,
+      await runGit(["rev-parse", "HEAD"], ctx)
+    ).stdout.trim();
+    const branch = target.branch
+      ? validatePublishBranch(target.branch)
+      : (
+          await runGit(["rev-parse", "--abbrev-ref", "HEAD"], ctx)
+        ).stdout.trim();
+    const scopeArgs = subDirectory ? ["--", subDirectory] : [];
+    const porcelain = await runGit(
+      ["-c", "core.quotePath=false", "status", "--porcelain", "--no-renames", ...scopeArgs],
+      ctx,
     );
+    const changes = parsePorcelainChanges(porcelain.stdout);
     return {
-      skillId: options.skill.id,
-      repositoryUrl: target.repositoryUrl,
+      skillId: skill.id,
+      repositoryUrl: target.remoteUrl?.trim() ?? "",
       branch,
-      directory: sanitizeRelativeRepoPath(target.directory),
+      directory: subDirectory,
       baseCommitSha,
       upToDate: changes.length === 0,
       changes,
     };
   } finally {
-    await cleanupRepoDir(repoDir);
+    await dispose();
   }
 }
 
@@ -527,7 +252,7 @@ const publishTails = new Map<string, Promise<SkillRepoPublishResult>>();
 
 /**
  * Serialize publishes per skill so two concurrent pushes of the same skill
- * cannot interleave clone/mirror/push stages.
+ * cannot interleave stage/commit/push.
  */
 function serializePerSkill<T>(
   key: string,
@@ -548,102 +273,71 @@ function serializePerSkill<T>(
 }
 
 /**
- * Mirror the local skill directory into the cloned remote subtree, commit and
- * push. Nothing is pushed when the mirror produces no diff; every failure
- * path cleans up the temp clone and leaves local + remote untouched.
+ * Stage the skill subtree, commit and push — all inside the skill's own git
+ * working tree via the core `publishWorkingTree` operation. Nothing is pushed
+ * when there is no diff; a rejected push leaves the local commit in place.
  */
-export async function publishSkillToGitRepo(
+export function publishSkillToGitRepo(
   options: SkillRepoPublishOptions,
-  dependencies: RepoPublishDependencies = {},
   onProgress?: SkillRepoPublishProgressListener,
 ): Promise<SkillRepoPublishResult> {
-  return serializePerSkill(options.skill.id, () =>
-    runPublishSkillToGitRepo(options, dependencies, onProgress), publishTails,
+  return serializePerSkill(
+    options.skill.id,
+    () => runPublishSkillToGitRepo(options, onProgress),
+    publishTails,
   );
 }
 
 async function runPublishSkillToGitRepo(
   options: SkillRepoPublishOptions,
-  dependencies: RepoPublishDependencies,
   onProgress?: SkillRepoPublishProgressListener,
 ): Promise<SkillRepoPublishResult> {
-  const deps = { ...createDefaultDependencies(), ...dependencies };
-  const target = resolveSkillPublishTarget(options.skill, options.localDir);
-  await assertLocalDirExists(target.localDir, options.skill.id);
-  const repoDir = await fsPromises.mkdtemp(path.join(os.tmpdir(), TMP_PREFIX));
+  const { skill, target } = options;
+  await assertLocalDirExists(target.localDir, skill.id);
+  const subDirectory = normalizeSubDirectory(target.subDirectory);
+  const { ctx, dispose } = await createGitContext(target);
   try {
-    await clonePublishRepo(target, repoDir, deps, onProgress);
-    const branch = await resolvePublishBranch(target, repoDir, deps.runGit);
     const baseCommitSha = (
-      (await runOptionalGit(deps.runGit, ["rev-parse", "HEAD"], repoDir)) ?? ""
-    ).trim();
-    const subtreeDir = target.directory
-      ? path.join(repoDir, ...target.directory.split("/"))
-      : repoDir;
-    onProgress?.("comparing");
-    await mirrorLocalIntoSubtree(target.localDir, subtreeDir);
+      await runGit(["rev-parse", "HEAD"], ctx)
+    ).stdout.trim();
+    const branch = target.branch
+      ? validatePublishBranch(target.branch)
+      : (
+          await runGit(["rev-parse", "--abbrev-ref", "HEAD"], ctx)
+        ).stdout.trim();
 
-    await deps.runGit(["add", "-A"], repoDir);
-    const status = await deps.runGit(["status", "--porcelain"], repoDir);
-    if (!status.trim()) {
+    onProgress?.("comparing");
+    const result = await publishWorkingTree(ctx, {
+      subDirectory,
+      message: options.message,
+      branch,
+    });
+    if (result.status === "pushed") {
       return {
-        skillId: options.skill.id,
-        commitSha: baseCommitSha,
-        branch,
-        pushed: false,
+        skillId: skill.id,
+        commitSha: result.commitSha ?? baseCommitSha,
+        branch: result.branch ?? branch,
+        pushed: true,
       };
     }
-
-    const identityArgs = await buildCommitIdentityArgs(repoDir, deps.runGit);
-    const message =
-      options.message?.trim() || `Update skill ${options.skill.name}`;
-    // `git -c name=value` is a global option: it must precede the subcommand.
-    onProgress?.("committing");
-    await deps.runGit(
-      [...identityArgs, "commit", "-m", message],
-      repoDir,
-    );
-
-    const commitSha = (
-      (await deps.runGit(["rev-parse", "HEAD"], repoDir)) || ""
-    ).trim();
-
-    try {
-      onProgress?.("pushing");
-      await deps.runGit(
-        ["push", "origin", `HEAD:refs/heads/${branch}`],
-        repoDir,
-        { remoteUrl: target.repositoryUrl },
-      );
-    } catch (error) {
-      const code = classifyRepoPublishPushError(
-        error instanceof Error ? error.message : String(error),
-      );
-      if (code === "NON_FAST_FORWARD") {
-        throw new SkillRepoPublishError(
-          code,
-          "Push rejected: the remote branch has newer commits. Run a source update check first, then publish again.",
-        );
-      }
-      if (code === "AUTH_FAILED") {
-        throw new SkillRepoPublishError(
-          code,
-          "Push rejected by the remote (authentication failed). Check the GitHub token in Settings and its write access.",
-        );
-      }
+    return {
+      skillId: skill.id,
+      commitSha: baseCommitSha,
+      branch,
+      pushed: false,
+    };
+  } catch (error) {
+    // Core classifies push rejections; keep the stable codes untouched so
+    // callers can match on them.
+    // 核心层已归类推送失败；错误码原样保留供调用方匹配。
+    if (error instanceof SkillGitPublishError) {
       throw new SkillRepoPublishError(
-        code,
-        `Push failed: ${sanitizeSkillPackageDiagnostic(error)}`,
+        error.code,
+        error.message.replace(/^\[([A-Z_]+)\]\s*/, ""),
       );
     }
-
-    return {
-      skillId: options.skill.id,
-      commitSha,
-      branch,
-      pushed: true,
-    };
+    throw error;
   } finally {
-    await cleanupRepoDir(repoDir);
+    await dispose();
   }
 }

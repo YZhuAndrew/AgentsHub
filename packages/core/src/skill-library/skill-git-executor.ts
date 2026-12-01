@@ -39,6 +39,12 @@ export interface RunGitContext {
   timeoutMs?: number;
   /** Kill the child after this much output silence. */
   silenceMs?: number;
+  /**
+   * Args prepended before the subcommand, e.g. the askpass flow's
+   * `["-c", "credential.helper="]`. Global `git` options only.
+   * 前置于子命令的全局 git 参数（如 askpass 流程的 credential.helper 禁用）。
+   */
+  argvPrefix?: string[];
 }
 
 export interface RunGitResult {
@@ -59,7 +65,7 @@ export function runGit(
   const totalMs = ctx.timeoutMs ?? DEFAULT_TOTAL_TIMEOUT_MS;
   const silenceMs = ctx.silenceMs ?? DEFAULT_SILENCE_TIMEOUT_MS;
   return new Promise((resolve, reject) => {
-    const child = spawn("git", [...args], {
+    const child = spawn("git", [...(ctx.argvPrefix ?? []), ...args], {
       cwd: ctx.cwd,
       env: { ...process.env, ...ctx.env },
     });

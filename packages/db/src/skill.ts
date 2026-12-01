@@ -39,6 +39,8 @@ interface SkillRow {
   repo_kind: string | null;
   repo_path: string | null;
   library_disabled: number | null;
+  git_status: string | null;
+  git_status_checked_at: number | null;
   directory_fingerprint: string | null;
   installed_content_hash: string | null;
   installed_directory_fingerprint: string | null;
@@ -1121,6 +1123,8 @@ export class SkillDB {
       repo_kind: row.repo_kind || undefined,
       repo_path: row.repo_path || undefined,
       library_disabled: row.library_disabled === 1,
+      git_status: row.git_status ?? undefined,
+      git_status_checked_at: row.git_status_checked_at ?? undefined,
       directory_fingerprint: row.directory_fingerprint || undefined,
       icon_url: row.icon_url || undefined,
       icon_emoji: row.icon_emoji || undefined,

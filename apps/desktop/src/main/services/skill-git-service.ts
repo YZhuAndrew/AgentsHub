@@ -18,6 +18,39 @@ export interface LibraryGitStatusPayload {
   gitStatus: string;
   gitStatusCheckedAt: number;
   remoteHeadCommit: string | null;
+  /** Outcome of the fetch performed by this call (fetch channel only). */
+  fetch?: FetchUpdateResult;
+}
+
+interface ResolvedLibraryGitRepo {
+  handle: Database.Database;
+  repoDir: string;
+}
+
+function resolveLibraryGitRepo(
+  rawDb: Database.Database,
+  skillId: string,
+): ResolvedLibraryGitRepo | null {
+  const handle = getSkillLibraryDb() ?? rawDb;
+  const row = new SkillLibraryDB(handle).getLibraryRowById(skillId);
+  if (!row || row.repo_kind !== "git" || !row.local_repo_path) return null;
+  return { handle, repoDir: row.local_repo_path };
+}
+
+/**
+ * Persist the git state into the library-owned status columns so list
+ * badges survive restarts without re-running git (DES-SKL-010).
+ * 将 git 状态写入库方拥有的状态列，徽标重启后无需重跑 git（DES-SKL-010）。
+ */
+function persistGitStatus(
+  handle: Database.Database,
+  skillId: string,
+  state: GitRepoState,
+): { gitStatus: string; checkedAt: number } {
+  const gitStatus = JSON.stringify(state);
+  const checkedAt = Date.now();
+  new SkillLibraryDB(handle).updateGitStatus(skillId, gitStatus, checkedAt);
+  return { gitStatus, checkedAt };
 }
 
 /** Library-mode skill git IPC services. 库模式的技能 git IPC 服务。 */
@@ -25,17 +58,19 @@ export async function readSkillGitState(
   rawDb: Database.Database,
   skillId: string,
 ): Promise<LibraryGitStatusPayload | null> {
-  const handle = getSkillLibraryDb() ?? rawDb;
-  const row = new SkillLibraryDB(handle).getLibraryRowById(skillId);
-  if (!row || row.repo_kind !== "git") return null;
-  const state = await readGitRepoState({
-    repoDir: row.local_repo_path ?? "",
-  });
+  const resolved = resolveLibraryGitRepo(rawDb, skillId);
+  if (!resolved) return null;
+  const state = await readGitRepoState({ repoDir: resolved.repoDir });
+  const { gitStatus, checkedAt } = persistGitStatus(
+    resolved.handle,
+    skillId,
+    state,
+  );
   return {
     skillId,
     state,
-    gitStatus: JSON.stringify(state),
-    gitStatusCheckedAt: Date.now(),
+    gitStatus,
+    gitStatusCheckedAt: checkedAt,
     remoteHeadCommit: null,
   };
 }
@@ -44,22 +79,39 @@ export async function runSkillGitFetch(
   rawDb: Database.Database,
   skillId: string,
 ): Promise<LibraryGitStatusPayload | null> {
-  await readSkillGitState(rawDb, skillId);
-  const row = new SkillLibraryDB(rawDb).getLibraryRowById(skillId);
-  if (!row || !row.local_repo_path) return null;
-  await fetchRemote({ repoDir: row.local_repo_path });
-  return readSkillGitState(rawDb, skillId);
+  const resolved = resolveLibraryGitRepo(rawDb, skillId);
+  if (!resolved) return null;
+  const fetchOutcome = await fetchRemote({ repoDir: resolved.repoDir });
+  const state = await readGitRepoState({ repoDir: resolved.repoDir });
+  const { gitStatus, checkedAt } = persistGitStatus(
+    resolved.handle,
+    skillId,
+    state,
+  );
+  return {
+    skillId,
+    state,
+    gitStatus,
+    gitStatusCheckedAt: checkedAt,
+    remoteHeadCommit: null,
+    fetch: fetchOutcome,
+  };
 }
 
 export async function runSkillGitFastForward(
   rawDb: Database.Database,
   skillId: string,
 ): Promise<FastForwardResult | null> {
-  const row = new SkillLibraryDB(rawDb).getLibraryRowById(skillId);
-  if (!row || !row.local_repo_path) return null;
-  const result = await fastForwardUpdate({ repoDir: row.local_repo_path });
+  const resolved = resolveLibraryGitRepo(rawDb, skillId);
+  if (!resolved) return null;
+  const result = await fastForwardUpdate({ repoDir: resolved.repoDir });
+  // Record the outcome either way: the persisted status is the honest
+  // post-attempt state the badges render.
+  // 无论结果如何都记录：持久化状态就是徽标呈现的如实状态。
+  const state = await readGitRepoState({ repoDir: resolved.repoDir });
+  persistGitStatus(resolved.handle, skillId, state);
   if (result.status === "updated") {
-    scheduleSafetyScan(rawDb, skillId, row.local_repo_path, "");
+    scheduleSafetyScan(rawDb, skillId, resolved.repoDir, "");
   }
   return result;
 }

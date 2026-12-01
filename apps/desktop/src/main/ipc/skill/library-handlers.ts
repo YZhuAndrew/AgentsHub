@@ -10,11 +10,13 @@ import {
   rescanSkillLibrary,
   setDefaultSkillLibraryRoot,
   buildSkillLibraryValidationContext,
+  type SkillLibraryValidationContextProvider,
+} from "../../services/skill-library-settings";
+import {
   readSkillGitState,
   runSkillGitFetch,
   runSkillGitFastForward,
-  type SkillLibraryValidationContextProvider,
-} from "../../services/skill-library-settings";
+} from "../../services/skill-git-service";
 
 export interface SkillLibraryIPCContext {
   db: Database.Database;
