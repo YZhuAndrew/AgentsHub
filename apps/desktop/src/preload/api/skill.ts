@@ -63,6 +63,12 @@ export const skillApi = {
     focusRefresh: (): Promise<
       SkillLibraryOperationResult & { summary?: SkillLibraryRescanSummary }
     > => ipcRenderer.invoke(IPC_CHANNELS.SKILL_LIBRARY_FOCUS_REFRESH),
+    gitState: (skillId: string) =>
+      ipcRenderer.invoke(IPC_CHANNELS.SKILL_GIT_STATE, skillId),
+    gitFetch: (skillId: string) =>
+      ipcRenderer.invoke(IPC_CHANNELS.SKILL_GIT_FETCH, skillId),
+    gitFastForward: (skillId: string) =>
+      ipcRenderer.invoke(IPC_CHANNELS.SKILL_GIT_FF_UPDATE, skillId),
   },
   create: (
     data: CreateSkillParams,

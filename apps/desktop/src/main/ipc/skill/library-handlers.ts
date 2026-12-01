@@ -10,6 +10,9 @@ import {
   rescanSkillLibrary,
   setDefaultSkillLibraryRoot,
   buildSkillLibraryValidationContext,
+  readSkillGitState,
+  runSkillGitFetch,
+  runSkillGitFastForward,
   type SkillLibraryValidationContextProvider,
 } from "../../services/skill-library-settings";
 
@@ -89,6 +92,33 @@ export function registerSkillLibraryHandlers(context: SkillLibraryIPCContext): v
   let inFlight: Promise<unknown> | null = null;
   let lastCompletedAt = 0;
   let lastOutcome: unknown = null;
+  ipcMain.handle(IPC_CHANNELS.SKILL_GIT_STATE, (_event, skillId) => {
+    try {
+      return readSkillGitState(db, String(skillId));
+    } catch (error) {
+      console.error("skillGit:state failed:", error);
+      return null;
+    }
+  });
+
+  ipcMain.handle(IPC_CHANNELS.SKILL_GIT_FETCH, async (_event, skillId) => {
+    try {
+      return await runSkillGitFetch(db, String(skillId));
+    } catch (error) {
+      console.error("skillGit:fetch failed:", error);
+      return null;
+    }
+  });
+
+  ipcMain.handle(IPC_CHANNELS.SKILL_GIT_FF_UPDATE, async (_event, skillId) => {
+    try {
+      return await runSkillGitFastForward(db, String(skillId));
+    } catch (error) {
+      console.error("skillGit:ffUpdate failed:", error);
+      return null;
+    }
+  });
+
   ipcMain.handle(IPC_CHANNELS.SKILL_LIBRARY_FOCUS_REFRESH, async () => {
     try {
       if (inFlight) {

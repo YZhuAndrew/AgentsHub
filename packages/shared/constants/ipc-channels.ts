@@ -207,6 +207,9 @@ export const IPC_CHANNELS = {
   SKILL_LIBRARY_SET_DEFAULT_ROOT: "skillLibrary:setDefaultRoot",
   SKILL_LIBRARY_RESCAN: "skillLibrary:rescan",
   SKILL_LIBRARY_FOCUS_REFRESH: "skillLibrary:focusRefresh",
+  SKILL_GIT_STATE: "skillGit:state",
+  SKILL_GIT_FETCH: "skillGit:fetch",
+  SKILL_GIT_FF_UPDATE: "skillGit:ffUpdate",
 
   // Skill workflows
   WORKFLOW_CREATE: "workflow:create",
