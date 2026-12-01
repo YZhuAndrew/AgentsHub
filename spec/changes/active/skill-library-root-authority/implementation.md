@@ -335,6 +335,19 @@ M1 提交（用户 2026-11-30 授权）：
   因此交换时解除真实目录保护是安全的；M3 引入的"守卫放行但原子
   拒绝"自相矛盾已消除（管线用例复现）。
 
+### M6 第一步（2026-12-01，已提交 dc979406）
+
+- `T-SKL-060/062` core+main：新增 `skill-library/skill-git-operations.ts`
+  （readGitRepoState 只读状态、fetchRemote fetch+upstream 比较、
+  fastForwardUpdate ff-only 且拒绝工作树冲突/分叉——绝不 stash/reset/
+  merge-commit）与 `skill-git-service.ts`（库行解析 + 更新后安全扫描调度）；
+  skillGit state/fetch/ffUpdate 三通道接入 library-handlers 并经 preload
+  暴露。测试 `skill-git-operations.test.ts` 8/8（本地 bare 仓库）。
+- 遗留（下一轮）：renderer 更新面板/徽标（SkillListView 徽标接入尝试中
+  该文件被占位脚本破坏已回基线——徽标接入需在干净基线上重做）；回传
+  （目录内提交推送）；关联远端与批量任务；库激活时 store 更新检查从
+  克隆比对切到 fetch 比对的接线。
+
 ## Planning Facts
 
 规划期只读核实的现状数据，供执行者参考。除标注外均为 2026-11-29 的代码走读或只读测量。
