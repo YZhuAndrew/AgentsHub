@@ -10,6 +10,7 @@ import {
   SKILL_GALLERY_MANUAL_MIN_WIDTH_PX,
 } from "./skill-manager-utils";
 import type { SkillGalleryColumnMode } from "../../stores/skill/skill-store-types";
+import type { LibraryGitBadgeKind } from "../../services/skill-library-git-update";
 import { SkillGalleryCard } from "./SkillGalleryCard";
 import { Spinner } from "../ui/Spinner";
 
@@ -46,6 +47,8 @@ interface SkillManagerLibraryContentProps {
   pageSize: number;
   selectedSkillIds: Set<string>;
   skillsWithStoreUpdates: Set<string>;
+  /** Library git badge kind per skill id (update/local-modified/conflict). */
+  libraryGitBadges: Map<string, LibraryGitBadgeKind>;
   t: TFunction;
   totalPages: number;
   viewMode: "gallery" | "list";
@@ -63,6 +66,7 @@ type LibraryListProps = Pick<
   | "onToggleSelection"
   | "selectedSkillIds"
   | "skillsWithStoreUpdates"
+  | "libraryGitBadges"
   | "visibleSkills"
 >;
 
@@ -78,6 +82,7 @@ function SkillLibraryList(props: LibraryListProps) {
       <SkillListView
         skills={props.visibleSkills}
         skillsWithStoreUpdates={props.skillsWithStoreUpdates}
+        libraryGitBadges={props.libraryGitBadges}
         onContextMenu={props.onContextMenu}
         onDropTag={props.onAddTag}
         onQuickInstall={props.onQuickInstall}

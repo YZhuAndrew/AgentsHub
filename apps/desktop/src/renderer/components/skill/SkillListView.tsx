@@ -24,7 +24,10 @@ import type { SkillPlatform } from "@agentshub/shared/constants/platforms";
 import { getRuntimeCapabilities } from "../../runtime";
 import { SkillVariantBadgeList } from "./SkillVariantBadgeList";
 import { buildMySkillSourceBadges } from "../../services/skill-source-badges";
-import { getSkillSourceMeta } from "./detail-utils";
+import {
+  getSkillSourceMeta,
+} from "./detail-utils";
+import type { LibraryGitBadgeKind } from "../../services/skill-library-git-update";
 import { CardStatusBadge } from "../ui/CardStatusBadge";
 
 /** Format an epoch-ms timestamp as a compact local date (YYYY-MM-DD). */
@@ -133,6 +136,8 @@ function normalizePlatformStatusMap(value: unknown): Record<string, boolean> {
 interface SkillListViewProps {
   skills: Skill[];
   skillsWithStoreUpdates?: Set<string>;
+  /** Library git badge kind per skill id (update/local-modified/conflict). */
+  libraryGitBadges?: Map<string, LibraryGitBadgeKind>;
   onContextMenu?: (event: React.MouseEvent, skill: Skill) => void;
   onDropTag?: (skill: Skill, tag: string) => void;
   onQuickInstall: (skill: Skill) => void;
@@ -140,6 +145,29 @@ interface SkillListViewProps {
   selectionMode?: boolean;
   selectedSkillIds?: Set<string>;
   onToggleSelection?: (skillId: string) => void;
+}
+
+/** Label + tone per library git badge kind. */
+function getLibraryGitBadgeProps(
+  kind: LibraryGitBadgeKind,
+  t: TranslationFn,
+): { label: string; tone: "info" | "danger" } {
+  if (kind === "conflict") {
+    return {
+      label: t("skill.gitBadgeConflict", "Merge required"),
+      tone: "danger",
+    };
+  }
+  if (kind === "local-modified") {
+    return {
+      label: t("skill.gitBadgeLocalModified", "Local changes"),
+      tone: "info",
+    };
+  }
+  return {
+    label: t("skill.updateAvailable", "有可用更新"),
+    tone: "info",
+  };
 }
 
 const skillPlatformStatusCache = new Map<string, Record<string, boolean>>();
@@ -283,6 +311,7 @@ function SkillListMetadataRow({
 export function SkillListView({
   skills,
   skillsWithStoreUpdates = new Set<string>(),
+  libraryGitBadges = new Map<string, LibraryGitBadgeKind>(),
   onContextMenu,
   onDropTag,
   onQuickInstall,
@@ -606,12 +635,32 @@ export function SkillListView({
                     >
                       {skill.name}
                     </h3>
-                    {hasStoreUpdate ? (
-                      <CardStatusBadge
-                        label={t("skill.updateAvailable", "Update available")}
-                        testId={`skill-row-status-${skill.id}`}
-                      />
-                    ) : null}
+                    {(() => {
+                      // Library git badge wins over the registry badge: the
+                      // directory state is the more precise signal.
+                      // 库 git 徽标优先于注册表徽标：目录状态是更准确的信号。
+                      const gitBadgeKind = libraryGitBadges.get(skill.id);
+                      if (gitBadgeKind) {
+                        const badgeProps = getLibraryGitBadgeProps(
+                          gitBadgeKind,
+                          t,
+                        );
+                        return (
+                          <CardStatusBadge
+                            label={badgeProps.label}
+                            tone={badgeProps.tone}
+                            testId={`skill-row-status-${skill.id}`}
+                          />
+                        );
+                      }
+                      if (!hasStoreUpdate) return null;
+                      return (
+                        <CardStatusBadge
+                          label={t("skill.updateAvailable", "Update available")}
+                          testId={`skill-row-status-${skill.id}`}
+                        />
+                      );
+                    })()}
                     {/* Safety shield icon */}
                     {skill.safetyReport ? (
                       (() => {

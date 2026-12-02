@@ -8,19 +8,18 @@ import {
   type GitRepoState,
 } from "@agentshub/core";
 import { SkillLibraryDB } from "@agentshub/db";
+import type { SkillLibraryGitStatusPayload } from "@agentshub/shared/types";
 
 import { getSkillLibraryDb } from "./skill-library-resolve";
 import { scheduleSafetyScan } from "./skill-distribute-guard";
 
-export interface LibraryGitStatusPayload {
-  skillId: string;
-  state: GitRepoState | null;
-  gitStatus: string;
-  gitStatusCheckedAt: number;
-  remoteHeadCommit: string | null;
-  /** Outcome of the fetch performed by this call (fetch channel only). */
-  fetch?: FetchUpdateResult;
-}
+/**
+ * IPC payload contract lives in `packages/shared/types`; the core git types
+ * produced here are structurally identical to its `SkillLibraryGitState`.
+ * IPC 载荷契约放在 packages/shared/types；此处产出的核心 git 类型与其
+ * SkillLibraryGitState 结构一致。
+ */
+export type LibraryGitStatusPayload = SkillLibraryGitStatusPayload;
 
 interface ResolvedLibraryGitRepo {
   handle: Database.Database;
@@ -49,7 +48,12 @@ function persistGitStatus(
 ): { gitStatus: string; checkedAt: number } {
   const gitStatus = JSON.stringify(state);
   const checkedAt = Date.now();
-  new SkillLibraryDB(handle).updateGitStatus(skillId, gitStatus, checkedAt);
+  new SkillLibraryDB(handle).updateGitStatus(
+    skillId,
+    gitStatus,
+    checkedAt,
+    state.headCommit,
+  );
   return { gitStatus, checkedAt };
 }
 
@@ -71,7 +75,7 @@ export async function readSkillGitState(
     state,
     gitStatus,
     gitStatusCheckedAt: checkedAt,
-    remoteHeadCommit: null,
+    remoteHeadCommit: state.headCommit,
   };
 }
 
@@ -93,7 +97,7 @@ export async function runSkillGitFetch(
     state,
     gitStatus,
     gitStatusCheckedAt: checkedAt,
-    remoteHeadCommit: null,
+    remoteHeadCommit: state.headCommit,
     fetch: fetchOutcome,
   };
 }

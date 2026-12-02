@@ -231,7 +231,9 @@ describe("publishSkillToGitRepo (in place)", () => {
       }),
     ).rejects.toMatchObject({ code: "NON_FAST_FORWARD" });
     // The local commit survives for the user to reconcile.
-    expect(gitOutput(repoDir, ["rev-list", "--count", "main^@..main"])).toBe("1");
+    expect(gitOutput(repoDir, ["rev-list", "--count", "origin/main..main"])).toBe(
+      "1",
+    );
   });
 
   it("propagates a PUSH_FAILED rejection from an unreachable origin", async () => {

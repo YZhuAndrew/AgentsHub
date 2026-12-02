@@ -1,16 +1,25 @@
+import * as fs from "node:fs";
+import * as path from "node:path";
+
 import { ipcMain } from "electron";
 import { IPC_CHANNELS } from "@agentshub/shared/constants/ipc-channels";
+import { parseGitRepo } from "@agentshub/shared/utils/git-repo";
 import type {
   SkillRepoPublishProgressDetail,
   SkillRepoPublishRequest,
 } from "@agentshub/shared/types";
 
-import { SkillInstaller } from "../../services/skill-installer";
+import {
+  resolveLibrarySkillGitTarget,
+  type LibrarySkillGitTarget,
+} from "../../services/skill-library-resolve";
 import {
   previewSkillRepoPublish,
   publishSkillToGitRepo,
   SkillRepoPublishError,
+  type SkillRepoPublishGitTarget,
 } from "../../services/skill-repo-publish";
+import { runGit } from "@agentshub/core";
 import { resolveRepoPath, type SkillIPCContext } from "./shared";
 
 const PROGRESS_MESSAGES: Record<
@@ -62,10 +71,33 @@ function requireNonEmptySkillId(
   return skillId;
 }
 
-async function resolveManagedSkillRepoDir(
+function isGitRepository(repoDir: string): boolean {
+  try {
+    return fs.statSync(path.join(repoDir, ".git")).isDirectory();
+  } catch {
+    // A plain file `.git` also marks a worktree; accept either.
+    return fs.existsSync(path.join(repoDir, ".git"));
+  }
+}
+
+/** Best-effort origin URL when the row carries no parsable source_url. */
+async function resolveOriginUrl(repoDir: string): Promise<string | undefined> {
+  try {
+    const result = await runGit(["remote", "get-url", "origin"], {
+      cwd: repoDir,
+      timeoutMs: 10_000,
+    });
+    const url = result.stdout.trim();
+    return url || undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+async function resolveLibraryPublishTarget(
   db: SkillIPCContext["db"],
   skillId: string,
-): Promise<string> {
+): Promise<{ skill: ReturnType<SkillIPCContext["db"]["getById"]>; target: SkillRepoPublishGitTarget }> {
   const skill = db.getById(skillId);
   if (!skill) {
     throw new SkillRepoPublishError(
@@ -73,23 +105,40 @@ async function resolveManagedSkillRepoDir(
       `Skill not found: ${skillId}`,
     );
   }
-  const localDir = await resolveRepoPath(db, skillId);
-  if (!localDir) {
+  await resolveRepoPath(db, skillId);
+  const libraryTarget: LibrarySkillGitTarget | null =
+    resolveLibrarySkillGitTarget(skillId);
+  if (!libraryTarget) {
     throw new SkillRepoPublishError(
-      "LOCAL_DIR_MISSING",
-      `Unable to resolve the local skill directory for skill ${skillId}`,
+      "INVALID_DIRECTORY",
+      `Skill ${skillId} is not bound to an active skill library directory; publishing requires a skill directory inside the skill library`,
     );
   }
-  if (!SkillInstaller.isManagedRepoPath(localDir)) {
+  if (!isGitRepository(libraryTarget.repoDir)) {
     throw new SkillRepoPublishError(
-      "LINKED_LOCAL_UNSUPPORTED",
-      `Skill ${skillId} is linked to an external directory; publishing back to GitHub is only supported for skills stored in the managed skill library`,
+      "INVALID_DIRECTORY",
+      `Skill ${skillId} lives in a plain directory without a git repository; link a remote first to publish`,
     );
   }
-  return localDir;
+  const repositoryUrl =
+    (libraryTarget.sourceUrl
+      ? parseGitRepo(libraryTarget.sourceUrl)?.repositoryUrl
+      : undefined) ?? (await resolveOriginUrl(libraryTarget.repoDir));
+  return {
+    skill,
+    target: {
+      localDir: libraryTarget.localDir,
+      repoDir: libraryTarget.repoDir,
+      subDirectory: libraryTarget.subDirectory,
+      ...(libraryTarget.sourceBranch
+        ? { branch: libraryTarget.sourceBranch }
+        : {}),
+      ...(repositoryUrl ? { remoteUrl: repositoryUrl } : {}),
+    },
+  };
 }
 
-/** Register the local → GitHub sync-back (publish) handlers. */
+/** Register the local → git-source sync-back (publish) handlers. */
 export function registerSkillRepoPublishHandlers({
   db,
 }: SkillIPCContext): void {
@@ -100,15 +149,8 @@ export function registerSkillRepoPublishHandlers({
         request,
         IPC_CHANNELS.SKILL_PREVIEW_REPO_PUBLISH,
       );
-      const localDir = await resolveManagedSkillRepoDir(db, skillId);
-      const skill = db.getById(skillId);
-      if (!skill) {
-        throw new SkillRepoPublishError(
-          "LOCAL_DIR_MISSING",
-          `Skill not found: ${skillId}`,
-        );
-      }
-      return previewSkillRepoPublish({ skill, localDir });
+      const { skill, target } = await resolveLibraryPublishTarget(db, skillId);
+      return previewSkillRepoPublish({ skill, target });
     },
   );
 
@@ -133,18 +175,10 @@ export function registerSkillRepoPublishHandlers({
         typeof publishRequest?.requestId === "string"
           ? publishRequest.requestId
           : undefined;
-      const localDir = await resolveManagedSkillRepoDir(db, skillId);
-      const skill = db.getById(skillId);
-      if (!skill) {
-        throw new SkillRepoPublishError(
-          "LOCAL_DIR_MISSING",
-          `Skill not found: ${skillId}`,
-        );
-      }
+      const { skill, target } = await resolveLibraryPublishTarget(db, skillId);
       const onProgress = createPublishProgressSender(event, requestId);
       return publishSkillToGitRepo(
-        { skill, localDir, message: publishRequest?.message },
-        {},
+        { skill, target, message: publishRequest?.message },
         onProgress,
       );
     },

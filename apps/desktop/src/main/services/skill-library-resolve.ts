@@ -2,11 +2,12 @@ import fs from "node:fs";
 import path from "node:path";
 
 import {
+  getUserDataPath,
   isSkillLibraryActive,
   readSkillLibraryRootsFromDb,
   resolveSkillLibraryPath,
 } from "@agentshub/core";
-import type { Database } from "@agentshub/db";
+import { DatabaseAdapter, type Database } from "@agentshub/db";
 import { SkillLibraryDB } from "@agentshub/db";
 
 let libraryDbAccessor: (() => Database.Database | null) | null = null;
@@ -63,8 +64,7 @@ export function resolveLibrarySkillDirectory(skillId: string): string | null {
  * 判断绝对路径是否位于任一已配置的技能库目录内。旧托管容器仍由
  * isManagedRepoPath 负责；本判定只覆盖用户自有的技能库。
  */
-export function isSkillLibraryManagedPath(absolutePath: string): boolean {
-  const db = getLibraryDb();
+export function isSkillLibraryManagedPath(absolutePath: string): boolean {  const db = getLibraryDb();
   if (!db || !isSkillLibraryActive(db)) return false;
   const resolved = path.resolve(absolutePath);
   let resolvedReal: string | null = null;
@@ -98,4 +98,95 @@ export function isSkillLibraryManagedPath(absolutePath: string): boolean {
     }
     return false;
   });
+}
+
+/** Git publish/update context for one library skill (DES-SKL-011). */
+export interface LibrarySkillGitTarget {
+  /** The skill's own directory (absolute). */
+  localDir: string;
+  /** The git repository working tree containing the skill. */
+  repoDir: string;
+  /** Skill path inside the repo, POSIX separators; "" when repo root. */
+  subDirectory: string;
+  sourceBranch?: string;
+  sourceUrl?: string;
+}
+
+/**
+ * Resolve the git target of a library-bound skill from its index row: the
+ * repo unit is `repo_path` (defaulting to the skill dir), and the skill's
+ * scope inside it is `library_path` relative to that unit. Returns null for
+ * legacy rows, inactive libraries, or broken bindings so callers reject
+ * with a clear error.
+ * 从索引行解析库绑定技能的 git 目标：仓库单元为 repo_path（缺省即技能
+ * 目录），技能在其中的范围是 library_path 相对该单元的剩余路径。旧绑定行、
+ * 未启用库或绑定损坏时返回 null，由调用方明确拒绝。
+ */
+export function resolveLibrarySkillGitTarget(
+  skillId: string,
+): LibrarySkillGitTarget | null {
+  const db = getLibraryDb();
+  if (!db || !isSkillLibraryActive(db)) return null;
+  const row = new SkillLibraryDB(db).getLibraryRowById(skillId);
+  if (!row) return null;
+  const root = readSkillLibraryRootsFromDb(db).find(
+    (candidate) => candidate.id === row.library_root_id,
+  );
+  if (!root) return null;
+  let localDir: string;
+  try {
+    localDir = resolveSkillLibraryPath(root.path, row.library_path);
+  } catch {
+    return null;
+  }
+  const repoRelative = row.repo_path?.trim() ?? "";
+  const repoDir = repoRelative
+    ? resolveSkillLibraryPath(root.path, repoRelative)
+    : localDir;
+  const relative = path.relative(repoDir, localDir);
+  const subDirectory = relative === "" ? "" : relative.split(path.sep).join("/");
+  if (subDirectory.startsWith("..")) return null;
+  return {
+    localDir,
+    repoDir,
+    subDirectory,
+    ...(row.source_branch ? { sourceBranch: row.source_branch } : {}),
+    ...(row.source_url ? { sourceUrl: row.source_url } : {}),
+  };
+}
+
+/**
+ * Evaluate the skill-library activation flag from a database file path
+ * (read-only). Broken or absent databases mean "not active" so the caller
+ * keeps baseline behavior.
+ * 从数据库文件路径（只读）评估技能库启用标志。库缺失或损坏一律按未启用
+ * 处理，调用方保持基线行为。
+ */
+export function isSkillLibraryActiveInDatabase(
+  dbPath: string | undefined | null,
+): boolean {
+  if (!dbPath) return false;
+  let db: DatabaseAdapter | null = null;
+  try {
+    db = new DatabaseAdapter(dbPath, { readOnly: true });
+    return isSkillLibraryActive(db as unknown as Database.Database);
+  } catch {
+    return false;
+  } finally {
+    db?.close();
+  }
+}
+
+/**
+ * Path of the current operational database ("prompthub.db" under the
+ * resolved user data root), or null when runtime paths are not ready.
+ * 当前运行库（用户数据根下的 prompthub.db）路径；运行时路径未就绪时返回
+ * null。
+ */
+export function resolveCurrentOperationalDatabasePath(): string | null {
+  try {
+    return path.join(getUserDataPath(), "prompthub.db");
+  } catch {
+    return null;
+  }
 }

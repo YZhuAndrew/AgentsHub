@@ -5,7 +5,7 @@ import {
   publishWorkingTree,
   runGit,
   SkillGitPublishError,
-  type GitRepoContext,
+  type RunGitContext,
 } from "@agentshub/core";
 import { sanitizeSkillPackageDiagnostic } from "@agentshub/core/skills/package-operation";
 import type { Skill } from "@agentshub/shared/types";
@@ -145,7 +145,7 @@ async function assertLocalDirExists(localDir: string, skillId: string): Promise<
 }
 
 interface GitContextWithCleanup {
-  ctx: GitRepoContext;
+  ctx: RunGitContext;
   dispose: () => Promise<void>;
 }
 
@@ -307,11 +307,23 @@ async function runPublishSkillToGitRepo(
         ).stdout.trim();
 
     onProgress?.("comparing");
-    const result = await publishWorkingTree(ctx, {
-      subDirectory,
-      message: options.message,
-      branch,
-    });
+    // Core operations address the repo with `repoDir`; the direct runGit
+    // calls above use the `cwd` spelling of the same context.
+    // 核心操作用 repoDir 指定仓库；上面的 runGit 直调是同一上下文的
+    // cwd 写法。
+    const result = await publishWorkingTree(
+      {
+        repoDir: target.repoDir,
+        env: ctx.env,
+        timeoutMs: ctx.timeoutMs,
+        argvPrefix: ctx.argvPrefix,
+      },
+      {
+        subDirectory,
+        message: options.message,
+        branch,
+      },
+    );
     if (result.status === "pushed") {
       return {
         skillId: skill.id,

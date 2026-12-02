@@ -4,6 +4,7 @@ import {
   CuboidIcon,
   LayoutGridIcon,
   ListIcon,
+  LinkIcon,
   RefreshCwIcon,
   SendIcon,
   SquareIcon,
@@ -53,6 +54,10 @@ interface SkillManagerLibraryHeaderProps {
   onBatchTags: () => void;
   onBatchUpdateSelected: () => void;
   onCheckAllUpdates: () => void;
+  /** Opens the batch link-remote dialog (plain library folders). */
+  onBatchLinkRemote: () => void;
+  /** Plain library folders with a recorded source; button hidden at 0. */
+  batchLinkRemoteCount: number;
   /** Opens the batch update dialog from the persistent header button. */
   onOpenUpdatesDialog: () => void;
   /** Number of skills with a known update (badge count; button hidden at 0). */
@@ -241,8 +246,35 @@ function LibraryHeaderControls(props: HeaderProps) {
       <div className="h-4 w-px bg-border" />
       <UpdatesAvailableButton {...props} />
       <CheckAllUpdatesButton {...props} />
+      <BatchLinkRemoteButton {...props} />
       <RefreshLibraryButton {...props} />
     </div>
+  );
+}
+
+function BatchLinkRemoteButton(props: HeaderProps) {
+  if (
+    props.effectiveStoreView !== "my-skills" ||
+    props.webSkillLibraryMode ||
+    props.batchLinkRemoteCount === 0
+  ) {
+    return null;
+  }
+  const label = props.t("skill.batchLinkRemoteEntry", {
+    count: props.batchLinkRemoteCount,
+    defaultValue: `Link remotes ({{count}})`,
+  });
+  return (
+    <button
+      type="button"
+      onClick={props.onBatchLinkRemote}
+      className="inline-flex h-9 items-center gap-2 rounded-lg border border-border px-3 text-sm font-medium text-muted-foreground transition-colors hover:border-primary/25 hover:bg-accent hover:text-foreground"
+      title={label}
+      aria-label={label}
+    >
+      <LinkIcon aria-hidden="true" className="h-4 w-4" />
+      <span className="hidden sm:inline">{label}</span>
+    </button>
   );
 }
 

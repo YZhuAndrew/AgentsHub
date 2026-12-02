@@ -9,6 +9,63 @@ export type SkillPackageFingerprintAlgorithm =
 
 export type SkillSourceBindingState = "bound" | "detached" | "missing-baseline";
 
+/** Local git repo state for one library skill (skillGit channels). */
+export interface SkillLibraryGitState {
+  branch: string;
+  headCommit: string;
+  ahead: number;
+  behind: number;
+  dirtyCount: number;
+}
+
+export interface SkillLibraryGitFetchOutcome {
+  status: "up-to-date" | "update-available" | "source-unavailable";
+  behind: number;
+  detail?: string;
+}
+
+/** Payload of the `skillGit:state` / `skillGit:fetch` channels. */
+export interface SkillLibraryGitStatusPayload {
+  skillId: string;
+  state: SkillLibraryGitState | null;
+  gitStatus: string;
+  gitStatusCheckedAt: number;
+  remoteHeadCommit: string | null;
+  /** Outcome of the fetch performed by this call (fetch channel only). */
+  fetch?: SkillLibraryGitFetchOutcome;
+}
+
+export type SkillLibraryFastForwardStatus =
+  | "updated"
+  | "up-to-date"
+  | "local-changes-conflict"
+  | "diverged"
+  | "not-fast-forward"
+  | "source-unavailable";
+
+/** Payload of the `skillGit:ffUpdate` channel. */
+export interface SkillLibraryFastForwardResult {
+  status: SkillLibraryFastForwardStatus;
+  /** Remote commit applied (updated) or refused (conflict/diverged). */
+  commit?: string;
+  detail?: string;
+}
+
+/** One skill-link-remote request (single or batch item). */
+export interface SkillLibraryLinkRemoteRequest {
+  skillId: string;
+  url: string;
+  branch?: string;
+}
+
+export interface SkillLibraryLinkRemoteItemResult {
+  skillId: string;
+  ok: boolean;
+  branch?: string;
+  errorCode?: string;
+  detail?: string;
+}
+
 export interface Skill {
   id: string;
   ownerUserId?: string | null;
@@ -46,6 +103,8 @@ export interface Skill {
   git_status?: string;
   /** When `git_status` was captured. */
   git_status_checked_at?: number;
+  /** Recorded HEAD commit of the bound repo (manifest field, DES-SKL-016). */
+  remote_head_commit?: string | null;
   /** User toggle disabling the skill within the library. */
   library_disabled?: boolean; // Absolute path to the cloned/saved local repo directory
   directory_fingerprint?: string; // Stable fingerprint of the full skill directory
@@ -650,10 +709,6 @@ export type RegistrySkillInstallResult =
       status: "safety-review-required";
       review: SkillUpdateSafetyReview;
     };
-
-export type RemoteSkillPackageSaveResult =
-  | { status: "saved"; repoPath: string }
-  | { status: "safety-review-required"; review: SkillUpdateSafetyReview };
 
 export type SkillPackageSnapshotScope = "package" | "skill-md";
 

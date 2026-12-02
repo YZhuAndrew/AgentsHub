@@ -236,19 +236,21 @@ export class SkillLibraryDB {
 
   /**
    * Persist the last git read/fetch/ff result for list badges. Writes only
-   * the two library-owned status columns; never touches user columns.
-   * 持久化最近一次 git 读状态/fetch/ff 的结果供列表徽标使用。只写两个
-   * 库方拥有的状态列；绝不触碰用户列。
+   * the library-owned status columns; never touches user columns.
+   * 持久化最近一次 git 读状态/fetch/ff 的结果供列表徽标使用。只写库方
+   * 拥有的状态列；绝不触碰用户列。
    */
   updateGitStatus(
     id: string,
     gitStatus: string | null,
     checkedAt: number | null,
+    remoteHeadCommit?: string | null,
   ): void {
     this.db.run(
-      "UPDATE skills SET git_status = ?, git_status_checked_at = ? WHERE id = ?",
+      "UPDATE skills SET git_status = ?, git_status_checked_at = ?, remote_head_commit = ? WHERE id = ?",
       gitStatus,
       checkedAt,
+      remoteHeadCommit ?? null,
       id,
     );
   }

@@ -1,8 +1,11 @@
+import * as fs from "node:fs";
+import * as os from "node:os";
+import * as path from "node:path";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const handleMock = vi.fn();
 const resolveRepoPathMock = vi.fn();
-const isManagedRepoPathMock = vi.fn();
+const resolveGitTargetMock = vi.fn();
 const previewMock = vi.fn();
 const publishMock = vi.fn();
 const senderMock = { send: vi.fn() };
@@ -17,11 +20,9 @@ vi.mock("../../../src/main/ipc/skill/shared", () => ({
   resolveRepoPath: (...args: unknown[]) => resolveRepoPathMock(...args),
 }));
 
-vi.mock("../../../src/main/services/skill-installer", () => ({
-  SkillInstaller: {
-    isManagedRepoPath: (...args: unknown[]) =>
-      isManagedRepoPathMock(...args),
-  },
+vi.mock("../../../src/main/services/skill-library-resolve", () => ({
+  resolveLibrarySkillGitTarget: (...args: unknown[]) =>
+    resolveGitTargetMock(...args),
 }));
 
 vi.mock("../../../src/main/services/skill-repo-publish", () => ({
@@ -78,9 +79,23 @@ function invoke(
   ) as Promise<unknown>;
 }
 
+let gitRepoDir: string;
+let plainDir: string;
+
 beforeEach(() => {
-  resolveRepoPathMock.mockReset().mockResolvedValue("/managed/writer");
-  isManagedRepoPathMock.mockReset().mockReturnValue(true);
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "skill-publish-ipc-"));
+  gitRepoDir = path.join(tmp, "repo-unit");
+  fs.mkdirSync(path.join(gitRepoDir, ".git"), { recursive: true });
+  plainDir = path.join(tmp, "plain");
+  fs.mkdirSync(plainDir, { recursive: true });
+  resolveRepoPathMock.mockReset().mockResolvedValue(gitRepoDir);
+  resolveGitTargetMock.mockReset().mockReturnValue({
+    localDir: path.join(gitRepoDir, "writer"),
+    repoDir: gitRepoDir,
+    subDirectory: "writer",
+    sourceBranch: "main",
+    sourceUrl: SKILL.source_url,
+  });
   previewMock.mockReset();
   publishMock.mockReset();
   senderMock.send.mockReset();
@@ -116,19 +131,37 @@ describe("registerSkillRepoPublishHandlers", () => {
     ).rejects.toMatchObject({ code: "LOCAL_DIR_MISSING" });
   });
 
-  it("rejects linked-local skills with LINKED_LOCAL_UNSUPPORTED", async () => {
+  it("rejects skills outside the active skill library", async () => {
     const { handlers, IPC_CHANNELS } = await setupRepoPublishIpc();
-    isManagedRepoPathMock.mockReturnValue(false);
+    resolveGitTargetMock.mockReturnValue(null);
     await expect(
       invoke(
         handlers.get(IPC_CHANNELS.SKILL_PREVIEW_REPO_PUBLISH)!,
         IPC_CHANNELS.SKILL_PREVIEW_REPO_PUBLISH,
         { skillId: "skill-1" },
       ),
-    ).rejects.toMatchObject({ code: "LINKED_LOCAL_UNSUPPORTED" });
+    ).rejects.toMatchObject({ code: "INVALID_DIRECTORY" });
   });
 
-  it("resolves the managed dir and delegates preview", async () => {
+  it("rejects a plain (non-git) library directory", async () => {
+    const { handlers, IPC_CHANNELS } = await setupRepoPublishIpc();
+    resolveGitTargetMock.mockReturnValue({
+      localDir: plainDir,
+      repoDir: plainDir,
+      subDirectory: "",
+      sourceBranch: "main",
+      sourceUrl: SKILL.source_url,
+    });
+    await expect(
+      invoke(
+        handlers.get(IPC_CHANNELS.SKILL_PREVIEW_REPO_PUBLISH)!,
+        IPC_CHANNELS.SKILL_PREVIEW_REPO_PUBLISH,
+        { skillId: "skill-1" },
+      ),
+    ).rejects.toMatchObject({ code: "INVALID_DIRECTORY" });
+  });
+
+  it("resolves the git target and delegates preview", async () => {
     const { handlers, IPC_CHANNELS } = await setupRepoPublishIpc();
     previewMock.mockResolvedValue({ upToDate: true, changes: [] });
     const result = await invoke(
@@ -137,14 +170,16 @@ describe("registerSkillRepoPublishHandlers", () => {
       { skillId: "skill-1" },
     );
     expect(result).toEqual({ upToDate: true, changes: [] });
-    expect(resolveRepoPathMock).toHaveBeenCalledWith(
-      expect.anything(),
-      "skill-1",
-    );
     expect(previewMock).toHaveBeenCalledWith(
       expect.objectContaining({
         skill: expect.objectContaining({ id: "skill-1" }),
-        localDir: "/managed/writer",
+        target: expect.objectContaining({
+          localDir: path.join(gitRepoDir, "writer"),
+          repoDir: gitRepoDir,
+          subDirectory: "writer",
+          branch: "main",
+          remoteUrl: "https://github.com/YZhu/Skills",
+        }),
       }),
     );
   });
@@ -164,15 +199,18 @@ describe("registerSkillRepoPublishHandlers", () => {
     );
     expect(result).toMatchObject({ pushed: true });
     expect(publishMock).toHaveBeenCalledTimes(1);
-    const [, , onProgress] = publishMock.mock.calls[0];
+    const [options, onProgress] = publishMock.mock.calls[0];
+    expect(options).toMatchObject({
+      skill: expect.objectContaining({ id: "skill-1" }),
+      message: undefined,
+    });
     expect(typeof onProgress).toBe("function");
-    onProgress("cloning", 42);
+    onProgress("pushing");
     expect(senderMock.send).toHaveBeenCalledTimes(1);
     const [channel, payload] = senderMock.send.mock.calls[0];
     expect(channel).toBe(IPC_CHANNELS.SKILL_REPO_PUBLISH_PROGRESS);
     expect(payload).toMatchObject({
-      phase: "cloning",
-      clonePercent: 42,
+      phase: "pushing",
       requestId: "req-1",
     });
   });
