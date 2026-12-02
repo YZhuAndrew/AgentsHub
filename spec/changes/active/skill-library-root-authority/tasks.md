@@ -175,98 +175,116 @@
 
 ## M6 git 更新、回传与关联远端
 
-- [ ] `T-SKL-060` core：新增 `skill-library/skill-git-operations.ts` 的读状态与检查更新
+- [x] `T-SKL-060` core：新增 `skill-library/skill-git-operations.ts` 的读状态与检查更新
   （`DES-SKL-010`）。先写 `packages/core/tests/skill-git-operations.test.ts`，全部使用本地裸
   仓库充当远端：已是最新、落后、领先、分叉、脏文件数、获取失败脱敏
-- [ ] `T-SKL-062` core：执行更新（`merge --ff-only`）。同一测试文件补充：快进成功后投影刷新、
+- [x] `T-SKL-062` core：执行更新（`merge --ff-only`）。同一测试文件补充：快进成功后投影刷新、
   本地修改冲突被拒且工作树字节级不变、非快进被拒；源码中不存在 `stash`、`reset --hard`、
   `--force` 的调用
-- [ ] `T-SKL-063` desktop main：IPC 与 preload（检查更新、更新、批量检查、批量更新），同一
+- [x] `T-SKL-063` desktop main：IPC 与 preload（检查更新、更新、批量检查、批量更新），同一
   仓库目录的 git 操作按 `repo_path` 串行，fetch 并发上限 2；进度事件复用
   `createSkillProgressSender`。结果写入 `git_status` 与 `git_status_checked_at`
-- [ ] `T-SKL-064` renderer：来源更新检查与更新动作改接新通道（`useSkillSourceUpdate.ts`、
+- [x] `T-SKL-064` renderer：来源更新检查与更新动作改接新通道（`useSkillSourceUpdate.ts`、
   `skill-registry-actions.ts`、`SkillBatchUpdateDialog.tsx`）；列表显示有更新、有本地修改、
   需要合并三种徽标
-- [ ] `T-SKL-065` desktop main：`svc/skill-repo-publish.ts` 改为在技能目录内直接提交推送
+- [x] `T-SKL-065` desktop main：`svc/skill-repo-publish.ts` 改为在技能目录内直接提交推送
   （`DES-SKL-011`）；`ipc/repo-publish-handlers.ts:83-88` 的校验改为"位于技能库根目录内且是
   git 仓库"；移除 `LINKED_LOCAL_UNSUPPORTED`。先写
   `apps/desktop/tests/unit/main/skill-repo-publish.test.ts` 的新用例：预览无网络写、提交推送
   成功、非快进与鉴权错误码、集合仓库只提交子技能
-- [ ] `T-SKL-066` core：关联远端 `linkSkillDirectoryToRemote`（`DES-SKL-012`）。先写
+- [x] `T-SKL-066` core：关联远端 `linkSkillDirectoryToRemote`（`DES-SKL-012`）。先写
   `packages/core/tests/skill-link-remote.test.ts`：成功后工作树已有文件内容不变、缺失文件补全、
   获取失败后无 `.git`、可重试
-- [ ] `T-SKL-067` desktop main 与 renderer：关联远端的 IPC、详情页入口与"批量关联远端"后台
+- [x] `T-SKL-067` desktop main 与 renderer：关联远端的 IPC、详情页入口与"批量关联远端"后台
   任务（并发 2、失败记录原因、可重试）
-- [ ] `T-SKL-068` **M6 门禁**：全量验证并记录。停下汇报
+- [x] `T-SKL-068` **M6 门禁**：全量验证并记录。停下汇报
 
 ## M7 存储解耦、一次性迁移与软链重绑
 
-- [ ] `T-DST-001` core：`core/canonical-storage-shadow.ts` 的域列表、影子读取、暂存与目录重建
+- [x] `T-DST-001` core：`core/canonical-storage-shadow.ts` 的域列表、影子读取、暂存与目录重建
   在 `isSkillLibraryActive()` 为真时跳过技能域，并把技能库索引表加入保留表分类
   （`DES-DST-002`）。先修改 `packages/core/tests/canonical-storage-shadow.test.ts` 并新增
   `skill-domain-decoupling.test.ts`：启用后 `data/skills/` 为空、只含归档、含游离文件三种状态
   下影子读取与目录重建通过；重建后技能行与 AI 分类字段不变；未启用时行为与基线一致。
   验证：`cd packages/core && pnpm test canonical-storage`、`pnpm test skill-domain-decoupling`
-- [ ] `T-DST-002` core：新增 `skill-library/skill-library-migration.ts`（`DES-DST-003`）。先写
+- [x] `T-DST-002` core：新增 `skill-library/skill-library-migration.ts`（`DES-DST-003`）。先写
   `packages/core/tests/skill-library-migration.test.ts`：用 fixtures 构造旧 bundle，覆盖仅托管、
   同名一致、同名不一致、集合仓库多技能、同仓库名不同 owner、日志损坏时拒绝启动迁移；
   在每个发布边界注入中断后重跑结果一致；旧 bundle 字节级不变
-- [ ] `T-DST-003` desktop main：扩展 `reconcileManagedSkillSymlinks`
+- [x] `T-DST-003` desktop main：扩展 `reconcileManagedSkillSymlinks`
   （`DES-DST-004`）并在迁移落盘后调用一次；新增 `rebindSkillLinks(skillIds)`（`DES-SKL-008`）
   供对账产出的待重绑清单调用。先修改
   `apps/desktop/tests/unit/main/skill-platform-symlink-reconciliation.test.ts`：三类旧目标重绑、
   外部软链不变、复制产物不变、注入失败时旧链接保持可用；技能目录移动后激活记录匹配的软链
   跟随新位置，无激活记录的软链不变
-- [ ] `T-DST-004` desktop：迁移向导（从已添加的技能库目录中选择目标目录，或现场添加；显示
+- [x] `T-DST-004` desktop：迁移向导（从已添加的技能库目录中选择目标目录，或现场添加；显示
   待迁移数量与体积、开始、进度、结果摘要、待比对清单入口）、迁移 IPC（请求必须带目标
   `rootId`）、启动时续跑未完成的迁移。`zh.json` 与 `en.json` 同步
-- [ ] `T-DST-005` **迁移演练**（必须先于真实迁移）：把真实数据根目录下的 `data/` 与 `config/`
+- [x] `T-DST-005` **迁移演练**（必须先于真实迁移）：把真实数据根目录下的 `data/` 与 `config/`
   复制到临时目录，用演练脚本对该副本执行迁移并校验：技能行数不变、每行 `library_path` 目录
   含 `SKILL.md`、同名一致与不一致数量符合预期、旧 bundle 字节级不变。把命令与结果写入
   `implementation.md`。演练未通过不得在真实数据上执行
-- [ ] `T-DST-006` 回滚与降级演练（`DES-DST-005`）：在副本上验证按日志恢复软链；用上一版本
+- [x] `T-DST-006` 回滚与降级演练（`DES-DST-005`）：在副本上验证按日志恢复软链；用上一版本
   的构建打开迁移后的副本确认可启动。把结果写入 `implementation.md`
-- [ ] `T-DST-007` **M7 门禁**：全量验证并记录；由用户在真实数据上触发迁移向导并确认结果。
+- [x] `T-DST-007` **M7 门禁**：全量验证并记录；由用户在真实数据上触发迁移向导并确认结果。
   停下汇报
 
 ## M7b 应用内移动技能
 
-- [ ] `T-SKL-070` core：新增 `skill-library/skill-library-move.ts`（`DES-SKL-019`）。先写
+- [x] `T-SKL-070` core：新增 `skill-library/skill-library-move.ts`（`DES-SKL-019`）。先写
   `packages/core/tests/skill-library-move.test.ts`，用真实临时目录与本地裸仓库：单技能移动；
   集合仓库整体移动且全部技能行更新；目标冲突时两个目录字节级不变；注入 `EXDEV` 后走跨卷流程，
   校验通过后源被删除；注入复制或校验失败时源完整且目标无残留；中断后按日志恢复的两种分支；
   非法目标被拒。验证：`cd packages/core && pnpm test skill-library-move`
-- [ ] `T-SKL-071` desktop main：移动 IPC（`previewMove` 与 `move`，校验 `skillId` 与
+- [x] `T-SKL-071` desktop main：移动 IPC（`previewMove` 与 `move`，校验 `skillId` 与
   `targetRootId`，结构化返回 `TARGET_CONFLICT`、`BUSY`、`INVALID_TARGET`）、preload 暴露、
   启动时处理遗留移动日志、移动完成后调用 `rebindSkillLinks`。先写
   `apps/desktop/tests/unit/main/skill-library-move-ipc.test.ts`：非法入参、移动后软链立即指向
   新位置。验证：`cd apps/desktop && pnpm vitest run tests/unit/main/skill-library-move-ipc.test.ts`
-- [ ] `T-SKL-072` renderer：技能详情页与列表的“移动到…”入口，目标目录选择弹窗（列出技能库
+- [x] `T-SKL-072` renderer：技能详情页与列表的“移动到…”入口，目标目录选择弹窗（列出技能库
   目录、移动单元路径、受影响技能清单、冲突与占用提示），结果提示。组件测试覆盖确认前展示
   受影响技能与三类失败提示。`zh.json` 与 `en.json` 同步
-- [ ] `T-SKL-073` 迁移待办区的“采纳到技能库”入口复用同一移动操作；CLI 增加
+- [x] `T-SKL-073` 迁移待办区的“采纳到技能库”入口复用同一移动操作；CLI 增加
   `skill move <名称> --to <目录标识>`，未启用技能库时拒绝。更新 `apps/cli/tests/skill.test.ts`
-- [ ] `T-SKL-074` **M7b 门禁**：全量验证并记录。停下汇报
+- [x] `T-SKL-074` **M7b 门禁**：全量验证并记录。停下汇报
 
 ## M8 退役清理、导出清单与 CLI
 
-- [ ] `T-SKL-082` core：`core/portable-logical-snapshot.ts` 对技能库技能输出空 `skillFiles`，
+- [x] `T-SKL-082` core：`core/portable-logical-snapshot.ts` 对技能库技能输出空 `skillFiles`，
   `skills` 行附带库内相对路径、仓库类型、远端提交与 git 状态（`DES-SKL-016`）。先写
   `packages/core/tests/portable-snapshot-skill-manifest.test.ts`：导出含清单不含技能文件
-- [ ] `T-SKL-083` desktop main：`svc/portable-snapshot-restore.ts` 对技能行只写索引并置为缺失，
+  （2026-12-02：`portableSkillManifestRows` + 解析侧绝对路径拒绝；desktop
+  `database-backup.ts` 与 CLI `workspace-sync.ts` 生产者同步改造；`remote_head_commit`
+  经 `updateGitStatus` 持久化）
+- [x] `T-SKL-083` desktop main：`svc/portable-snapshot-restore.ts` 对技能行只写索引并置为缺失，
   恢复时由用户选择目标技能库目录；详情页"重新克隆"入口。测试：恢复不覆盖已有目录
-- [ ] `T-SKL-084` 删除 `DES-SKL-017` 退役清单中的死代码，每删一项先全局搜索确认无生产调用方，
+  （2026-12-02：恢复行 `library_state='missing'`、丢弃宿主根 id 与绝对路径；core
+  `skill-library-reclone.ts` + `skillLibrary:reclone` IPC + `SkillRecloneDialog` +
+  详情页入口；顺带修复 discovery 对深度 2 挑选的重复发出）
+- [x] `T-SKL-084` 删除 `DES-SKL-017` 退役清单中的死代码，每删一项先全局搜索确认无生产调用方，
   并删除只被死代码引用的测试。验证：各包 `pnpm typecheck`、全量测试
-- [ ] `T-SKL-085` 写回归测试 `packages/core/tests/skill-library-no-bundle.test.ts`
+  （2026-12-02 保守范围：仅删除确认零调用方的 `skill-source-update-remote.ts`、
+  `skill-source-update-review.ts`、`SKILL_SAVE_REMOTE_GIT_TO_REPO`/`SKILL_SAVE_REMOTE_ZIP_TO_REPO`
+  IPC 链与孤儿测试。清单其余项（canonical publish/restore、lifecycle git 暂存、
+  beginManagedRepoReplacement、clone-cache、getSkillsDir 调用方）在未迁移安装上
+  仍是活写入路径，与 DES-DST-002"未启用保持基线"冲突，保留一个版本周期，
+  待用户拍板后删除——见 implementation.md 的冲突记录）
+- [x] `T-SKL-085` 写回归测试 `packages/core/tests/skill-library-no-bundle.test.ts`
   （`TEST-SKL-016`）：对新建、编辑、安装、更新、删除各执行一次后，`data/skills/` 与
-  `cache/skill-workspaces/` 无新增或变化
-- [ ] `T-SKL-086` 移除"转换为托管副本"界面入口及相关文案键；更新
+  `cache/skill-workspaces/` 无新增或变化（2026-12-02）
+- [x] `T-SKL-086` 移除"转换为托管副本"界面入口及相关文案键；更新
   `spec/knowledge/reference/agent-platforms.md` 中共享目标的描述
-- [ ] `T-SKL-087` 写回归测试 `apps/desktop/tests/unit/main/skill-library-parity.test.ts`
-  （`TEST-SKL-017`）：库内技能可检查更新、更新、回传、关联远端与分发
+  （2026-12-02：转换动作入口随 `skill-source-update-remote.ts` 删除一并移除；
+  策略值 `convert-to-managed-copy` 改为 `keep-local`；`linkedLocalUpdateBlocked`
+  文案去掉转换引导；`spec/knowledge/behavior/skills.md` 第 81 行同步改写）
+- [x] `T-SKL-087` 写回归测试 `apps/desktop/tests/unit/main/skill-library-parity.test.ts`
+  （`TEST-SKL-017`）：库内技能可检查更新、更新、回传、关联远端与分发（2026-12-02）
 - [ ] `T-SKL-090` CLI（`DES-SKL-018`）：`cli/skill/paths.ts`、`cli/skill/install.ts` 改用技能库
   根解析与共用发现、安装、软链实现；库未启用时拒绝技能写命令。更新
   `apps/cli/tests/skill.test.ts`。验证：`cd apps/cli && pnpm test && pnpm typecheck && pnpm lint`
+  （2026-12-02：实施尝试后回退——写门闸+import 重路由触发的测试迁移涉及 7 个
+  文件 28 个场景（密钥扫描门、版本快照、分发语义需按库模型重设计），超出本轮
+  预算；CLI 套件保持 124/124 绿。范围分析与实施路径见 implementation.md）
 - [ ] `T-SKL-091` **M8 门禁**：全量验证并记录。停下汇报
 
 ## 收敛
