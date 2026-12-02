@@ -18,6 +18,7 @@ import {
 } from "../plugin-library";
 import { coreRulesWorkspaceService } from "../rules-workspace-default";
 import { getImagesDir, getVideosDir } from "../runtime-paths";
+import { portableSkillManifestRows } from "../portable-logical-snapshot";
 import type {
   AgentAssetFileSnapshot,
   AgentAssetFilesSnapshot,
@@ -332,6 +333,13 @@ async function collectSkillFilesSnapshot(
   const skills = skillDb.getAll();
   const skillFiles: Record<string, SkillFileSnapshot[]> = {};
   for (const skill of skills) {
+    // Library-bound skills are a manifest-only export (DES-SKL-016); their
+    // content authority is the user's library directory, not this bundle.
+    // 库绑定技能只导出清单（DES-SKL-016）；内容权威在用户技能库目录，
+    // 不在本 bundle。
+    if (skill.library_root_id || skill.library_path) {
+      continue;
+    }
     try {
       const files = await skillService.readCurrentFilesSnapshot(
         skillDb,
@@ -377,7 +385,7 @@ export async function createCliWorkspaceBundle(
     versions: promptVersions,
     folders: folderDb.getAll(),
     rules: await coreRulesWorkspaceService.exportRuleBackupRecords(),
-    skills,
+    skills: portableSkillManifestRows(skills),
     skillVersions,
     ...(skillFiles && { skillFiles }),
     ...(promptRelations.length > 0 && { promptRelations }),
@@ -630,10 +638,15 @@ export async function restoreCliWorkspaceSnapshot(
   }
   for (const skill of snapshot.skills) {
     // Drop host-specific paths; skillFiles restore recreates managed repos.
-    dbs.skillDb.insertSkillDirect({
-      ...skill,
-      local_repo_path: undefined,
-    });
+    // Library-bound rows only restore as index entries marked missing —
+    // their content authority lives in a library directory on this machine.
+    // 丢弃本机路径；skillFiles 恢复会重建托管仓库。库绑定行只恢复索引并
+    // 标记缺失——内容权威在本机的技能库目录里。
+    const restored = { ...skill, local_repo_path: undefined };
+    if (restored.library_root_id || restored.library_path) {
+      restored.library_state = "missing";
+    }
+    dbs.skillDb.insertSkillDirect(restored);
   }
   for (const version of snapshot.skillVersions) {
     dbs.skillDb.insertVersionDirect(version);

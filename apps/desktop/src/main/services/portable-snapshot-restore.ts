@@ -1,6 +1,7 @@
 import crypto from "crypto";
 import fs from "fs";
 import path from "path";
+import { isSkillLibraryActiveInDatabase, resolveCurrentOperationalDatabasePath } from "./skill-library-resolve";
 
 import {
   assertPortableLogicalMatchesCanonicalStorage,
@@ -31,6 +32,7 @@ import type {
   RuleBackupRecord,
   RuleRecord,
   RuleVersionRecord,
+  Skill,
 } from "@agentshub/shared/types";
 import { mergeMcpLibraryFromTransport } from "@agentshub/shared/utils/mcp-config";
 
@@ -123,6 +125,11 @@ function verifyEmbeddedCanonicalCheckpoint(
   verifyCanonicalStorageCheckpointContent(
     path.join(snapshot.path, "canonical"),
     manifest,
+    {
+      skillLibraryActive: isSkillLibraryActiveInDatabase(
+        resolveCurrentOperationalDatabasePath(),
+      ),
+    },
   );
   return path.join(snapshot.path, "canonical");
 }
@@ -151,7 +158,11 @@ export function previewPortableSnapshotArchive(options: {
     const text = readLogicalText(snapshot);
     parsePortableLogicalEnvelope(text);
     if (canonicalPath) {
-      assertPortableLogicalMatchesCanonicalStorage(text, canonicalPath);
+      assertPortableLogicalMatchesCanonicalStorage(text, canonicalPath, {
+        skillLibraryActive: isSkillLibraryActiveInDatabase(
+          resolveCurrentOperationalDatabasePath(),
+        ),
+      });
     }
     return {
       text,
@@ -367,6 +378,10 @@ function safeSkillDirectory(activeRoot: string, name: string): string {
   return path.join(activeRoot, "data", "skills", name);
 }
 
+function isLibraryBoundSkillRow(skill: Skill): boolean {
+  return Boolean(skill.library_root_id || skill.library_path);
+}
+
 function restorePromptAndSkillDatabase(
   database: InstanceType<typeof Database>,
   activeRoot: string,
@@ -474,10 +489,26 @@ function restorePromptAndSkillDatabase(
       database.exec("DELETE FROM skill_versions");
       database.exec("DELETE FROM skills");
       for (const skill of payload.skills ?? []) {
-        skillDb.insertSkillDirect({
-          ...skill,
-          local_repo_path: safeSkillDirectory(activeRoot, skill.name),
-        });
+        if (isLibraryBoundSkillRow(skill)) {
+          // Library rows restore as missing index entries (DES-SKL-016):
+          // the content authority is a user library directory that does
+          // not exist here yet; "re-clone" binds a chosen root later and
+          // must never overwrite existing directories.
+          // 库行只恢复为缺失索引（DES-SKL-016）：内容权威是本机尚不存在的
+          // 用户技能库目录；之后由"重新克隆"绑定用户选择的目录，且绝不
+          // 覆盖已有目录。
+          skillDb.insertSkillDirect({
+            ...skill,
+            local_repo_path: undefined,
+            library_root_id: undefined,
+            library_state: "missing",
+          });
+        } else {
+          skillDb.insertSkillDirect({
+            ...skill,
+            local_repo_path: safeSkillDirectory(activeRoot, skill.name),
+          });
+        }
       }
       for (const version of payload.skillVersions ?? []) {
         if (!skillIds.has(version.skillId)) {
@@ -918,7 +949,11 @@ export async function restorePortableSnapshotArchive(
     const logicalText = readLogicalText(snapshot);
     const envelope = parsePortableLogicalEnvelope(logicalText);
     if (canonicalPath) {
-      assertPortableLogicalMatchesCanonicalStorage(logicalText, canonicalPath);
+      assertPortableLogicalMatchesCanonicalStorage(logicalText, canonicalPath, {
+        skillLibraryActive: isSkillLibraryActiveInDatabase(
+          resolveCurrentOperationalDatabasePath(),
+        ),
+      });
     }
     const restore = await runJournaledStorageRestore({
       activeRoot,

@@ -5,6 +5,7 @@ import type {
   SkillLocalFileEntry,
   SkillVersion,
 } from "@agentshub/shared/types/skill";
+import { portableSkillManifestRows } from "@agentshub/core";
 import {
   getAllFolders,
   getAllPrompts,
@@ -294,12 +295,27 @@ async function collectSkillData(includeFiles = true): Promise<{
     );
   }
 
-  skills.push(...allSkills);
+  // Library-bound skills are exported as a source manifest (DES-SKL-016):
+  // no file contents and no absolute host paths — the files live in the
+  // user's library directories, not in the app's bundle.
+  // 库绑定技能按来源清单导出（DES-SKL-016）：不含文件内容与本机绝对
+  // 路径——内容权威在用户的技能库目录，不在应用 bundle 里。
+  const manifestRows = portableSkillManifestRows(allSkills);
+  skills.push(...manifestRows);
+  const libraryBoundIds = new Set(
+    allSkills
+      .filter((skill) => skill.library_root_id || skill.library_path)
+      .map((skill) => skill.id),
+  );
 
   await processBatched(allSkills, SKILL_CONCURRENCY, async (skill) => {
+    const isLibraryBound = libraryBoundIds.has(skill.id);
+    if (isLibraryBound) {
+      skillFiles[skill.id] = [];
+    }
     const [versionsResult, filesResult] = await Promise.allSettled([
       skillApi.versionGetAll?.(skill.id),
-      includeFiles
+      includeFiles && !isLibraryBound
         ? skillApi.readLocalFiles?.(skill.id)
         : Promise.resolve(undefined),
     ]);
@@ -314,6 +330,9 @@ async function collectSkillData(includeFiles = true): Promise<{
       );
     }
 
+    if (isLibraryBound) {
+      return;
+    }
     if (filesResult.status === "fulfilled" && filesResult.value) {
       const fileSnapshots: SkillFileSnapshot[] = (
         filesResult.value as SkillLocalFileEntry[]

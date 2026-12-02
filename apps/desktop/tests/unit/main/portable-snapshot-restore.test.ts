@@ -18,6 +18,7 @@ import {
   RuleDB,
   SCHEMA_INDEXES,
   SCHEMA_TABLES,
+  SkillDB,
   recordCurrentDatabaseMigration,
 } from "@agentshub/db";
 import type { Prompt } from "@agentshub/shared/types";
@@ -932,5 +933,109 @@ describe("portable snapshot restore", () => {
       path.join(pluginRoot, "package"),
     );
     expect(JSON.stringify(library)).not.toContain("another-machine");
+  });
+
+  it("restores library skill rows as missing index entries without writing files", async () => {
+    const root = createActiveRoot();
+    const skillPayload = (
+      id: string,
+      name: string,
+      overrides: Record<string, unknown> = {},
+    ): Record<string, unknown> => ({
+      id,
+      name,
+      protocol_type: "skill",
+      is_favorite: false,
+      tags: [],
+      created_at: 1,
+      updated_at: 1,
+      ...overrides,
+    });
+    const logicalText = JSON.stringify({
+      kind: "prompthub-export",
+      exportedAt: "2026-08-11T00:00:00.000Z",
+      scope: {
+        prompts: true,
+        folders: true,
+        versions: false,
+        images: false,
+        videos: false,
+        aiConfig: false,
+        settings: false,
+        rules: false,
+        skills: true,
+        mcp: false,
+        plugins: false,
+        agents: false,
+      },
+      payload: {
+        version: 1,
+        exportedAt: "2026-08-11T00:00:00.000Z",
+        prompts: [],
+        folders: [],
+        versions: [],
+        skills: [
+          skillPayload("skill-lib-1", "sub-skill", {
+            source_url: "https://github.com/example/collection",
+            library_path: "collection/sub-skill",
+            repo_kind: "git",
+            repo_path: "collection",
+            remote_head_commit: "abc123",
+            git_status: '{"branch":"main","ahead":0,"behind":1,"dirtyCount":2}',
+            library_state: "active",
+          }),
+          skillPayload("skill-plain-1", "plain-writer"),
+        ],
+        skillVersions: [],
+        skillFiles: { "skill-lib-1": [] },
+      },
+    });
+
+    const result = await restorePortableLogicalSnapshot({
+      logicalText,
+      activeRoot: root,
+      encryption,
+      getAvailableBytes: () => Number.MAX_SAFE_INTEGER,
+    });
+    expect(result.success).toBe(true);
+
+    const database = new DatabaseAdapter(
+      path.join(root, "data", "prompthub.db"),
+      { readOnly: true },
+    );
+    try {
+      const skillDb = new SkillDB(database);
+      const restoredLibrary = skillDb.getById("skill-lib-1");
+      expect(restoredLibrary?.library_state).toBe("missing");
+      expect(restoredLibrary?.library_path).toBe("collection/sub-skill");
+      expect(restoredLibrary?.repo_kind).toBe("git");
+      expect(restoredLibrary?.repo_path).toBe("collection");
+      expect(restoredLibrary?.remote_head_commit).toBe("abc123");
+      expect(restoredLibrary?.source_url).toBe(
+        "https://github.com/example/collection",
+      );
+      // Host-local identity must not survive a cross-machine restore.
+      // 本机身份不得跨机器恢复存活。
+      expect(restoredLibrary?.library_root_id).toBeUndefined();
+      expect(restoredLibrary?.local_repo_path).toBeUndefined();
+
+      const restoredPlain = skillDb.getById("skill-plain-1");
+      expect(restoredPlain?.local_repo_path).toBe(
+        path.join(root, "data", "skills", "plain-writer"),
+      );
+    } finally {
+      database.close();
+    }
+
+    const skillsDir = path.join(root, "data", "skills");
+    const written = fs.existsSync(skillsDir)
+      ? fs.readdirSync(skillsDir)
+      : [];
+    // A manifest-only restore writes no skill files at all — the local
+    // repo path is a reference, not a directory it creates — so an
+    // existing library directory cannot be overwritten by a restore.
+    // 只含清单的恢复不写任何技能文件——local_repo_path 只是指向，不落
+    // 盘——因此恢复不可能覆盖已存在的技能库目录。
+    expect(written).toEqual([]);
   });
 });

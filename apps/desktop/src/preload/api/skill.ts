@@ -4,7 +4,6 @@ import type {
   SkillPackageSnapshot,
   CreateSkillParams,
   MCPServerConfig,
-  RemoteSkillPackageSaveResult,
   SkillPlatformInstallResult,
   SkillPlatformInstallOverwriteOptions,
   SkillPlatformInstallStatusMap,
@@ -32,6 +31,9 @@ import type {
   SkillAnalysisRunResult,
   UpdateSkillAnalysisParams,
   Skill,
+  SkillLibraryFastForwardResult,
+  SkillLibraryGitStatusPayload,
+  SkillLibraryLinkRemoteItemResult,
   SkillLibraryOperationResult,
   SkillLibraryRescanSummary,
   SkillMCPConfig,
@@ -63,12 +65,105 @@ export const skillApi = {
     focusRefresh: (): Promise<
       SkillLibraryOperationResult & { summary?: SkillLibraryRescanSummary }
     > => ipcRenderer.invoke(IPC_CHANNELS.SKILL_LIBRARY_FOCUS_REFRESH),
-    gitState: (skillId: string) =>
+    migrationStatus: (): Promise<
+      | {
+          ok: true;
+          status?: {
+            journalStatus: "in-progress" | "completed" | null;
+            migrationState: string | null;
+            libraryActive: boolean;
+            canResume: boolean;
+            pendingBundles: number;
+            pendingBytes: number;
+            roots: Array<{ id: string; name: string; path: string }>;
+          };
+        }
+      | { ok: false; errorCode: string; detail: string }
+    > => ipcRenderer.invoke(IPC_CHANNELS.SKILL_LIBRARY_MIGRATION_STATUS),
+    migrate: (
+      targetRootId: string,
+    ): Promise<
+      | {
+          ok: true;
+          result?: {
+            status: string;
+            migrated: number;
+            bound: number;
+            conflicted: number;
+            total: number;
+            conflicts?: Array<{
+              skillId: string;
+              name: string;
+              targetPath: string;
+            }>;
+          };
+        }
+      | { ok: false; errorCode: string; detail: string }
+    > => ipcRenderer.invoke(IPC_CHANNELS.SKILL_LIBRARY_MIGRATE, { targetRootId }),
+    previewMove: (
+      request: { skillId: string; targetRootId: string },
+    ): Promise<
+      | {
+          ok: true;
+          preview?: {
+            unitPath: string;
+            targetPath: string;
+            affectedSkillIds: string[];
+            affectedSkillNames: string[];
+          };
+        }
+      | { ok: false; errorCode: string; detail: string }
+    > => ipcRenderer.invoke(IPC_CHANNELS.SKILL_LIBRARY_PREVIEW_MOVE, request),
+    move: (
+      request: { skillId: string; targetRootId: string },
+    ): Promise<
+      | {
+          ok: true;
+          result?: {
+            status: string;
+            unitPath: string;
+            targetPath: string;
+            affectedSkillIds: string[];
+          };
+        }
+      | { ok: false; errorCode: string; detail: string }
+    > => ipcRenderer.invoke(IPC_CHANNELS.SKILL_LIBRARY_MOVE, request),
+    reclone: (
+      request: { skillId: string; targetRootId: string },
+    ): Promise<
+      | {
+          ok: true;
+          result?: {
+            status: string;
+            skillId: string;
+            rootId?: string;
+            repoName?: string;
+            libraryPath?: string;
+          };
+        }
+      | { ok: false; errorCode: string; detail: string }
+    > => ipcRenderer.invoke(IPC_CHANNELS.SKILL_LIBRARY_RECLONE, request),
+    gitState: (skillId: string): Promise<SkillLibraryGitStatusPayload | null> =>
       ipcRenderer.invoke(IPC_CHANNELS.SKILL_GIT_STATE, skillId),
-    gitFetch: (skillId: string) =>
+    gitFetch: (skillId: string): Promise<SkillLibraryGitStatusPayload | null> =>
       ipcRenderer.invoke(IPC_CHANNELS.SKILL_GIT_FETCH, skillId),
-    gitFastForward: (skillId: string) =>
+    gitFastForward: (
+      skillId: string,
+    ): Promise<SkillLibraryFastForwardResult | null> =>
       ipcRenderer.invoke(IPC_CHANNELS.SKILL_GIT_FF_UPDATE, skillId),
+    linkRemote: (request: {
+      skillId: string;
+      url: string;
+      branch?: string;
+    }): Promise<SkillLibraryLinkRemoteItemResult> =>
+      ipcRenderer.invoke(IPC_CHANNELS.SKILL_GIT_LINK_REMOTE, request),
+    linkRemoteBatch: (
+      requests: Array<{ skillId: string; url: string; branch?: string }>,
+    ): Promise<
+      SkillLibraryOperationResult & {
+        results?: SkillLibraryLinkRemoteItemResult[];
+      }
+    > => ipcRenderer.invoke(IPC_CHANNELS.SKILL_GIT_LINK_REMOTE_BATCH, requests),
   },
   create: (
     data: CreateSkillParams,
@@ -263,40 +358,6 @@ export const skillApi = {
       sourceDir,
       mode,
     ),
-  saveRemoteGitToRepo: (
-    skillId: string,
-    options: {
-      repoUrl: string;
-      branch?: string;
-      directory?: string;
-      safetyScan?: {
-        mode?: "enabled" | "disabled";
-        aiConfig?: SkillSafetyScanInput["aiConfig"];
-      };
-      approvedPackageFingerprint?: string;
-    },
-  ): Promise<RemoteSkillPackageSaveResult> =>
-    ipcRenderer.invoke(
-      IPC_CHANNELS.SKILL_SAVE_REMOTE_GIT_TO_REPO,
-      skillId,
-      options,
-    ),
-  saveRemoteZipToRepo: (
-    skillId: string,
-    options: {
-      zipUrl: string;
-      safetyScan?: {
-        mode?: "enabled" | "disabled";
-        aiConfig?: SkillSafetyScanInput["aiConfig"];
-      };
-      approvedPackageFingerprint?: string;
-    },
-  ): Promise<RemoteSkillPackageSaveResult> =>
-    ipcRenderer.invoke(
-      IPC_CHANNELS.SKILL_SAVE_REMOTE_ZIP_TO_REPO,
-      skillId,
-      options,
-    ),
   runPackageOperation: (
     request: SkillPackageOperationRequest,
   ): Promise<SkillPackageOperationResult> =>
@@ -318,28 +379,6 @@ export const skillApi = {
         handler,
       );
   },
-  getRemoteGitPackageFingerprint: (options: {
-    repoUrl: string;
-    branch?: string;
-    directory?: string;
-    skillName?: string;
-    requestId?: string;
-  }): Promise<string | undefined> =>
-    ipcRenderer.invoke(
-      IPC_CHANNELS.SKILL_GET_REMOTE_GIT_PACKAGE_FINGERPRINT,
-      options,
-    ),
-  getRemoteGitPackageSnapshot: (options: {
-    repoUrl: string;
-    branch?: string;
-    directory?: string;
-    skillName?: string;
-    requestId?: string;
-  }): Promise<SkillPackageSnapshot> =>
-    ipcRenderer.invoke(
-      IPC_CHANNELS.SKILL_GET_REMOTE_GIT_PACKAGE_SNAPSHOT,
-      options,
-    ),
   getRemoteZipPackageSnapshot: (options: {
     zipUrl: string;
   }): Promise<SkillPackageSnapshot> =>

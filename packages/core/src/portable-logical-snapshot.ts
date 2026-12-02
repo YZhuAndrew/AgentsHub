@@ -69,6 +69,38 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return Boolean(value) && typeof value === "object" && !Array.isArray(value);
 }
 
+function isLibraryBoundSkill(skill: Skill): boolean {
+  return Boolean(skill.library_root_id || skill.library_path);
+}
+
+/**
+ * Build the portable export rows for skills (DES-SKL-016). Library-bound
+ * rows are a source manifest: they must not embed the host's absolute
+ * library directory, only the library-relative path, repo kind, recorded
+ * commit and git status. Non-library rows keep their legacy shape.
+ * 生成技能的可移植导出行（DES-SKL-016）。库绑定行是来源清单：不得携带
+ * 本机技能库绝对路径，只保留库内相对路径、仓库类型、记录提交与 git
+ * 状态。非库行保持既有形态。
+ */
+export function portableSkillManifestRows(skills: readonly Skill[]): Skill[] {
+  return skills.map((skill) => {
+    if (!isLibraryBoundSkill(skill)) return skill;
+    const { local_repo_path: _omitted, ...manifest } = skill;
+    return manifest;
+  });
+}
+
+function assertSkillManifestHasNoAbsolutePaths(skills: readonly Skill[]): void {
+  for (const skill of skills) {
+    if (!isLibraryBoundSkill(skill) && !skill.library_state) continue;
+    if (skill.local_repo_path) {
+      throw new Error(
+        "Portable logical snapshot Skill manifest must not embed absolute library paths",
+      );
+    }
+  }
+}
+
 function requireArray<T>(value: unknown, label: string): T[] {
   if (!Array.isArray(value) || value.length > MAX_LOGICAL_RECORDS) {
     throw new Error(`Portable logical snapshot has invalid ${label}`);
@@ -240,6 +272,9 @@ export function parsePortableLogicalEnvelope(
     ),
     agentManagement,
   };
+  if (payload.skills) {
+    assertSkillManifestHasNoAbsolutePaths(payload.skills);
+  }
   assertSelectedPayload(scope, payload);
   return {
     kind: "prompthub-export",

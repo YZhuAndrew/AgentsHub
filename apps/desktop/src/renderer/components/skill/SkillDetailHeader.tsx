@@ -4,14 +4,23 @@ import {
   CheckCircleIcon,
   FolderOpenIcon,
   HistoryIcon,
+  LinkIcon,
   Loader2Icon,
   PencilIcon,
+  RotateCwIcon,
   SaveIcon,
   StarIcon,
   TrashIcon,
   GlobeIcon,
 } from "lucide-react";
 import type { Skill } from "@agentshub/shared/types";
+import { useSkillStore } from "../../stores/skill.store";
+import {
+  useSkillLinkRemoteEntry,
+  useSkillMoveEntry,
+  useSkillRecloneEntry,
+} from "./useSkillLibraryGitViews";
+import { ArrowRightLeftIcon } from "lucide-react";
 import { AgentSkillDetailActions } from "./AgentSkillDetailActions";
 import { SkillIcon } from "./SkillIcon";
 import { PlatformIcon } from "../ui/PlatformIcon";
@@ -156,7 +165,10 @@ export function SkillDetailHeader({
           />
         ) : null}
         {agentContext?.isManaged && !agentContext.isPlatformBuiltin ? (
-          <SourceUpdateHeaderAction sourceUpdate={sourceUpdate} />
+          <SourceUpdateHeaderAction
+            sourceUpdate={sourceUpdate}
+            linkRemoteSkill={selectedSkill}
+          />
         ) : null}
         {!isExternalDetail ? (
           <ManagedSkillHeaderActions
@@ -276,7 +288,10 @@ function ManagedSkillHeaderActions({
   const { t } = useTranslation();
   return (
     <>
-      <SourceUpdateHeaderAction sourceUpdate={sourceUpdate} />
+      <SourceUpdateHeaderAction
+        sourceUpdate={sourceUpdate}
+        linkRemoteSkill={selectedSkill}
+      />
       <button
         type="button"
         onClick={onOpenSnapshot}
@@ -328,11 +343,25 @@ function ManagedSkillHeaderActions({
 
 function SourceUpdateHeaderAction({
   sourceUpdate,
+  linkRemoteSkill,
 }: {
   sourceUpdate: SourceUpdateHeaderState;
+  /** Plain-directory library skills offer the link-remote entry here. */
+  linkRemoteSkill?: Skill | null;
 }) {
   const { t } = useTranslation();
-  if (!sourceUpdate.hasMetadata) return null;
+  const loadSkills = useSkillStore((state) => state.loadSkills);
+  const linkRemote = useSkillLinkRemoteEntry(linkRemoteSkill ?? null, loadSkills);
+  const moveTo = useSkillMoveEntry(linkRemoteSkill ?? null, loadSkills);
+  const reclone = useSkillRecloneEntry(linkRemoteSkill ?? null, loadSkills);
+  if (
+    !sourceUpdate.hasMetadata &&
+    !linkRemote.headerEntry &&
+    !moveTo.headerEntry &&
+    !reclone.headerEntry
+  ) {
+    return null;
+  }
 
   const progressLabel = sourceUpdate.progress
     ? formatSourceUpdateProgressLabel(sourceUpdate.progress, t)
@@ -340,25 +369,66 @@ function SourceUpdateHeaderAction({
 
   return (
     <>
-      <button
-        type="button"
-        onClick={() => void sourceUpdate.onCheck()}
-        disabled={sourceUpdate.checking || sourceUpdate.updating}
-        className="inline-flex items-center gap-2 rounded-full border border-border px-3 py-2 text-sm font-medium text-muted-foreground transition-all hover:border-primary/30 hover:bg-primary/5 hover:text-primary disabled:opacity-50"
-        title={sourceUpdate.buttonLabel}
-        aria-label={sourceUpdate.buttonLabel}
-      >
-        {sourceUpdate.checking || sourceUpdate.updating ? (
-          <Loader2Icon className="h-4 w-4 animate-spin" aria-hidden="true" />
-        ) : (
-          <CheckCircleIcon className="h-4 w-4" aria-hidden="true" />
-        )}
-        {sourceUpdate.checking
-          ? (progressLabel ?? t("skill.checkingUpdates", "Checking"))
-          : sourceUpdate.updating
-            ? (progressLabel ?? t("skill.updatingFromSource", "Updating"))
-            : t("skill.checkSourceUpdates", "Check Updates")}
-      </button>
+      {sourceUpdate.hasMetadata ? (
+        <button
+          type="button"
+          onClick={() => void sourceUpdate.onCheck()}
+          disabled={sourceUpdate.checking || sourceUpdate.updating}
+          className="inline-flex items-center gap-2 rounded-full border border-border px-3 py-2 text-sm font-medium text-muted-foreground transition-all hover:border-primary/30 hover:bg-primary/5 hover:text-primary disabled:opacity-50"
+          title={sourceUpdate.buttonLabel}
+          aria-label={sourceUpdate.buttonLabel}
+        >
+          {sourceUpdate.checking || sourceUpdate.updating ? (
+            <Loader2Icon className="h-4 w-4 animate-spin" aria-hidden="true" />
+          ) : (
+            <CheckCircleIcon className="h-4 w-4" aria-hidden="true" />
+          )}
+          {sourceUpdate.checking
+            ? (progressLabel ?? t("skill.checkingUpdates", "Checking"))
+            : sourceUpdate.updating
+              ? (progressLabel ?? t("skill.updatingFromSource", "Updating"))
+              : t("skill.checkSourceUpdates", "Check Updates")}
+        </button>
+      ) : null}
+      {linkRemote.headerEntry ? (
+        <button
+          type="button"
+          onClick={linkRemote.headerEntry.onClick}
+          className="inline-flex items-center gap-2 rounded-full border border-border px-3 py-2 text-sm font-medium text-muted-foreground transition-all hover:border-primary/30 hover:bg-primary/5 hover:text-primary"
+          title={linkRemote.headerEntry.label}
+          aria-label={linkRemote.headerEntry.label}
+        >
+          <LinkIcon className="h-4 w-4" aria-hidden="true" />
+          {linkRemote.headerEntry.label}
+        </button>
+      ) : null}
+      {moveTo.headerEntry ? (
+        <button
+          type="button"
+          onClick={moveTo.headerEntry.onClick}
+          className="inline-flex items-center gap-2 rounded-full border border-border px-3 py-2 text-sm font-medium text-muted-foreground transition-all hover:border-primary/30 hover:bg-primary/5 hover:text-primary"
+          title={moveTo.headerEntry.label}
+          aria-label={moveTo.headerEntry.label}
+        >
+          <ArrowRightLeftIcon className="h-4 w-4" aria-hidden="true" />
+          {moveTo.headerEntry.label}
+        </button>
+      ) : null}
+      {reclone.headerEntry ? (
+        <button
+          type="button"
+          onClick={reclone.headerEntry.onClick}
+          className="inline-flex items-center gap-2 rounded-full border border-border px-3 py-2 text-sm font-medium text-muted-foreground transition-all hover:border-primary/30 hover:bg-primary/5 hover:text-primary"
+          title={reclone.headerEntry.label}
+          aria-label={reclone.headerEntry.label}
+        >
+          <RotateCwIcon className="h-4 w-4" aria-hidden="true" />
+          {reclone.headerEntry.label}
+        </button>
+      ) : null}
+      {linkRemote.dialog}
+      {moveTo.dialog}
+      {reclone.dialog}
     </>
   );
 }

@@ -1207,7 +1207,6 @@ export function SkillFullDetailPage({
         onClose={sourceUpdate.closeReview}
         onConfirm={() => void sourceUpdate.confirmReview()}
       />
-
       <SkillStoreUpdateReviewDialog
         check={sourceUpdate.sourceReviewCheck}
         overwriteLocalChanges={sourceUpdate.sourceReviewOverwrite}

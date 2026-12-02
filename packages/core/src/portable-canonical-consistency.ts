@@ -161,10 +161,13 @@ function assertCompleteDurableScope(scope: PortableLogicalScope): void {
 export function assertPortableLogicalMatchesCanonicalStorage(
   logicalText: string,
   canonicalPath: string,
+  options: { skillLibraryActive?: boolean } = {},
 ): void {
   const logical = parsePortableLogicalEnvelope(logicalText);
   assertCompleteDurableScope(logical.scope);
-  const canonical = readCanonicalStorageShadow(canonicalPath);
+  const canonical = readCanonicalStorageShadow(canonicalPath, {
+    skillLibraryActive: options.skillLibraryActive === true,
+  });
   const payload = logical.payload;
   const logicalPromptHash = calculatePromptCanonicalGraphHash({
     prompts: payload.prompts,

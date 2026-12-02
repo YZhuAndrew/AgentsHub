@@ -41,6 +41,7 @@ interface SkillRow {
   library_disabled: number | null;
   git_status: string | null;
   git_status_checked_at: number | null;
+  remote_head_commit: string | null;
   directory_fingerprint: string | null;
   installed_content_hash: string | null;
   installed_directory_fingerprint: string | null;
@@ -964,6 +965,8 @@ export class SkillDB {
           updated_from_store_at, prerequisites, compatibility, current_version,
           version_tracking_enabled, safety_level, safety_score, safety_report, safety_scanned_at,
           ai_categories, ai_analysis_summary, ai_analyzed_at, ai_analysis_content_hash,
+          library_root_id, library_path, library_state, name_source, repo_kind,
+          repo_path, library_disabled, remote_head_commit, git_status, git_status_checked_at,
           created_at, updated_at
         ) VALUES (
           @id, @owner_user_id, @visibility, @name, @description, @content, @mcp_config,
@@ -973,6 +976,8 @@ export class SkillDB {
           @updated_from_store_at, @prerequisites, @compatibility, @current_version,
           @version_tracking_enabled, @safety_level, @safety_score, @safety_report, @safety_scanned_at,
           @ai_categories, @ai_analysis_summary, @ai_analyzed_at, @ai_analysis_content_hash,
+          @library_root_id, @library_path, @library_state, @name_source, @repo_kind,
+          @repo_path, @library_disabled, @remote_head_commit, @git_status, @git_status_checked_at,
           @created_at, @updated_at
         )`,
       )
@@ -1038,6 +1043,16 @@ export class SkillDB {
         "@ai_analysis_summary": skill.ai_analysis_summary ?? null,
         "@ai_analyzed_at": skill.ai_analyzed_at ?? null,
         "@ai_analysis_content_hash": skill.ai_analysis_content_hash ?? null,
+        "@library_root_id": skill.library_root_id ?? null,
+        "@library_path": skill.library_path ?? null,
+        "@library_state": skill.library_state ?? null,
+        "@name_source": skill.name_source ?? null,
+        "@repo_kind": skill.repo_kind ?? null,
+        "@repo_path": skill.repo_path ?? null,
+        "@library_disabled": skill.library_disabled ? 1 : 0,
+        "@remote_head_commit": skill.remote_head_commit ?? null,
+        "@git_status": skill.git_status ?? null,
+        "@git_status_checked_at": skill.git_status_checked_at ?? null,
         "@created_at": skill.created_at || Date.now(),
         "@updated_at": skill.updated_at || Date.now(),
       });
@@ -1125,6 +1140,7 @@ export class SkillDB {
       library_disabled: row.library_disabled === 1,
       git_status: row.git_status ?? undefined,
       git_status_checked_at: row.git_status_checked_at ?? undefined,
+      remote_head_commit: row.remote_head_commit ?? undefined,
       directory_fingerprint: row.directory_fingerprint || undefined,
       icon_url: row.icon_url || undefined,
       icon_emoji: row.icon_emoji || undefined,
