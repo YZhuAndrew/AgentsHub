@@ -20,6 +20,7 @@ import {
   EyeIcon,
 } from "lucide-react";
 import { SkillRenderBoundary } from "./SkillRenderBoundary";
+import { SkillDetailOverlay } from "./SkillDetailOverlay";
 import { useSkillStore, type SkillFilterType } from "../../stores/skill.store";
 import {
   DEFAULT_SKILL_LIST_PAGE_SIZE,
@@ -41,6 +42,7 @@ import {
 } from "../../services/skill-source-badges";
 import { getRemoteStoreSkills } from "../../services/remote-store-entry";
 import { getSkillsWithStoreUpdates } from "../../services/skill-library-update-status";
+import { useLibraryGitBadges, useSkillBatchLinkRemote } from "./useSkillLibraryGitViews";
 import { getRuntimeCapabilities } from "../../runtime";
 import { filterEnabledPlatforms } from "../../services/platform-visibility";
 import { SkillManagerLibraryHeader } from "./SkillManagerLibraryHeader";
@@ -385,6 +387,8 @@ export function SkillManager() {
   const importScannedSkills = useSkillStore(
     (state) => state.importScannedSkills,
   );
+  const libraryGitBadges = useLibraryGitBadges(skills, skillUpdateStatuses);
+  const batchLinkRemote = useSkillBatchLinkRemote(skills, loadSkills);
   const skillsWithStoreUpdates = useMemo(() => {
     const base = getSkillsWithStoreUpdates(skills, [
       ...(registrySkills ?? []),
@@ -396,8 +400,11 @@ export function SkillManager() {
     for (const [skillId, check] of Object.entries(skillUpdateStatuses)) {
       if (check.status === "update-available") base.add(skillId);
     }
+    // Library git badges also light the gallery card's update signal.
+    // 库 git 徽标同时点亮画廊卡片的更新信号。
+    for (const skillId of libraryGitBadges.keys()) base.add(skillId);
     return base;
-  }, [registrySkills, remoteStoreEntries, skills, skillUpdateStatuses]);
+  }, [registrySkills, remoteStoreEntries, skills, skillUpdateStatuses, libraryGitBadges]);
 
   // Delete confirmation dialog state
   // 删除确认对话框状态
@@ -864,47 +871,17 @@ export function SkillManager() {
     return <SkillMyReposViewBranch />;
   }
 
-  // If a skill is selected, show full detail page (same behavior for both gallery and list views)
-  // 如果选中了技能，显示全宽详情页（画廊和列表视图使用相同交互）
+  // Detail overlay readiness: the my-skills list below stays mounted while a
+  // skill is open, so backing out restores the exact scroll position and
+  // filter state (same pattern as the index view).
+  // 详情覆盖层就绪判断：下方 my-skills 列表在打开技能期间保持挂载，返回
+  // 时滚动位置与筛选状态原样保留（与索引视图同一模式）。
   const shouldShowSelectedSkillDetail = shouldRenderSelectedSkillDetail(
     selectedSkillId,
     isSelectionMode,
     storeView,
     webSkillLibraryMode,
   );
-  if (selectedSkillId && shouldShowSelectedSkillDetail) {
-    return (
-      <SkillViewTransition viewKey={`detail-${selectedSkillId}`}>
-        <Suspense
-          fallback={
-            <div className="flex h-full items-center justify-center">
-              <Spinner />
-            </div>
-          }
-        >
-          <SkillRenderBoundary
-            resetKey={selectedSkillId}
-            title={t(
-              "skill.detailRenderError",
-              "This skill cannot be opened right now",
-            )}
-            description={t(
-              "skill.detailRenderErrorHint",
-              "This render error was contained so the page stays usable. You can go back to the list or retry loading the detail view now.",
-            )}
-            primaryActionLabel={t("common.back", "Back")}
-            onPrimaryAction={() => selectSkill(null)}
-            secondaryActionLabel={t("common.retry", "Retry")}
-            onSecondaryAction={() => {
-              void loadSkills().then(() => loadDeployedStatus({ force: true }));
-            }}
-          >
-            <SkillFullDetailPage />
-          </SkillRenderBoundary>
-        </Suspense>
-      </SkillViewTransition>
-    );
-  }
 
   const toggleSelectionMode = () => {
     setIsSelectionMode((prev) => !prev);
@@ -1330,6 +1307,8 @@ export function SkillManager() {
           onBatchTags={handleBatchTags}
           onBatchUpdateSelected={openUpdatesDialogForSelection}
           onCheckAllUpdates={() => void handleCheckAllUpdates()}
+          onBatchLinkRemote={() => batchLinkRemote.setOpen(true)}
+          batchLinkRemoteCount={batchLinkRemote.candidates.length}
           onOpenUpdatesDialog={() => openUpdatesDialog()}
           updatesAvailableCount={batchUpdateListableCount}
           onFilterChange={handleMySkillFilterChange}
@@ -1380,12 +1359,14 @@ export function SkillManager() {
           pageSize={pageSize}
           selectedSkillIds={selectedSkillIds}
           skillsWithStoreUpdates={skillsWithStoreUpdates}
+          libraryGitBadges={libraryGitBadges}
           t={t}
           totalPages={totalPages}
           viewMode={viewMode}
           visiblePageNumbers={visiblePageNumbers}
           visibleSkills={visibleSkills}
         />
+        {batchLinkRemote.dialog}
       </div>
 
       {/* Quick Install Modal */}
@@ -1480,6 +1461,16 @@ export function SkillManager() {
           y={contextMenu.y}
           items={contextMenuItems}
           onClose={() => setContextMenu(null)}
+        />
+      ) : null}
+
+      {selectedSkillId && shouldShowSelectedSkillDetail ? (
+        <SkillDetailOverlay
+          skillId={selectedSkillId}
+          onBack={() => selectSkill(null)}
+          onRetry={() => {
+            void loadSkills().then(() => loadDeployedStatus({ force: true }));
+          }}
         />
       ) : null}
 
