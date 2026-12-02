@@ -1,3 +1,4 @@
+import path from "node:path";
 import { SkillDB } from "../database";
 import type { Skill } from "@agentshub/shared/types";
 import {
@@ -30,6 +31,14 @@ import {
   skillTableRows,
   skillVersionTableRows,
 } from "./select";
+import {
+  moveSkillInLibrary,
+  type SkillLibraryRootRef,
+} from "../skill-library/skill-library-move";
+import {
+  isSkillLibraryActive,
+  readSkillLibraryRootsFromDb,
+} from "../skill-library/skill-library-root";
 
 export async function uninstallSkillFromPlatforms(
   skillService: CliSkillService,
@@ -604,6 +613,60 @@ export async function handleSkillCommand(
     const identifier = requirePositional(args, 1, "skill id 或 name");
     const { skill } = resolveSkillIdentifier(skillDb, identifier);
     await handleSkillDelete(skillDb, skill, args.slice(2), context);
+    return;
+  }
+
+  if (action === "move") {
+    // CLI move reuses the in-app move flow; the library must be the active
+    // authority (TEST-SKL-020: write commands refuse while inactive).
+    // CLI 移动复用应用内移动；库必须已激活（未启用时拒绝写命令）。
+    if (!isSkillLibraryActive(db)) {
+      throw new CliError(
+        "USAGE_ERROR",
+        "技能库未启用：先在桌面端完成技能库迁移后再使用 skill move",
+        EXIT_CODES.USAGE,
+      );
+    }
+    const identifier = requirePositional(args, 1, "skill id 或 name");
+    const moveArgs = args.slice(2);
+    const toRoot = takeOption(moveArgs, "--to");
+    ensureNoUnknownOptions(moveArgs);
+    if (!toRoot) {
+      throw new CliError(
+        "USAGE_ERROR",
+        "skill move 需要 --to <目录标识>",
+        EXIT_CODES.USAGE,
+      );
+    }
+    const { skill } = resolveSkillIdentifier(skillDb, identifier);
+    const roots: SkillLibraryRootRef[] = readSkillLibraryRootsFromDb(db).map(
+      (root) => ({ id: root.id, path: root.path }),
+    );
+    const targetRoot = roots.find(
+      (candidate) =>
+        candidate.id === toRoot ||
+        candidate.path === toRoot ||
+        path.basename(candidate.path) === toRoot,
+    );
+    if (!targetRoot) {
+      throw new CliError(
+        "NOT_FOUND",
+        `目标技能库目录不存在: ${toRoot}`,
+        EXIT_CODES.NOT_FOUND,
+      );
+    }
+    const result = await moveSkillInLibrary(
+      db,
+      skill.id,
+      { targetRootId: targetRoot.id, opsRoot: context.opsRoot },
+      roots,
+    );
+    emitSuccess(context, {
+      status: result.status,
+      unitPath: result.unitPath,
+      targetPath: result.targetPath,
+      affectedSkillIds: result.affectedSkillIds,
+    });
     return;
   }
 

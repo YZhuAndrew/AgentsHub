@@ -47,6 +47,12 @@ export interface CliContext {
   output: OutputFormat;
   detail: OutputDetail;
   skills: CliSkillService;
+  /**
+   * Operations root for skill move journals; run.ts derives it from the
+   * resolved user data path.
+   * 技能移动日志的 operations 根；run.ts 从运行期用户数据路径推导。
+   */
+  opsRoot: string;
 }
 
 export interface CliRemoteSyncOptions {

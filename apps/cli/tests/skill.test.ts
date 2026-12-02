@@ -18,6 +18,76 @@ import { execCli, makeTempRoot, withDataDir } from "./helpers/cli-harness";
 describe("CLI skill commands", () => {
   const tempDirs: string[] = [];
 
+  it("moves a library skill with `skill move` and refuses while inactive", async () => {
+    const root = makeTempRoot(tempDirs);
+    const userData = path.join(root, "user-data");
+    const dataDir = path.join(userData, "data");
+    fs.mkdirSync(path.join(dataDir, "skills"), { recursive: true });
+    const sourceRoot = path.join(root, "library-a");
+    const targetRoot = path.join(root, "library-b");
+    fs.mkdirSync(sourceRoot, { recursive: true });
+    fs.mkdirSync(targetRoot, { recursive: true });
+    const skillDir = path.join(sourceRoot, "writer");
+    fs.mkdirSync(skillDir, { recursive: true });
+    fs.writeFileSync(path.join(skillDir, "SKILL.md"), "# writer\n");
+
+    const io = {
+      stdout: (message: string) => stdout.push(message),
+      stderr: (message: string) => stderr.push(message),
+    };
+    const stdout: string[] = [];
+    const stderr: string[] = [];
+
+    // Seed the library roots without the completed migration state: writes
+    // must refuse (TEST-SKL-020).
+    // 先只配置目录、不写完成状态：写命令必须拒绝。
+    const { initDatabase } = await import("@agentshub/db");
+    const db = initDatabase(path.join(dataDir, "prompthub.db"));
+    db.run(
+      "INSERT OR REPLACE INTO settings (key, value) VALUES ('skillLibraryRoots', ?)",
+      JSON.stringify([
+        { id: "root-a", path: sourceRoot, addedAt: new Date().toISOString() },
+        { id: "root-b", path: targetRoot, addedAt: new Date().toISOString() },
+      ]),
+    );
+    db.run(
+      `INSERT INTO skills (
+         id, name, description, content, protocol_type, tags, is_favorite,
+         created_at, updated_at, library_root_id, library_path, library_state,
+         repo_kind, local_repo_path
+       ) VALUES ('skill-move-1', 'writer', NULL, '# writer', 'skill', '[]', 0, 1, 2,
+         'root-a', 'writer', 'active', 'plain', ?)`,
+      skillDir,
+    );
+    closeDatabase();
+
+    const refuseCode = await runCli(
+      [...withDataDir(root), "skill", "move", "writer", "--to", "library-b"],
+      io,
+    );
+    expect(refuseCode).not.toBe(0);
+
+    // Complete the migration state and the move goes through.
+    // 写入完成状态后移动放行。
+    const db2 = initDatabase(path.join(dataDir, "prompthub.db"));
+    db2.run(
+      "INSERT OR REPLACE INTO settings (key, value) VALUES ('skillLibraryMigrationState', ?)",
+      JSON.stringify("completed"),
+    );
+    closeDatabase();
+
+    const moveCode = await runCli(
+      [...withDataDir(root), "skill", "move", "writer", "--to", "library-b"],
+      io,
+    );
+    expect(moveCode).toBe(0);
+    expect(
+      fs.existsSync(path.join(targetRoot, "writer", "SKILL.md")),
+    ).toBe(true);
+    expect(fs.existsSync(path.join(sourceRoot, "writer"))).toBe(false);
+    expect(stdout.join("\n")).toContain("moved");
+  });
+
   afterEach(() => {
     vi.unstubAllGlobals();
     closeDatabase();

@@ -1,7 +1,11 @@
 import path from "path";
 
 import { closeDatabase, initDatabase } from "../database";
-import { configureRuntimePaths, resetRuntimePaths } from "../runtime-paths";
+import {
+  configureRuntimePaths,
+  getUserDataPath,
+  resetRuntimePaths,
+} from "../runtime-paths";
 import { CoreMcpError } from "../mcp-library";
 import { coreCliSkillService, type CliSkillService } from "./skill";
 import { handleAIConfigCommand } from "./ai-config-command";
@@ -170,6 +174,7 @@ async function runCliOperation(
     const commandIo: CliIO =
       configured.detail === "quiet" ? { ...io, stdout: () => undefined } : io;
     const context: CliContext = {
+      opsRoot: path.join(getUserDataPath(), "data", "operations"),
       io: commandIo,
       output: configured.output,
       detail: configured.detail,
@@ -303,7 +308,13 @@ async function runCliOperation(
                         EXIT_CODES.INTERNAL,
                       );
     emitError(
-      { io, output: "json", detail: "summary", skills: skillService },
+      {
+        io,
+        output: "json",
+        detail: "summary",
+        skills: skillService,
+        opsRoot: path.join(getUserDataPath(), "data", "operations"),
+      },
       cliError,
     );
     return cliError.exitCode;
