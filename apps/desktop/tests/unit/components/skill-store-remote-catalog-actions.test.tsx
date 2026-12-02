@@ -679,7 +679,7 @@ describe("SkillStore remote loading", () => {
     const updateRegistrySkill = vi.fn().mockResolvedValue({
       status: "linked-local-blocked",
       check,
-      recommendedAction: "convert-to-managed-copy",
+      recommendedAction: "keep-local",
     });
     useSkillStore.setState({
       getRegistrySkillUpdateStatus,

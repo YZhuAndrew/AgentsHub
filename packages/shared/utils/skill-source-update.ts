@@ -82,8 +82,7 @@ export interface SkillSourceUpdateActionPolicy {
     | "initialize-baseline"
     | "update-from-source"
     | "resolve-conflict"
-    | "keep-local"
-    | "convert-to-managed-copy";
+    | "keep-local";
 }
 
 export type SkillPackageFingerprintEntry =
@@ -556,9 +555,15 @@ export function getSkillSourceUpdateActionPolicy(
       input.status === "conflict" ||
       input.status === "baseline-missing")
   ) {
+    // Linked-local skills keep their external directory as authority:
+    // remote-source updates are refused, manual external edits win. The
+    // old "convert to managed copy" entry retired with the skill library
+    // (DES-SKL-017/T-SKL-086).
+    // 链接本地技能以外部目录为权威：拒绝来源更新，手动改外部目录生效。
+    // 旧的「转换为托管副本」入口随技能库退役（DES-SKL-017/T-SKL-086）。
     return {
       canApplyRemoteUpdate: false,
-      recommendedAction: "convert-to-managed-copy",
+      recommendedAction: "keep-local",
     };
   }
 

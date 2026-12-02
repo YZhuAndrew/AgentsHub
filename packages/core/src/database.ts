@@ -42,7 +42,6 @@ export function initDatabase(
     getRuntimeStorageContext().localAuthority === "canonical-files" &&
     !hasCanonicalWorkspaceReconcileCompleted(dataRoot)
   ) {
-    new CanonicalSkillDB(database).reconcileCanonicalWorkspaces();
     new CanonicalRuleDB(database).reconcileCanonicalWorkspaces();
     markCanonicalWorkspaceReconcileCompleted(dataRoot);
   }

@@ -34,7 +34,6 @@ import {
 } from "./database";
 import { registerAllIPC } from "./ipc";
 import {
-  applySkillPackageSizeLimitSetting,
   getMinimizeOnLaunchSetting,
   getShowTrayIconSetting,
 } from "./settings/settings-readers";
@@ -134,6 +133,10 @@ import { handleAgentProviderTraySelection } from "./services/agent-provider-tray
 import { agentUsageService } from "./services/agent-usage-runtime";
 import { startAgentDeepLinkRouting } from "./agent-deep-link-router";
 import { ensureCanonicalStorageAuthorityOnStartup } from "./services/canonical-storage-startup";
+import {
+  rescanSkillLibraryAfterRebuild,
+  resumeSkillLibraryStartupWork,
+} from "./services/skill-library-startup-tasks";
 import { createMcpResourceSecretStore } from "./services/mcp-resource-secret-store";
 import { performSelectedCanonicalRecovery } from "./services/canonical-storage-recovery";
 import { registerDataPathChangeIPC } from "./services/data-path-change-ipc";
@@ -340,12 +343,10 @@ const trayController = createTrayController({
 
 function registerDatabaseBoundIpc(database: Database.Database): void {
   appDb = database;
-  applySkillPackageSizeLimitSetting(database);
   registerAllIPC(
     database,
     (nextDb) => {
       appDb = nextDb;
-      applySkillPackageSizeLimitSetting(nextDb);
     },
     (runtime) => {
       agentProviderRuntime = runtime;
@@ -1143,7 +1144,6 @@ registerDataPathChangeIPC({
   getDatabase: () => appDb,
   reopenDatabase: () => {
     appDb = initDatabase();
-    if (appDb) applySkillPackageSizeLimitSetting(appDb);
   },
   scheduleRelaunch: scheduleAppRelaunch,
 });
@@ -1341,6 +1341,12 @@ app.whenReady().then(async () => {
         authorityStartup.status === "recovery-required"
           ? authorityStartup.reason
           : null;
+      if (authorityStartup.status === "catalog-rebuilt") {
+        await rescanSkillLibraryAfterRebuild(
+          getDatabasePath(),
+          { logStartupEvent },
+        );
+      }
       logStartupEvent({
         event: "startup:canonical_storage_authority",
         ...authorityStartup,

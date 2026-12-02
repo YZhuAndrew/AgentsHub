@@ -276,7 +276,6 @@ import {
   writeLocalRepoFileByPath,
 } from "./skill-installer-repo";
 import {
-  beginManagedRepoReplacement,
   saveToLocalRepoBySkillId,
 } from "./skill-installer-replacement";
 import {
@@ -317,12 +316,8 @@ import {
 } from "./skill-installer-export";
 import { scanSkillSafety } from "./skill-safety-scan";
 import {
-  getRemoteGitSkillPackageFingerprint,
-  getRemoteGitSkillPackageSnapshot,
   getRemoteZipSkillPackageSnapshot,
-  saveRemoteGitSkillPackage,
   saveRemoteZipSkillPackage,
-  type RemoteGitPackageOptions,
   type RemotePackageSkill,
   type RemoteZipPackageOptions,
 } from "./skill-installer-remote-package";
@@ -350,7 +345,6 @@ export class SkillInstaller {
 
   // ---- Repo CRUD (delegated) ----
   static isManagedRepoPath = isManagedRepoPath;
-  static beginManagedRepoReplacement = beginManagedRepoReplacement;
   static saveToLocalRepo = saveToLocalRepo;
   static saveToLocalRepoBySkillId = saveToLocalRepoBySkillId;
   static saveContentToLocalRepo = saveContentToLocalRepo;
@@ -768,17 +762,6 @@ export class SkillInstaller {
     return createdSkill.id;
   }
 
-  static saveRemoteGitSkillToLocalRepoBySkillId(
-    skill: RemotePackageSkill,
-    options: RemoteGitPackageOptions,
-  ): Promise<string> {
-    return saveRemoteGitSkillPackage(skill, options);
-  }
-
-  static getRemoteGitSkillPackageFingerprint =
-    getRemoteGitSkillPackageFingerprint;
-
-  static getRemoteGitSkillPackageSnapshot = getRemoteGitSkillPackageSnapshot;
   static getLocalSkillPackageSnapshot = readValidatedSkillPackageSnapshot;
   static getRemoteZipSkillPackageSnapshot(options: { zipUrl: string }) {
     return getRemoteZipSkillPackageSnapshot(options, this.fetchRemoteBytes);

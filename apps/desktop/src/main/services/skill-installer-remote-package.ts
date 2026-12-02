@@ -5,20 +5,13 @@ import type {
   Skill,
   SkillSafetyReport,
 } from "@agentshub/shared/types";
-import { parseGitRepo } from "@agentshub/shared/utils/git-repo";
 import { computeSkillPackageFingerprintV1Sync } from "@agentshub/shared/utils/skill-source-update";
 import { sanitizeSkillPackageSourceUrl } from "@agentshub/core/skills/package-operation";
 import { extractSkillZipArchive } from "./skill-archive-extractor";
+import { resolveSingleSkillDirFromRepo, resolveSkillDirFromRepo } from "./skill-installer-discovery";
 import {
-  resolveSkillDirBySelectorFromRepo,
-  resolveSingleSkillDirFromRepo,
-  resolveSkillDirFromRepo,
-} from "./skill-installer-discovery";
-import {
-  fileExists,
   getSkillsDirAccessor,
   initSkillsDir,
-  isPathWithin,
 } from "./skill-installer-internal";
 import {
   copyRepoByPathToDirectory,
@@ -26,8 +19,6 @@ import {
 } from "./skill-installer-repo";
 import { saveToLocalRepoBySkillId } from "./skill-installer-replacement";
 import { fetchRemoteBytes } from "./skill-installer-remote";
-import { withCachedSkillRepoClone } from "./skill-git-clone-cache";
-import { gitClone } from "./skill-installer-utils";
 import {
   assertStagedRemoteSkillPackageSafe,
   type RemoteSkillPackageSafetyScanOptions,
@@ -47,24 +38,6 @@ export type RemotePackageSkill = Pick<
   | "variant_key"
 >;
 
-export type RemoteGitPackageProgressCallback = (detail: {
-  phase: "staging" | "scanning" | "applying";
-  message: string;
-  clonePercent?: number;
-}) => void;
-
-export interface RemoteGitPackageOptions {
-  repoUrl: string;
-  branch?: string;
-  directory?: string;
-  skillName?: string;
-  safetyScan?: RemoteSkillPackageSafetyScanOptions;
-  approvedPackageFingerprint?: string;
-  targetRootDir?: string;
-  onSafetyReport?: (report: SkillSafetyReport) => void;
-  onProgress?: RemoteGitPackageProgressCallback;
-}
-
 export interface RemoteZipPackageOptions {
   zipUrl: string;
   safetyScan?: RemoteSkillPackageSafetyScanOptions;
@@ -75,20 +48,6 @@ export interface RemoteZipPackageOptions {
 
 export interface RemoteZipSnapshotOptions {
   zipUrl: string;
-}
-
-function buildRemoteGitSourceKey(
-  skill: RemotePackageSkill,
-  repo: NonNullable<ReturnType<typeof parseGitRepo>>,
-  branch?: string,
-  directory?: string,
-  skillName?: string,
-): string {
-  if (skill.source_id?.trim()) return skill.source_id.trim();
-  const repository = sanitizeSkillPackageSourceUrl(repo.repositoryUrl)
-    .replace(/^https?:\/\//u, "")
-    .replace(/\/$/u, "");
-  return `git:${repository}@${branch?.trim() || "default"}:${directory?.trim() || skillName?.trim() || "."}`;
 }
 
 function buildRemoteZipSourceKey(
@@ -108,51 +67,6 @@ function buildRemoteZipSourceKey(
   }
 }
 
-function parseRequiredGitRepo(repoUrl: string) {
-  const parsedRepo = parseGitRepo(repoUrl);
-  if (!parsedRepo) {
-    throw new Error(
-      "Invalid git repository URL: must be https://<host>/{owner}/{repo} or git@<host>:{owner}/{repo}.git",
-    );
-  }
-  return parsedRepo;
-}
-
-function normalizeDirectory(value?: string | null): string | undefined {
-  return value?.trim().replace(/^\/+|\/+$/g, "") || undefined;
-}
-
-async function resolveExplicitSkillDirectory(
-  repoDir: string,
-  requestedDirectory: string,
-): Promise<string> {
-  const candidateDir = path.resolve(repoDir, requestedDirectory);
-  if (!isPathWithin(repoDir, candidateDir)) {
-    throw new Error(
-      "Path traversal detected: skill directory is outside repository",
-    );
-  }
-  if (!(await fileExists(path.join(candidateDir, "SKILL.md")))) {
-    throw new Error(`SKILL.md not found in directory: ${requestedDirectory}`);
-  }
-  return candidateDir;
-}
-
-async function resolveGitSkillDirectory(
-  repoDir: string,
-  skill: RemotePackageSkill,
-  requestedDirectory?: string,
-  skillName?: string,
-): Promise<string> {
-  if (requestedDirectory) {
-    return resolveExplicitSkillDirectory(repoDir, requestedDirectory);
-  }
-  const selector = skillName?.trim();
-  return selector
-    ? resolveSkillDirBySelectorFromRepo(repoDir, selector)
-    : resolveSkillDirFromRepo(repoDir, skill);
-}
-
 async function computePackageFingerprint(skillDir: string): Promise<string> {
   const files = await readLocalRepoFileBuffersByPath(skillDir);
   return computeSkillPackageFingerprintV1Sync(files).fingerprint;
@@ -169,155 +83,6 @@ async function persistStagedPackage(
     });
   }
   return saveToLocalRepoBySkillId(skill, skillDir, "copy");
-}
-
-/** Clone, validate, review, and materialize one Git-backed Skill package. */
-export async function saveRemoteGitSkillPackage(
-  skill: RemotePackageSkill,
-  options: RemoteGitPackageOptions,
-): Promise<string> {
-  await initSkillsDir();
-  const parsedRepo = parseRequiredGitRepo(options.repoUrl);
-
-  return withCachedSkillRepoClone(
-    {
-      host: parsedRepo.host,
-      owner: parsedRepo.owner,
-      repo: parsedRepo.repo,
-      cloneUrl: parsedRepo.cloneUrl,
-      branch: options.branch,
-      onProgress: options.onProgress
-        ? ({ percent }): void =>
-            options.onProgress?.({
-              phase: "staging",
-              message: "cloning-repository",
-              clonePercent: percent,
-            })
-        : undefined,
-      onStageMessage: (message) =>
-        options.onProgress?.({ phase: "staging", message }),
-    },
-    async (repoDir) => {
-      const requestedDirectory =
-        normalizeDirectory(options.directory) ??
-        normalizeDirectory(skill.source_directory);
-      const skillDir = await resolveGitSkillDirectory(
-        repoDir,
-        skill,
-        requestedDirectory,
-        options.skillName,
-      );
-      await validateMaterializedSkillPackage(skillDir);
-      options.onProgress?.({
-        phase: "scanning",
-        message: "reading-files-fingerprint",
-      });
-      const packageFingerprint = await computePackageFingerprint(skillDir);
-      options.onProgress?.({ phase: "scanning", message: "safety-scanning" });
-      const safetyReport = await assertStagedRemoteSkillPackageSafe({
-        skill,
-        skillDir,
-        sourceUrl: sanitizeSkillPackageSourceUrl(options.repoUrl),
-        safetyScan: options.safetyScan,
-        packageFingerprint,
-        approvedPackageFingerprint: options.approvedPackageFingerprint,
-        sourceKey: buildRemoteGitSourceKey(
-          skill,
-          parsedRepo,
-          options.branch,
-          requestedDirectory,
-          options.skillName,
-        ),
-      });
-      if (safetyReport) options.onSafetyReport?.(safetyReport);
-      options.onProgress?.({ phase: "applying", message: "writing-install" });
-      return await persistStagedPackage(skill, skillDir, options.targetRootDir);
-    },
-  );
-}
-
-/** Clone and fingerprint a complete Git-backed Skill package. */
-export async function getRemoteGitSkillPackageFingerprint(options: {
-  repoUrl: string;
-  branch?: string;
-  directory?: string;
-  skillName?: string;
-  onProgress?: RemoteGitPackageProgressCallback;
-}): Promise<string | undefined> {
-  return withRemoteGitSkillPackage(options, computePackageFingerprint);
-}
-
-async function resolveSnapshotSkillDirectory(
-  repoDir: string,
-  options: Pick<RemoteGitPackageOptions, "directory" | "skillName">,
-): Promise<string> {
-  const requestedDirectory = normalizeDirectory(options.directory);
-  if (requestedDirectory) {
-    return resolveExplicitSkillDirectory(repoDir, requestedDirectory);
-  }
-  const skillName = options.skillName?.trim();
-  return skillName
-    ? resolveSkillDirBySelectorFromRepo(repoDir, skillName)
-    : resolveSingleSkillDirFromRepo(repoDir);
-}
-
-async function withRemoteGitSkillPackage<T>(
-  options: Pick<
-    RemoteGitPackageOptions,
-    "repoUrl" | "branch" | "directory" | "skillName"
-  > & { onProgress?: RemoteGitPackageProgressCallback },
-  readSnapshot: (skillDir: string, repoDir: string) => Promise<T>,
-): Promise<T> {
-  await initSkillsDir();
-  const parsedRepo = parseRequiredGitRepo(options.repoUrl);
-  const onProgress = options.onProgress;
-
-  return withCachedSkillRepoClone(
-    {
-      host: parsedRepo.host,
-      owner: parsedRepo.owner,
-      repo: parsedRepo.repo,
-      cloneUrl: parsedRepo.cloneUrl,
-      branch: options.branch,
-      onProgress: onProgress
-        ? ({ percent }): void =>
-            onProgress({
-              phase: "staging",
-              message: "cloning-repository",
-              clonePercent: percent,
-            })
-        : undefined,
-      onStageMessage: (message) =>
-        onProgress?.({ phase: "staging", message }),
-    },
-    async (repoDir) => {
-      const skillDir = await resolveSnapshotSkillDirectory(repoDir, options);
-      await validateMaterializedSkillPackage(skillDir);
-      onProgress?.({ phase: "scanning", message: "reading-files" });
-      return await readSnapshot(skillDir, repoDir);
-    },
-  );
-}
-
-/** Clone once and return the exact entry content plus complete package hash. */
-export async function getRemoteGitSkillPackageSnapshot(
-  options: Pick<
-    RemoteGitPackageOptions,
-    "repoUrl" | "branch" | "directory" | "skillName"
-  > & { onProgress?: RemoteGitPackageProgressCallback },
-): Promise<SkillPackageSnapshot> {
-  return withRemoteGitSkillPackage(options, async (skillDir, repoDir) => {
-    const snapshot =
-      await readSkillPackageSnapshotFromValidatedDirectory(skillDir);
-    const relativeDirectory = path
-      .relative(repoDir, skillDir)
-      .split(path.sep)
-      .join("/");
-    return {
-      ...snapshot,
-      resolvedDirectory: relativeDirectory || ".",
-    };
-  });
 }
 
 async function withRemoteZipSkillPackage<T>(
@@ -358,7 +123,13 @@ export async function getRemoteZipSkillPackageSnapshot(
   );
 }
 
-/** Download, validate, review, and materialize one ZIP-backed Skill package. */
+/**
+ * Retired by DES-SKL-017's git-source retirement; still used by the
+ * lifecycle remote-zip path for pre-library installs kept one release
+ * cycle per the 2026-12-02 user decision on T-SKL-084 scope.
+ * 按 DES-SKL-017 的 git 来源退役保留 zip 侧：迁移前安装仍经 lifecycle
+ * 的 remote-zip 路径使用（T-SKL-084 范围 2026-12-02 用户决策）。
+ */
 export async function saveRemoteZipSkillPackage(
   skill: RemotePackageSkill,
   options: RemoteZipPackageOptions,

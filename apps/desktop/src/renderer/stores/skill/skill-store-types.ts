@@ -140,7 +140,7 @@ export type RegistrySkillUpdateResult =
   | {
       status: "linked-local-blocked";
       check: RegistrySkillUpdateCheck;
-      recommendedAction: "convert-to-managed-copy";
+      recommendedAction: "keep-local";
     }
   | {
       status:

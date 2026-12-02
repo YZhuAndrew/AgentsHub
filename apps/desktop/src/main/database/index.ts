@@ -185,7 +185,6 @@ export function initDatabase(): DatabaseAdapter.Database {
     repairSkillSourceIdentities(database);
     if (getRuntimeStorageContext().localAuthority === "canonical-files") {
       if (!hasCanonicalWorkspaceReconcileCompleted(dataRoot)) {
-        new CanonicalSkillDB(database).reconcileCanonicalWorkspaces();
         new CanonicalRuleDB(database).reconcileCanonicalWorkspaces();
         markCanonicalWorkspaceReconcileCompleted(dataRoot);
       }

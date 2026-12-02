@@ -858,7 +858,7 @@ describe("SkillFullDetailPage async actions", () => {
     storeState.updateInstalledSkillFromSource = vi.fn().mockResolvedValue({
       status: "linked-local-blocked",
       check: updateCheck,
-      recommendedAction: "convert-to-managed-copy",
+      recommendedAction: "keep-local",
     });
 
     await act(async () => {

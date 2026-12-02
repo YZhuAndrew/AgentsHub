@@ -39,7 +39,15 @@ import {
 } from "../../services/skill-safety-policy";
 import { computeSkillPackageFingerprintV1Sync } from "@agentshub/shared/utils/skill-source-update";
 import { parseSkillMd } from "@agentshub/core/skills/skill-frontmatter";
+import type {
+  SkillLibraryFastForwardResult,
+  SkillLibraryGitStatusPayload,
+} from "@agentshub/shared/types";
 import { createTextSkillPackageSnapshot } from "../../services/skill-package-snapshot";
+import {
+  deriveLibraryGitCheckStatus,
+  isLibraryGitSkill,
+} from "../../services/skill-library-git-update";
 import {
   getErrorMessage,
   getSafetyScanAIConfig,
@@ -259,6 +267,91 @@ async function recordUnavailableRegistryCheck(
   });
 }
 
+/** Minimal registry candidate for library skills without a source identity. */
+function buildLibraryGitFallbackCandidate(skill: Skill): RegistrySkill {
+  return {
+    slug: skill.registry_slug || skill.name,
+    name: skill.name,
+    install_name: skill.name,
+    description: skill.description ?? "",
+    category: "general",
+    author: skill.author ?? "",
+    source_url: skill.source_url ?? "",
+    tags: skill.tags ?? [],
+    version: skill.version ?? "",
+    content: skill.content ?? "",
+  };
+}
+
+/**
+ * Library git skills check updates through the fetch channel: the directory
+ * is the source of truth, so no registry clone comparison ever runs.
+ * 库 git 技能经 fetch 通道检查更新：目录即真相，注册表克隆比对不再运行。
+ */
+async function buildLibraryGitUpdateCheck(
+  get: SkillStoreGet,
+  installedSkill: Skill,
+): Promise<RegistrySkillUpdateCheck> {
+  const payload = (await window.api.skill.library.gitFetch(
+    installedSkill.id,
+  )) as SkillLibraryGitStatusPayload | null;
+  const { status, fetchDetail } = deriveLibraryGitCheckStatus(payload);
+  const registrySkill =
+    findInstalledSkillSourceCandidate(get(), installedSkill) ??
+    buildLibraryGitFallbackCandidate(installedSkill);
+  return {
+    status,
+    skillId: installedSkill.id,
+    ...(fetchDetail ? { sourceError: fetchDetail } : {}),
+    installedSkill,
+    registrySkill,
+    remoteHash: payload?.state?.headCommit ?? "",
+    remoteContent: "",
+    localModified: (payload?.state?.dirtyCount ?? 0) > 0,
+    remoteChanged: (payload?.state?.behind ?? 0) > 0,
+    shouldInitializeBaseline: false,
+    hasStaleTargets: false,
+  };
+}
+
+/**
+ * Apply a library git update as an ff-only merge through the update channel.
+ * Refusals surface as check statuses so every surface (detail dialog, batch
+ * dialog) shows the same vocabulary.
+ * 库 git 更新经更新通道做 ff-only 合并。拒绝结果映射为检查状态，详情对话框
+ * 与批量对话框共享同一套语义。
+ */
+async function applyLibraryGitUpdate(
+  set: SkillStoreSet,
+  get: SkillStoreGet,
+  skillId: string,
+): Promise<RegistrySkillUpdateResult | null> {
+  const skill = get().skills.find((item) => item.id === skillId);
+  if (!skill || !isLibraryGitSkill(skill)) return null;
+  const check = await buildLibraryGitUpdateCheck(get, skill);
+  const payload = (await window.api.skill.library.gitFastForward(
+    skillId,
+  )) as SkillLibraryFastForwardResult | null;
+  const status = payload?.status;
+  if (status === "updated") {
+    const refreshed = await get().syncSkillFromRepo(skillId);
+    dropAppliedSkillUpdateStatus(set, get, check);
+    return {
+      status: "updated",
+      skill: refreshed ?? { ...skill },
+      check,
+    };
+  }
+  if (status === "up-to-date") return { status: "up-to-date", check };
+  if (status === "local-changes-conflict") {
+    return { status: "local-modified", check };
+  }
+  if (status === "diverged" || status === "not-fast-forward") {
+    return { status: "conflict", check };
+  }
+  return { status: "source-unavailable", check };
+}
+
 async function getRegistrySkillUpdateCheck(
   get: SkillStoreGet,
   registrySkill: RegistrySkill,
@@ -355,6 +448,9 @@ async function getInstalledSkillSourceUpdateCheck(
 ): Promise<RegistrySkillUpdateCheck | null> {
   let installedSkill = get().skills.find((skill) => skill.id === skillId);
   if (!installedSkill) return null;
+  if (isLibraryGitSkill(installedSkill)) {
+    return buildLibraryGitUpdateCheck(get, installedSkill);
+  }
   if (installedSkill.local_repo_path) {
     installedSkill =
       (await get().syncSkillFromRepo(installedSkill.id)) ?? installedSkill;
@@ -654,6 +750,10 @@ function createRegistryUpdateActions(set: SkillStoreSet, get: SkillStoreGet) {
       return result;
     },
     updateInstalledSkillFromSource: async (skillId, options) => {
+      const currentSkill = get().skills.find((skill) => skill.id === skillId);
+      if (currentSkill && isLibraryGitSkill(currentSkill)) {
+        return applyLibraryGitUpdate(set, get, skillId);
+      }
       const cachedCheck = readCachedInstalledSourceCheck(get, skillId);
       const check =
         cachedCheck ??

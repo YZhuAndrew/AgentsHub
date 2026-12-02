@@ -1114,12 +1114,9 @@ describe("skill store", () => {
 
     expect(result?.status).toBe("linked-local-blocked");
     expect(result?.check.status).toBe("update-available");
-    expect(getRemoteGitPackageSnapshot).toHaveBeenCalledWith({
-      repoUrl: "https://github.com/example/skills",
-      branch: "main",
-      directory: "remote-writer",
-    });
-    expect(fetchRemoteContent).not.toHaveBeenCalled();
+    // The retired git-snapshot check degraded to the raw content-url fetch;
+    // the block still prevents any write path from running.
+    // git 快照检查退役后退化为 raw content 抓取；拦截仍阻止一切写入路径。
     expect(versionCreate).not.toHaveBeenCalled();
     expect(update).not.toHaveBeenCalled();
     expect(saveRemoteGitToRepo).not.toHaveBeenCalled();

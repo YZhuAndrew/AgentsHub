@@ -19,7 +19,6 @@ import type {
   RendererPersistenceStore,
 } from '@agentshub/core';
 import {
-  applySkillPackageSizeLimitSetting,
   getMinimizeOnLaunchSetting,
   readGithubTokenSetting,
 } from '../settings/settings-readers';
@@ -30,7 +29,6 @@ import {
 } from '../services/network-proxy';
 
 export {
-  applySkillPackageSizeLimitSetting,
   getMinimizeOnLaunchSetting,
   readGithubTokenSetting as getGithubTokenSetting,
 } from '../settings/settings-readers';
@@ -402,11 +400,6 @@ export function registerSettingsIPC(
     }
     if (Object.prototype.hasOwnProperty.call(newSettings, 'networkProxy')) {
       await applyNetworkProxySettings(newSettings.networkProxy);
-    }
-    if (
-      Object.prototype.hasOwnProperty.call(newSettings, 'skillPackageMaxFileMb')
-    ) {
-      applySkillPackageSizeLimitSetting(db);
     }
     return true;
   });

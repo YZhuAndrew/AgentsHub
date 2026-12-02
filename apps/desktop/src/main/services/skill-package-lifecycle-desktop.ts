@@ -223,17 +223,13 @@ async function materializeRemoteSource(
   }) => void,
 ): Promise<string> {
   if (source.kind === "remote-git") {
-    return SkillInstaller.saveRemoteGitSkillToLocalRepoBySkillId(stageSkill, {
-      repoUrl: source.repoUrl,
-      branch: source.branch,
-      directory: source.directory,
-      skillName: source.skillName,
-      safetyScan: request.safetyScan,
-      approvedPackageFingerprint: request.approvedPackageFingerprint,
-      targetRootDir: stagingRoot,
-      onSafetyReport,
-      onProgress,
-    });
+    // Git sources install through the skill library (DES-SKL-007/017);
+    // this legacy path only survives for zip payloads.
+    // git 来源一律经技能库安装（DES-SKL-007/017）；本遗留路径只保留
+    // zip 载荷。
+    throw new Error(
+      "Remote git sources install through the skill library; enable and migrate the skill library in the desktop app first",
+    );
   }
   return SkillInstaller.saveRemoteZipSkillToLocalRepoBySkillId(stageSkill, {
     zipUrl: source.zipUrl,
@@ -698,14 +694,8 @@ export function createDesktopSkillPackageLifecycleDependencies(
     createStagingRoot: () =>
       canonical ? createCanonicalStagingRoot() : createStagingRoot(skillsDir),
     stagePackage,
-    beginReplacement: canonical
-      ? (_skill, stagedRepoPath) => beginCanonicalPublication(stagedRepoPath)
-      : (skill, stagedRepoPath, beforeApply) =>
-          SkillInstaller.beginManagedRepoReplacement(
-            skill,
-            stagedRepoPath,
-            beforeApply,
-          ),
+    beginReplacement: (_skill, stagedRepoPath) =>
+      beginCanonicalPublication(stagedRepoPath),
     readFilesSnapshot,
     deleteManagedContainer: canonical
       ? () => Promise.resolve()

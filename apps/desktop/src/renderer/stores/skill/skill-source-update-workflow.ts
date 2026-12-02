@@ -54,11 +54,6 @@ import type {
 } from "./skill-store-types";
 
 export {
-  applyRegistrySkillUpdateToInstalledSkill,
-  syncLocalRegistrySkillRepo,
-  syncRemoteRegistrySkillRepo,
-} from "./skill-source-update-remote";
-export {
   buildSourceBaselineFields,
   getRegistrySkillInstallPackageFingerprint,
 } from "./skill-source-update-baseline";
@@ -342,15 +337,13 @@ export async function resolveRegistrySkillPackageSnapshot(
     });
     return snapshot;
   }
-  const gitPackage = shouldCloneRegistrySkillPackage(registrySkill)
-    ? resolveRegistrySkillGitPackage(registrySkill)
-    : null;
-  if (!gitPackage) return null;
-  const snapshot = await window.api.skill.getRemoteGitPackageSnapshot({
-    ...gitPackage,
-    requestId,
-  });
-  return snapshot;
+  // Git sources install through the skill library (DES-SKL-007/017); the
+  // clone-based preview snapshot retired with it.
+  // git 来源经技能库安装（DES-SKL-007/017）；基于克隆的预览快照随之退役。
+  if (shouldCloneRegistrySkillPackage(registrySkill)) {
+    return null;
+  }
+  return null;
 }
 
 export async function resolveRemoteRegistryDirectoryFingerprint(
@@ -393,21 +386,12 @@ export async function resolveRemoteRegistryDirectoryFingerprint(
       installedSkill: options.installedSkill,
     });
   }
-  const gitPackage = resolveRegistrySkillGitPackage(registrySkill);
-  if (!gitPackage) {
-    return normalizeRemoteDirectoryFingerprint(registrySkill, {
-      remoteContentHash: options.remoteContentHash,
-      installedSkill: options.installedSkill,
-    });
-  }
-  const resolvedDirectoryFingerprint =
-    await window.api.skill.getRemoteGitPackageFingerprint({
-      ...gitPackage,
-      requestId: options.requestId,
-    });
+  // Git sources check updates via the library git flow (fetch/behind) once
+  // bound; the clone-based directory fingerprint retired with DES-SKL-017.
+  // git 来源绑定后经库 git 流程（fetch/behind）检查更新；基于克隆的目录
+  // 指纹随 DES-SKL-017 退役。
   return normalizeRemoteDirectoryFingerprint(registrySkill, {
     remoteContentHash: options.remoteContentHash,
-    resolvedDirectoryFingerprint,
     installedSkill: options.installedSkill,
   });
 }
@@ -422,16 +406,13 @@ export function getLinkedLocalRemoteUpdateBlock(
     status: check.status,
     sourceMode: "local-linked",
   });
-  if (
-    policy.canApplyRemoteUpdate ||
-    policy.recommendedAction !== "convert-to-managed-copy"
-  ) {
+  if (policy.canApplyRemoteUpdate) {
     return null;
   }
   return {
     status: "linked-local-blocked",
     check,
-    recommendedAction: "convert-to-managed-copy",
+    recommendedAction: "keep-local",
   };
 }
 

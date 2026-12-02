@@ -267,7 +267,7 @@ describe("skill source update reconciliation", () => {
       }),
     ).toMatchObject({
       canApplyRemoteUpdate: false,
-      recommendedAction: "convert-to-managed-copy",
+      recommendedAction: "keep-local",
     });
 
     expect(
@@ -277,7 +277,7 @@ describe("skill source update reconciliation", () => {
       }),
     ).toMatchObject({
       canApplyRemoteUpdate: false,
-      recommendedAction: "convert-to-managed-copy",
+      recommendedAction: "keep-local",
     });
 
     expect(
@@ -287,7 +287,7 @@ describe("skill source update reconciliation", () => {
       }),
     ).toMatchObject({
       canApplyRemoteUpdate: false,
-      recommendedAction: "convert-to-managed-copy",
+      recommendedAction: "keep-local",
     });
 
     expect(

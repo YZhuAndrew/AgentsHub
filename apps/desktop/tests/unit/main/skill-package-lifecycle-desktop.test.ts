@@ -311,9 +311,8 @@ describe("Desktop Skill package lifecycle persistence", () => {
     ).rejects.toMatchObject({ code: "ENOENT" });
   });
 
-  it.each(["remote-git", "remote-zip"] as const)(
-    "delegates %s staging and preserves its authoritative safety report",
-    async (sourceKind) => {
+  it("delegates remote-zip staging and preserves its authoritative safety report", async () => {
+    const sourceKind = "remote-zip" as const;
       const dependencies = createDesktopSkillPackageLifecycleDependencies(db, {
         skillsDir,
       });
@@ -339,25 +338,13 @@ describe("Desktop Skill package lifecycle persistence", () => {
         options.onSafetyReport?.(safeReport);
         return repoPath;
       };
-      const gitSpy = vi
-        .spyOn(SkillInstaller, "saveRemoteGitSkillToLocalRepoBySkillId")
-        .mockImplementation(materialize as never);
       const zipSpy = vi
         .spyOn(SkillInstaller, "saveRemoteZipSkillToLocalRepoBySkillId")
         .mockImplementation(materialize as never);
-      const source =
-        sourceKind === "remote-git"
-          ? {
-              kind: "remote-git" as const,
-              repoUrl: "https://gitea.example.com/team/skills",
-              branch: "main",
-              directory: "skills/writer",
-              skillName: "writer",
-            }
-          : {
-              kind: "remote-zip" as const,
-              zipUrl: "https://example.com/writer.zip",
-            };
+      const source = {
+        kind: "remote-zip" as const,
+        zipUrl: "https://example.com/writer.zip",
+      };
       const operationRequest: SkillPackageOperationRequest = {
         operation: "install",
         registrySkill,
@@ -373,15 +360,7 @@ describe("Desktop Skill package lifecycle persistence", () => {
       });
 
       expect(staged.safetyReport).toEqual(safeReport);
-      expect(
-        sourceKind === "remote-git" ? gitSpy : zipSpy,
-      ).toHaveBeenCalledTimes(1);
-      if (sourceKind === "remote-git") {
-        expect(gitSpy).toHaveBeenCalledWith(
-          expect.anything(),
-          expect.objectContaining({ skillName: "writer" }),
-        );
-      }
+      expect(zipSpy).toHaveBeenCalledTimes(1);
     },
   );
 
@@ -420,34 +399,23 @@ describe("Desktop Skill package lifecycle persistence", () => {
     );
   });
 
-  it("delegates managed replacement and container deletion to the installer", async () => {
+  it("begins canonical publication and delegates container deletion to the installer", async () => {
     const dependencies = createDesktopSkillPackageLifecycleDependencies(db, {
       skillsDir,
     });
-    const replacement = {
-      repoPath: path.join(skillsDir, "writer", "repo"),
-      recovery: {
-        repoPath: path.join(skillsDir, "writer", "repo"),
-        hadOriginal: false,
-      },
-      commit: vi.fn(),
-      rollback: vi.fn(),
-    };
-    const begin = vi
-      .spyOn(SkillInstaller, "beginManagedRepoReplacement")
-      .mockResolvedValue(replacement);
     const remove = vi
       .spyOn(SkillInstaller, "deleteManagedVariantContainer")
       .mockResolvedValue(undefined);
     const installed = createSkill();
-    const beforeApply = vi.fn();
+    const stagedRepoPath = "/staged/repo";
 
-    await expect(
-      dependencies.beginReplacement(installed, "/staged/repo", beforeApply),
-    ).resolves.toBe(replacement);
+    const replacement = await dependencies.beginReplacement(
+      installed,
+      stagedRepoPath,
+    );
     await dependencies.deleteManagedContainer(installed);
 
-    expect(begin).toHaveBeenCalledWith(installed, "/staged/repo", beforeApply);
+    expect(replacement.repoPath).toBe(stagedRepoPath);
     expect(remove).toHaveBeenCalledWith(installed);
   });
 
