@@ -370,3 +370,171 @@ describe("managed Skill symlink startup", () => {
     );
   });
 });
+
+
+describe("library-mode symlink rebinding (DES-DST-004)", () => {
+  const libSkill = {
+    id: "lib-skill-1",
+    name: "design-system",
+    library_path: "Skills/design-system",
+    library_root_id: "root-1",
+  };
+
+  /** Fixture with the skill living in a library root (post-migration). */
+  function createLibraryFixture() {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "skill-link-lib-"));
+    roots.push(root);
+    const dataRoot = root;
+    const platformSkillsDir = path.join(root, "agent", "skills");
+    const libraryDir = path.join(root, "library");
+    const libraryTarget = path.join(libraryDir, "Skills", "design-system");
+    fs.mkdirSync(libraryTarget, { recursive: true });
+    fs.writeFileSync(
+      path.join(libraryTarget, "SKILL.md"),
+      "# Design system\n",
+    );
+    fs.mkdirSync(platformSkillsDir, { recursive: true });
+    return {
+      root,
+      dataRoot,
+      platformSkillsDir,
+      libraryTarget,
+      legacyBundle: path.join(root, "data", "skills", libSkill.id, "files"),
+      legacyWorkspace: path.join(root, "cache", "skill-workspaces", libSkill.id),
+    };
+  }
+
+  function libraryOptions(
+    fixture: ReturnType<typeof createLibraryFixture>,
+    overrides: Record<string, unknown> = {},
+  ) {
+    return {
+      managedSkillsRoot: path.join(fixture.dataRoot, "data", "skills"),
+      canonicalWorkspaceRoot: path.join(
+        fixture.dataRoot,
+        "cache",
+        "skill-workspaces",
+      ),
+      skills: [{ id: libSkill.id, name: libSkill.name }],
+      platforms: [
+        { id: "codex", skillsDir: fixture.platformSkillsDir },
+      ] as const,
+      dataRoot: fixture.dataRoot,
+      libraryTargets: { [libSkill.id]: fixture.libraryTarget },
+      scanUnrecordedLinks: true,
+      ...overrides,
+    };
+  }
+
+  it("rebinds all three legacy target families to the library location", async () => {
+    const families: Array<(fixture: ReturnType<typeof createLibraryFixture>) => string> = [
+      // (a) bundle target: data/skills/<id>/files
+      (fixture) => {
+        fs.mkdirSync(fixture.legacyBundle, { recursive: true });
+        fs.writeFileSync(
+          path.join(fixture.legacyBundle, "SKILL.md"),
+          "old\n",
+        );
+        return fixture.legacyBundle;
+      },
+      // (b) workspace target: cache/skill-workspaces/<id>
+      (fixture) => {
+        fs.mkdirSync(fixture.legacyWorkspace, { recursive: true });
+        fs.writeFileSync(
+          path.join(fixture.legacyWorkspace, "SKILL.md"),
+          "old\n",
+        );
+        return fixture.legacyWorkspace;
+      },
+    ];
+    for (const [index, makeTarget] of families.entries()) {
+      const fixture = createLibraryFixture();
+      const legacyTarget = makeTarget(fixture);
+      const linkPath = path.join(fixture.platformSkillsDir, libSkill.name);
+      fs.symlinkSync(legacyTarget, linkPath, "dir");
+
+      await expect(
+        reconcileManagedSkillSymlinks(libraryOptions(fixture)),
+      ).resolves.toMatchObject({ rebound: 1, failed: 0 });
+      expect(fs.readlinkSync(linkPath)).toBe(fixture.libraryTarget);
+      expect(
+        fs.readFileSync(path.join(linkPath, "SKILL.md"), "utf8"),
+      ).toBe("# Design system\n");
+      void index;
+    }
+  });
+
+  it("rebinds an unrecorded legacy link and leaves external links alone", async () => {
+    const fixture = createLibraryFixture();
+    // No activation file at all: the scan must still catch the stale target.
+    const staleTarget = path.join(fixture.dataRoot, "cache", "skill-workspaces", libSkill.id);
+    fs.mkdirSync(staleTarget, { recursive: true });
+    const staleLink = path.join(fixture.platformSkillsDir, libSkill.name);
+    fs.symlinkSync(staleTarget, staleLink, "dir");
+    // An external link pointing outside every managed root must survive.
+    const externalTarget = path.join(fixture.root, "elsewhere");
+    fs.mkdirSync(externalTarget, { recursive: true });
+    const externalLink = path.join(fixture.platformSkillsDir, "external");
+    fs.symlinkSync(externalTarget, externalLink, "dir");
+
+    const result = await reconcileManagedSkillSymlinks(libraryOptions(fixture));
+    expect(result.rebound).toBe(1);
+    expect(fs.readlinkSync(staleLink)).toBe(fixture.libraryTarget);
+    // 外部软链保持原样（外部目标绝不被改写）。
+    expect(fs.readlinkSync(externalLink)).toBe(externalTarget);
+  });
+
+  it("does not touch copy products or links whose target is not legacy", async () => {
+    const fixture = createLibraryFixture();
+    // A real directory (copy product) with the same name is never replaced.
+    const copyDir = path.join(fixture.platformSkillsDir, libSkill.name);
+    fs.mkdirSync(copyDir, { recursive: true });
+    fs.writeFileSync(path.join(copyDir, "SKILL.md"), "copy product\n");
+
+    const result = await reconcileManagedSkillSymlinks(libraryOptions(fixture));
+    expect(result.rebound).toBe(0);
+    expect(fs.readFileSync(path.join(copyDir, "SKILL.md"), "utf8")).toBe(
+      "copy product\n",
+    );
+  });
+
+  it("keeps the old link usable when the staged replacement fails", async () => {
+    const fixture = createLibraryFixture();
+    const staleTarget = path.join(fixture.dataRoot, "cache", "skill-workspaces", libSkill.id);
+    fs.mkdirSync(staleTarget, { recursive: true });
+    const linkPath = path.join(fixture.platformSkillsDir, libSkill.name);
+    fs.symlinkSync(staleTarget, linkPath, "dir");
+
+    await expect(
+      reconcileManagedSkillSymlinks(
+        libraryOptions(fixture, {
+          injectBeforePublish: () => {
+            throw new Error("injected publish failure");
+          },
+        }),
+      ),
+    ).resolves.toMatchObject({ rebound: 0, failed: 1 });
+    // 旧链接仍然指向旧目标，保持可用。
+    expect(fs.readlinkSync(linkPath)).toBe(staleTarget);
+  });
+
+  it("follows the skill's new library location after an in-app move", async () => {
+    const fixture = createLibraryFixture();
+    const movedTarget = path.join(fixture.root, "library2", "Moved", "design-system");
+    fs.mkdirSync(movedTarget, { recursive: true });
+    fs.writeFileSync(path.join(movedTarget, "SKILL.md"), "# Design system\n");
+    const staleTarget = path.join(fixture.dataRoot, "cache", "skill-workspaces", libSkill.id);
+    fs.mkdirSync(staleTarget, { recursive: true });
+    const linkPath = path.join(fixture.platformSkillsDir, libSkill.name);
+    fs.symlinkSync(staleTarget, linkPath, "dir");
+
+    await expect(
+      reconcileManagedSkillSymlinks(
+        libraryOptions(fixture, {
+          libraryTargets: { [libSkill.id]: movedTarget },
+        }),
+      ),
+    ).resolves.toMatchObject({ rebound: 1 });
+    expect(fs.readlinkSync(linkPath)).toBe(movedTarget);
+  });
+});

@@ -5,6 +5,12 @@ import type { Skill } from "@agentshub/shared/types";
 
 import { SkillDB } from "../database/skill";
 import Database from "../database/sqlite";
+import {
+  isSkillLibraryActive,
+  readSkillLibraryRootsFromDb,
+  resolveSkillLibraryPath,
+} from "@agentshub/core";
+import { SkillLibraryDB } from "@agentshub/db";
 import { getSupportedPlatforms } from "./skill-installer-platform";
 import { getPlatformSkillsDir } from "./skill-installer-utils";
 import {
@@ -47,11 +53,45 @@ export async function reconcileManagedSkillSymlinksOnStartup(
   dependencies = createDefaultDependencies(),
 ): Promise<ManagedSkillSymlinkReconciliationResult> {
   try {
+    // Library mode widens the reconciliation: the three legacy target
+    // families become adoptable and every library row supplies its target
+    // (DES-DST-004). 基线行为保持不变，库启用后扩展扫描与目标表。
+    // Startup databases can be narrow test doubles; library detection is
+    // best-effort and never breaks reconciliation.
+    // 启动库可能是精简测试替身；库检测尽力而为，绝不阻断对账。
+    const libraryActive = (() => {
+      try {
+        return isSkillLibraryActive(database);
+      } catch {
+        return false;
+      }
+    })();
+    const libraryRows = libraryActive
+      ? new SkillLibraryDB(database).listLibraryRows()
+      : [];
+    const roots = libraryActive ? readSkillLibraryRootsFromDb(database) : [];
+    const libraryTargets: Record<string, string> = {};
+    for (const row of libraryRows) {
+      const root = roots.find((candidate) => candidate.id === row.library_root_id);
+      if (!root || !row.library_path) continue;
+      try {
+        libraryTargets[row.id] = resolveSkillLibraryPath(root.path, row.library_path);
+      } catch {
+        // Unresolvable rows keep their links untouched.
+      }
+    }
     const result = await dependencies.reconcile({
       managedSkillsRoot: dependencies.getManagedSkillsRoot(),
       canonicalWorkspaceRoot: dependencies.getCanonicalWorkspaceRoot(),
       skills: dependencies.getSkills(database),
       platforms: dependencies.getPlatforms(),
+      ...(libraryActive
+        ? {
+            dataRoot: getDataDir(),
+            libraryTargets,
+            scanUnrecordedLinks: true,
+          }
+        : {}),
     });
     if (result.rebound > 0) {
       dependencies.info(

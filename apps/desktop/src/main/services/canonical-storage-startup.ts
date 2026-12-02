@@ -33,6 +33,7 @@ type InvalidAuthorityRepairer = (options: {
 type CatalogReconciler = (options: {
   activeRoot: string;
   databasePath: string;
+  sourceDatabasePath?: string;
 }) => { status: "current" | "rebuilt" };
 
 export interface EnsureCanonicalStorageAuthorityOnStartupOptions extends Omit<
@@ -132,6 +133,7 @@ async function ensureExistingCanonicalAuthority(
     )({
       activeRoot,
       databasePath: path.resolve(options.sourceDatabasePath),
+      sourceDatabasePath: path.resolve(options.sourceDatabasePath),
     });
     return {
       status:

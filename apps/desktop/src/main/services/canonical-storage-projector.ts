@@ -1,6 +1,7 @@
 import crypto from "crypto";
 import fs from "fs";
 import path from "path";
+import { isSkillLibraryActiveInDatabase } from "./skill-library-resolve";
 
 import {
   CoreMcpLibraryService,
@@ -495,12 +496,19 @@ export async function projectCanonicalStorageShadow(
   );
   try {
     const storage = await collectCanonicalStorageInput(options);
+    // The external skill library removes the skill domain from both the
+    // published filesystem projection and the staged catalog verification.
+    // 外部技能库启用后，技能域同时退出文件投影与暂存目录校验。
+    const skillLibraryActive = isSkillLibraryActiveInDatabase(
+      options.operationalSourceDatabasePath,
+    );
     const materialized = materializeCanonicalStorageShadow({
       targetPath,
       ...storage,
       deviceId: options.deviceId,
       resolvePromptMediaSource:
         options.resolvePromptMediaSource ?? resolveDefaultPromptMediaSource,
+      skillLibraryActive,
     });
     const stagedDatabase = stageCanonicalStorageDatabase(
       targetPath,
@@ -508,6 +516,7 @@ export async function projectCanonicalStorageShadow(
       {
         operationalSourceDatabasePath: options.operationalSourceDatabasePath,
         publishedCanonicalRootPath: options.publishedCanonicalRootPath,
+        skillLibraryActive,
       },
     );
     assertProjectionCounts(materialized, stagedDatabase);

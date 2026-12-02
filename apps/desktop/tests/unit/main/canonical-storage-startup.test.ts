@@ -110,6 +110,9 @@ describe("canonical storage startup", () => {
     expect(reconcileCatalog).toHaveBeenCalledWith({
       activeRoot: input.activeRoot,
       databasePath: input.sourceDatabasePath,
+      // The library activation probe rides along with the reconcile input
+      // (DES-DST-002). 库启用探测随 reconcile 输入传递。
+      sourceDatabasePath: input.sourceDatabasePath,
     });
     expect(input.prepareSourceDatabase).not.toHaveBeenCalled();
   });

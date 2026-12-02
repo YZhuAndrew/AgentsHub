@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { constants as fsConstants } from "node:fs";
 import fs from "node:fs/promises";
+import type { Dirent } from "node:fs";
 import path from "node:path";
 
 import type { Skill } from "@agentshub/shared/types";
@@ -28,6 +29,22 @@ export interface ReconcileManagedSkillSymlinksOptions {
   platforms: readonly ManagedSkillSymlinkPlatform[];
   injectBeforePublish?: (linkPath: string) => void;
   openActivationFile?: typeof fs.open;
+  /**
+   * Data root for the three legacy target families (DES-DST-004):
+   * data/skills/<id>/…, cache/skill-workspaces/<id>, skills/<variant>/repo.
+   * 三类旧托管目标判定所用的数据根。
+   */
+  dataRoot?: string;
+  /** skillId → current library location (post-migration rebinding). */
+  libraryTargets?: Readonly<Record<string, string>>;
+  /** Scan platform directories for links beyond the activation records. */
+  scanUnrecordedLinks?: boolean;
+  /**
+   * Library roots participating in adoption: a link pointing into any of
+   * them is stale once its skill moved to another root (DES-SKL-019).
+   * 参与收编的库根：技能移动到别的根后，指向旧根的软链即失效待收编。
+   */
+  adoptableRootPaths?: readonly string[];
 }
 
 export interface ManagedSkillSymlinkReconciliationResult {
@@ -67,6 +84,56 @@ function isLegacyManagedRepoTarget(
     path.basename(targetPath) === "repo" &&
     isDirectChild(managedSkillsRoot, path.dirname(targetPath))
   );
+}
+
+function isUnderDirectory(rootPath: string, candidatePath: string): boolean {
+  const root = path.resolve(rootPath);
+  const candidate = path.resolve(candidatePath);
+  const relative = path.relative(root, candidate);
+  return relative !== "" && !relative.startsWith("..") && !path.isAbsolute(relative);
+}
+
+/**
+ * Legacy managed target families (DES-DST-004): the classic variant repo,
+ * canonical bundles under data/skills/<id>/…, and canonical workspaces under
+ * cache/skill-workspaces/<id>. Anything else is never rewritten.
+ * 三类旧托管目标：variant repo、data/skills/<id>/… bundle、
+ * cache/skill-workspaces/<id> 工作区。其余目标绝不改写。
+ */
+function isLegacySkillTarget(
+  options: Pick<
+    ReconcileManagedSkillSymlinksOptions,
+    "managedSkillsRoot" | "dataRoot" | "adoptableRootPaths"
+  >,
+  targetPath: string,
+): boolean {
+  if (isLegacyManagedRepoTarget(options.managedSkillsRoot, targetPath)) {
+    return true;
+  }
+  // In library mode a link into any participating root adopts on move.
+  // 库模式下指向任一参与根的软链在移动时收编。
+  for (const rootPath of options.adoptableRootPaths ?? []) {
+    if (isUnderDirectory(rootPath, targetPath)) return true;
+  }
+  const dataRoot = options.dataRoot;
+  if (!dataRoot) return false;
+  const bundleRoot = path.join(dataRoot, "data", "skills");
+  if (isDirectChild(bundleRoot, targetPath) || isUnderDirectory(bundleRoot, targetPath)) {
+    return true;
+  }
+  const workspaceRoot = path.join(dataRoot, "cache", "skill-workspaces");
+  return (
+    isDirectChild(workspaceRoot, targetPath) ||
+    isUnderDirectory(workspaceRoot, targetPath)
+  );
+}
+
+async function isSafeLibraryTarget(targetPath: string): Promise<boolean> {
+  const stats = await fs.lstat(targetPath).catch(() => null);
+  const skillStats = await fs
+    .lstat(path.join(targetPath, "SKILL.md"))
+    .catch(() => null);
+  return Boolean(stats?.isDirectory() && skillStats?.isFile());
 }
 
 async function readBoundedActivationState(
@@ -141,13 +208,15 @@ export async function reconcileManagedSkillSymlinks(
 ): Promise<ManagedSkillSymlinkReconciliationResult> {
   const result = emptyResult();
   const skillsById = new Map(options.skills.map((skill) => [skill.id, skill]));
+  const libraryTargets = options.libraryTargets ?? {};
   for (const platform of options.platforms) {
+    const handledLinks = new Set<string>();
     const activations = await readBoundedActivationState(
       platform.skillsDir,
       options.openActivationFile ?? fs.open,
     );
-    if (!activations) continue;
-    for (const [activationName, activation] of Object.entries(activations)) {
+    for (const [activationName, activation] of Object.entries(activations ?? {})) {
+      handledLinks.add(activationName);
       result.inspected += 1;
       const skill = skillsById.get(activation.skillId);
       const linkPath = path.join(platform.skillsDir, activationName);
@@ -166,13 +235,11 @@ export async function reconcileManagedSkillSymlinks(
         continue;
       }
       const storedTarget = await fs.readlink(linkPath).catch(() => null);
-      const workspacePath = path.join(options.canonicalWorkspaceRoot, skill.id);
+      const resolvedTarget = storedTarget
+        ? resolveStoredLinkTarget(linkPath, storedTarget)
+        : "";
       const isLegacyManagedTarget = Boolean(
-        storedTarget &&
-        isLegacyManagedRepoTarget(
-          options.managedSkillsRoot,
-          resolveStoredLinkTarget(linkPath, storedTarget),
-        ),
+        storedTarget && isLegacySkillTarget(options, resolvedTarget),
       );
       if (!isLegacyManagedTarget) {
         try {
@@ -184,12 +251,18 @@ export async function reconcileManagedSkillSymlinks(
         }
         continue;
       }
-      if (
-        !(await isSafeCanonicalWorkspace(
-          options.canonicalWorkspaceRoot,
-          workspacePath,
-        ))
-      ) {
+      // Library mode sends the link to the skill's current library location;
+      // baseline keeps the canonical workspace behavior unchanged.
+      // 库模式把软链送往技能当前库位置；基线保持 canonical 工作区行为。
+      const reboundTarget = libraryTargets[skill.id]
+        ?? path.join(options.canonicalWorkspaceRoot, skill.id);
+      const targetSafe = libraryTargets[skill.id]
+        ? await isSafeLibraryTarget(reboundTarget)
+        : await isSafeCanonicalWorkspace(
+            options.canonicalWorkspaceRoot,
+            reboundTarget,
+          );
+      if (!targetSafe) {
         result.skipped += 1;
         continue;
       }
@@ -197,7 +270,7 @@ export async function reconcileManagedSkillSymlinks(
         await replaceManagedSymlink({
           linkPath,
           storedTarget: storedTarget!,
-          workspacePath,
+          workspacePath: reboundTarget,
           injectBeforePublish: options.injectBeforePublish,
         });
         result.rebound += 1;
@@ -205,6 +278,87 @@ export async function reconcileManagedSkillSymlinks(
         result.failed += 1;
       }
     }
+    if (options.scanUnrecordedLinks) {
+      await scanUnrecordedManagedLinks(options, platform, {
+        handledLinks,
+        skillsById,
+        libraryTargets,
+        result,
+      });
+    }
   }
   return result;
+}
+
+async function scanUnrecordedManagedLinks(
+  options: ReconcileManagedSkillSymlinksOptions,
+  platform: ManagedSkillSymlinkPlatform,
+  context: {
+    handledLinks: Set<string>;
+    skillsById: Map<string, SkillIdentity>;
+    libraryTargets: Readonly<Record<string, string>>;
+    result: ManagedSkillSymlinkReconciliationResult;
+  },
+): Promise<void> {
+  let entries: Dirent[];
+  try {
+    entries = await fs.readdir(platform.skillsDir, { withFileTypes: true });
+  } catch {
+    return;
+  }
+  for (const entry of entries) {
+    if (context.handledLinks.has(entry.name)) continue;
+    if (!entry.isSymbolicLink()) continue;
+    const linkPath = path.join(platform.skillsDir, entry.name);
+    const storedTarget = await fs.readlink(linkPath).catch(() => null);
+    if (!storedTarget) continue;
+    const resolvedTarget = resolveStoredLinkTarget(linkPath, storedTarget);
+    // Only stale managed targets are adopted; external links never move.
+    // 只有命中旧托管路径的软链才被收编；外部软链绝不动。
+    if (!isLegacySkillTarget(options, resolvedTarget)) continue;
+    const skill = context.skillsById.get(
+      [...context.skillsById.values()].find(
+        (candidate) => candidate.name === entry.name,
+      )?.id ?? "",
+    );
+    if (!skill) {
+      context.result.skipped += 1;
+      continue;
+    }
+    const reboundTarget = context.libraryTargets[skill.id];
+    if (!reboundTarget || !(await isSafeLibraryTarget(reboundTarget))) {
+      context.result.skipped += 1;
+      continue;
+    }
+    context.result.inspected += 1;
+    try {
+      await replaceManagedSymlink({
+        linkPath,
+        storedTarget,
+        workspacePath: reboundTarget,
+        injectBeforePublish: options.injectBeforePublish,
+      });
+      context.result.rebound += 1;
+    } catch {
+      context.result.failed += 1;
+    }
+  }
+}
+
+/**
+ * Targeted rebinding for the reconciliation backlog (DES-SKL-008): only the
+ * requested skills' stale links move; everything else is left alone.
+ * 面向对账待重绑清单的定向重绑（DES-SKL-008）：只动指定技能的旧软链。
+ */
+export async function rebindSkillLinks(
+  skillIds: readonly string[],
+  options: ReconcileManagedSkillSymlinksOptions,
+): Promise<ManagedSkillSymlinkReconciliationResult> {
+  const ids = new Set(skillIds);
+  const scoped: ReconcileManagedSkillSymlinksOptions = {
+    ...options,
+    skills: options.skills.filter((skill) => ids.has(skill.id)),
+    scanUnrecordedLinks: true,
+  };
+  return reconcileManagedSkillSymlinks(scoped);
 }

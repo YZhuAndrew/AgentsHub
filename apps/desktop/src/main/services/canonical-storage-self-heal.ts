@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import { isSkillLibraryActiveInDatabase } from "./skill-library-resolve";
 
 import {
   acquireStorageMaintenanceIntent,
@@ -72,6 +73,8 @@ interface CatalogHashes {
 export interface CanonicalCatalogFastPathInput {
   activeRoot: string;
   databasePath: string;
+  /** Operational source database path (library activation probe). */
+  sourceDatabasePath?: string;
 }
 
 export interface CanonicalCatalogFastPathResult {
@@ -180,6 +183,12 @@ function stageCatalog(
   return stageCanonicalStorageDatabase(dataPath, stagedPath, {
     operationalSourceDatabasePath,
     publishedCanonicalRootPath,
+    // Catalog staging must skip the externally-owned skill domain once the
+    // library is active, so data/skills churn cannot force rebuilds.
+    // 库启用后目录暂存跳过技能域，data/skills 的变化不再触发重建。
+    skillLibraryActive: isSkillLibraryActiveInDatabase(
+      operationalSourceDatabasePath,
+    ),
   });
 }
 
@@ -238,7 +247,11 @@ export function evaluateCanonicalCatalogFastPath(
     const marker = readCanonicalReconcileMarker(input.activeRoot);
     if (!marker) return null;
     const dataPath = path.join(path.resolve(input.activeRoot), "data");
-    const { fingerprint } = computeCanonicalStagingFingerprint(dataPath);
+    const { fingerprint } = computeCanonicalStagingFingerprint(dataPath, {
+      skillLibraryActive: isSkillLibraryActiveInDatabase(
+        input.sourceDatabasePath,
+      ),
+    });
     if (fingerprint !== marker.fsFingerprint) return null;
     const current = readCatalogHashes(input.databasePath);
     if (
@@ -262,9 +275,12 @@ function recordReconcileMarker(
   activeRoot: string,
   dataPath: string,
   verified: CatalogHashes,
+  sourceDatabasePath?: string,
 ): void {
   try {
-    const { fingerprint } = computeCanonicalStagingFingerprint(dataPath);
+    const { fingerprint } = computeCanonicalStagingFingerprint(dataPath, {
+      skillLibraryActive: isSkillLibraryActiveInDatabase(sourceDatabasePath),
+    });
     writeCanonicalReconcileMarker(activeRoot, {
       fsFingerprint: fingerprint,
       promptGraphHash: verified.promptGraphHash,
@@ -282,6 +298,8 @@ function reconcileCatalogWithMaintenance(options: {
   activeRoot: string;
   databasePath: string;
   evaluateFastPath?: CanonicalCatalogFastPathEvaluator;
+  /** Operational source database path (library activation probe). */
+  sourceDatabasePath?: string;
 }): { status: "current" | "rebuilt" } {
   recoverCanonicalEntryPublication(options.activeRoot, CATALOG_PUBLICATION_KEY);
   assertDatabaseClientsClosed(options.databasePath);
@@ -290,6 +308,7 @@ function reconcileCatalogWithMaintenance(options: {
   const fast = fastPath({
     activeRoot: options.activeRoot,
     databasePath: options.databasePath,
+    sourceDatabasePath: options.sourceDatabasePath,
   });
   if (fast?.status === "current") {
     return { status: "current" };
@@ -303,14 +322,23 @@ function reconcileCatalogWithMaintenance(options: {
     const operationalSource = isReadableDatabaseImage(options.databasePath)
       ? options.databasePath
       : undefined;
-    const staged = stageCatalog(dataPath, stagedPath, operationalSource);
+    const staged = stageCatalog(
+      dataPath,
+      stagedPath,
+      operationalSource ?? options.sourceDatabasePath,
+    );
     if (catalogIsReadable) {
       const current = readCatalogHashes(options.databasePath);
       if (
         current.promptGraphHash === staged.promptGraphHash &&
         current.resourceCatalogHash === staged.resourceCatalogHash
       ) {
-        recordReconcileMarker(options.activeRoot, dataPath, staged);
+        recordReconcileMarker(
+          options.activeRoot,
+          dataPath,
+          staged,
+          options.sourceDatabasePath,
+        );
         return { status: "current" };
       }
     }
@@ -320,7 +348,12 @@ function reconcileCatalogWithMaintenance(options: {
       stagedPath,
       staged,
     );
-    recordReconcileMarker(options.activeRoot, dataPath, staged);
+    recordReconcileMarker(
+      options.activeRoot,
+      dataPath,
+      staged,
+      options.sourceDatabasePath,
+    );
     return { status: "rebuilt" };
   } finally {
     removeDatabaseFiles(stagedPath);
@@ -331,6 +364,8 @@ export function reconcileCanonicalStorageCatalog(options: {
   activeRoot: string;
   databasePath: string;
   evaluateFastPath?: CanonicalCatalogFastPathEvaluator;
+  /** Operational source database path (library activation probe). */
+  sourceDatabasePath?: string;
 }): { status: "current" | "rebuilt" } {
   const activeRoot = path.resolve(options.activeRoot);
   const databasePath = path.resolve(options.databasePath);

@@ -1,6 +1,12 @@
-import { useCallback, useEffect, useState } from "react";
+import { Suspense, lazy, useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { FolderOpenIcon, RefreshCwIcon, StarIcon, TrashIcon } from "lucide-react";
+import {
+  DatabaseIcon,
+  FolderOpenIcon,
+  RefreshCwIcon,
+  StarIcon,
+  TrashIcon,
+} from "lucide-react";
 
 import type {
   SkillLibraryRescanSummary,
@@ -9,6 +15,12 @@ import type {
 
 import { ConfirmDialog } from "../ui/ConfirmDialog";
 import { SettingSection } from "./shared";
+
+const SkillLibraryMigrationDialog = lazy(() =>
+  import("./SkillLibraryMigrationDialog").then((module) => ({
+    default: module.SkillLibraryMigrationDialog,
+  })),
+);
 
 type LibraryApi = {
   getRoots: () => Promise<{ ok: boolean; roots?: SkillLibraryRoot[] }>;
@@ -68,6 +80,7 @@ export function SkillLibrarySettingsSection() {
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
+  const [showMigration, setShowMigration] = useState(false);
   const [pendingRemove, setPendingRemove] = useState<SkillLibraryRoot | null>(
     null,
   );
@@ -268,6 +281,7 @@ export function SkillLibrarySettingsSection() {
         </div>
       ) : null}
       <div className="flex items-center justify-between px-4 py-3">
+        <div className="flex items-center gap-2">
         <button
           type="button"
           className="inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-sm text-primary-foreground hover:bg-primary/90 disabled:opacity-50"
@@ -277,6 +291,17 @@ export function SkillLibrarySettingsSection() {
           <FolderOpenIcon className="h-4 w-4" />
           {t("settings.skillLibrary.add")}
         </button>
+        <button
+          type="button"
+          data-testid="open-skill-migration"
+          className="inline-flex items-center gap-1.5 rounded-md border border-primary/30 px-3 py-1.5 text-sm text-primary hover:bg-primary/5 disabled:opacity-50"
+          disabled={busy}
+          onClick={() => setShowMigration(true)}
+        >
+          <DatabaseIcon className="h-4 w-4" />
+          {t("settings.skillLibrary.migrate", "迁移到技能库")}
+        </button>
+        </div>
         <button
           type="button"
           aria-label={t("settings.skillLibrary.refresh")}
@@ -297,6 +322,14 @@ export function SkillLibrarySettingsSection() {
             markedMissing: summary.counts.markedMissing,
           })}
         </div>
+      ) : null}
+      {showMigration ? (
+        <Suspense fallback={null}>
+          <SkillLibraryMigrationDialog
+            onClose={() => setShowMigration(false)}
+            onMigrated={() => refreshSummary()}
+          />
+        </Suspense>
       ) : null}
       <ConfirmDialog
         isOpen={pendingRemove !== null}

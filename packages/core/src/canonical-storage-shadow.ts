@@ -99,6 +99,8 @@ export interface MaterializeCanonicalStorageShadowInput {
   targetPath: string;
   prompts: PromptCanonicalGraphSnapshot;
   skills?: readonly CanonicalSkillShadowInput[];
+  /** Skip materializing skill bundles when the library owns skills. */
+  skillLibraryActive?: boolean;
   rules?: readonly RuleFileContent[];
   mcpLibrary?: McpLibraryFile;
   plugins?: readonly CanonicalPluginShadowInput[];
@@ -148,6 +150,20 @@ export interface StageCanonicalStorageDatabaseResult {
 export const LOCAL_DATABASE_AUTHORITY_TABLES = Object.freeze({
   compatibility: ["settings"],
   serverAuthoritative: ["users", "refresh_tokens", "user_settings"],
+  /**
+   * Skill-library-owned tables: once the external library is the authority,
+   * the filesystem no longer projects these; they are copied verbatim from
+   * the operational source so rebuilds never lose skill rows (DES-DST-002).
+   * 技能库自有表：外部库为权威后，文件系统不再投影这些表；重建时从运行库
+   * 原样复制，技能行绝不丢失（DES-DST-002）。
+   */
+  skillLibrary: [
+    "skills",
+    "skill_versions",
+    "skill_library_picks",
+    "skill_workflows",
+    "skill_workflow_steps",
+  ],
   operational: [
     "agent_provider_snapshots",
     "agent_session_sources",
@@ -191,6 +207,8 @@ export const CANONICAL_DOMAIN_EMPTY_METADATA_DIRECTORIES: Readonly<
 export interface StageCanonicalStorageDatabaseOptions {
   operationalSourceDatabasePath?: string;
   publishedCanonicalRootPath?: string;
+  /** External skill library owns the skill domain (DES-DST-002). */
+  skillLibraryActive?: boolean;
 }
 
 function compareText(left: string, right: string): number {
@@ -215,8 +233,9 @@ function materializeAdditionalDomains(
   stagePath: string,
   input: MaterializeCanonicalStorageShadowInput,
   extractedSecrets: ExtractedMcpSecret[],
+  skillLibraryActive = false,
 ): Record<string, number> {
-  const skills = input.skills ?? [];
+  const skills = skillLibraryActive ? [] : (input.skills ?? []);
   const rules = input.rules ?? [];
   const mcpServers = input.mcpLibrary?.servers ?? [];
   const plugins = input.plugins ?? [];
@@ -334,6 +353,7 @@ export function materializeCanonicalStorageShadow(
           stagePath,
           input,
           extractedMcpSecrets,
+          input.skillLibraryActive === true,
         );
       },
     },
@@ -400,8 +420,15 @@ function childBundlePaths(rootPath: string, domain: string): string[] {
 
 export function readCanonicalStorageShadow(
   rootPath: string,
+  options: { skillLibraryActive?: boolean } = {},
 ): ReadCanonicalStorageShadowResult {
-  const skillPaths = childBundlePaths(rootPath, "skills");
+  // When the external library owns skills, data/skills no longer feeds the
+  // shadow read: archived bundles, strays, or OS metadata must not break it.
+  // 外部库持有技能后，data/skills 不再进入影子读取：归档、游离文件或
+  // OS 元数据都不允许破坏启动。
+  const skillPaths = options.skillLibraryActive
+    ? []
+    : childBundlePaths(rootPath, "skills");
   const rulePaths = childBundlePaths(rootPath, "rules");
   const mcpPaths = childBundlePaths(rootPath, "mcp");
   const pluginPaths = childBundlePaths(rootPath, "plugins");
@@ -437,9 +464,13 @@ export function readCanonicalStorageShadow(
   };
 }
 
-function bundleCatalogRecords(rootPath: string): CanonicalResourceRecord[] {
+function bundleCatalogRecords(
+  rootPath: string,
+  skillLibraryActive = false,
+): CanonicalResourceRecord[] {
   const records: CanonicalResourceRecord[] = [];
   for (const domain of CANONICAL_RESOURCE_DOMAINS) {
+    if (skillLibraryActive && domain === "skills") continue;
     for (const bundlePath of childBundlePaths(rootPath, domain)) {
       const manifest: ResourceBundleManifest =
         readResourceBundle(bundlePath).manifest;
@@ -741,7 +772,8 @@ export function stageCanonicalStorageDatabase(
   databasePath: string,
   options: StageCanonicalStorageDatabaseOptions = {},
 ): StageCanonicalStorageDatabaseResult {
-  const storage = readCanonicalStorageShadow(rootPath);
+  const skillLibraryActive = options.skillLibraryActive === true;
+  const storage = readCanonicalStorageShadow(rootPath, { skillLibraryActive });
   const publishedRootPath = path.resolve(
     options.publishedCanonicalRootPath ?? rootPath,
   );
@@ -757,23 +789,31 @@ export function stageCanonicalStorageDatabase(
         [
           ...LOCAL_DATABASE_AUTHORITY_TABLES.compatibility,
           ...LOCAL_DATABASE_AUTHORITY_TABLES.serverAuthoritative,
+          // Library-owned skill tables are preserved instead of projected
+          // when the external library is the authority.
+          // 外部库为权威时，技能自有表走保留复制而非文件投影。
+          ...(skillLibraryActive
+            ? LOCAL_DATABASE_AUTHORITY_TABLES.skillLibrary
+            : []),
         ],
       );
-      const records = bundleCatalogRecords(rootPath);
+      const records = bundleCatalogRecords(rootPath, skillLibraryActive);
       database.transaction(() => {
-        const skillDb = new SkillDB(database);
-        for (const entry of storage.skills) {
-          skillDb.insertSkillDirect({
-            ...skillForLocalProjection(database, entry.skill),
-            local_repo_path: path.join(
-              publishedRootPath,
-              "skills",
-              encodeCanonicalResourceDirectory(entry.skill.id),
-              "files",
-            ),
-          });
-          for (const version of entry.versions) {
-            skillDb.insertVersionDirect(version);
+        if (!skillLibraryActive) {
+          const skillDb = new SkillDB(database);
+          for (const entry of storage.skills) {
+            skillDb.insertSkillDirect({
+              ...skillForLocalProjection(database, entry.skill),
+              local_repo_path: path.join(
+                publishedRootPath,
+                "skills",
+                encodeCanonicalResourceDirectory(entry.skill.id),
+                "files",
+              ),
+            });
+            for (const version of entry.versions) {
+              skillDb.insertVersionDirect(version);
+            }
           }
         }
         projectCanonicalRules(database, publishedRootPath, storage.rules);
@@ -792,10 +832,9 @@ export function stageCanonicalStorageDatabase(
           LOCAL_DATABASE_AUTHORITY_TABLES.operational,
         ),
       };
-      const restoredSkillAnalysisFields = preserveSkillAnalysisFields(
-        database,
-        options.operationalSourceDatabasePath,
-      );
+      const restoredSkillAnalysisFields = skillLibraryActive
+        ? 0
+        : preserveSkillAnalysisFields(database, options.operationalSourceDatabasePath);
       preservedSkillAnalysisFields = restoredSkillAnalysisFields;
       quickCheck(database);
     } finally {
@@ -808,7 +847,9 @@ export function stageCanonicalStorageDatabase(
         calculateCanonicalResourceCatalogHash(records);
       if (
         resourceCatalogHash !==
-        calculateCanonicalResourceCatalogHash(bundleCatalogRecords(rootPath))
+        calculateCanonicalResourceCatalogHash(
+          bundleCatalogRecords(rootPath, skillLibraryActive),
+        )
       )
         throw new Error("canonical resource catalog reload hash mismatch");
       quickCheck(reopened);

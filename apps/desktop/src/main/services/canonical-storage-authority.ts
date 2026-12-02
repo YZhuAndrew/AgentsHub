@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import { isSkillLibraryActiveInDatabase } from "./skill-library-resolve";
 
 import {
   acquireStorageMaintenanceIntent,
@@ -175,7 +176,11 @@ export function verifyCanonicalAuthorityRoot(
   if (!authority || authority.consistencyId !== manifest.consistencyId) {
     throw new Error("Canonical authority marker consistency mismatch");
   }
-  verifyCanonicalStorageCheckpointContent(dataPath, manifest);
+  verifyCanonicalStorageCheckpointContent(dataPath, manifest, {
+    skillLibraryActive: isSkillLibraryActiveInDatabase(
+      path.join(dataPath, "prompthub.db"),
+    ),
+  });
   const databasePath = path.join(dataPath, "prompthub.db");
   const stats = fs.lstatSync(databasePath);
   if (

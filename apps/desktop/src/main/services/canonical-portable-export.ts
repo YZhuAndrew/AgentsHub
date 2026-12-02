@@ -1,6 +1,7 @@
 import crypto from "crypto";
 import fs from "fs";
 import path from "path";
+import { isSkillLibraryActiveInDatabase, resolveCurrentOperationalDatabasePath } from "./skill-library-resolve";
 
 import {
   acquireStorageMaintenanceIntent,
@@ -105,6 +106,11 @@ export async function createCheckpointedPortableSnapshotZip(
     dependencies.assertConsistency(
       options.scope.exportJson,
       path.join(checkpoint.targetPath, "canonical"),
+      {
+        skillLibraryActive: isSkillLibraryActiveInDatabase(
+          resolveCurrentOperationalDatabasePath(),
+        ),
+      },
     );
     result = await dependencies.createZip({
       destinationPath: options.destinationPath,

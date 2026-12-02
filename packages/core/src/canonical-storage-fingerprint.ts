@@ -177,6 +177,7 @@ function walkDirectory(
 
 export function computeCanonicalStagingFingerprint(
   dataPath: string,
+  options: { skillLibraryActive?: boolean } = {},
 ): CanonicalStagingFingerprint {
   const rootStats = fs.lstatSync(dataPath);
   if (!rootStats.isDirectory() || rootStats.isSymbolicLink()) {
@@ -187,6 +188,10 @@ export function computeCanonicalStagingFingerprint(
   const hash = crypto.createHash("sha256");
   let entryCount = 0;
   for (const name of CANONICAL_STAGING_ROOT_ENTRIES) {
+    // The external skill library owns the skills domain once active: its
+    // directory churn must not destabilize the staging fingerprint.
+    // 外部技能库接管后，skills 目录的变化不得影响暂存指纹。
+    if (options.skillLibraryActive === true && name === "skills") continue;
     const entryPath = path.join(dataPath, name);
     let stats: fs.Stats;
     try {

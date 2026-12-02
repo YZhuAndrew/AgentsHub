@@ -161,16 +161,21 @@ export function verifyCanonicalStorageCheckpoint(
 export function verifyCanonicalStorageCheckpointContent(
   canonicalPathValue: string,
   manifestValue: unknown,
+  options: { skillLibraryActive?: boolean } = {},
 ): CanonicalStorageCheckpointManifest {
   const canonicalPath = path.resolve(canonicalPathValue);
   const manifest = parseManifest(manifestValue);
-  readCanonicalStorageShadow(canonicalPath);
+  readCanonicalStorageShadow(canonicalPath, {
+    skillLibraryActive: options.skillLibraryActive === true,
+  });
   const rebuiltPath = createOwnedTemporaryDatabasePath(
     path.dirname(canonicalPath),
     "catalog-verify",
   );
   try {
-    const rebuilt = stageCanonicalStorageDatabase(canonicalPath, rebuiltPath);
+    const rebuilt = stageCanonicalStorageDatabase(canonicalPath, rebuiltPath, {
+      skillLibraryActive: options.skillLibraryActive === true,
+    });
     const consistencyId = createCanonicalStorageConsistencyId(
       rebuilt.promptGraphHash,
       rebuilt.resourceCatalogHash,
