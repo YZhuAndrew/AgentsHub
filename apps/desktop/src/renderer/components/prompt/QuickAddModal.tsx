@@ -6,6 +6,7 @@ import {
   Loader2Icon,
   Wand2Icon,
 } from "lucide-react";
+import type { Prompt } from "@agentshub/shared/types";
 import { useSettingsStore } from "../../stores/settings.store";
 import { useFolderStore } from "../../stores/folder.store";
 import { usePromptStore } from "../../stores/prompt.store";
@@ -35,7 +36,7 @@ interface QuickAddModalProps {
     folderId?: string;
     promptType?: "text" | "image";
     tags?: string[];
-  }) => Promise<any>;
+  }) => Promise<Pick<Prompt, "id"> | null | undefined>;
   defaultPromptType?: "text" | "image";
   initialMode?: QuickAddMode;
 }
@@ -78,6 +79,7 @@ export function QuickAddModal({
   const isMountedRef = useRef(true);
   const isOpenRef = useRef(isOpen);
   const modalSessionRef = useRef(0);
+  const submittingRef = useRef(false);
 
   const analysisConfig = useMemo(
     () =>
@@ -167,8 +169,21 @@ export function QuickAddModal({
 
   // Handle create
   const handleCreate = async () => {
-    if (isSubmitting) return;
+    if (submittingRef.current) return;
+    submittingRef.current = true;
+    const session = modalSessionRef.current;
+    try {
+      await createPrompt();
+    } catch (error) {
+      console.error("Quick Add creation failed:", error);
+      showToast(t("quickAdd.createFailed"), "error");
+    } finally {
+      submittingRef.current = false;
+      if (canApplyAsyncResult(session)) setIsSubmitting(false);
+    }
+  };
 
+  const createPrompt = async () => {
     if (!analysisConfig) {
       showToast(t("quickAdd.noAiConfigDesc"), "error");
       return;
@@ -273,32 +288,69 @@ export function QuickAddModal({
       return;
     }
 
-    // Create prompt immediately. Only use the "analyzing" placeholder when
-    // we actually have a usable chat model for background analysis.
+    // Persist a usable title before starting AI. A closed renderer or a failed
+    // request must never leave a transient progress label in durable data.
+    // 必须在请求 AI 之前以可用标题落盘；渲染进程关闭或请求失败都不得把
+    // 进度占位文案留在持久化数据里。
+    const title = getQuickAddFallbackTitle(promptText, t("prompt.newPrompt"));
+    const session = modalSessionRef.current;
     const createdPrompt = await onCreate({
-      title: t("quickAdd.analyzing") || "正在分析...",
+      title,
       userPrompt: promptText,
       folderId: selectedFolderId,
       promptType: selectedPromptType,
     });
 
     if (!createdPrompt) {
+      showToast(t("quickAdd.createFailed"), "error");
       setIsSubmitting(false);
       return;
     }
 
-    onClose();
+    if (canApplyAsyncResult(session)) onClose();
 
-    // Background AI analysis
+    // Background analysis runs detached from the create path. This modal stays
+    // mounted across open/close (unlike upstream's remount-per-open wrapper),
+    // so holding the submitting lock through a slow AI request would deadlock
+    // the next dialog session.
+    // 分析脱离创建路径异步执行：本地弹窗关闭后不卸载，若在慢 AI 请求上持有
+    // 提交锁，重开的弹窗会继承卡死的锁。每次分析绑定自己的输入与记录 ID，
+    // 弹窗重开后互不串扰。
+    void runBackgroundAnalysis({
+      promptId: createdPrompt.id,
+      fallbackTitle: title,
+      content: promptText,
+      folderNames,
+      tagsString,
+      resolveMatchedFolderId,
+    }).catch((error) => {
+      console.error("Background quick add analysis crashed:", error);
+    });
+  };
+
+  const runBackgroundAnalysis = async (context: {
+    promptId: string;
+    fallbackTitle: string;
+    content: string;
+    folderNames: string;
+    tagsString: string;
+    resolveMatchedFolderId: (suggestedFolder?: string | null) => string | undefined;
+  }): Promise<void> => {
+    const {
+      promptId,
+      fallbackTitle,
+      content,
+      folderNames,
+      tagsString,
+      resolveMatchedFolderId,
+    } = context;
+
+    let parsedResult;
     try {
-      const analysisPrompt = buildQuickAddAnalysisPrompt(promptText, {
+      const analysisPrompt = buildQuickAddAnalysisPrompt(content, {
         folderNames,
         tagsString,
       });
-      const fallbackTitle = getQuickAddFallbackTitle(
-        promptText,
-        t("prompt.newPrompt"),
-      );
 
       const aiResult = await chatCompletion(
         analysisConfig,
@@ -306,30 +358,33 @@ export function QuickAddModal({
         { temperature: 0.3 },
       );
 
-      const parsedResult = parseQuickAddAnalysisResult(aiResult.content);
-
-      if (parsedResult) {
-        const { usePromptStore } = await import("../../stores/prompt.store");
-        await usePromptStore.getState().updatePrompt(createdPrompt.id, {
-          title: parsedResult.title || createdPrompt.title,
-          systemPrompt: parsedResult.systemPrompt,
-          description: parsedResult.description,
-          folderId: resolveMatchedFolderId(parsedResult.suggestedFolder),
-          tags: parsedResult.tags,
-        });
-      } else {
-        const { usePromptStore } = await import("../../stores/prompt.store");
-        await usePromptStore.getState().updatePrompt(createdPrompt.id, {
-          title: fallbackTitle,
-        });
+      parsedResult = parseQuickAddAnalysisResult(aiResult.content);
+      if (!parsedResult) {
+        throw new Error("Quick Add analysis returned no usable title");
       }
     } catch (err) {
       console.error("Background AI analysis failed:", err);
-      // Fallback title if analysis fails
-      const { usePromptStore } = await import("../../stores/prompt.store");
-      await usePromptStore.getState().updatePrompt(createdPrompt.id, {
-        title: getQuickAddFallbackTitle(promptText, t("prompt.newPrompt")),
+      showToast(
+        t("quickAdd.savedAnalysisFailed", { title: fallbackTitle }),
+        "error",
+      );
+      return;
+    }
+
+    try {
+      await usePromptStore.getState().updatePrompt(promptId, {
+        title: parsedResult.title,
+        systemPrompt: parsedResult.systemPrompt,
+        description: parsedResult.description,
+        folderId: resolveMatchedFolderId(parsedResult.suggestedFolder),
+        tags: parsedResult.tags,
       });
+    } catch (err) {
+      console.error("Failed to save Quick Add analysis:", err);
+      showToast(
+        t("quickAdd.analysisSaveFailed", { title: fallbackTitle }),
+        "error",
+      );
     }
   };
 
