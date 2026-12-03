@@ -196,6 +196,12 @@ function scanRepoUnit(
   const repoAbsPath = path.join(root.path, repoName);
   const repoLibraryPath = repoName;
   const gitMetadata = readGitMetadata(repoAbsPath);
+  // Depth-2 directories are discovered naturally, so a pick pointing at
+  // one is redundant; emitting it twice would collide on the index's
+  // unique (root, path) pair. Picks matter only below depth 2.
+  // 深度 1–2 目录会被自然发现，指向它们的挑选是冗余的；重复发会撞索引
+  // 的 (根, 路径) 唯一约束。挑选只对深度 2 以下有意义。
+  const seenLibraryPaths = new Set<string>();
 
   const rootSkillMd = path.join(repoAbsPath, "SKILL.md");
   if (fs.existsSync(rootSkillMd) && fs.statSync(rootSkillMd).isFile()) {
@@ -208,7 +214,10 @@ function scanRepoUnit(
       gitMetadata,
       unparsable: outcome.unparsable,
     });
-    if (entry) outcome.entries.push(entry);
+    if (entry) {
+      seenLibraryPaths.add(repoLibraryPath);
+      outcome.entries.push(entry);
+    }
   }
 
   let subEntries: fs.Dirent[];
@@ -234,12 +243,16 @@ function scanRepoUnit(
       gitMetadata,
       unparsable: outcome.unparsable,
     });
-    if (entry) outcome.entries.push(entry);
+    if (entry) {
+      seenLibraryPaths.add(subRelative);
+      outcome.entries.push(entry);
+    }
   }
 
   const repoPicks = picksByRepoPath.get(`${root.id}|${repoName}`);
   if (repoPicks) {
     for (const pick of repoPicks) {
+      if (seenLibraryPaths.has(pick.skillPath)) continue;
       const pickAbsPath = path.join(root.path, ...pick.skillPath.split("/"));
       const pickSkillMd = path.join(pickAbsPath, "SKILL.md");
       if (!fs.existsSync(pickSkillMd) || !fs.statSync(pickSkillMd).isFile()) {
@@ -254,7 +267,10 @@ function scanRepoUnit(
         gitMetadata,
         unparsable: outcome.unparsable,
       });
-      if (entry) outcome.entries.push(entry);
+      if (entry) {
+        seenLibraryPaths.add(pick.skillPath);
+        outcome.entries.push(entry);
+      }
     }
   }
 }

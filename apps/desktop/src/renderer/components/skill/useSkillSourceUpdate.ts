@@ -6,6 +6,9 @@ import type {
   RegistrySkillUpdateCheck,
   RegistrySkillUpdateStatus,
 } from "../../services/skill-store-update";
+import {
+  isLibraryGitSkill,
+} from "../../services/skill-library-git-update";
 import { useSettingsStore } from "../../stores/settings.store";
 import { useSkillStore } from "../../stores/skill.store";
 import { useToast } from "../ui/Toast";
@@ -29,6 +32,21 @@ function requiresSourceReview(status: RegistrySkillUpdateStatus): boolean {
     status === "conflict" ||
     status === "baseline-missing"
   );
+}
+
+/**
+ * Library git skills have no package fingerprint to review: only a clean
+ * behind-state opens the apply dialog. A dirty or diverged tree is toasted
+ * instead — the ff-only update refuses it anyway, and "overwrite local
+ * changes" has no git meaning.
+ * 库 git 技能没有包指纹可审：只有干净的落后状态才打开应用对话框。脏或
+ * 分叉的工作树只做提示——ff-only 更新本就会拒绝，“覆盖本地修改”对 git
+ * 没有意义。
+ */
+function requiresLibraryGitReview(
+  status: RegistrySkillUpdateStatus,
+): boolean {
+  return status === "update-available";
 }
 
 function requiresLocalOverwrite(status: RegistrySkillUpdateStatus): boolean {
@@ -189,6 +207,7 @@ function createCheckAction(
   toast: ToastHelpers,
   progress: ReturnType<typeof useSourceUpdateProgress>,
 ) {
+  const isLibraryGit = isLibraryGitSkill(selectedSkill);
   return async () => {
     if (!selectedSkill || state.checkInFlightRef.current) return;
     state.checkInFlightRef.current = true;
@@ -201,9 +220,16 @@ function createCheckAction(
       });
       const status = result?.status ?? "source-unavailable";
       state.setStatus(status);
-      if (result && requiresSourceReview(status)) {
+      const openReview =
+        result &&
+        (isLibraryGit
+          ? requiresLibraryGitReview(status)
+          : requiresSourceReview(status));
+      if (openReview) {
         state.setSourceReviewCheck(result);
-        state.setSourceReviewOverwrite(requiresLocalOverwrite(status));
+        state.setSourceReviewOverwrite(
+          !isLibraryGit && requiresLocalOverwrite(status),
+        );
       } else {
         state.setSourceReviewCheck(null);
         state.setSourceReviewOverwrite(false);
@@ -226,6 +252,7 @@ async function handleApplyResult(
   state: SourceUpdateState,
   dependencies: SourceUpdateDependencies,
   toast: ToastHelpers,
+  isLibraryGit: boolean,
 ) {
   if (!result) return toast.showStatus("source-unavailable");
   if (result.status === "safety-review-required") {
@@ -238,10 +265,14 @@ async function handleApplyResult(
     toast.showLinkedLocalBlocked();
   } else if (result.status !== "updated") {
     state.setStatus(result.check.status);
-    if (requiresSourceReview(result.check.status)) {
+    const openReview =
+      isLibraryGit
+        ? requiresLibraryGitReview(result.check.status)
+        : requiresSourceReview(result.check.status);
+    if (openReview) {
       state.setSourceReviewCheck(result.check);
       state.setSourceReviewOverwrite(
-        requiresLocalOverwrite(result.check.status),
+        !isLibraryGit && requiresLocalOverwrite(result.check.status),
       );
     } else {
       state.setSourceReviewCheck(null);
@@ -263,6 +294,7 @@ function createApplyAction(
   toast: ToastHelpers,
   progress: ReturnType<typeof useSourceUpdateProgress>,
 ) {
+  const isLibraryGit = isLibraryGitSkill(selectedSkill);
   return async (overwriteLocalChanges = false) => {
     if (!selectedSkill || state.updateInFlightRef.current) return;
     state.updateInFlightRef.current = true;
@@ -284,6 +316,7 @@ function createApplyAction(
         state,
         dependencies,
         toast,
+        isLibraryGit,
       );
     } catch (error) {
       console.error("Failed to update from source:", error);
