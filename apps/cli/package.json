@@ -1,6 +1,6 @@
 {
   "name": "@prompthub/cli",
-  "version": "0.8.5",
+  "version": "0.9.0",
   "description": "AgentsHub CLI - standalone command line product",
   "license": "AGPL-3.0",
   "type": "module",

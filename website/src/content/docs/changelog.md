@@ -1,5 +1,50 @@
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-03
+
+### 技能库 / Skill Library
+
+- 🗂️ **技能库目录权威重构**：技能存储改为「用户目录即真相」——支持多个技能库目录、技能在库与应用内外自由移动（迁移自动回填索引与绑定）、Git 门闸与回传直推、关联远端与 git 状态徽标、导出清单与仅索引恢复；canonical bundle 与 git-clone 常驻机制整体退役
+  - **Skill library directory authority**: skill storage now treats the user's directories as the source of truth — multiple library roots, free moves across libraries and into/out of the app (indexes and bindings backfill automatically), git gates with direct push-back, linked remotes with git-status badges, export manifests and index-only restore; the canonical bundle and resident git-clone machinery are fully retired
+- 🔄 **「我的 GitHub 仓库」面板**：把 GitHub 仓库作为一等技能来源浏览/安装，push 后自动重对齐基线；外部编辑器修改经文件会话安全回读
+  - **My GitHub Repos panel**: browse and install skills from your GitHub repositories as a first-class source; baselines realign after push; external editor changes are read back through file-watch sessions
+- 🧭 **技能索引管理台**：索引页升级为主从管理台，支持批量改类别、定向重析，并引入大类/小类两级类别层级
+  - **Skill index management console**: the index view becomes a master-detail console with batch category edits and targeted re-analysis, plus a two-level category hierarchy
+- 📦 **批量更新与列表增强**：技能批量更新对话框（逐项结果可见）；项目/Agent Skill 列表补齐筛选对齐、批量选择与软链指向/路径来源展示；扫描列表空态区分「无内容」与「被搜索过滤」并高亮搜索框
+  - **Batch update and list enhancements**: a skill batch-update dialog with per-item results; project/Agent skill lists gain aligned filters, batch selection, and symlink target/path-source display; empty scan lists distinguish "nothing here" from "filtered by search" and highlight the search box
+- 🪶 **技能包单文件上限配置化**：默认上限提升至 64MB（原 16MB），报错携带具体文件名，可在设置中调整（`skillPackageMaxFileMb`）
+  - **Configurable per-file skill package limit**: the default cap rises to 64MB (from 16MB), errors name the offending file, and the cap is adjustable via `skillPackageMaxFileMb`
+
+### 平台与网络 / Platforms and Network
+
+- 🤖 **豆包工作平台**：豆包（doubao）成为内置分发平台，定位其真实用户技能目录（`.doubao/agent_mode/workspace/.user_skills`）
+  - **Doubao Work platform**: Doubao joins the built-in distribution targets, resolving its real user skills directory (`.doubao/agent_mode/workspace/.user_skills`)
+- 🛰️ **Git 网络韧性**：git spawn 代理解析（manual/system/本地探测）；copy 部署加脏目标守卫（`deployedFingerprint` 区分正常更新与外部改动）
+  - **Git network resilience**: proxy resolution for spawned git (manual/system/local probing); copy deploys gain a dirty-target guard (`deployedFingerprint` distinguishes normal updates from external edits)
+
+### 修复 / Fixes
+
+- 🚑 **渲染层启动崩溃修复**：渲染层对 `@agentshub/core` barrel 的值引用会把主进程数据库层（node-sqlite3-wasm）拖进浏览器 bundle，打包应用启动即报「ReferenceError: require is not defined」并显示崩溃恢复页；现改为无 Node 依赖的子路径导入，并新增源码边界回归测试防止复发
+  - **Renderer boot crash fix**: a value import from the `@agentshub/core` barrel pulled the main-process database layer (node-sqlite3-wasm) into the browser bundle, so packaged apps died at boot with "ReferenceError: require is not defined"; imports now use the node-free subpath export, with a new source-boundary regression test to prevent recurrence
+- ✍️ **快速添加失败保护**（移植上游 v0.6.3 `97e2b51d`）：AI 分析失败不再静默改写标题、不再把「正在分析...」占位符留进持久化数据；创建失败保留输入可重试；迟到结果绑定各自记录；新增渲染层→IPC→SQLite 全链路持久化测试
+  - **Quick add failure preservation** (ported from upstream v0.6.3 `97e2b51d`): failed AI analysis no longer silently rewrites titles or leaves an "Analyzing..." placeholder in stored data; failed creations keep input for retry; late results bind to their own records; adds a full renderer→IPC→SQLite persistence test
+- 🛡️ **canonical 数据防御簇**：skills 域 `.DS_Store` 等系统元数据不再毒化启动校验（并修复只验证 prompt 图谱导致的恢复死锁）；bundle 文件擦除事故的回填守卫；单文件上限事故后的配置化收尾
+  - **Canonical data defense cluster**: OS metadata like `skills/.DS_Store` no longer poisons startup validation (also fixes the recovery deadlock that only verified the prompt graph); backfill guards after the bundle-file wipe incident; configurable per-file limit follow-up
+
+### 仓库 / Repository
+
+- 🧹 **瘦身**：裁剪 web/插件/生图/关系等与桌面主线无关的域，界面语言收敛为中文/英文
+  - **Slimming**: trimmed domains not on the desktop mainline (web, plugins, image generation, relations); UI languages consolidated to Chinese/English
+
+> **macOS 安全说明**
+>
+> AgentsHub 是社区维护的 fork 构建，未配置 Apple Developer 签名。首次启动时
+> macOS Gatekeeper 可能拦截；如提示"已损坏"或"无法验证开发者"，请运行：
+>
+> ```bash
+> sudo xattr -rd com.apple.quarantine /Applications/AgentsHub.app
+> ```
+
 ## [0.8.5] - 2026-09-02
 
 ### 技能 / Skills

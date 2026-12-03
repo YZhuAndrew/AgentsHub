@@ -16,6 +16,7 @@
 
 | Version        | Status         | Path                            | Updated    |
 | -------------- | -------------- | ------------------------------- | ---------- |
+| `0.9.0`        | local build    | `spec/releases/0.9.0.md`        | 2026-12-03 |
 | `0.8.5`        | stable record  | `spec/releases/0.8.5.md`        | 2026-09-02 |
 | `0.8.4`        | stable record  | `spec/releases/0.8.4.md`        | 2026-08-24 |
 | `0.8.3`        | stable record  | `spec/releases/0.8.3.md`        | 2026-08-16 |
