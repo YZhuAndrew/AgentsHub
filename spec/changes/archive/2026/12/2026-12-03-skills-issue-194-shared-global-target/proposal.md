@@ -3,7 +3,7 @@
 ## Phase And Status
 
 - Phase: plan
-- Status: research-gated
+- Status: archived — 上游变更副本（2026-12-03 归档）。由上游（lingxiaotian）编写、经 c408bd35（2026-08-28 upstream merge）带入，合并后本地从未维护；对应上游 issue #194。本地的全局 Skill 目标策略由 skill-library-root-authority 一线独立定义，本副本不作为本地在途工作引用。
 - Primary requirement: `FR-SKILL194-001`
 - Exit condition: AgentsHub can safely manage an experimental user-level
   `.agents/skills` target with ownership receipts, conflict protection, and an

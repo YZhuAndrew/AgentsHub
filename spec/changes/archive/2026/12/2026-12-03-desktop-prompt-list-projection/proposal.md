@@ -3,7 +3,7 @@
 ## Phase And Status
 
 - Phase: specify / clarify
-- Status: in-progress
+- Status: archived — 上游变更副本（2026-12-03 归档）。由上游（lingxiaotian，2026-08-07）编写、经 c408bd35（2026-08-28 upstream merge）带入，合并后本地从未维护。Prompt 列表投影的本地实现以实际代码与 spec/knowledge 为准，本副本不作为本地在途工作引用。
 - Primary requirement: `FR-PROMPTLIST-001`
 - Exit condition: 方案经用户确认，进入 tasks 阶段
 

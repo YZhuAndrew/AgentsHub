@@ -3,7 +3,7 @@
 ## Phase And Status
 
 - Phase: plan
-- Status: design-ready
+- Status: archived — 上游变更副本（2026-12-03 归档）。由上游（lingxiaotian，2026-08-10）编写、经 c408bd35（2026-08-28 upstream merge）带入，合并后本地从未维护；正文仍直指上游 legeling/PromptHub issue #203。需要时从上游重新拉取。
 - Primary requirement: `FR-MCPVER-001`
 - Related issue: [#203](https://github.com/legeling/PromptHub/issues/203)
 - Exit condition: My MCP has formal version history, external Agent/project

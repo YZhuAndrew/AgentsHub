@@ -7,28 +7,21 @@ file manually. Run the generator after adding, moving, or archiving a change.
 
 | State | Count |
 | --- | ---: |
-| Active | 32 |
-| Archived | 296 |
+| Active | 24 |
+| Archived | 305 |
 | Legacy | 1 |
 
 ## Active
 
 | Change | Recorded status | Path |
 | --- | --- | --- |
-| `agent-management-workbench` | active | `spec/changes/active/agent-management-workbench/` |
-| `agent-provider-protocol-bridge` | active | `spec/changes/active/agent-provider-protocol-bridge/` |
 | `canonical-domain-os-metadata-tolerance` | active | `spec/changes/active/canonical-domain-os-metadata-tolerance/` |
 | `canonical-skill-package-wipe-defense` | active | `spec/changes/active/canonical-skill-package-wipe-defense/` |
 | `catalog-rebuild-preserves-skill-analysis` | active | `spec/changes/active/catalog-rebuild-preserves-skill-analysis/` |
-| `cloud-account-store-client` | active | `spec/changes/active/cloud-account-store-client/` |
-| `desktop-prompt-list-projection` | active | `spec/changes/active/desktop-prompt-list-projection/` |
 | `doubao-work-agent-platform` | active | `spec/changes/active/doubao-work-agent-platform/` |
 | `git-spawn-proxy-resolution` | active | `spec/changes/active/git-spawn-proxy-resolution/` |
-| `grok-build-platform-support` | active | `spec/changes/active/grok-build-platform-support/` |
-| `legacy-upgrade-recovery-audit` | active | `spec/changes/active/legacy-upgrade-recovery-audit/` |
-| `mcp-version-history-and-projection-safety` | active | `spec/changes/active/mcp-version-history-and-projection-safety/` |
 | `project-skill-agent-dimension` | active | `spec/changes/active/project-skill-agent-dimension/` |
-| `r2-direct-downloads` | active | `spec/changes/active/r2-direct-downloads/` |
+| `quick-add-analysis-failure-preservation` | active | `spec/changes/active/quick-add-analysis-failure-preservation/` |
 | `repository-slimming-2026-10` | active | `spec/changes/active/repository-slimming-2026-10/` |
 | `risk-aware-verification-harness` | active | `spec/changes/active/risk-aware-verification-harness/` |
 | `rule-source-symlink-follow` | active | `spec/changes/active/rule-source-symlink-follow/` |
@@ -46,7 +39,6 @@ file manually. Run the generator after adding, moving, or archiving a change.
 | `skill-scan-filter-affordance` | implemented | `spec/changes/active/skill-scan-filter-affordance/` |
 | `skill-scan-list-batch-and-link-info` | active | `spec/changes/active/skill-scan-list-batch-and-link-info/` |
 | `skill-source-update-clone-reuse` | active | `spec/changes/active/skill-source-update-clone-reuse/` |
-| `skills-issue-194-shared-global-target` | active | `spec/changes/active/skills-issue-194-shared-global-target/` |
 
 ## Archived
 
@@ -348,6 +340,15 @@ file manually. Run the generator after adding, moving, or archiving a change.
 | `2026-10-28-plugin-management` | archived | `spec/changes/archive/2026/10/2026-10-28-plugin-management/` |
 | `2026-10-28-web-agent-service-parity` | archived | `spec/changes/archive/2026/10/2026-10-28-web-agent-service-parity/` |
 | `2026-10-28-web-sync-contract-completion` | archived | `spec/changes/archive/2026/10/2026-10-28-web-sync-contract-completion/` |
+| `2026-12-03-agent-management-workbench` | archived | `spec/changes/archive/2026/12/2026-12-03-agent-management-workbench/` |
+| `2026-12-03-agent-provider-protocol-bridge` | archived | `spec/changes/archive/2026/12/2026-12-03-agent-provider-protocol-bridge/` |
+| `2026-12-03-cloud-account-store-client` | archived | `spec/changes/archive/2026/12/2026-12-03-cloud-account-store-client/` |
+| `2026-12-03-desktop-prompt-list-projection` | archived | `spec/changes/archive/2026/12/2026-12-03-desktop-prompt-list-projection/` |
+| `2026-12-03-grok-build-platform-support` | archived | `spec/changes/archive/2026/12/2026-12-03-grok-build-platform-support/` |
+| `2026-12-03-legacy-upgrade-recovery-audit` | archived | `spec/changes/archive/2026/12/2026-12-03-legacy-upgrade-recovery-audit/` |
+| `2026-12-03-mcp-version-history-and-projection-safety` | archived | `spec/changes/archive/2026/12/2026-12-03-mcp-version-history-and-projection-safety/` |
+| `2026-12-03-r2-direct-downloads` | archived | `spec/changes/archive/2026/12/2026-12-03-r2-direct-downloads/` |
+| `2026-12-03-skills-issue-194-shared-global-target` | archived | `spec/changes/archive/2026/12/2026-12-03-skills-issue-194-shared-global-target/` |
 
 ## Legacy
 

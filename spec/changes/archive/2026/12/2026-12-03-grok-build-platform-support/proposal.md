@@ -3,7 +3,7 @@
 ## Phase And Status
 
 - Phase: implement
-- Status: in-progress
+- Status: archived — 上游变更副本（2026-12-03 归档）。本文件夹由上游（lingxiaotian，2026-08-03）编写、经 c408bd35（2026-08-28 upstream merge）带入，内容反映合并时点的上游状态，此后本地从未维护。Grok Build 平台本地已由 platforms.ts `grok` 条目独立落地（含 provider 适配器与会话解析器），本副本的剩余上游工作（MCP/Plugin 专用适配）需要时从上游重新拉取。
 - Primary requirement: `FR-GROK-001`
 - Exit condition: Grok Build is available as a built-in AgentsHub Agent and Skill target with verified rules, configuration, Agent, command, and Plugin discovery paths; MCP and Plugin bundle distribution remain unavailable until they have Grok-specific adapters.
 

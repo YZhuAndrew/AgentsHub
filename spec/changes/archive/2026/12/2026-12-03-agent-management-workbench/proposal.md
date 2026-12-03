@@ -3,7 +3,7 @@
 ## Phase And Status
 
 - Phase: implement
-- Status: in-progress
+- Status: archived — 上游变更副本（2026-12-03 归档）。本文件夹由上游（lingxiaotian，2026-08-03/08-13）编写、经 c408bd35（2026-08-28 upstream merge）带入，内容反映合并时点的上游状态，此后本地从未维护；本地 Agent 管理面已沿独立方向演进（平台数 39 vs 上游 31、中文生态平台本地独有）。上游仍在活跃推进该变更，需要时从上游重新拉取。
 - Primary requirement: `FR-AGENT-001`
 - Exit condition: 31 个内置平台的能力声明、第一/第二阶段实现、验证矩阵和稳定文档完成收敛，且 `FR -> DES -> TEST -> T` 无重复、孤立或虚假完成项。
 

@@ -3,7 +3,7 @@
 ## Phase And Status
 
 - Phase: analyze
-- Status: test-design-ready
+- Status: archived — 上游变更副本（2026-12-03 归档）。由上游（lingxiaotian，2026-08-10）编写、经 c408bd35（2026-08-28 upstream merge）带入，合并后本地从未维护；文中证据与迁移机制（含 PromptHub 痕迹）均为上游语境。本地旧数据升级/恢复已由本地 skill-library-root-authority 等变更自行覆盖，上游后续进展需要时重新拉取。
 - Primary requirements: `FR-LEGACYREC-001` through `FR-LEGACYREC-011`
 - Related issues: #89, #97, #98
 - Related migration mechanism change: `database-migration-safety`

@@ -1,5 +1,9 @@
 # R2 mirror for stable downloads
 
+## 状态：已归档（2026-12-03）
+
+上游变更副本：由上游（lingxiaotian，2026-08-03）编写、经 c408bd35（2026-08-28 upstream merge）带入，合并后本地从未维护。R2 直连下载属于上游发布基础设施（本地 Release 仅在 GitHub Releases），本地不立项；需要时从上游重新拉取。
+
 ## Why
 
 Today every download link in `README.md`, the 6 locale README variants, and the

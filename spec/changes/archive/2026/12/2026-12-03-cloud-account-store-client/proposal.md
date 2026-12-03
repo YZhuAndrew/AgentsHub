@@ -1,5 +1,9 @@
 # Cloud 账号与 Skill 商店桌面闭环
 
+## 状态：已归档（2026-12-03）
+
+上游变更副本：由上游（lingxiaotian，2026-08-03）编写、经 c408bd35（2026-08-28 upstream merge）带入，内容反映合并时点的上游状态，此后本地从未维护。文中 "AgentsHub Cloud" 系上游 PromptHub Cloud 改名产物，本地并无自有云服务端（本地桌面继承的 cloud-api.ts 只是上游客户端代码）。本地备份/同步走 WebDAV/S3 自有路线，不立项云服务；需要时从上游重新拉取。
+
 ## 目的
 
 AgentsHub Cloud 已具备账号、公开 Store release、安装意图和结果回传接口，但桌面端仍把商店当作本地/第三方 registry 使用，用户无法在桌面端登录 Cloud、浏览同一份已发布内容、查看更新差异后确认安装，也无法把安装结果回传给 Cloud。
