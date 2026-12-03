@@ -801,3 +801,22 @@ M1 提交（用户 2026-11-30 授权）：
   技能域部分可据此收敛，其余资源域的部分保持有效。
 - 外部扫描接口 `skill:scanLocalPreview` 只校验参数是数组，不校验元素是绝对路径字符串
   （`ipc/crud-handlers.ts:266-280`），不在本变更范围，建议单独登记问题。
+
+## 2026-12-03 补记：M8 导出清单引入渲染层启动崩溃（已修复）
+
+M8 的导出清单功能让 `renderer/services/database-backup.ts` 从 `@agentshub/core`
+barrel **值引用** `portableSkillManifestRows`，连带把主进程数据库层
+（node-sqlite3-wasm，适配器模块顶层执行 `require("node:path")`/`require("node:crypto")`）
+打进渲染层 bundle。Vitest 全绿（Node 环境有 `require`），只有打包构建在启动时爆
+`ReferenceError: require is not defined` → RendererErrorBoundary 崩溃恢复页。
+2026-12-03 用户装机（12:02 的 0.8.5 版本号测试包）实爆，本次定位并修复：
+
+- 修复：改为 node-free 子路径导入 `@agentshub/core/portable-logical-snapshot`
+  （该模块仅依赖 shared 类型与纯工具）。
+- 回归测试：`tests/unit/renderer/core-barrel-node-boundary.test.ts`——扫描
+  renderer/preload 源码，禁止对 core barrel 的任何值引用（`import type` 不受限）。
+- 验证：重建后 `out/renderer/assets` 141 个 js 0 处裸 `require(`、0 处
+  node-sqlite3-wasm；`out/main/index.js` 保持外部化 `require("node-sqlite3-wasm")`。
+
+教训：凡渲染层从 `@agentshub/core` 取运行时符号，必须走 node-free 子路径导出；
+barrel 只允许 `import type`。

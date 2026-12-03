@@ -5,7 +5,12 @@ import type {
   SkillLocalFileEntry,
   SkillVersion,
 } from "@agentshub/shared/types/skill";
-import { portableSkillManifestRows } from "@agentshub/core";
+// Node-free subpath import: the @agentshub/core barrel re-exports the
+// main-process database layer (node-sqlite3-wasm) and must never be
+// value-imported from the renderer.
+// 无 Node 依赖的子路径导入：core barrel 会连带主进程数据库层（node-sqlite3-wasm），
+// 渲染层绝不能值引用 barrel。
+import { portableSkillManifestRows } from "@agentshub/core/portable-logical-snapshot";
 import {
   getAllFolders,
   getAllPrompts,
